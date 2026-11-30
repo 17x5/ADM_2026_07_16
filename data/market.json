@@ -1,27 +1,27 @@
 {
-  "updated": "2026-11-30T16:44+00:00",
+  "updated": "2026-11-30T20:03+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 30.9,
+      "value": 30.1,
       "prev": 24.9,
       "week": 14.9,
       "rating": "fear"
     },
     "vix": {
-      "value": 22.85,
+      "value": 22.1,
       "prev": 23.81
     },
     "putCall": {
-      "value": 0.802,
+      "value": 0.806,
       "prev": 0.864
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 10.2,
+        "score": 10.6,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 29.8,
+        "score": 29.4,
         "rating": "fear"
       },
       "stock_price_breadth": {
@@ -29,7 +29,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 37.6,
+        "score": 35.2,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -37,11 +37,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 25.4,
-        "rating": "fear"
+        "score": 22.8,
+        "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 24.0,
+        "score": 23.8,
         "rating": "extreme fear"
       }
     },
@@ -60,38 +60,38 @@
       20.9,
       21.3,
       29.5,
-      30.9
+      30.1
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7323.2,
+      "value": 7350.93,
       "prev": 7297.49,
-      "changePct": 0.35,
+      "changePct": 0.73,
       "date": "2026-11-30"
     },
     "move": {
-      "value": 96.08,
+      "value": 94.57,
       "prev": 95.3,
-      "changePct": 0.82,
+      "changePct": -0.76,
       "date": "2026-11-30"
     },
     "gold": {
-      "value": 3656.4,
+      "value": 3659.6,
       "prev": 3639.6,
-      "changePct": 0.46,
+      "changePct": 0.55,
       "date": "2026-11-30"
     },
     "oil": {
-      "value": 83.68,
+      "value": 82.54,
       "prev": 83.08,
-      "changePct": 0.72,
+      "changePct": -0.65,
       "date": "2026-11-30"
     },
     "bitcoin": {
-      "value": 58696.6,
+      "value": 58063.32,
       "prev": 59959.48,
-      "changePct": -2.11,
+      "changePct": -3.16,
       "date": "2026-11-30"
     }
   },
@@ -112,42 +112,42 @@
     "core": {
       "name": "MSCI Core",
       "currency": "CHF",
-      "price": 36.75,
+      "price": 36.71,
       "prevClose": 36.265,
-      "changePct": 1.34,
+      "changePct": 1.23,
       "date": "2026-11-30",
       "ticker": "WRDUSW.SW"
     },
     "equal": {
       "name": "MSCI Equal Weight",
       "currency": "CHF",
-      "price": 5.659,
+      "price": 5.67,
       "prevClose": 5.63,
-      "changePct": 0.52,
+      "changePct": 0.71,
       "date": "2026-11-30",
       "ticker": "MWEQ.SW"
     },
     "emerging": {
       "name": "MSCI Emerging",
       "currency": "USD",
-      "price": 49.005,
+      "price": 48.855,
       "prevClose": 47.595,
-      "changePct": 2.96,
+      "changePct": 2.65,
       "date": "2026-11-30",
       "ticker": "EIMI.SW"
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 272.95,
-      "sma50": 276.7,
-      "diffPct": -1.36,
+      "price": 273.98,
+      "sma50": 276.72,
+      "diffPct": -0.99,
       "red": true
     },
     "breadth": {
-      "price": 217.71,
-      "sma50": 215.03,
-      "diffPct": 1.24,
+      "price": 218.07,
+      "sma50": 215.04,
+      "diffPct": 1.41,
       "red": false
     },
     "credit": {
@@ -158,23 +158,23 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10737.0,
-    "upper": 11055.78,
-    "middle": 10665.25,
-    "lower": 10274.72,
-    "percentB": 0.592,
+    "price": 10733.0,
+    "upper": 11055.44,
+    "middle": 10665.05,
+    "lower": 10274.66,
+    "percentB": 0.587,
     "bandwidthPct": 7.32,
     "returnedIntoBand": true
   },
   "erholung": {
     "fearTurn": {
-      "value": 30.9,
+      "value": 30.1,
       "min10": 11.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 23.05,
-      "vix3m": 23.42,
+      "vix": 22.12,
+      "vix3m": 22.76,
       "green": true
     },
     "credit": {
