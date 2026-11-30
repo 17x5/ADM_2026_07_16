@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-11-30 | 10:07";</script>
+<script>const APP_VERSION = "2026-11-30 | 13:13";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -110,7 +110,12 @@ button, input, select { font-family: inherit; }
 .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 999px; }
 
 /* Smiley-Reihe */
-.signals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3px; padding: 6px 3px; }
+.signals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3px; padding: 4px 3px 6px; }
+/* Gesamt-Score-Balken unter der Kopfzeile */
+.score-bar { position: relative; height: 8px; margin: 6px 12px 0; border-radius: 999px;
+  background: linear-gradient(to right, var(--red) 0 34%, var(--yellow) 34% 67%, var(--green) 67% 100%); }
+.score-bar__marker { position: absolute; top: -3px; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px;
+  background: #fff; box-shadow: 0 0 0 3px var(--card); }
 .signal { background: none; border: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; min-height: 44px; min-width: 0; cursor: pointer; }
 /* Name darf nur an &shy; umbrechen (Früh-warner); feste Höhe hält die Zeilen darunter auf einer Linie */
 .signal__name { font-size: clamp(10px, 2.7vw, 11.5px); font-weight: 600; line-height: 13px; height: 26px; display: flex; align-items: center; text-align: center; hyphens: manual; }
@@ -266,6 +271,7 @@ a.etf:active { border-color: var(--accent); }
 
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
     <div class="status-bar" id="overallBar" role="status">Gesamt: –</div>
+    <div class="score-bar" id="scoreBar" aria-hidden="true"><span class="score-bar__marker" id="scoreMarker"></span></div>
     <div class="signals" id="signals"></div>
   </section>
 
@@ -443,6 +449,25 @@ function overallLevel(levels) {
   return reds >= 4 ? "red" : reds >= 2 ? "yellow" : "green";
 }
 
+// Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum
+const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 1.5, Erholung: 1 };
+const SCORE_POINTS = { green: 2, yellow: 1, red: 0 };
+function overallScore(signals) {
+  let sum = 0, max = 0, reds = 0;
+  signals.forEach((s) => {
+    if (s.level === "none") return;
+    const w = SCORE_WEIGHTS[s.key];
+    sum += SCORE_POINTS[s.level] * w; max += 2 * w;
+    if (s.key !== "Erholung" && s.level === "red") reds++;
+  });
+  if (!max) return { pct: null, level: "none" };
+  const pct = Math.round((sum / max) * 100);
+  let lvl = pct >= 67 ? "green" : pct >= 34 ? "yellow" : "red";
+  if (reds >= 2) lvl = "red";                                                        // Veto: 2+ Risiko-Smileys rot
+  if (lvl === "green" && signals.find((s) => s.key === "Fruehwarner")?.level === "red") lvl = "yellow";
+  return { pct, level: lvl };
+}
+
 function fruehwarnerLevel(fw) {
   if (!fw) return "none";
   const reds = ["smallCaps", "breadth", "credit"].filter((k) => fw[k]?.red).length;
@@ -559,18 +584,19 @@ function buildModel(m) {
   groups.forEach((g) => { g.level = groupLevel(g.rows.map((x) => x.level)); });
 
   const signals = [
-    { name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 | 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
-    { name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 | 0,8", level: level(s.putCall?.value, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
-    { name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 | 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
-    { name: "Früh&shy;warner", src: "3 Signale", tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: "same" },
-    { name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: "same" },
-    { name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: "same", inOverall: false },
+    { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 | 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
+    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 | 0,8", level: level(s.putCall?.value, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
+    { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 | 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
+    { key: "Fruehwarner", name: "Früh&shy;warner", src: "3 Signale", tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: "same" },
+    { key: "Welle", name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: "same" },
+    { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: "same", inOverall: false },
   ];
 
   return {
     raw: m, groups, signals, phase, phaseLevel, fwLevel, erLevel,
-    // Gesamtampel wie bisher nur aus den fünf Warn-Smileys; Erholung zählt nicht mit
-    overall: overallLevel(signals.filter((x) => x.inOverall !== false).map((x) => x.level)),
+    // Gesamtampel aus dem gewichteten Score über alle sechs Smileys (inkl. Veto-Regeln)
+    score: overallScore(signals),
+    get overall() { return this.score.level; },
     diag: diagnose(phase.code, fwLevel, erLevel),
     clock: marketClock(m.updated),
   };
@@ -819,7 +845,9 @@ function renderHeader(model) {
 
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
-  $("overallBar").textContent = `Gesamt: ${LEVEL_TEXT[model.overall]}`;
+  $("overallBar").textContent = `Gesamt: ${LEVEL_TEXT[model.overall]}${isNum(model.score.pct) ? ` · ${model.score.pct} %` : ""}`;
+  $("scoreBar").hidden = !isNum(model.score.pct);
+  $("scoreMarker").style.left = `${Math.max(3, Math.min(97, model.score.pct ?? 0))}%`;
   $("signalsCard").dataset.level = model.overall;
   $("appTitle").dataset.level = model.overall;
   const sig = (x) => (x ? (x.red ? "red" : "green") : "none");
