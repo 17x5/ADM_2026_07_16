@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-11-27 | 15:11";</script>
+<script>const APP_VERSION = "2026-11-30 | 10:07";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -208,6 +208,10 @@ a.etf:active { border-color: var(--accent); }
 .wm__main { --lv: var(--text); font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 28px; letter-spacing: 1px; line-height: 0.95;
   background: linear-gradient(180deg, color-mix(in srgb, var(--lv) 55%, #fff), var(--lv) 55%, color-mix(in srgb, var(--lv) 65%, #000));
   -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Claim unter COCKPIT: gedämpftes Weiss, auf Breite von COCKPIT gestreckt */
+.wm__text { display: inline-flex; flex-direction: column; line-height: 1; }
+.wm__claim { margin-top: 3px; font-size: 9px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase;
+  color: #E6E6E6; opacity: 0.7; text-align: justify; text-align-last: justify; white-space: nowrap; }
 #appTitle[data-level="green"]  .wm__main { --lv: var(--green); }
 #appTitle[data-level="yellow"] .wm__main { --lv: var(--yellow); }
 #appTitle[data-level="red"]    .wm__main { --lv: var(--red); }
@@ -242,7 +246,7 @@ a.etf:active { border-color: var(--accent); }
 <main class="app">
 
   <header class="header">
-    <h1 id="appTitle" aria-label="Markt-Cockpit"><span class="wm" aria-hidden="true"><span class="wm__top">MARKT</span><span class="wm__main">COCKPIT</span></span></h1>
+    <h1 id="appTitle" aria-label="Markt-Cockpit"><span class="wm" aria-hidden="true"><span class="wm__top">MARKT</span><span class="wm__text"><span class="wm__main">COCKPIT</span><span class="wm__claim">ohne Bullshit</span></span></span></h1>
     <div class="live">
       <span class="live__row">
         <button type="button" class="switch" id="aiSwitch" role="switch" aria-checked="true" aria-label="Gemini ein- oder ausschalten" title="Gemini ein/aus" data-action="ai-toggle"></button>
