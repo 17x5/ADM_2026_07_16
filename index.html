@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-11-30 | 13:13";</script>
+<script>const APP_VERSION = "2026-11-30 | 13:30";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -450,20 +450,23 @@ function overallLevel(levels) {
 }
 
 // Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum
-const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 1.5, Erholung: 1 };
+// Welle nur 0,5, weil sie aus Angst & Gier abgeleitet ist (sonst Doppelzählung).
+// Erholung zählt nur positiv: rot = "noch kein Boden" ist neutral und fällt aus der Rechnung.
+const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 0.5, Erholung: 1 };
+const VETO_KEYS = ["Puls", "Schutz", "Stimmung", "Fruehwarner"];   // unabhängige Risiko-Smileys
 const SCORE_POINTS = { green: 2, yellow: 1, red: 0 };
 function overallScore(signals) {
   let sum = 0, max = 0, reds = 0;
   signals.forEach((s) => {
-    if (s.level === "none") return;
+    if (s.level === "none" || (s.key === "Erholung" && s.level === "red")) return;
     const w = SCORE_WEIGHTS[s.key];
     sum += SCORE_POINTS[s.level] * w; max += 2 * w;
-    if (s.key !== "Erholung" && s.level === "red") reds++;
+    if (VETO_KEYS.includes(s.key) && s.level === "red") reds++;
   });
   if (!max) return { pct: null, level: "none" };
   const pct = Math.round((sum / max) * 100);
   let lvl = pct >= 67 ? "green" : pct >= 34 ? "yellow" : "red";
-  if (reds >= 2) lvl = "red";                                                        // Veto: 2+ Risiko-Smileys rot
+  if (reds >= 2) lvl = "red";                                                        // Veto: 2+ unabhängige Risiko-Smileys rot
   if (lvl === "green" && signals.find((s) => s.key === "Fruehwarner")?.level === "red") lvl = "yellow";
   return { pct, level: lvl };
 }
