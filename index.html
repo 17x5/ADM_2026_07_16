@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 19:45";</script>
+<script>const APP_VERSION = "2026-12-01 | 21:45";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -75,12 +75,15 @@ button, input, select { font-family: inherit; }
 .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap;
   padding: 4px 0; }
-.info-row { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
-.refresh { background: none; border: none; color: var(--accent); width: 40px; height: 40px; margin: -10px -2px -10px -10px; display: flex; align-items: center; justify-content: center; border-radius: 10px; cursor: pointer; }
-.refresh:disabled { color: var(--muted); cursor: default; }
-.refresh[data-busy="true"] svg { animation: spin 1s linear infinite; }
+/* Zwei Einheiten rechts in der Kopfzeile: oben Gemini + Tasten, unten US-Status + Datenstand + Refresh */
+.unit { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px 3px 8px; white-space: nowrap; }
+.unit__sep { color: var(--neutral); }
+.unit .ai-badge { min-height: 24px; }
+.deck__key--refresh { color: var(--accent); }
+.deck__key--refresh:disabled { color: var(--muted); cursor: default; }
+.deck__key--refresh[data-busy="true"] svg { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.live { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: var(--muted); }
+.live { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; font-size: 12px; color: var(--muted); }
 .live__badge { display: flex; align-items: center; gap: 5px; font-weight: 600; }
 .live__badge::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--neutral); }
 .live__badge[data-state="live"] { color: var(--green-text); }
@@ -88,7 +91,6 @@ button, input, select { font-family: inherit; }
 .live__badge[data-state="offline"] { color: var(--red-text); }
 .live__badge[data-state="offline"]::before { background: var(--red); }
 .live__info[data-stale="true"] { color: var(--yellow); }
-.live__row { display: flex; align-items: center; gap: 12px; }
 .ai-badge { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--muted); background: none; border: none; padding: 0; font: inherit; font-weight: 600; min-height: 28px; cursor: pointer; }
 .ai-badge[data-state="fail"] { color: var(--red-text); text-decoration: underline dotted; text-underline-offset: 3px; }
 .ai-error { background: var(--card); border: 1px solid var(--red); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
@@ -101,15 +103,16 @@ button, input, select { font-family: inherit; }
 .ai-badge[data-state="busy"]::before { background: var(--yellow); }
 .ai-badge[data-state="fail"]::before { background: var(--red); }
 .ai-badge[data-state="off"] { opacity: 0.6; }
-/* Schieber Gemini, 3 Stufen: Aus (links, grau) · 1× (Mitte, gelb) · An (rechts, grün). Tippen schaltet weiter. */
-.switch { position: relative; width: 50px; height: 28px; margin: -4px -6px; background: none; border: none; padding: 0; cursor: pointer; flex-shrink: 0; }
-.switch::before { content: ""; position: absolute; left: 5px; top: 4px; width: 40px; height: 20px; border-radius: 999px; background: var(--line); transition: background 0.15s; }
-.switch::after { content: ""; position: absolute; left: 8px; top: 7px; width: 14px; height: 14px; border-radius: 999px; background: var(--muted); transition: left 0.15s, background 0.15s; }
-.switch[data-mode="once"]::before { background: var(--yellow); }
-.switch[data-mode="once"]::after { left: 18px; background: #fff; }
-.switch[data-mode="on"]::before { background: var(--green); }
-.switch[data-mode="on"]::after { left: 28px; background: #fff; }
-.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 999px; }
+/* Gemini-Tasten wie beim Tape-Rekorder: Stop · Play · Wiederholen. Gedrückte Taste sitzt tiefer und leuchtet. */
+.deck { display: flex; align-items: center; gap: 3px; }
+.deck__key { width: 24px; height: 24px; border: none; border-radius: 5px; padding: 0; background: var(--line); color: var(--neutral);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 2px 0 #000, inset 0 1px 0 #3A424D; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
+.deck__key[aria-pressed="true"] { background: var(--card); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
+.deck__key[data-mode="off"][aria-pressed="true"]  { color: var(--text); }
+.deck__key[data-mode="once"][aria-pressed="true"] { color: var(--green-text); }
+.deck__key[data-mode="on"][aria-pressed="true"]   { color: var(--green-text); }
+.deck__key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Smiley-Reihe */
 .signals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3px; padding: 4px 3px 6px; }
@@ -232,8 +235,11 @@ a.etf:active { border-color: var(--accent); }
 @media (max-width: 420px) {
   .header { gap: 6px; }
   .live { font-size: 11px; }
-  .live__row { gap: 6px; }
+  .unit { gap: 5px; }
   .live__badge, .ai-badge { gap: 4px; }
+}
+@media (max-width: 380px) {
+  .wm__main { font-size: 24px; }   /* Platz für die Datumsangabe: lieber den Schriftzug verkleinern */
 }
 
 /* Sprungziel kurz hervorheben (Tipp auf einen Smiley) */
@@ -259,16 +265,17 @@ a.etf:active { border-color: var(--accent); }
   <header class="header">
     <h1 id="appTitle" aria-label="Markt-Cockpit"><span class="wm" aria-hidden="true"><span class="wm__top">MARKT</span><span class="wm__text"><span class="wm__main">COCKPIT</span><span class="wm__claim">ohne Bullshit</span></span></span></h1>
     <div class="live">
-      <span class="live__row">
-        <button type="button" class="switch" id="aiSwitch" data-mode="off" aria-label="Gemini: Aus" title="Gemini: Aus · 1× · An" data-action="ai-toggle"></button>
+      <span class="unit">
         <button type="button" class="ai-badge" id="aiBadge" data-state="idle" data-action="ai-info" title="Gemini-Verbindung">Gemini</button>
-        <span class="live__badge" id="liveBadge">–</span>
+        <span class="deck" id="aiDeck" role="group" aria-label="Gemini-Abfrage"></span>
       </span>
-      <span class="info-row">
-        <button type="button" class="refresh" id="refreshBtn" data-action="refresh" aria-label="Daten aktualisieren" title="Daten aktualisieren">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-        </button>
+      <span class="unit">
+        <span class="live__badge" id="liveBadge">–</span>
+        <span class="unit__sep" aria-hidden="true">·</span>
         <span class="live__info num" id="liveInfo">lädt…</span>
+        <button type="button" class="deck__key deck__key--refresh" id="refreshBtn" data-action="refresh" aria-label="Daten aktualisieren" title="Daten aktualisieren">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
       </span>
     </div>
   </header>
@@ -320,9 +327,14 @@ const CONFIG = {
   storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", aiOnLegacy: "cockpit.gemini.enabled" },
 };
 
-// Gemini-Schalter: off = nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
+// Gemini-Tasten: off = Stop, nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
 const AI_MODES = ["off", "once", "on"];
-const AI_MODE_TEXT = { off: "Aus", once: "1×", on: "An" };
+const AI_MODE_TEXT = { off: "Stop", once: "Play", on: "Wiederholen" };
+const AI_MODE_ICON = {
+  off:  '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>',
+  once: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  on:   '<path d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+};
 
 // Ampel-Schwellen. level() liest: ab "yellow" gelb, ab "red" rot; lowerIsWorse kehrt die Richtung um.
 const T = {
@@ -375,7 +387,7 @@ const ETF_TICKERS = { world: "VWRA.SW" };
 const etfUrl = (ticker) => `https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}/`;
 
 const STYLE_LEVELS = [
-  { label: "Einsteiger", prompt: "Erkläre sehr einfach, ohne Fachbegriffe. Ein Alltagsvergleich ist erlaubt, darf aber kein Risiko verharmlosen." },
+  { label: "Einsteiger", prompt: "Erkläre sehr einfach, ohne Fachbegriffe. Nüchtern und sachlich, keine Vergleiche." },
   { label: "Erfahren",   prompt: "Erkläre für Anleger mit Grundkenntnissen. Übliche Fachbegriffe sind ok." },
   { label: "Profi",      prompt: "Knapp und fachlich präzise, Fachbegriffe ohne Erklärung." },
 ];
@@ -550,7 +562,7 @@ function marketClock(updatedIso, now = new Date()) {
   return {
     open,
     stale: (open && ageMin > CONFIG.staleMinutes) || tooOld,
-    label: updated ? `Stand ${dayDate(updated)} ${zh(updated)}${tooOld ? " · veraltet" : ""}` : "Keine Daten",
+    label: updated ? `${dayDate(updated)} ${zh(updated)}` : "Keine Daten",   // veraltet = gelb (siehe stale)
   };
 }
 
@@ -714,9 +726,12 @@ REGELN:
    Schreibe reinen Text: keine HTML-Codes wie &#228; oder &auml;, kein Markdown.
 5. Zahlen: Übernimm VIX, Angst & Gier, Put/Call und S&P-500-Veränderung exakt aus "anzeige"
    (Dezimalkomma, gleiche Rundung). Alle übrigen Zahlen ebenfalls mit Dezimalkomma.
+6. Stil: nüchtern, kurz, direkt. Jeder Satz enthält einen Befund oder eine Folgerung aus den Daten.
+   VERBOTEN: Vergleiche, Metaphern, Bilder (z. B. Wandern, Wetter, Sport), Floskeln, Motivationssätze,
+   Allgemeinplätze wie "langfristig zählt das Ziel" oder "Ruhe bewahren".
 
 Antworte NUR mit diesem JSON:
-{"fazit": "3–4 Sätze Fliesstext zur Gesamtlage inkl. wichtigster Veränderung zum Vortag",
+{"fazit": "2–3 kurze Sätze: Lage, wichtigste Veränderung zum Vortag, Folge für den Anleger",
  "actions": [{"title": "max. 5 Wörter", "text": "1 Satz"}],
  "kacheln": {"sentiment": "1–2 Sätze", "trend": "1–2 Sätze", "struktur": "1–2 Sätze", "rohstoffe": "1–2 Sätze"}}
 Genau 4 Actions, handlungsorientiert.
@@ -776,7 +791,7 @@ async function askQuestion(model, question, styleIdx) {
   const prompt = `Du bist ein besonnener Marktstratege. Sprachniveau: ${STYLE_LEVELS[styleIdx].prompt}
 Aktuelle Cockpit-Daten (nur nutzen, falls relevant): ${JSON.stringify({ welle: model.phase.code, diagnose: model.diag.title, angst_gier: model.raw.sentiment?.fearGreed?.value, vix: model.raw.sentiment?.vix?.value })}
 Frage: "${question}"
-Antworte in höchstens 4 Sätzen als Fliesstext. Verwende immer die Umlaute ä, ö, ü (nie ae, oe, ue) und nie ß, sondern ss.`;
+Antworte in höchstens 4 Sätzen als Fliesstext. Nüchtern und direkt, keine Vergleiche, Metaphern oder Floskeln. Verwende immer die Umlaute ä, ö, ü (nie ae, oe, ue) und nie ß, sondern ss.`;
   return (await callGemini(prompt)).trim();
 }
 
@@ -837,10 +852,9 @@ function renderAiBadge() {
 }
 
 function renderAiSwitch() {
-  const sw = $("aiSwitch");
-  sw.dataset.mode = ui.aiMode;
-  sw.setAttribute("aria-label", `Gemini: ${AI_MODE_TEXT[ui.aiMode]} (tippen zum Wechseln)`);
-  sw.title = `Gemini: ${AI_MODE_TEXT[ui.aiMode]} · Aus → 1× → An`;
+  $("aiDeck").innerHTML = AI_MODES.map((m) =>
+    `<button type="button" class="deck__key" data-ai-mode="${m}" data-mode="${m}" aria-pressed="${m === ui.aiMode}" title="${AI_MODE_TEXT[m]}" aria-label="${AI_MODE_TEXT[m]}">`
+    + `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">${AI_MODE_ICON[m]}</svg></button>`).join("");
   renderAiBadge();
 }
 
@@ -858,6 +872,7 @@ function renderHeader(model) {
   $("liveBadge").title = c.open ? "US-Börse offen (9:30–16:00 New York)" : "US-Börse geschlossen (9:30–16:00 New York)";
   $("liveInfo").textContent = c.label;
   $("liveInfo").dataset.stale = c.stale;
+  $("liveInfo").title = c.stale ? "Datenstand · veraltet" : "Datenstand";
   $("build").textContent = `Build ${APP_VERSION}`;
 }
 
@@ -987,6 +1002,8 @@ function renderTabs() {
     `<button type="button" class="tab" role="tab" data-tab="${t.id}" aria-selected="${t.id === ui.tab}">${t.label}</button>`).join("");
 }
 
+// Tasten-Symbol im Fliesstext, gleiche Grafik wie oben in der Kopfzeile
+const keyIcon = (m) => `<svg width="13" height="13" viewBox="0 0 24 24" aria-label="${AI_MODE_TEXT[m]}" style="vertical-align:-2px">${AI_MODE_ICON[m]}</svg>`;
 // Hinweis über dem Gemini-Text. Keine Standardtexte: ohne Gemini-Antwort gibt es kein Fazit.
 const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">Noch keine Marktdaten. Starte auf GitHub unter Actions den Workflow „Marktdaten aktualisieren“.</p>`
@@ -996,7 +1013,7 @@ const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">${esc(ui.analysisError)}</p>`
   : ui.analysis ? ""
   : ui.aiMode === "off"
-  ? `<p class="muted">Keine Analyse abgefragt. Gemini-Schieber oben auf 1× oder An stellen.</p>`
+  ? `<p class="muted">Keine Analyse abgefragt. Oben ${keyIcon("once")} oder ${keyIcon("on")} drücken.</p>`
   : `<p class="muted">Noch keine Analyse.</p>`;
 
 // Herkunft der angezeigten Analyse: Uhrzeit der Antwort, Warnung falls die Daten seither neu sind
@@ -1140,17 +1157,16 @@ function renderAll(model) {
 /* ════════════════════════════════════════════════════════════
    7. EREIGNISSE
    ════════════════════════════════════════════════════════════ */
-let toggleTimer = null;
 function bindEvents() {
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
-    if (ev.target.closest("[data-action='ai-toggle']")) {
-      setAiMode(AI_MODES[(AI_MODES.indexOf(ui.aiMode) + 1) % AI_MODES.length]);   // Aus → 1× → An → Aus
-      // 1,5 s warten, damit man zu "An" durchtippen kann, ohne dass "1×" schon eine Anfrage auslöst
-      clearTimeout(toggleTimer);
-      toggleTimer = setTimeout(() => { if (model) loadAnalysis(true); }, 1500);
+    const key = ev.target.closest("[data-ai-mode]");
+    if (key) {                                  // Stop · Play · Wiederholen direkt wählen
+      if (key.dataset.aiMode === ui.aiMode) return;
+      setAiMode(key.dataset.aiMode);
+      if (model) loadAnalysis(true);
       return;
     }
     const el = ev.target.closest("[data-tab], [data-group], [data-action='back'], [data-style]");
@@ -1191,7 +1207,7 @@ function bindEvents() {
     if (ev.target.dataset.action !== "ask") return;
     ev.preventDefault();
     const question = new FormData(ev.target).get("q")?.toString().trim();
-    if (!question || !model) return;   // Frage ist eine bewusste Aktion und geht auch bei Schieber "Aus"
+    if (!question || !model) return;   // Frage ist eine bewusste Aktion und geht auch bei Stop
     ui.asking = true; renderPanel(model);
     try { ui.answer = await askQuestion(model, question, ui.style); }
     catch (err) { ui.answer = geminiErrorText(err); }
@@ -1206,9 +1222,9 @@ let model = null;
 
 // Wann Gemini gefragt wird:
 //   Aus → nie automatisch
-//   1×  → sofort einmal; nach erfolgreicher Antwort springt der Schieber auf Aus
+//   1×  → sofort einmal; nach erfolgreicher Antwort springt die Taste auf Stop
 //   An  → nur wenn neue Marktdaten da sind (market.json "updated" geändert) oder das Sprachniveau wechselt
-// force = Tipp auf Schieber oder Sprachniveau: im Modus An sofort neu fragen
+// force = Tipp auf eine Taste oder Sprachniveau: im Modus An sofort neu fragen
 async function loadAnalysis(force = false) {
   if (!model?.raw?.updated) { renderPanel(model); return; }
   const key = `${model.raw.updated}|${ui.style}`;
@@ -1258,7 +1274,7 @@ async function manualRefresh() {
   const before = model?.raw?.updated;
   try {
     if (CONFIG.refreshUrl) {
-      $("liveInfo").textContent = "Daten werden geholt… (1–3 Min.)";
+      $("liveInfo").textContent = "holt Daten… (1–3 Min.)";
       const res = await fetch(CONFIG.refreshUrl, { method: "POST" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       // alle 15 s prüfen, ob neue Daten da sind (höchstens 5 Minuten)
@@ -1271,7 +1287,7 @@ async function manualRefresh() {
     await refresh();
   } catch (err) {
     console.warn("[Cockpit] Aktualisieren:", err);
-    $("liveInfo").textContent = "Aktualisieren fehlgeschlagen";
+    $("liveInfo").textContent = "Refresh fehlgeschlagen";
   } finally {
     btn.disabled = false;
     btn.dataset.busy = "false";
