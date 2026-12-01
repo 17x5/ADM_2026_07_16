@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 21:55";</script>
+<script>const APP_VERSION = "2026-12-01 | 22:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1007,8 +1007,6 @@ function renderTabs() {
     `<button type="button" class="tab" role="tab" data-tab="${t.id}" aria-selected="${t.id === ui.tab}">${t.label}</button>`).join("");
 }
 
-// Tasten-Symbol im Fliesstext, gleiche Grafik wie oben in der Kopfzeile
-const keyIcon = (m) => `<svg width="13" height="13" viewBox="0 0 24 24" aria-label="${AI_MODE_TEXT[m]}" style="vertical-align:-2px">${AI_MODE_ICON[m]}</svg>`;
 // Hinweis über dem Gemini-Text. Keine Standardtexte: ohne Gemini-Antwort gibt es kein Fazit.
 const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">Noch keine Marktdaten. Starte auf GitHub unter Actions den Workflow „Marktdaten aktualisieren“.</p>`
@@ -1018,7 +1016,7 @@ const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">${esc(ui.analysisError)}</p>`
   : ui.analysis ? ""
   : ui.aiMode === "off"
-  ? `<p class="muted">Keine Analyse abgefragt. Oben ${keyIcon("once")} oder ${keyIcon("on")} drücken.</p>`
+  ? `<p class="muted">KI-Analyse ist gestoppt. Aktivieren über die Tasten Play oder Wiederholen in der Kopfzeile.</p>`
   : `<p class="muted">Noch keine Analyse.</p>`;
 
 // Herkunft der angezeigten Analyse: Uhrzeit der Antwort, Warnung falls die Daten seither neu sind
