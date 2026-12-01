@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 21:45";</script>
+<script>const APP_VERSION = "2026-12-01 | 21:55";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -76,14 +76,13 @@ button, input, select { font-family: inherit; }
 .header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap;
   padding: 4px 0; }
 /* Zwei Einheiten rechts in der Kopfzeile: oben Gemini + Tasten, unten US-Status + Datenstand + Refresh */
-.unit { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px 3px 8px; white-space: nowrap; }
-.unit__sep { color: var(--neutral); }
+.unit { display: flex; align-items: center; justify-content: space-between; gap: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px 3px 7px; white-space: nowrap; }   /* beide Einheiten gleich breit, Tasten rechts übereinander */
 .unit .ai-badge { min-height: 24px; }
 .deck__key--refresh { color: var(--accent); }
 .deck__key--refresh:disabled { color: var(--muted); cursor: default; }
 .deck__key--refresh[data-busy="true"] svg { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.live { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; font-size: 12px; color: var(--muted); }
+.live { display: flex; flex-direction: column; align-items: stretch; gap: 5px; font-size: 12px; color: var(--muted); }
 .live__badge { display: flex; align-items: center; gap: 5px; font-weight: 600; }
 .live__badge::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--neutral); }
 .live__badge[data-state="live"] { color: var(--green-text); }
@@ -271,7 +270,6 @@ a.etf:active { border-color: var(--accent); }
       </span>
       <span class="unit">
         <span class="live__badge" id="liveBadge">–</span>
-        <span class="unit__sep" aria-hidden="true">·</span>
         <span class="live__info num" id="liveInfo">lädt…</span>
         <button type="button" class="deck__key deck__key--refresh" id="refreshBtn" data-action="refresh" aria-label="Daten aktualisieren" title="Daten aktualisieren">
           <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
@@ -547,6 +545,13 @@ function dayDate(d) {
   return `${p.weekday.replace(".", "")} ${p.day}.${p.month}.`;
 }
 
+// "01.12." in Zürcher Zeit (Kopfzeile, ohne Wochentag)
+function shortDate(d) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("de-CH", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit" })
+    .formatToParts(d).map((x) => [x.type, x.value]));
+  return `${p.day}.${p.month}.`;
+}
+
 // "2026-11-20" → "20.11."
 const isoToDayMonth = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 
@@ -562,7 +567,7 @@ function marketClock(updatedIso, now = new Date()) {
   return {
     open,
     stale: (open && ageMin > CONFIG.staleMinutes) || tooOld,
-    label: updated ? `${dayDate(updated)} ${zh(updated)}` : "Keine Daten",   // veraltet = gelb (siehe stale)
+    label: updated ? `${shortDate(updated)} ${zh(updated)}` : "Keine Daten",   // ohne Wochentag, spart Platz   // veraltet = gelb (siehe stale)
   };
 }
 
