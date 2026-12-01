@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T09:18+00:00",
+  "updated": "2026-12-01T09:31+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 28.8,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 21.27,
+      "value": 21.23,
       "prev": 21.96
     },
     "putCall": {
@@ -77,23 +77,23 @@
       "date": "2026-11-30"
     },
     "gold": {
-      "value": 3679.4,
+      "value": 3680.5,
       "prev": 3665.8,
-      "changePct": 0.37,
+      "changePct": 0.4,
       "date": "2026-12-01",
-      "sma50": 4019.93,
-      "diffPct": -8.47
+      "sma50": 4019.95,
+      "diffPct": -8.44
     },
     "oil": {
-      "value": 83.23,
+      "value": 82.98,
       "prev": 82.4,
-      "changePct": 1.01,
+      "changePct": 0.7,
       "date": "2026-12-01"
     },
     "bitcoin": {
-      "value": 60864.8,
+      "value": 61019.67,
       "prev": 59535.66,
-      "changePct": 2.23,
+      "changePct": 2.49,
       "date": "2026-12-01"
     }
   },
@@ -114,9 +114,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.14,
+      "price": 154.2,
       "prevClose": 151.38,
-      "changePct": 1.82,
+      "changePct": 1.86,
       "date": "2026-12-01",
       "ticker": "VWRA.SW",
       "weight": 75
@@ -124,9 +124,9 @@
     "spi": {
       "name": "SPI",
       "currency": "CHF",
-      "price": 177.34,
+      "price": 177.28,
       "prevClose": 177.52,
-      "changePct": -0.1,
+      "changePct": -0.14,
       "date": "2026-12-01",
       "ticker": "CHSPI.SW",
       "weight": 25
@@ -168,7 +168,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 21.28,
+      "vix": 21.23,
       "vix3m": 22.63,
       "green": true
     },
