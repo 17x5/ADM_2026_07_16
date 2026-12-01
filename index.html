@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 10:15";</script>
+<script>const APP_VERSION = "2026-12-01 | 13:15";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -139,6 +139,9 @@ a.etf:active { border-color: var(--accent); }
 .etf__chg[data-dir="down"] { color: var(--red-text); }
 .etf__chg[data-dir="up"]   { color: var(--green-text); }
 .etf__date { font-size: 10px; color: var(--muted); }
+.etf__chg[data-level="green"]  { color: var(--green-text); }
+.etf__chg[data-level="yellow"] { color: var(--yellow); }
+.etf__chg[data-level="red"]    { color: var(--red-text); }
 
 /* Tabs */
 .tablist { display: grid; grid-template-columns: 0.9fr 1fr 1.1fr 1.25fr 1.1fr 0.85fr;   /* Fazit, Action, Diagnose, Indikatoren, Bollinger, Frage */ border-bottom: 1px solid var(--line); }
@@ -313,7 +316,7 @@ const CONFIG = {
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=LSE%3ASWDA",
   analysisMaxAgeMin: 180,              // höchstens alle 3 h neu analysieren, ausser die Lage ändert sich
-  storage: { gemini: "cockpit.gemini.v6", style: "analyseStyleLevel", aiOn: "cockpit.gemini.enabled" },   // v6: neues Portfolio (VWRA/CHSPI)
+  storage: { gemini: "cockpit.gemini.v7", style: "analyseStyleLevel", aiOn: "cockpit.gemini.enabled" },   // v7: Portfolio 100 % VWRA
 };
 
 // Ampel-Schwellen. level() liest: ab "yellow" gelb, ab "red" rot; lowerIsWorse kehrt die Richtung um.
@@ -331,6 +334,7 @@ const T = {
   oil:          { yellow: 60,  red: 90 },
   gold:         { yellow: 3,   red: 7 },                  // Abstand zum 50-Tage-Schnitt in %, beidseitig (Flucht in Sicherheit ODER Notverkäufe)
   bitcoinPct:   { yellow: 2,   red: -2, lowerIsWorse: true },
+  drawdown:     { yellow: -10, red: -20, lowerIsWorse: true },   // Abstand zum Allzeithoch in %: ab −10 % Korrektur, ab −20 % Bärenmarkt
   // Wellen-Modell (aus dem bisherigen Cockpit übernommen)
   phase: { overheatScore: 76, illusionBreadth: 35, illusionScoreMin: 35,
            knifeScore: 30, knifeVix: 24, correctionScore: 45, correctionBreadth: 45 },
@@ -358,11 +362,12 @@ const TABS = [
   { id: "frage",  label: "Frage" },
 ];
 
-const ETF_ICONS = { world: "globe", spi: "cross" };
-const ETF_WEIGHTS = { world: 75, spi: 25 };   // Zielgewichte in %, Fallback falls market.json keine liefert
+const ETF_ICONS = { world: "globe" };
+const ETF_WEIGHTS = { world: 100 };   // Zielgewichte in %, Fallback falls market.json keine liefert
 // Absprung zur Kursquelle (Yahoo Finance, gleiche Börse und Währung wie in data/market.json).
 // Fallback, falls market.json noch keinen Ticker enthält.
-const ETF_TICKERS = { world: "VWRA.SW", spi: "CHSPI.SW" };
+const ETF_TICKERS = { world: "VWRA.SW" };
+const FX_TICKER = "CHF=X";   // USD/CHF
 const etfUrl = (ticker) => `https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}/`;
 
 const STYLE_LEVELS = [
@@ -678,7 +683,7 @@ function geminiFacts(model) {
     erholungs_radar: { status: ERHOLUNG_TEXT[model.erLevel], details: m.erholung },
     angst_gier: m.sentiment?.fearGreed, vix: m.sentiment?.vix, put_call: m.sentiment?.putCall,
     cnn_teilindikatoren: m.sentiment?.parts, kurse: m.quotes, zinsen: m.rates,
-    etfs: m.etfs, bollinger_swda: m.bollinger,
+    etfs: m.etfs, devisen: m.fx, bollinger_swda: m.bollinger,
     // So stehen die Werte in den Kacheln. Gemini soll genau diese Schreibweise verwenden.
     anzeige: {
       vix: fmt(m.sentiment?.vix?.value, 1), vix_vortag: fmt(m.sentiment?.vix?.prev, 1),
@@ -692,7 +697,7 @@ function geminiFacts(model) {
 
 function buildPrompt(model, styleIdx) {
   return `Du bist ein besonnener Marktstratege. Dein Leser ist ein langfristiger Privatanleger in der Schweiz
-(Anlagehorizont 10–15 Jahre; Portfolio: 75 % Vanguard FTSE All-World (VWRA), 25 % iShares Core SPI (CHSPI); gestaffelter Einstieg).
+(Anlagehorizont 10–15 Jahre; Portfolio: 100 % Vanguard FTSE All-World (VWRA) in CHF, rund 60 % davon in USD; gestaffelter Einstieg).
 Sprachniveau: ${STYLE_LEVELS[styleIdx].prompt}
 
 REGELN:
@@ -794,6 +799,8 @@ const ICONS = {
   bars:   '<path d="M3 21h18"/><rect x="4.5" y="8" width="3.5" height="13" rx="1"/><rect x="10.25" y="8" width="3.5" height="13" rx="1"/><rect x="16" y="8" width="3.5" height="13" rx="1"/>',
   cross:  '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7.5v9"/><path d="M7.5 12h9"/>',
   pie:    '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+  fx:     '<path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/>',
+  peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
   right:  '<path d="M9 6l6 6-6 6"/>',
   left:   '<path d="M15 6l-6 6 6 6"/>',
 };
@@ -917,17 +924,37 @@ function renderEtfs(model) {
       ${e.date ? `<span class="etf__date num">Kurs ${isoToDayMonth(e.date)}</span>` : ""}
     </a>`;
   });
-  // Dritte Kachel: Tagesveränderung des eigenen Portfolios, gewichtet nach Zielallokation
-  const parts = Object.keys(ETF_ICONS).map((k) => ({ w: etfs[k]?.weight ?? ETF_WEIGHTS[k], c: etfs[k]?.changePct }));
-  const ok = parts.every((p) => isNum(p.c));
-  const mix = ok ? parts.reduce((s, p) => s + p.w * p.c, 0) / parts.reduce((s, p) => s + p.w, 0) : null;
-  const mdir = !isNum(mix) ? "flat" : mix > 0 ? "up" : mix < 0 ? "down" : "flat";
-  tiles.push(`<div class="etf" title="Tagesveränderung des Portfolios, gewichtet ${parts.map((p) => p.w).join(" / ")}">
-      <span class="etf__name">${icon("pie")}Mein Mix</span>
-      <span class="etf__price num">${parts.map((p) => p.w).join("/")}</span>
-      <span class="etf__chg num" data-dir="${mdir}">${isNum(mix) ? arrow(mdir === "up" ? "better" : mdir === "down" ? "worse" : "same") : ""}${fmtPct(mix, 2)}</span>
-      <span class="etf__date">gewichtet</span>
+  // Zweite Kachel: USD/CHF. Steigt der Dollar, steigt VWRA in CHF (aus deiner Sicht gut).
+  const fx = model.raw.fx?.usdchf;
+  if (fx && isNum(fx.value)) {
+    const fdir = fx.changePct > 0 ? "up" : fx.changePct < 0 ? "down" : "flat";
+    const fticker = fx.ticker || FX_TICKER;
+    tiles.push(`<a class="etf" href="${etfUrl(fticker)}" target="_blank" rel="noopener" aria-label="USD/CHF auf Yahoo Finance öffnen" title="Rund 60 % von VWRA sind in USD. Steigt der Dollar, steigt dein ETF in CHF.">
+      <span class="etf__name">${icon("fx")}USD/CHF</span>
+      <span class="etf__price num">${fmt(fx.value, 4)}</span>
+      <span class="etf__chg num" data-dir="${fdir}">${arrow(fdir === "up" ? "better" : fdir === "down" ? "worse" : "same")}${fmtPct(fx.changePct, 2)}</span>
+      ${fx.date ? `<span class="etf__date num">Kurs ${isoToDayMonth(fx.date)}</span>` : ""}
+    </a>`);
+  } else {
+    tiles.push(`<div class="etf"><span class="etf__name">${icon("fx")}USD/CHF · –</span></div>`);
+  }
+
+  // Dritte Kachel: Abstand von VWRA zum Allzeithoch (ab −10 % Korrektur, ab −20 % Bärenmarkt)
+  const w = etfs.world;
+  const dd = w?.drawdownPct;
+  if (isNum(dd)) {
+    const lvl = level(dd, T.drawdown);
+    const phase = dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
+    const hd = w.highDate ? `${isoToDayMonth(w.highDate)}${w.highDate.slice(2, 4)}` : "";
+    tiles.push(`<div class="etf" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
+      <span class="etf__name">${icon("peak")}vom Hoch</span>
+      <span class="etf__price num">${fmtPct(dd, 1)}</span>
+      <span class="etf__chg num" data-level="${lvl}">${dot(lvl)}${phase}</span>
+      ${hd ? `<span class="etf__date num">Hoch ${hd}</span>` : ""}
     </div>`);
+  } else {
+    tiles.push(`<div class="etf"><span class="etf__name">${icon("peak")}vom Hoch · –</span></div>`);
+  }
   $("etfs").innerHTML = tiles.join("");
 }
 
