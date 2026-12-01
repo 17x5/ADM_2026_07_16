@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-01T12:29+00:00",
+  "updated": "2026-12-01T18:19+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 28.8,
+      "value": 34.8,
       "prev": 29.1,
       "week": 11.0,
       "rating": "fear"
     },
     "vix": {
-      "value": 20.4,
+      "value": 19.64,
       "prev": 21.96
     },
     "putCall": {
-      "value": 0.809,
-      "prev": 0.864
+      "value": 0.796,
+      "prev": 0.809
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 10.6,
+        "score": 12.2,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 29.2,
+        "score": 30.8,
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 38.0,
+        "score": 43.6,
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 33.2,
+        "score": 40.4,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -37,12 +37,12 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 19.8,
-        "rating": "extreme fear"
+        "score": 29.8,
+        "rating": "fear"
       },
       "safe_haven_demand": {
-        "score": 22.6,
-        "rating": "extreme fear"
+        "score": 35.6,
+        "rating": "fear"
       }
     },
     "fearGreedHistory": [
@@ -59,41 +59,41 @@
       20.9,
       21.3,
       29.5,
-      28.8,
-      28.8
+      30.0,
+      34.8
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7344.73,
-      "prev": 7297.49,
-      "changePct": 0.65,
-      "date": "2026-11-30"
+      "value": 7400.6,
+      "prev": 7344.73,
+      "changePct": 0.76,
+      "date": "2026-12-01"
     },
     "move": {
-      "value": 94.37,
-      "prev": 95.3,
-      "changePct": -0.98,
-      "date": "2026-11-30"
+      "value": 90.51,
+      "prev": 94.37,
+      "changePct": -4.09,
+      "date": "2026-12-01"
     },
     "gold": {
-      "value": 3691.5,
+      "value": 3624.1,
       "prev": 3665.8,
-      "changePct": 0.7,
+      "changePct": -1.14,
       "date": "2026-12-01",
-      "sma50": 4020.17,
-      "diffPct": -8.18
+      "sma50": 4018.82,
+      "diffPct": -9.82
     },
     "oil": {
-      "value": 83.79,
+      "value": 86.11,
       "prev": 82.4,
-      "changePct": 1.69,
+      "changePct": 4.5,
       "date": "2026-12-01"
     },
     "bitcoin": {
-      "value": 61163.1,
+      "value": 60442.07,
       "prev": 59535.66,
-      "changePct": 2.73,
+      "changePct": 1.52,
       "date": "2026-12-01"
     }
   },
@@ -104,73 +104,73 @@
       "date": "2026-11-30"
     },
     "hySpread": {
-      "value": 3.68,
-      "prev": 3.77,
-      "date": "2026-11-27",
-      "sma50": 3.268
+      "value": 3.6,
+      "prev": 3.68,
+      "date": "2026-11-30",
+      "sma50": 3.287
     }
   },
   "etfs": {
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.88,
+      "price": 155.84,
       "prevClose": 153.7,
-      "changePct": 0.77,
+      "changePct": 1.39,
       "date": "2026-12-01",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.321,
-      "trendPct": 3.72,
+      "sma200": 149.325,
+      "trendPct": 4.36,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.62
+      "drawdownPct": -4.03
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 273.6,
-      "sma50": 276.72,
-      "diffPct": -1.13,
+      "price": 275.92,
+      "sma50": 276.52,
+      "diffPct": -0.22,
       "red": true
     },
     "breadth": {
-      "price": 217.7,
-      "sma50": 215.03,
-      "diffPct": 1.24,
+      "price": 218.6,
+      "sma50": 215.15,
+      "diffPct": 1.6,
       "red": false
     },
     "credit": {
-      "value": 3.68,
-      "sma50": 3.268,
+      "value": 3.6,
+      "sma50": 3.287,
       "red": true
     }
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10793.55,
-    "upper": 11059.31,
-    "middle": 10666.88,
-    "lower": 10274.45,
-    "percentB": 0.661,
-    "bandwidthPct": 7.36,
+    "price": 10852.0,
+    "upper": 11066.8,
+    "middle": 10669.8,
+    "lower": 10272.8,
+    "percentB": 0.729,
+    "bandwidthPct": 7.44,
     "returnedIntoBand": true
   },
   "erholung": {
     "fearTurn": {
-      "value": 28.8,
+      "value": 34.8,
       "min10": 11.0,
-      "green": false
+      "green": true
     },
     "vixCurve": {
-      "vix": 20.53,
-      "vix3m": 22.63,
+      "vix": 19.59,
+      "vix3m": 20.95,
       "green": true
     },
     "credit": {
-      "value": 3.68,
-      "sma10": 3.609,
-      "green": false
+      "value": 3.6,
+      "sma10": 3.635,
+      "green": true
     }
   },
   "errors": []
