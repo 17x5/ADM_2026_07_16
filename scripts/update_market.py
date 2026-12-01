@@ -32,9 +32,8 @@ CNN_HEADERS = {**UA, "Referer": "https://edition.cnn.com/", "Origin": "https://e
 FRED_KEY = os.environ.get("FRED_API_KEY", "").strip()
 
 ETFS = {  # Schlüssel → Yahoo-Ticker (ISIN nur zur Dokumentation)
-    "core":     {"ticker": "WRDUSW.SW", "name": "MSCI Core",         "currency": "CHF", "isin": "IE00BD4TXV59"},
-    "equal":    {"ticker": "MWEQ.SW",   "name": "MSCI Equal Weight", "currency": "CHF", "isin": "IE000OEF25S1"},
-    "emerging": {"ticker": "EIMI.SW",   "name": "MSCI Emerging",     "currency": "USD", "isin": "IE00BKM4GZ66"},
+    "world": {"ticker": "VWRA.SW",  "name": "All-World",      "currency": "CHF", "isin": "IE00BK5BQT80", "weight": 75},
+    "spi":   {"ticker": "CHSPI.SW", "name": "SPI",            "currency": "CHF", "isin": "CH0237935652", "weight": 25},
 }
 QUOTES = {  # Einzelwerte mit Vortagesvergleich
     "sp500":   "^GSPC",
@@ -117,7 +116,7 @@ def load_etfs() -> dict:
         q = last_prev(cfg["ticker"], 3)
         out[key] = {"name": cfg["name"], "currency": cfg["currency"],
                     "price": q["value"], "prevClose": q["prev"], "changePct": q["changePct"],
-                    "date": q["date"], "ticker": cfg["ticker"]}
+                    "date": q["date"], "ticker": cfg["ticker"], "weight": cfg["weight"]}
     return out
 
 
