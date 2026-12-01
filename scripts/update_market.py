@@ -122,7 +122,16 @@ def load_etfs() -> dict:
 
 
 def load_quotes() -> dict:
-    return {key: last_prev(ticker) for key, ticker in QUOTES.items()}
+    out = {key: last_prev(ticker) for key, ticker in QUOTES.items()}
+    # Gold zusätzlich gegen den 50-Tage-Schnitt (Trend statt Tagesrauschen)
+    try:
+        c = [v for _, v in yahoo_closes(QUOTES["gold"])]
+        avg = sma(c, SMA_DAYS)
+        out["gold"]["sma50"] = rnd(avg)
+        out["gold"]["diffPct"] = rnd((c[-1] / avg - 1) * 100, 2)
+    except Exception:
+        pass   # Kurs bleibt erhalten, nur die Gold-Ampel fehlt dann
+    return out
 
 
 def load_rates() -> dict:
