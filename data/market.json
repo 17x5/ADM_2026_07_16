@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T09:31+00:00",
+  "updated": "2026-12-01T09:57+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 28.8,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 21.23,
+      "value": 21.21,
       "prev": 21.96
     },
     "putCall": {
@@ -77,23 +77,23 @@
       "date": "2026-11-30"
     },
     "gold": {
-      "value": 3680.5,
+      "value": 3681.2,
       "prev": 3665.8,
-      "changePct": 0.4,
+      "changePct": 0.42,
       "date": "2026-12-01",
-      "sma50": 4019.95,
-      "diffPct": -8.44
+      "sma50": 4019.96,
+      "diffPct": -8.43
     },
     "oil": {
-      "value": 82.98,
+      "value": 83.17,
       "prev": 82.4,
-      "changePct": 0.7,
+      "changePct": 0.93,
       "date": "2026-12-01"
     },
     "bitcoin": {
-      "value": 61019.67,
+      "value": 60922.92,
       "prev": 59535.66,
-      "changePct": 2.49,
+      "changePct": 2.33,
       "date": "2026-12-01"
     }
   },
@@ -114,9 +114,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.2,
-      "prevClose": 151.38,
-      "changePct": 1.86,
+      "price": 154.1,
+      "prevClose": 153.7,
+      "changePct": 0.26,
       "date": "2026-12-01",
       "ticker": "VWRA.SW",
       "weight": 75
@@ -124,9 +124,9 @@
     "spi": {
       "name": "SPI",
       "currency": "CHF",
-      "price": 177.28,
-      "prevClose": 177.52,
-      "changePct": -0.14,
+      "price": 177.24,
+      "prevClose": 177.12,
+      "changePct": 0.07,
       "date": "2026-12-01",
       "ticker": "CHSPI.SW",
       "weight": 25
@@ -153,12 +153,12 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10761.0,
-    "upper": 11058.0,
-    "middle": 10666.45,
-    "lower": 10274.9,
-    "percentB": 0.621,
-    "bandwidthPct": 7.34,
+    "price": 10756.0,
+    "upper": 11055.34,
+    "middle": 10665.0,
+    "lower": 10274.66,
+    "percentB": 0.617,
+    "bandwidthPct": 7.32,
     "returnedIntoBand": true
   },
   "erholung": {
@@ -168,7 +168,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 21.23,
+      "vix": 21.27,
       "vix3m": 22.63,
       "green": true
     },
