@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 10:15";</script>
+<script>const APP_VERSION = "2026-12-01 | 10:30";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -327,7 +327,7 @@ const T = {
   yieldCurve:   { yellow: 0.5, red: 0, lowerIsWorse: true },
   goldOilRatio: { yellow: 16,  red: 22 },
   oil:          { yellow: 60,  red: 90 },
-  gold:         { yellow: 5,   red: 10 },                 // % über dem 50-Tage-Schnitt, starker Anstieg = Flucht in Sicherheit
+  gold:         { yellow: 3,   red: 7 },                  // Abstand zum 50-Tage-Schnitt in %, beidseitig (Flucht in Sicherheit ODER Notverkäufe)
   bitcoinPct:   { yellow: 2,   red: -2, lowerIsWorse: true },
   // Wellen-Modell (aus dem bisherigen Cockpit übernommen)
   phase: { overheatScore: 76, illusionBreadth: 35, illusionScoreMin: 35,
@@ -582,7 +582,7 @@ function buildModel(m) {
     ]},
     { id: "rohstoffe", name: "Rohstoffe: Öl & Gold", rows: [
       row("Gold-Öl-Ratio", isNum(ratio) ? `${fmt(ratio, 1)} : 1` : "–", level(ratio, T.goldOilRatio), "Hoch = Krisenstimmung, tief = starkes Wachstum."),
-      row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(goldDiff, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt: ab +5 % gelb, ab +10 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
+      row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(isNum(goldDiff) ? Math.abs(goldDiff) : null, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt. Starker Anstieg = Flucht in Sicherheit, starker Fall = Notverkäufe. Ab ±3 % gelb, ab ±7 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
       row("Öl (WTI)", isNum(q.oil?.value) ? fmt(q.oil.value, 2) + " USD" : "–", level(q.oil?.value, T.oil), "Spiegel der globalen Energienachfrage.", trend(q.oil?.value, q.oil?.prev)),
     ]},
   ];
