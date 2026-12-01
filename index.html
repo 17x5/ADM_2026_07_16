@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 13:15";</script>
+<script>const APP_VERSION = "2026-12-01 | 13:30";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -367,7 +367,6 @@ const ETF_WEIGHTS = { world: 100 };   // Zielgewichte in %, Fallback falls marke
 // Absprung zur Kursquelle (Yahoo Finance, gleiche Börse und Währung wie in data/market.json).
 // Fallback, falls market.json noch keinen Ticker enthält.
 const ETF_TICKERS = { world: "VWRA.SW" };
-const FX_TICKER = "CHF=X";   // USD/CHF
 const etfUrl = (ticker) => `https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}/`;
 
 const STYLE_LEVELS = [
@@ -683,7 +682,7 @@ function geminiFacts(model) {
     erholungs_radar: { status: ERHOLUNG_TEXT[model.erLevel], details: m.erholung },
     angst_gier: m.sentiment?.fearGreed, vix: m.sentiment?.vix, put_call: m.sentiment?.putCall,
     cnn_teilindikatoren: m.sentiment?.parts, kurse: m.quotes, zinsen: m.rates,
-    etfs: m.etfs, devisen: m.fx, bollinger_swda: m.bollinger,
+    etfs: m.etfs, bollinger_swda: m.bollinger,
     // So stehen die Werte in den Kacheln. Gemini soll genau diese Schreibweise verwenden.
     anzeige: {
       vix: fmt(m.sentiment?.vix?.value, 1), vix_vortag: fmt(m.sentiment?.vix?.prev, 1),
@@ -697,7 +696,7 @@ function geminiFacts(model) {
 
 function buildPrompt(model, styleIdx) {
   return `Du bist ein besonnener Marktstratege. Dein Leser ist ein langfristiger Privatanleger in der Schweiz
-(Anlagehorizont 10–15 Jahre; Portfolio: 100 % Vanguard FTSE All-World (VWRA) in CHF, rund 60 % davon in USD; gestaffelter Einstieg).
+(Anlagehorizont 10–15 Jahre; Portfolio: 100 % Vanguard FTSE All-World (VWRA) in CHF; gestaffelter Einstieg).
 Sprachniveau: ${STYLE_LEVELS[styleIdx].prompt}
 
 REGELN:
@@ -799,7 +798,7 @@ const ICONS = {
   bars:   '<path d="M3 21h18"/><rect x="4.5" y="8" width="3.5" height="13" rx="1"/><rect x="10.25" y="8" width="3.5" height="13" rx="1"/><rect x="16" y="8" width="3.5" height="13" rx="1"/>',
   cross:  '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7.5v9"/><path d="M7.5 12h9"/>',
   pie:    '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
-  fx:     '<path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/>',
+  trend:  '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 14h18" stroke-dasharray="2 2"/>',
   peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
   right:  '<path d="M9 6l6 6-6 6"/>',
   left:   '<path d="M15 6l-6 6 6 6"/>',
@@ -924,23 +923,22 @@ function renderEtfs(model) {
       ${e.date ? `<span class="etf__date num">Kurs ${isoToDayMonth(e.date)}</span>` : ""}
     </a>`;
   });
-  // Zweite Kachel: USD/CHF. Steigt der Dollar, steigt VWRA in CHF (aus deiner Sicht gut).
-  const fx = model.raw.fx?.usdchf;
-  if (fx && isNum(fx.value)) {
-    const fdir = fx.changePct > 0 ? "up" : fx.changePct < 0 ? "down" : "flat";
-    const fticker = fx.ticker || FX_TICKER;
-    tiles.push(`<a class="etf" href="${etfUrl(fticker)}" target="_blank" rel="noopener" aria-label="USD/CHF auf Yahoo Finance öffnen" title="Rund 60 % von VWRA sind in USD. Steigt der Dollar, steigt dein ETF in CHF.">
-      <span class="etf__name">${icon("fx")}USD/CHF</span>
-      <span class="etf__price num">${fmt(fx.value, 4)}</span>
-      <span class="etf__chg num" data-dir="${fdir}">${arrow(fdir === "up" ? "better" : fdir === "down" ? "worse" : "same")}${fmtPct(fx.changePct, 2)}</span>
-      ${fx.date ? `<span class="etf__date num">Kurs ${isoToDayMonth(fx.date)}</span>` : ""}
-    </a>`);
+  // Zweite Kachel: Abstand von VWRA zur 200-Tage-Linie (darüber = langfristiger Aufwärtstrend)
+  const w = etfs.world;
+  const tp = w?.trendPct;
+  if (isNum(tp)) {
+    const tlvl = tp >= 0 ? "green" : "red";
+    tiles.push(`<div class="etf" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
+      <span class="etf__name">${icon("trend")}200-Tage</span>
+      <span class="etf__price num">${fmtPct(tp, 1)}</span>
+      <span class="etf__chg num" data-level="${tlvl}">${dot(tlvl)}${tp >= 0 ? "Trend intakt" : "Trend gebrochen"}</span>
+      ${isNum(w.sma200) ? `<span class="etf__date num">Linie ${fmt(w.sma200, 2)}</span>` : ""}
+    </div>`);
   } else {
-    tiles.push(`<div class="etf"><span class="etf__name">${icon("fx")}USD/CHF · –</span></div>`);
+    tiles.push(`<div class="etf"><span class="etf__name">${icon("trend")}200-Tage · –</span></div>`);
   }
 
   // Dritte Kachel: Abstand von VWRA zum Allzeithoch (ab −10 % Korrektur, ab −20 % Bärenmarkt)
-  const w = etfs.world;
   const dd = w?.drawdownPct;
   if (isNum(dd)) {
     const lvl = level(dd, T.drawdown);
