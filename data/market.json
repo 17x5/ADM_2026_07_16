@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T12:16+00:00",
+  "updated": "2026-12-01T12:29+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 28.8,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 20.48,
+      "value": 20.4,
       "prev": 21.96
     },
     "putCall": {
@@ -77,23 +77,23 @@
       "date": "2026-11-30"
     },
     "gold": {
-      "value": 3684.2,
+      "value": 3691.5,
       "prev": 3665.8,
-      "changePct": 0.5,
+      "changePct": 0.7,
       "date": "2026-12-01",
-      "sma50": 4020.02,
-      "diffPct": -8.35
+      "sma50": 4020.17,
+      "diffPct": -8.18
     },
     "oil": {
-      "value": 83.74,
+      "value": 83.79,
       "prev": 82.4,
-      "changePct": 1.63,
+      "changePct": 1.69,
       "date": "2026-12-01"
     },
     "bitcoin": {
-      "value": 61245.19,
+      "value": 61163.1,
       "prev": 59535.66,
-      "changePct": 2.87,
+      "changePct": 2.73,
       "date": "2026-12-01"
     }
   },
@@ -114,24 +114,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.74,
+      "price": 154.88,
       "prevClose": 153.7,
-      "changePct": 0.68,
+      "changePct": 0.77,
       "date": "2026-12-01",
       "ticker": "VWRA.SW",
       "weight": 100,
+      "sma200": 149.321,
+      "trendPct": 3.72,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.71
-    }
-  },
-  "fx": {
-    "usdchf": {
-      "value": 0.8408,
-      "prev": 0.8366,
-      "changePct": 0.5,
-      "date": "2026-12-01",
-      "ticker": "CHF=X"
+      "drawdownPct": -4.62
     }
   },
   "fruehwarner": {
@@ -155,12 +148,12 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10780.09,
-    "upper": 11057.81,
-    "middle": 10666.2,
-    "lower": 10274.6,
-    "percentB": 0.645,
-    "bandwidthPct": 7.34,
+    "price": 10793.55,
+    "upper": 11059.31,
+    "middle": 10666.88,
+    "lower": 10274.45,
+    "percentB": 0.661,
+    "bandwidthPct": 7.36,
     "returnedIntoBand": true
   },
   "erholung": {
@@ -170,7 +163,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 20.72,
+      "vix": 20.53,
       "vix3m": 22.63,
       "green": true
     },
