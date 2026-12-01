@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 13:30";</script>
+<script>const APP_VERSION = "2026-12-01 | 19:45";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -101,12 +101,14 @@ button, input, select { font-family: inherit; }
 .ai-badge[data-state="busy"]::before { background: var(--yellow); }
 .ai-badge[data-state="fail"]::before { background: var(--red); }
 .ai-badge[data-state="off"] { opacity: 0.6; }
-/* Schieber Gemini ein/aus (Klickfläche 44×28, sichtbar 34×20) */
-.switch { position: relative; width: 44px; height: 28px; margin: -4px -6px; background: none; border: none; padding: 0; cursor: pointer; flex-shrink: 0; }
-.switch::before { content: ""; position: absolute; left: 5px; top: 4px; width: 34px; height: 20px; border-radius: 999px; background: var(--line); transition: background 0.15s; }
+/* Schieber Gemini, 3 Stufen: Aus (links, grau) · 1× (Mitte, gelb) · An (rechts, grün). Tippen schaltet weiter. */
+.switch { position: relative; width: 50px; height: 28px; margin: -4px -6px; background: none; border: none; padding: 0; cursor: pointer; flex-shrink: 0; }
+.switch::before { content: ""; position: absolute; left: 5px; top: 4px; width: 40px; height: 20px; border-radius: 999px; background: var(--line); transition: background 0.15s; }
 .switch::after { content: ""; position: absolute; left: 8px; top: 7px; width: 14px; height: 14px; border-radius: 999px; background: var(--muted); transition: left 0.15s, background 0.15s; }
-.switch[aria-checked="true"]::before { background: var(--green); }
-.switch[aria-checked="true"]::after { left: 22px; background: #fff; }
+.switch[data-mode="once"]::before { background: var(--yellow); }
+.switch[data-mode="once"]::after { left: 18px; background: #fff; }
+.switch[data-mode="on"]::before { background: var(--green); }
+.switch[data-mode="on"]::after { left: 28px; background: #fff; }
 .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 999px; }
 
 /* Smiley-Reihe */
@@ -258,7 +260,7 @@ a.etf:active { border-color: var(--accent); }
     <h1 id="appTitle" aria-label="Markt-Cockpit"><span class="wm" aria-hidden="true"><span class="wm__top">MARKT</span><span class="wm__text"><span class="wm__main">COCKPIT</span><span class="wm__claim">ohne Bullshit</span></span></span></h1>
     <div class="live">
       <span class="live__row">
-        <button type="button" class="switch" id="aiSwitch" role="switch" aria-checked="true" aria-label="Gemini ein- oder ausschalten" title="Gemini ein/aus" data-action="ai-toggle"></button>
+        <button type="button" class="switch" id="aiSwitch" data-mode="off" aria-label="Gemini: Aus" title="Gemini: Aus · 1× · An" data-action="ai-toggle"></button>
         <button type="button" class="ai-badge" id="aiBadge" data-state="idle" data-action="ai-info" title="Gemini-Verbindung">Gemini</button>
         <span class="live__badge" id="liveBadge">–</span>
       </span>
@@ -315,9 +317,12 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=LSE%3ASWDA",
-  analysisMaxAgeMin: 180,              // höchstens alle 3 h neu analysieren, ausser die Lage ändert sich
-  storage: { gemini: "cockpit.gemini.v7", style: "analyseStyleLevel", aiOn: "cockpit.gemini.enabled" },   // v7: Portfolio 100 % VWRA
+  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", aiOnLegacy: "cockpit.gemini.enabled" },
 };
+
+// Gemini-Schalter: off = nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
+const AI_MODES = ["off", "once", "on"];
+const AI_MODE_TEXT = { off: "Aus", once: "1×", on: "An" };
 
 // Ampel-Schwellen. level() liest: ab "yellow" gelb, ab "red" rot; lowerIsWorse kehrt die Richtung um.
 const T = {
@@ -720,17 +725,8 @@ DATEN:
 ${JSON.stringify(geminiFacts(model))}`;
 }
 
-// Gratis-Stufe von Gemini: nur wenige Anfragen pro Tag. Deshalb wird nur neu analysiert,
-// wenn sich die Lage ändert oder die letzte Analyse älter als CONFIG.analysisMaxAgeMin ist.
-const situationKey = (model) => [model.phase.code, model.overall, model.fwLevel, model.erLevel, model.diag.title].join("|");
-
+// Kein Cache: jede Analyse ist eine echte, frische Anfrage. Wann gefragt wird, entscheidet loadAnalysis().
 async function getAnalysis(model, styleIdx) {
-  const cache = store.get(CONFIG.storage.gemini) || {};
-  const hit = cache[styleIdx];
-  const fresh = hit && hit.key === situationKey(model) && Date.now() - hit.at < CONFIG.analysisMaxAgeMin * 60000;
-  if (fresh) return hit.texts;
-  if (!ui.aiOn) return null;   // Schieber aus: keine Anfrage an Gemini
-
   let out;
   try {
     out = parseJsonLoose(await callGemini(buildPrompt(model, styleIdx), ANALYSIS_SCHEMA));
@@ -739,10 +735,7 @@ async function getAnalysis(model, styleIdx) {
     out = parseJsonLoose(await callGemini(buildPrompt(model, styleIdx), ANALYSIS_SCHEMA));
   }
   if (typeof out.fazit !== "string" || !Array.isArray(out.actions)) throw new Error("Unerwartetes Format");
-  out = cleanTexts(out);
-  cache[styleIdx] = { key: situationKey(model), at: Date.now(), texts: out };
-  store.set(CONFIG.storage.gemini, cache);
-  return out;
+  return cleanTexts(out);
 }
 
 // Letzten Gemini-Fehler festhalten, damit ein Tipp auf "Gemini" ihn anzeigen kann
@@ -824,26 +817,37 @@ function arrow(dir) {
 
 const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
 
-const GEMINI_STATUS_TEXT = { off: "Gemini: ausgeschaltet", idle: "Gemini: noch nicht abgefragt", busy: "Gemini: Anfrage läuft", ok: "Gemini: erreichbar", fail: "Gemini: nicht erreichbar" };
+const GEMINI_STATUS_TEXT = { off: "Gemini: ausgeschaltet", idle: "Gemini: noch nicht abgefragt", busy: "Gemini: Anfrage läuft", ok: "Gemini: letzte Antwort erfolgreich", fail: "Gemini: nicht erreichbar" };
+const hhmm = (d) => d.toLocaleTimeString("de-CH", { timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit" });
 let geminiBusy = 0;
+// Badge zeigt das Ergebnis des letzten echten Aufrufs (grün/rot), unabhängig von der Schalterstellung
 function setGeminiStatus(state) {
   if (state === "busy") geminiBusy++;
-  else geminiBusy = Math.max(0, geminiBusy - 1);
-  const shown = geminiBusy > 0 ? "busy" : ui.aiOn ? state : "off";
+  else { geminiBusy = Math.max(0, geminiBusy - 1); ui.geminiState = state; if (state === "ok") ui.geminiOkAt = new Date(); }
+  renderAiBadge();
+}
+
+function renderAiBadge() {
+  const shown = geminiBusy > 0 ? "busy" : ui.geminiState || (ui.aiMode === "off" ? "off" : "idle");
+  const text = shown === "ok" && ui.geminiOkAt ? `${GEMINI_STATUS_TEXT.ok} (${hhmm(ui.geminiOkAt)})` : GEMINI_STATUS_TEXT[shown];
   const el = $("aiBadge");
   el.dataset.state = shown;
-  el.title = GEMINI_STATUS_TEXT[shown];
-  el.setAttribute("aria-label", GEMINI_STATUS_TEXT[shown]);
+  el.title = text;
+  el.setAttribute("aria-label", text);
 }
 
 function renderAiSwitch() {
-  $("aiSwitch").setAttribute("aria-checked", String(ui.aiOn));
-  if (geminiBusy === 0) {
-    const state = ui.aiOn ? "idle" : "off";
-    $("aiBadge").dataset.state = state;
-    $("aiBadge").title = GEMINI_STATUS_TEXT[state];
-    $("aiBadge").setAttribute("aria-label", GEMINI_STATUS_TEXT[state]);
-  }
+  const sw = $("aiSwitch");
+  sw.dataset.mode = ui.aiMode;
+  sw.setAttribute("aria-label", `Gemini: ${AI_MODE_TEXT[ui.aiMode]} (tippen zum Wechseln)`);
+  sw.title = `Gemini: ${AI_MODE_TEXT[ui.aiMode]} · Aus → 1× → An`;
+  renderAiBadge();
+}
+
+function setAiMode(mode) {
+  ui.aiMode = mode;
+  store.set(CONFIG.storage.aiMode, mode);
+  renderAiSwitch();
 }
 
 function renderHeader(model) {
@@ -960,13 +964,20 @@ function renderEtfs(model) {
 const ui = {
   tab: "fazit",
   group: null,               // geöffnete Kachel im Indikatoren-Tab
-  analysis: null,            // Gemini-Ergebnis
-  analysisState: "loading",  // loading | ok | error | nodata
+  analysis: null,            // Gemini-Ergebnis (nur im Speicher, kein Cache)
+  analysisAt: null,          // Zeitpunkt der Antwort
+  analysisFor: null,         // market.json "updated", auf dem die Analyse beruht
+  analysisState: "idle",     // idle | loading | ok | error | nodata
   analysisError: "",
+  analysisBusy: false,
+  triedKey: null,            // "updated|Sprachniveau" der letzten Anfrage (Modus An: nur bei neuen Daten)
   answer: null,
   asking: false,
   style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
-  aiOn: store.get(CONFIG.storage.aiOn) !== false,   // Standard: ein
+  aiMode: AI_MODES.includes(store.get(CONFIG.storage.aiMode)) ? store.get(CONFIG.storage.aiMode)
+    : store.get(CONFIG.storage.aiOnLegacy) === false ? "off" : "once",
+  geminiState: null,         // ok | fail nach dem letzten Aufruf
+  geminiOkAt: null,
   focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
   geminiError: null,         // letzter Fehler: { at, summary, code, detail }
 };
@@ -976,17 +987,26 @@ function renderTabs() {
     `<button type="button" class="tab" role="tab" data-tab="${t.id}" aria-selected="${t.id === ui.tab}">${t.label}</button>`).join("");
 }
 
-const analysisNote = () => ui.analysisState === "off"
-  ? `<p class="muted">Gemini ist ausgeschaltet. Du siehst die berechneten Werte.</p>`
-  : ui.analysisState === "nodata"
+// Hinweis über dem Gemini-Text. Keine Standardtexte: ohne Gemini-Antwort gibt es kein Fazit.
+const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">Noch keine Marktdaten. Starte auf GitHub unter Actions den Workflow „Marktdaten aktualisieren“.</p>`
   : ui.analysisState === "loading"
   ? `<p class="loading">Gemini formuliert die Analyse… (bis 60 Sekunden)</p>`
-  : `<p class="error-text">${esc(ui.analysisError)} Bis dahin siehst du die berechneten Werte.</p>`;
+  : ui.analysisState === "error"
+  ? `<p class="error-text">${esc(ui.analysisError)}</p>`
+  : ui.analysis ? ""
+  : ui.aiMode === "off"
+  ? `<p class="muted">Keine Analyse abgefragt. Gemini-Schieber oben auf 1× oder An stellen.</p>`
+  : `<p class="muted">Noch keine Analyse.</p>`;
+
+// Herkunft der angezeigten Analyse: Uhrzeit der Antwort, Warnung falls die Daten seither neu sind
+const analysisMeta = (model) => ui.analysis && ui.analysisAt
+  ? `<p class="muted" style="font-size:12px">Gemini-Analyse von ${hhmm(ui.analysisAt)}${ui.analysisFor !== model.raw.updated ? " · Marktdaten seither aktualisiert" : ""}</p>`
+  : "";
 
 const PANELS = {
   fazit(model) {
-    const text = ui.analysis ? `<p>${esc(ui.analysis.fazit)}</p>` : `${analysisNote()}<p>${esc(model.diag.title)}. ${esc(model.diag.text)}</p>`;
+    const text = `${analysisNote()}${ui.analysis ? `<p>${esc(ui.analysis.fazit)}</p>${analysisMeta(model)}` : ""}`;
     return `${text}
       <div class="block">
         <h3 class="plain">Sprachniveau</h3>
@@ -996,7 +1016,6 @@ const PANELS = {
   },
 
   frage() {
-    if (!ui.aiOn) return `<h3>Frage an Gemini</h3><p class="muted">Gemini ist ausgeschaltet. Schalte es oben mit dem Schieber ein.</p>`;
     return `<h3>Frage an Gemini</h3>
       <form class="ask" data-action="ask">
         <input type="text" name="q" placeholder="z. B. Was bedeutet ein MOVE über 110?" aria-label="Frage an Gemini" ${ui.asking ? "disabled" : ""}>
@@ -1005,9 +1024,9 @@ const PANELS = {
       ${ui.asking ? `<p class="loading">Gemini antwortet… (meist 15–30 Sekunden)</p>` : ui.answer ? `<p>${esc(ui.answer)}</p>` : ""}`;
   },
 
-  action() {
+  action(model) {
     if (!ui.analysis) return analysisNote();
-    return ui.analysis.actions.slice(0, 4).map((a, i) => `
+    return analysisNote() + ui.analysis.actions.slice(0, 4).map((a, i) => `
       <div class="action"><span class="action__nr">${i + 1}</span>
         <div><div class="action__title">${esc(a.title)}</div><div class="action__text">${esc(a.text)}</div></div>
       </div>`).join("");
@@ -1121,16 +1140,17 @@ function renderAll(model) {
 /* ════════════════════════════════════════════════════════════
    7. EREIGNISSE
    ════════════════════════════════════════════════════════════ */
+let toggleTimer = null;
 function bindEvents() {
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
     if (ev.target.closest("[data-action='ai-toggle']")) {
-      ui.aiOn = !ui.aiOn;
-      store.set(CONFIG.storage.aiOn, ui.aiOn);
-      renderAiSwitch();
-      if (model?.raw?.updated) loadAnalysis(); else if (model) renderPanel(model);
+      setAiMode(AI_MODES[(AI_MODES.indexOf(ui.aiMode) + 1) % AI_MODES.length]);   // Aus → 1× → An → Aus
+      // 1,5 s warten, damit man zu "An" durchtippen kann, ohne dass "1×" schon eine Anfrage auslöst
+      clearTimeout(toggleTimer);
+      toggleTimer = setTimeout(() => { if (model) loadAnalysis(true); }, 1500);
       return;
     }
     const el = ev.target.closest("[data-tab], [data-group], [data-action='back'], [data-style]");
@@ -1161,7 +1181,8 @@ function bindEvents() {
       ui.style = Number(el.dataset.style);
       store.set(CONFIG.storage.style, ui.style);
       ui.analysis = null;          // alten Text ausblenden, damit der Wechsel sichtbar ist
-      loadAnalysis();
+      if (ui.analysisState !== "nodata") ui.analysisState = "idle";
+      loadAnalysis(true);
     }
     renderPanel(model);
   });
@@ -1170,7 +1191,7 @@ function bindEvents() {
     if (ev.target.dataset.action !== "ask") return;
     ev.preventDefault();
     const question = new FormData(ev.target).get("q")?.toString().trim();
-    if (!question || !model || !ui.aiOn) return;
+    if (!question || !model) return;   // Frage ist eine bewusste Aktion und geht auch bei Schieber "Aus"
     ui.asking = true; renderPanel(model);
     try { ui.answer = await askQuestion(model, question, ui.style); }
     catch (err) { ui.answer = geminiErrorText(err); }
@@ -1183,15 +1204,34 @@ function bindEvents() {
    ════════════════════════════════════════════════════════════ */
 let model = null;
 
-async function loadAnalysis() {
-  ui.analysisState = ui.aiOn ? "loading" : "off";
+// Wann Gemini gefragt wird:
+//   Aus → nie automatisch
+//   1×  → sofort einmal; nach erfolgreicher Antwort springt der Schieber auf Aus
+//   An  → nur wenn neue Marktdaten da sind (market.json "updated" geändert) oder das Sprachniveau wechselt
+// force = Tipp auf Schieber oder Sprachniveau: im Modus An sofort neu fragen
+async function loadAnalysis(force = false) {
+  if (!model?.raw?.updated) { renderPanel(model); return; }
+  const key = `${model.raw.updated}|${ui.style}`;
+  const due = ui.aiMode === "once" || (ui.aiMode === "on" && (force || ui.triedKey !== key));
+  if (!due || ui.analysisBusy) { renderPanel(model); return; }
+
+  ui.analysisBusy = true;
+  ui.triedKey = key;                 // auch bei Fehler: im Modus An erst bei neuen Daten wieder versuchen
+  const forUpdated = model.raw.updated;
+  ui.analysisState = "loading";
+  renderPanel(model);
   try {
     ui.analysis = await getAnalysis(model, ui.style);
-    ui.analysisState = ui.analysis ? "ok" : "off";
+    ui.analysisAt = new Date();
+    ui.analysisFor = forUpdated;
+    ui.analysisState = "ok";
+    if (ui.aiMode === "once") setAiMode("off");
   } catch (err) {
     console.warn("[Cockpit] Gemini:", err);
     ui.analysisState = "error";
     ui.analysisError = geminiErrorText(err);
+  } finally {
+    ui.analysisBusy = false;
   }
   renderPanel(model);
 }
@@ -1204,6 +1244,7 @@ async function refresh() {
     if (!model) model = buildModel({});
   }
   if (!model.raw.updated) ui.analysisState = "nodata";
+  else if (ui.analysisState === "nodata") ui.analysisState = "idle";
   renderAll(model);
   if (model.raw.updated) loadAnalysis();
 }
@@ -1237,6 +1278,7 @@ async function manualRefresh() {
   }
 }
 
+try { localStorage.removeItem("cockpit.gemini.v7"); } catch { /* alter Analyse-Cache, nicht mehr verwendet */ }
 bindEvents();
 renderAiSwitch();
 refresh();
