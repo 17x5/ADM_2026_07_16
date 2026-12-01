@@ -6,7 +6,7 @@ Ersetzt die fünf Einzel-Workflows (ETF, Gold, Öl, MOVE, Zinskurve).
 Eine Quelle darf ausfallen, die übrigen Werte bleiben erhalten.
 
 Quellen (alle ohne Pflicht-Key):
-  Yahoo Finance  → ETF inkl. Allzeithoch, USD/CHF, S&P 500, MOVE, Gold, Öl, Bitcoin, Frühwarner, Bollinger
+  Yahoo Finance  → ETF inkl. 200-Tage-Linie und Allzeithoch, S&P 500, MOVE, Gold, Öl, Bitcoin, Frühwarner, Bollinger
   FRED           → Zinskurve (T10Y2Y), Credit Spreads (BAMLH0A0HYM2)
                    mit Secret FRED_API_KEY über die offizielle API, sonst CSV
   CNN            → Angst & Gier inkl. aller 7 Teilindikatoren, VIX, Put/Call
@@ -34,7 +34,7 @@ FRED_KEY = os.environ.get("FRED_API_KEY", "").strip()
 ETFS = {  # Schlüssel → Yahoo-Ticker (ISIN nur zur Dokumentation)
     "world": {"ticker": "VWRA.SW",  "name": "All-World",      "currency": "CHF", "isin": "IE00BK5BQT80", "weight": 100},
 }
-FX_TICKER = "CHF=X"   # USD/CHF bei Yahoo
+TREND_DAYS = 200      # 200-Tage-Linie für VWRA
 QUOTES = {  # Einzelwerte mit Vortagesvergleich
     "sp500":   "^GSPC",
     "move":    "^MOVE",
@@ -117,22 +117,23 @@ def load_etfs() -> dict:
         out[key] = {"name": cfg["name"], "currency": cfg["currency"],
                     "price": q["value"], "prevClose": q["prev"], "changePct": q["changePct"],
                     "date": q["date"], "ticker": cfg["ticker"], "weight": cfg["weight"]}
-        # Abstand zum Allzeithoch (Schlusskurse seit Auflage). Fällt das aus, bleibt der Kurs erhalten.
+        # 200-Tage-Linie und Abstand zum Allzeithoch (Schlusskurse seit Auflage).
+        # Fällt das aus, bleibt der Kurs erhalten.
         try:
             hist = yahoo_closes(cfg["ticker"], "max")
+            closes = [v for _, v in hist]
+            last = closes[-1]
+            if len(closes) >= TREND_DAYS:
+                avg = sma(closes, TREND_DAYS)
+                out[key]["sma200"] = rnd(avg, 3)
+                out[key]["trendPct"] = rnd((last / avg - 1) * 100, 2)
             high_date, high = max(hist, key=lambda r: r[1])
-            last = hist[-1][1]
             out[key]["high"] = rnd(high, 3)
             out[key]["highDate"] = high_date
             out[key]["drawdownPct"] = rnd((last / high - 1) * 100, 2)
         except Exception:
             pass
     return out
-
-
-def load_fx() -> dict:
-    """USD/CHF: Hauptwährung in VWRA. Steigt der Dollar, steigt VWRA in CHF."""
-    return {"usdchf": {**last_prev(FX_TICKER, 4), "ticker": FX_TICKER}}
 
 
 def load_quotes() -> dict:
@@ -246,7 +247,6 @@ def main() -> int:
         "quotes": safe(load_quotes, "Kurse", errors),
         "rates": rates,
         "etfs": safe(load_etfs, "ETFs", errors),
-        "fx": safe(load_fx, "Devisen", errors),
         "fruehwarner": safe(lambda: load_fruehwarner(rates), "Frühwarner", errors),
         "bollinger": safe(load_bollinger, "Bollinger", errors),
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
@@ -255,7 +255,7 @@ def main() -> int:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    sections = ("sentiment", "quotes", "rates", "etfs", "fx", "fruehwarner", "bollinger", "erholung")
+    sections = ("sentiment", "quotes", "rates", "etfs", "fruehwarner", "bollinger", "erholung")
     return 1 if all(result[k] is None for k in sections) else 0
 
 
