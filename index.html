@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-01 | 10:30";</script>
+<script>const APP_VERSION = "2026-12-01 | 10:45";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -244,7 +244,8 @@ a.etf:active { border-color: var(--accent); }
 }
 
 /* Fusszeile */
-.footer { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 0 4px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); padding: 0 4px; }
+.footer__note { flex-basis: 100%; font-size: 10px; line-height: 1.4; opacity: 0.8; }
 </style>
 </head>
 <body>
@@ -290,6 +291,7 @@ a.etf:active { border-color: var(--accent); }
   <footer class="footer">
     <span class="num" id="build"></span>
     <span>© 2026 Leonardo Curcuruto</span>
+    <span class="footer__note">Private, non-commercial project. Not financial or investment advice. Any use or reproduction without prior written permission is prohibited.</span>
   </footer>
 
 </main>
