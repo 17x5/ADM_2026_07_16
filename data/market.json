@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-01T18:19+00:00",
+  "updated": "2026-12-02T07:01+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 34.8,
-      "prev": 29.1,
-      "week": 11.0,
+      "value": 34.9,
+      "prev": 35.0,
+      "week": 20.9,
       "rating": "fear"
     },
     "vix": {
-      "value": 19.64,
+      "value": 19.26,
       "prev": 21.96
     },
     "putCall": {
-      "value": 0.796,
+      "value": 0.8,
       "prev": 0.809
     },
     "parts": {
@@ -21,7 +21,7 @@
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 30.8,
+        "score": 30.6,
         "rating": "fear"
       },
       "stock_price_breadth": {
@@ -29,7 +29,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 40.4,
+        "score": 38.8,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -37,16 +37,15 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 29.8,
+        "score": 31.2,
         "rating": "fear"
       },
       "safe_haven_demand": {
-        "score": 35.6,
+        "score": 37.6,
         "rating": "fear"
       }
     },
     "fearGreedHistory": [
-      35.9,
       40.3,
       37.4,
       31.1,
@@ -60,41 +59,42 @@
       21.3,
       29.5,
       30.0,
-      34.8
+      34.9,
+      34.9
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7400.6,
+      "value": 7404.2,
       "prev": 7344.73,
-      "changePct": 0.76,
+      "changePct": 0.81,
       "date": "2026-12-01"
     },
     "move": {
-      "value": 90.51,
+      "value": 90.55,
       "prev": 94.37,
-      "changePct": -4.09,
+      "changePct": -4.05,
       "date": "2026-12-01"
     },
     "gold": {
-      "value": 3624.1,
-      "prev": 3665.8,
-      "changePct": -1.14,
-      "date": "2026-12-01",
-      "sma50": 4018.82,
-      "diffPct": -9.82
+      "value": 3637.2,
+      "prev": 3627.7,
+      "changePct": 0.26,
+      "date": "2026-12-02",
+      "sma50": 4004.1,
+      "diffPct": -9.17
     },
     "oil": {
-      "value": 86.11,
-      "prev": 82.4,
-      "changePct": 4.5,
-      "date": "2026-12-01"
+      "value": 87.32,
+      "prev": 86.41,
+      "changePct": 1.05,
+      "date": "2026-12-02"
     },
     "bitcoin": {
-      "value": 60442.07,
+      "value": 59804.76,
       "prev": 59535.66,
-      "changePct": 1.52,
-      "date": "2026-12-01"
+      "changePct": 0.45,
+      "date": "2026-12-02"
     }
   },
   "rates": {
@@ -114,28 +114,28 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 155.84,
-      "prevClose": 153.7,
-      "changePct": 1.39,
-      "date": "2026-12-01",
+      "price": 153.7,
+      "prevClose": 151.38,
+      "changePct": 1.53,
+      "date": "2026-11-30",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.325,
-      "trendPct": 4.36,
+      "sma200": 149.219,
+      "trendPct": 3.0,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.03
+      "drawdownPct": -5.35
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 275.92,
+      "price": 275.52,
       "sma50": 276.52,
-      "diffPct": -0.22,
+      "diffPct": -0.36,
       "red": true
     },
     "breadth": {
-      "price": 218.6,
+      "price": 218.59,
       "sma50": 215.15,
       "diffPct": 1.6,
       "red": false
@@ -148,23 +148,23 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10852.0,
-    "upper": 11066.8,
-    "middle": 10669.8,
-    "lower": 10272.8,
-    "percentB": 0.729,
-    "bandwidthPct": 7.44,
+    "price": 10733.0,
+    "upper": 11055.44,
+    "middle": 10665.05,
+    "lower": 10274.66,
+    "percentB": 0.587,
+    "bandwidthPct": 7.32,
     "returnedIntoBand": true
   },
   "erholung": {
     "fearTurn": {
-      "value": 34.8,
+      "value": 34.9,
       "min10": 11.0,
-      "green": true
+      "green": false
     },
     "vixCurve": {
-      "vix": 19.59,
-      "vix3m": 20.95,
+      "vix": 19.26,
+      "vix3m": 20.78,
       "green": true
     },
     "credit": {
