@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-03T08:28+00:00",
+  "updated": "2026-12-03T09:59+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 32.4,
+      "value": 36.6,
       "prev": 32.4,
       "week": 21.3,
       "rating": "fear"
     },
     "vix": {
-      "value": 18.38,
-      "prev": 19.26
+      "value": 19.26,
+      "prev": 18.38
     },
     "putCall": {
       "value": 0.761,
@@ -60,7 +60,7 @@
       30.0,
       32.5,
       36.6,
-      32.4
+      36.6
     ]
   },
   "quotes": {
@@ -77,23 +77,23 @@
       "date": "2026-12-02"
     },
     "gold": {
-      "value": 3680.1,
+      "value": 3703.7,
       "prev": 3679.5,
-      "changePct": 0.02,
+      "changePct": 0.66,
       "date": "2026-12-03",
-      "sma50": 3992.19,
-      "diffPct": -7.82
+      "sma50": 3992.66,
+      "diffPct": -7.24
     },
     "oil": {
-      "value": 86.62,
+      "value": 86.13,
       "prev": 86.99,
-      "changePct": -0.43,
+      "changePct": -0.99,
       "date": "2026-12-03"
     },
     "bitcoin": {
-      "value": 56050.0,
+      "value": 52768.98,
       "prev": 58867.99,
-      "changePct": -4.79,
+      "changePct": -10.36,
       "date": "2026-12-03"
     }
   },
@@ -114,17 +114,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.46,
-      "prevClose": 155.84,
-      "changePct": 1.04,
+      "price": 156.54,
+      "prevClose": 156.68,
+      "changePct": -0.09,
       "date": "2026-12-03",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.438,
-      "trendPct": 5.37,
+      "sma200": 149.535,
+      "trendPct": 4.68,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.03
+      "drawdownPct": -3.6
     }
   },
   "fruehwarner": {
@@ -148,22 +148,22 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10917.0,
-    "upper": 11072.87,
-    "middle": 10671.65,
-    "lower": 10270.43,
-    "percentB": 0.806,
-    "bandwidthPct": 7.52,
-    "returnedIntoBand": true
+    "price": 10896.0,
+    "upper": 11091.5,
+    "middle": 10682.8,
+    "lower": 10274.1,
+    "percentB": 0.761,
+    "bandwidthPct": 7.65,
+    "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 32.4,
+      "value": 36.6,
       "min10": 11.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 18.38,
+      "vix": 19.34,
       "vix3m": 20.25,
       "green": true
     },
