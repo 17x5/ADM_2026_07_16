@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-03T09:59+00:00",
+  "updated": "2026-12-03T14:13+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 36.6,
+      "value": 35.0,
       "prev": 32.4,
       "week": 21.3,
       "rating": "fear"
     },
     "vix": {
-      "value": 19.26,
+      "value": 20.28,
       "prev": 18.38
     },
     "putCall": {
-      "value": 0.761,
-      "prev": 0.8
+      "value": 0.787,
+      "prev": 0.761
     },
     "parts": {
       "market_momentum_sp500": {
@@ -29,8 +29,8 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 55.2,
-        "rating": "greed"
+        "score": 44.2,
+        "rating": "fear"
       },
       "market_volatility_vix": {
         "score": 50.0,
@@ -59,8 +59,8 @@
       29.5,
       30.0,
       32.5,
-      36.6,
-      36.6
+      35.1,
+      35.0
     ]
   },
   "quotes": {
@@ -77,23 +77,23 @@
       "date": "2026-12-02"
     },
     "gold": {
-      "value": 3703.7,
+      "value": 3774.2,
       "prev": 3679.5,
-      "changePct": 0.66,
+      "changePct": 2.57,
       "date": "2026-12-03",
-      "sma50": 3992.66,
-      "diffPct": -7.24
+      "sma50": 3994.07,
+      "diffPct": -5.5
     },
     "oil": {
-      "value": 86.13,
+      "value": 85.16,
       "prev": 86.99,
-      "changePct": -0.99,
+      "changePct": -2.1,
       "date": "2026-12-03"
     },
     "bitcoin": {
-      "value": 52768.98,
+      "value": 53136.08,
       "prev": 58867.99,
-      "changePct": -10.36,
+      "changePct": -9.74,
       "date": "2026-12-03"
     }
   },
@@ -114,17 +114,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 156.54,
+      "price": 155.92,
       "prevClose": 156.68,
-      "changePct": -0.09,
+      "changePct": -0.49,
       "date": "2026-12-03",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.535,
-      "trendPct": 4.68,
+      "sma200": 149.531,
+      "trendPct": 4.27,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.6
+      "drawdownPct": -3.98
     }
   },
   "fruehwarner": {
@@ -148,24 +148,24 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10896.0,
-    "upper": 11091.5,
-    "middle": 10682.8,
-    "lower": 10274.1,
-    "percentB": 0.761,
-    "bandwidthPct": 7.65,
+    "price": 10852.1,
+    "upper": 11085.15,
+    "middle": 10680.6,
+    "lower": 10276.06,
+    "percentB": 0.712,
+    "bandwidthPct": 7.58,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 36.6,
+      "value": 35.0,
       "min10": 11.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 19.34,
+      "vix": 20.29,
       "vix3m": 20.25,
-      "green": true
+      "green": false
     },
     "credit": {
       "value": 3.51,
