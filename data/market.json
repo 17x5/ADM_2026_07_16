@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T10:40+00:00",
+  "updated": "2026-12-04T12:24+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 47.1,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 20.59,
+      "value": 20.09,
       "prev": 18.46
     },
     "putCall": {
@@ -77,23 +77,23 @@
       "date": "2026-12-03"
     },
     "gold": {
-      "value": 3668.2,
+      "value": 3675.2,
       "prev": 3770.9,
-      "changePct": -2.72,
+      "changePct": -2.54,
       "date": "2026-12-04",
-      "sma50": 3981.41,
-      "diffPct": -7.86
+      "sma50": 3981.55,
+      "diffPct": -7.69
     },
     "oil": {
-      "value": 82.7,
+      "value": 82.21,
       "prev": 84.36,
-      "changePct": -1.97,
+      "changePct": -2.55,
       "date": "2026-12-04"
     },
     "bitcoin": {
-      "value": 51438.33,
+      "value": 52061.23,
       "prev": 52760.89,
-      "changePct": -2.51,
+      "changePct": -1.33,
       "date": "2026-12-04"
     }
   },
@@ -114,17 +114,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 156.44,
+      "price": 156.74,
       "prevClose": 157.36,
-      "changePct": -0.58,
+      "changePct": -0.39,
       "date": "2026-12-04",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.64,
-      "trendPct": 4.54,
+      "sma200": 149.642,
+      "trendPct": 4.74,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.66
+      "drawdownPct": -3.47
     }
   },
   "fruehwarner": {
@@ -148,12 +148,12 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10884.0,
-    "upper": 11116.17,
-    "middle": 10697.1,
-    "lower": 10278.03,
-    "percentB": 0.723,
-    "bandwidthPct": 7.84,
+    "price": 10895.0,
+    "upper": 11117.73,
+    "middle": 10697.65,
+    "lower": 10277.57,
+    "percentB": 0.735,
+    "bandwidthPct": 7.85,
     "returnedIntoBand": false
   },
   "erholung": {
@@ -163,9 +163,9 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 20.59,
+      "vix": 20.06,
       "vix3m": 20.31,
-      "green": false
+      "green": true
     },
     "credit": {
       "value": 3.48,
