@@ -4,8 +4,8 @@ name: Marktdaten aktualisieren
 # Ein Lauf, ein Commit, ein Pages-Deploy statt fünf.
 on:
   schedule:
-    - cron: "*/30 7-20 * * 1-5"   # alle 30 Min, 07:00–20:30 UTC
-    - cron: "15 21 * * 1-5"       # Schlusswerte US
+    - cron: "7,37 7-20 * * 1-5"   # alle 30 Min, krumme Minuten, 07:07–20:37 UTC
+    - cron: "23 21 * * 1-5"       # Schlusswerte US
   workflow_dispatch: {}
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: update-market
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
