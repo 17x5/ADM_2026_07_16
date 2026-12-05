@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T00:00+00:00",
+  "updated": "2026-12-05T02:57+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 39.8,
@@ -91,9 +91,9 @@
       "date": "2026-12-04"
     },
     "bitcoin": {
-      "value": 45562.44,
+      "value": 43806.16,
       "prev": 52760.89,
-      "changePct": -13.64,
+      "changePct": -16.97,
       "date": "2026-12-05"
     }
   },
