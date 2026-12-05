@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-04T21:27+00:00",
+  "updated": "2026-12-05T00:00+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 39.9,
+      "value": 39.8,
       "prev": 47.1,
       "week": 29.5,
       "rating": "fear"
     },
     "vix": {
-      "value": 21.86,
+      "value": 21.67,
       "prev": 18.46
     },
     "putCall": {
@@ -29,7 +29,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 50.4,
+        "score": 50.2,
         "rating": "neutral"
       },
       "market_volatility_vix": {
@@ -60,7 +60,7 @@
       32.5,
       43.2,
       41.9,
-      39.9
+      39.8
     ]
   },
   "quotes": {
@@ -77,31 +77,31 @@
       "date": "2026-12-04"
     },
     "gold": {
-      "value": 3809.3,
+      "value": 3820.1,
       "prev": 3770.9,
-      "changePct": 1.02,
+      "changePct": 1.3,
       "date": "2026-12-04",
-      "sma50": 3984.23,
-      "diffPct": -4.39
+      "sma50": 3984.45,
+      "diffPct": -4.12
     },
     "oil": {
-      "value": 83.04,
+      "value": 83.07,
       "prev": 84.36,
-      "changePct": -1.56,
+      "changePct": -1.53,
       "date": "2026-12-04"
     },
     "bitcoin": {
-      "value": 48193.55,
+      "value": 45562.44,
       "prev": 52760.89,
-      "changePct": -8.66,
-      "date": "2026-12-04"
+      "changePct": -13.64,
+      "date": "2026-12-05"
     }
   },
   "rates": {
     "yieldCurve": {
       "value": 0.22,
-      "prev": 0.21,
-      "date": "2026-12-03"
+      "prev": 0.22,
+      "date": "2026-12-04"
     },
     "hySpread": {
       "value": 3.48,
@@ -114,30 +114,30 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 155.82,
-      "prevClose": 157.36,
-      "changePct": -0.98,
-      "date": "2026-12-04",
+      "price": 157.36,
+      "prevClose": 156.68,
+      "changePct": 0.43,
+      "date": "2026-12-03",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.637,
-      "trendPct": 4.13,
+      "sma200": 149.539,
+      "trendPct": 5.23,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.04
+      "drawdownPct": -3.09
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 275.83,
+      "price": 275.8,
       "sma50": 276.09,
-      "diffPct": -0.09,
+      "diffPct": -0.1,
       "red": true
     },
     "breadth": {
-      "price": 219.83,
+      "price": 219.78,
       "sma50": 215.65,
-      "diffPct": 1.94,
+      "diffPct": 1.91,
       "red": false
     },
     "credit": {
@@ -148,23 +148,23 @@
   },
   "bollinger": {
     "ticker": "SWDA.L",
-    "price": 10807.0,
-    "upper": 11106.76,
-    "middle": 10693.25,
-    "lower": 10279.74,
-    "percentB": 0.638,
-    "bandwidthPct": 7.73,
+    "price": 10919.0,
+    "upper": 11095.17,
+    "middle": 10683.95,
+    "lower": 10272.73,
+    "percentB": 0.786,
+    "bandwidthPct": 7.7,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 39.9,
+      "value": 39.8,
       "min10": 11.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 21.84,
-      "vix3m": 22.59,
+      "vix": 21.67,
+      "vix3m": 22.54,
       "green": true
     },
     "credit": {
