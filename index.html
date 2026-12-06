@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-03 | 17:05";</script>
+<script>const APP_VERSION = "2026-12-06 | 07:10";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -525,11 +525,16 @@ function diagnose(phase, fwLevel, erLevel) {
   const down = phase === "A" || phase === "C";
   const up = phase === "W1" || phase === "W3" || phase === "W5";
   const fwRed = fwLevel === "red";
+  const fwYellow = fwLevel === "yellow";
   if (!phase) return { level: "none", title: "Keine Diagnose", text: "Es fehlen Daten." };
   if (down && erLevel === "green") return { level: "green", title: "Boden in Sicht – Kaufgelegenheit",
     text: "Die Panik lässt nach: Angst, VIX und Kreditmarkt entspannen sich. Eine gute Phase für die nächste Tranche." };
+  if (down && erLevel === "yellow" && fwYellow) return { level: "yellow", title: "Korrektur mit ersten Erholungszeichen",
+    text: "Der Markt ist angeschlagen, die Panik beginnt aber nachzulassen. Ein Boden ist noch nicht bestätigt." };
   if (down && erLevel === "yellow" && !fwRed) return { level: "green", title: "Korrektur mit ersten Erholungszeichen",
     text: "Der Markt ist gesund und die Panik beginnt nachzulassen. Ein Boden ist noch nicht bestätigt." };
+  if (down && fwYellow) return { level: "yellow", title: "Korrektur im angeschlagenen Markt",
+    text: "Zwei von drei Frühwarnern sind rot. Kippt auch der dritte, wird daraus ein breiter Abwärtstrend." };
   if (down && !fwRed) return { level: "green", title: "Korrektur im gesunden Markt",
     text: "Der Rückgang dürfte begrenzt bleiben. Kippt der Frühwarner, wird daraus ein breiter Abwärtstrend." };
   if (down && fwRed) return { level: "red", title: "Breiter Abwärtstrend",
