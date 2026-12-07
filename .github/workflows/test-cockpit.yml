@@ -1,0 +1,20 @@
+name: Cockpit testen
+
+# Läuft bei jeder Änderung am Cockpit. Schlägt ein Test fehl, wird der Lauf rot und GitHub meldet es per Mail.
+on:
+  push:
+    paths: ["index.html", "scripts/**", "tests/**", ".github/workflows/test-cockpit.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Datenskript prüfen
+        run: python3 -m py_compile scripts/update_market.py
+      - name: Ampeln prüfen
+        run: node tests/test_cockpit.js
