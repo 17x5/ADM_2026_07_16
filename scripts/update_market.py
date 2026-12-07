@@ -49,6 +49,7 @@ CNN_PARTS = [  # CNN-Teilindikatoren (Score 0–100)
 BOLLINGER_TICKER = "SWDA.L"
 SMA_DAYS = 50
 BB_DAYS, BB_STD = 20, 2
+VIX_CALM = 0.95       # "VIX entspannt" erst, wenn der VIX mindestens 5 % unter dem 3-Monats-VIX liegt
 
 
 # ── Hilfsfunktionen ───────────────────────────────────────────
@@ -240,7 +241,8 @@ def load_erholung(sentiment: dict | None, rates: dict | None) -> dict:
         now, prev, min10 = hist[-1], hist[-2], min(hist[-11:-1])
         out["fearTurn"] = {"value": now, "min10": min10, "green": min10 < 25 and now > 25 and now > prev}
     vix, vix3m = last_prev("^VIX")["value"], last_prev("^VIX3M")["value"]
-    out["vixCurve"] = {"vix": vix, "vix3m": vix3m, "green": vix < vix3m}
+    limit = vix3m * VIX_CALM
+    out["vixCurve"] = {"vix": vix, "vix3m": vix3m, "limit": rnd(limit), "green": vix <= limit}
     if rates:
         hy = fred_series("BAMLH0A0HYM2", 15)
         vals = [v for _, v in hy]
