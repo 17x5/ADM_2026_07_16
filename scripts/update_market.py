@@ -18,7 +18,7 @@ import json
 import os
 import statistics
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -146,6 +146,18 @@ def load_quotes() -> dict:
         out["gold"]["diffPct"] = rnd((c[-1] / avg - 1) * 100, 2)
     except Exception:
         pass   # Kurs bleibt erhalten, nur die Gold-Ampel fehlt dann
+    # Bitcoin zusätzlich über 7 und 30 Kalendertage (Absturz statt Tagesrauschen)
+    try:
+        rows = yahoo_closes(QUOTES["bitcoin"], "3mo")
+        last_day, last = date.fromisoformat(rows[-1][0]), rows[-1][1]
+        pct = {}
+        for days in (7, 30):
+            target = (last_day - timedelta(days=days)).isoformat()
+            base = [v for d, v in rows if d <= target][-1]
+            pct[f"pct{days}d"] = rnd((last / base - 1) * 100, 2)
+        out["bitcoin"].update(pct)
+    except Exception:
+        pass   # Kurs bleibt erhalten, nur die Bitcoin-Ampel fehlt dann
     return out
 
 
