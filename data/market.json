@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T20:41+00:00",
+  "updated": "2026-12-07T20:43+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 31.8,
@@ -103,7 +103,7 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7218.62,
+      "value": 7218.43,
       "prev": 7297.07,
       "changePct": -1.08,
       "date": "2026-12-07",
@@ -117,27 +117,27 @@
       "date": "2026-12-07"
     },
     "gold": {
-      "value": 3801.0,
+      "value": 3800.0,
       "prev": 3783.3,
-      "changePct": 0.47,
+      "changePct": 0.44,
       "date": "2026-12-07",
-      "sma50": 3973.31,
-      "diffPct": -4.34
+      "sma50": 3973.29,
+      "diffPct": -4.36
     },
     "oil": {
-      "value": 81.35,
+      "value": 81.36,
       "prev": 83.15,
-      "changePct": -2.16,
+      "changePct": -2.15,
       "date": "2026-12-07",
       "avg1y": 83.38
     },
     "bitcoin": {
-      "value": 47721.57,
+      "value": 47699.0,
       "prev": 46408.95,
-      "changePct": 2.83,
+      "changePct": 2.78,
       "date": "2026-12-07",
-      "pct7d": -19.84,
-      "pct30d": -37.0
+      "pct7d": -19.88,
+      "pct30d": -37.03
     },
     "goldOil": {
       "avg1y": 55.35
@@ -175,9 +175,9 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 271.3,
+      "price": 271.35,
       "sma50": 275.88,
-      "diffPct": -1.66,
+      "diffPct": -1.64,
       "red": true
     },
     "breadth": {
@@ -210,9 +210,9 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 23.52,
-      "vix3m": 23.99,
-      "limit": 22.79,
+      "vix": 23.58,
+      "vix3m": 24.02,
+      "limit": 22.82,
       "green": false
     },
     "credit": {
@@ -261,6 +261,16 @@
       "below200": true
     }
   ],
+  "action": {
+    "phase": "ABSTIEG",
+    "date": "2026-12-07",
+    "price": 7218.64,
+    "high": 7818.93,
+    "highDate": "2026-10-06",
+    "drawdownPct": -7.68,
+    "sma200": 7368.81,
+    "extra": "2024-08-08"
+  },
   "errors": [],
   "today": {
     "date": "2026-12-07",
