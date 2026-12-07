@@ -17,10 +17,14 @@ import io
 import json
 import os
 import statistics
+import re
 import sys
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 # ── Konfiguration ─────────────────────────────────────────────
@@ -55,6 +59,16 @@ MAX_AGE_DAYS = 5      # ältere Kurse gelten als veraltet (Feiertage und Wochene
 MAX_JUMP = {"sp500": 10, "move": 50, "gold": 10, "oil": 20, "bitcoin": 30}   # Tagesbewegung in %, darüber Meldung
 BB_DAYS, BB_STD = 20, 2
 VIX_CALM = 0.95       # "VIX entspannt" erst, wenn der VIX mindestens 5 % unter dem 3-Monats-VIX liegt
+
+
+NEWS_QUERIES = {  # Thema → Suche in Google News
+    "aktien": "S&P 500 stocks today when:1d",
+    "breite": "small caps Russell 2000 market breadth when:3d",
+    "zinsen": "Fed decision treasury yields inflation week ahead when:2d",
+    "kredit": "credit spreads high yield corporate bonds when:5d",
+}
+NEWS_SOURCES = re.compile(r"Reuters|CNBC|Bloomberg|Associated Press|AP News|Yahoo|MarketWatch|WSJ|Wall Street Journal|Barron|Financial Times|CNN|New York Times|Investopedia|Morningstar")
+NEWS_PER_TOPIC = 5
 
 
 # ── Hilfsfunktionen ───────────────────────────────────────────
@@ -349,6 +363,24 @@ def load_action() -> dict:
             "drawdownPct": rnd((price / high - 1) * 100), "sma200": rnd(avg), "extra": extra_signal(closed)}
 
 
+def load_news(errors: list) -> list[dict]:
+    """Neuste Schlagzeilen bekannter Medien je Thema (Google News RSS), ohne Doppel."""
+    out, seen = [], set()
+    for topic, query in NEWS_QUERIES.items():
+        url = "https://news.google.com/rss/search?" + urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+        raw = safe(lambda: get(url), f"News {topic}", errors)
+        items = []
+        for i in ET.fromstring(raw).iter("item") if raw else []:
+            source, title = i.findtext("source") or "", (i.findtext("title") or "").rsplit(" - ", 1)[0].strip()
+            if NEWS_SOURCES.search(source) and title and title not in seen:
+                items.append((parsedate_to_datetime(i.findtext("pubDate")), source, title[:200], i.findtext("link") or ""))
+        for when, source, title, link in sorted(items, reverse=True)[:NEWS_PER_TOPIC]:
+            seen.add(title)
+            local = when.astimezone(ZoneInfo("Europe/Zurich"))
+            out.append({"topic": topic, "published": local.strftime("%d.%m. %H:%M"), "source": source, "title": title, "link": link})
+    return out
+
+
 def check_data(result: dict) -> list[str]:
     """Meldet veraltete Werte und auffällige Sprünge. Der Text vor dem Doppelpunkt erscheint im Cockpit."""
     today, found = datetime.now(timezone.utc).date(), []
@@ -389,6 +421,7 @@ def main() -> int:
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
         "history": safe(lambda: load_history(sentiment, old), "Vortage", errors) if sentiment else None,
         "action": safe(load_action, "Action", errors),
+        "news": safe(lambda: load_news(errors), "News", errors),
         "errors": errors,
     }
     if sentiment and (result["quotes"] or {}).get("sp500"):   # Marktbreite von heute, morgen ein Vortag

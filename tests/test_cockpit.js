@@ -8,7 +8,7 @@ const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.arg
 const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, parseFazit, fazitPrompt })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -100,6 +100,18 @@ test("Zusatzsignal am Kauftag: 2 Tranchen", () => expect(plan("CRASH", "2027-01-
 test("Zusatzsignal quittiert, abgelaufen oder Phase vorbei: ruhig", () => expect([plan("ERHOLUNG", "2027-01-20", { month: "2027-01", extra: "2027-01-19" }, "2027-01-19"), plan("ERHOLUNG", "2027-02-25", { month: "2027-02" }, "2027-01-19"), plan("ABSTIEG", "2027-01-20", { month: "2027-01" }, "2027-01-19")].map((x) => x.split("|")[3]).join(), "ruhig,ruhig,ruhig"));
 test("Fehlende oder veraltete Daten: kein Kaufsignal", () => [C.buyPlan(null, null, "2027-01-05"), C.buyPlan(act("HOCH", "2026-12-20"), null, "2027-01-05")].some((p) => p.pulse || p.kind !== "none") ? "Signal ohne Daten" : "");
 test("Nie Verkaufen empfehlen", () => ["HOCH", "ABSTIEG", "CRASH", "ERHOLUNG"].some((p) => !C.buyReason(act(p, "2027-01-05")).includes("Nicht verkaufen")) ? "fehlt" : "");
+
+// Fazit: Zahlen gegen News
+const okText = "Das Cockpit zeigt ein mittleres Risiko, und die Nachrichten erklären den Rückgang mit Sorgen um Technologiefirmen.";
+const answer = (o = {}) => `TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\nEINSTEIGER: ${o.e || okText}\nERFAHREN: ${o.f || okText}\nPROFI: ${o.p || okText}\nQUELLEN: 1, 2, 99`;
+const parse = (o) => { try { return C.parseFazit(answer(o), "VIX 23,5", 12).sources.join(); } catch (e) { return e.invalid ? "verworfen" : e.message; } };
+test("Fazit: gute Antwort wird gelesen, unbekannte Quelle ignoriert", () => expect(parse(), "1,2"));
+test("Fazit: bekannte Zahl erlaubt", () => expect(parse({ f: okText + " Der VIX liegt bei 23,5." }), "1,2"));
+test("Fazit: Unbrauchbares wird verworfen", () => expect([{ f: okText + " Der VIX liegt bei 31,2." }, { e: okText + " Der VIX steigt." }, { p: okText + " Jetzt nachkaufen." }, { f: okText.replace("Cockpit", "Bild") }, { p: okText + " x".repeat(900) }, { f: okText + " text_check_needed" }, { e: "kurz" }].map(parse).join(), Array(7).fill("verworfen").join()));
+test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit("Trend continuation. High volume.", "", 5); return "angenommen"; } catch (e) { return e.invalid ? "" : e.message; } });
+test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLECHT", "red"], ["GUT", "red"], ["KEINE", "red"], ["GUT", "green"], ["GUT", "none"]].map((x) => C.compareTopic(...x)).join(), "news,match,numbers,numbers,match,none"));
+test("Kippt wenn: VIX 25 bei rotem Put/Call", () => expect(C.tippingPoint(C.buildModel(market({ vix: 23.5, putCall: 0.8, fearGreed: 32, fruehwarner: fw(2), below200: true }))), "Gesamt wird rot, wenn der VIX auf 25 steigt"));
+test("Fazit-Anfrage auch ohne Daten möglich", () => C.fazitPrompt(C.buildModel({}), "heute").includes("undefined") ? "undefined im Text" : "");
 
 if (fs.existsSync(dataPath)) {
   const m = C.buildModel(JSON.parse(fs.readFileSync(dataPath, "utf8")));
