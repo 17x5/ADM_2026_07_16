@@ -20,6 +20,7 @@ import statistics
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
 
 # ── Konfiguration ─────────────────────────────────────────────
@@ -48,6 +49,7 @@ CNN_PARTS = [  # CNN-Teilindikatoren (Score 0–100)
 ]
 BOLLINGER_TICKER = "VWRA.SW"
 SMA_DAYS = 50
+CONFIRM_DAYS = 5      # so viele Schlusskurse muss CRASH oder ERHOLUNG halten, bis eine Zusatztranche empfohlen wird
 HISTORY_DAYS = 2      # Vortage für die 3-Tage-Regel der Gesamtampel
 MAX_AGE_DAYS = 5      # ältere Kurse gelten als veraltet (Feiertage und Wochenende eingerechnet)
 MAX_JUMP = {"sp500": 10, "move": 50, "gold": 10, "oil": 20, "bitcoin": 30}   # Tagesbewegung in %, darüber Meldung
@@ -308,6 +310,45 @@ def load_history(sentiment: dict, old: dict) -> list[dict]:
     return out
 
 
+def phase_of(price: float, high: float, avg: float) -> str:
+    """HOCH: höchstens 5 % unter Höchststand. ERHOLUNG: tiefer, aber 1 % über der 200-Tage-Linie.
+    CRASH: ab 20 % darunter ohne Aufwärtstrend. ABSTIEG: alles dazwischen."""
+    if price > high * 0.95:
+        return "HOCH"
+    if price >= avg * 1.01:
+        return "ERHOLUNG"
+    return "CRASH" if price <= high * 0.8 else "ABSTIEG"
+
+
+def extra_signal(rows: list[tuple[str, float]]) -> str | None:
+    """Datum des letzten Zusatzsignals: CRASH oder ERHOLUNG hält CONFIRM_DAYS Schlusskurse und ist neu."""
+    high, total, confirmed, run, last, signal = 0.0, 0.0, None, 0, None, None
+    for i, (day, price) in enumerate(rows):
+        high = max(high, price)
+        total += price - (rows[i - TREND_DAYS][1] if i >= TREND_DAYS else 0)
+        if i < TREND_DAYS - 1:
+            continue
+        phase = phase_of(price, high, total / TREND_DAYS)
+        run = run + 1 if phase == last else 1
+        last = phase
+        if run >= CONFIRM_DAYS and phase != confirmed:
+            confirmed = phase
+            signal = day if phase in ("CRASH", "ERHOLUNG") else signal
+    return signal
+
+
+def load_action() -> dict:
+    """Marktphase des S&P 500 für den Tab Action."""
+    rows = yahoo_closes(QUOTES["sp500"], "10y")
+    high_date, high = max(rows, key=lambda r: r[1])
+    avg = sma([v for _, v in rows], TREND_DAYS)
+    day, price = rows[-1]
+    ny = datetime.now(ZoneInfo("America/New_York"))
+    closed = rows if day != ny.date().isoformat() or ny.hour >= 17 else rows[:-1]   # nur fertige Schlusskurse zählen
+    return {"phase": phase_of(price, high, avg), "date": day, "price": rnd(price), "high": rnd(high), "highDate": high_date,
+            "drawdownPct": rnd((price / high - 1) * 100), "sma200": rnd(avg), "extra": extra_signal(closed)}
+
+
 def check_data(result: dict) -> list[str]:
     """Meldet veraltete Werte und auffällige Sprünge. Der Text vor dem Doppelpunkt erscheint im Cockpit."""
     today, found = datetime.now(timezone.utc).date(), []
@@ -347,6 +388,7 @@ def main() -> int:
         "bollinger": safe(load_bollinger, "Bollinger", errors),
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
         "history": safe(lambda: load_history(sentiment, old), "Vortage", errors) if sentiment else None,
+        "action": safe(load_action, "Action", errors),
         "errors": errors,
     }
     if sentiment and (result["quotes"] or {}).get("sp500"):   # Marktbreite von heute, morgen ein Vortag

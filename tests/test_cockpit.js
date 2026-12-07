@@ -8,7 +8,7 @@ const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.arg
 const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -81,6 +81,25 @@ test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(marke
 test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0,80 red"); });
 test("Angezeigte Zahl und Farbe passen (Angst & Gier 44,6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });
 test("Extreme Gier ist gelb, extreme Angst rot", () => expect([80, 20].map((v) => row(C.buildModel(market({ fearGreed: v })), "Angst").level).join(), "yellow,red"));
+
+// Kaufplan
+const act = (phase, date, extra = null) => ({ phase, date, extra, drawdownPct: -8 });
+const plan = (phase, today, ack, extra) => { const p = C.buyPlan(act(phase, today, extra), ack, today); return [p.title, p.amount, p.words?.join(" ") || "-", p.pulse ? p.wordKind : "ruhig", p.button || "-"].join("|"); };
+test("Ostern 2027 und 2030", () => expect([C.easterSunday(2027), C.easterSunday(2030)].join(), "2027-03-28,2030-04-21"));
+test("Kauftag: 5., Wochenende und Auffahrt/Ostermontag verschieben", () => expect(["2027-01", "2027-06", "2027-12", "2026-12", "2032-05", "2021-04"].map(C.buyDay).join(), "2027-01-05,2027-06-07,2027-12-06,2026-12-07,2032-05-05,2021-04-06"));
+test("Vor dem Start (Dezember 2026) ist alles ruhig", () => expect(plan("ABSTIEG", "2026-12-07", null), "HALTEN|0 Tranchen|-|ruhig|-"));
+test("3 Tage vorher: Countdown ohne Pulsieren", () => expect(plan("HOCH", "2027-01-02", null), "KAUFEN|1 Tranche am 05.01.|KAUF IN 3 TAGEN|ruhig|-"));
+test("1 Tag vorher: Einzahl", () => expect(plan("HOCH", "2027-01-04", null).split("|")[2], "KAUF IN 1 TAG"));
+test("Kauftag: grün", () => expect(plan("HOCH", "2027-01-05", null), "KAUFEN|1 Tranche|HEUTE KAUFEN|buy|Gekauft"));
+test("Kauftag verpasst: blinkt weiter", () => expect(plan("HOCH", "2027-01-20", null), "KAUFEN|1 Tranche|JETZT KAUFEN|buy|Gekauft"));
+test("Kauftag im Abstieg: gelb, 0 Tranchen", () => expect(plan("ABSTIEG", "2027-01-05", null), "HALTEN|0 Tranchen|HEUTE HALTEN|hold|Verstanden"));
+test("Quittiert: ruhig bis zum nächsten Termin", () => expect(plan("HOCH", "2027-01-05", { month: "2027-01" }), "KAUFEN|1 Tranche am 05.02.|-|ruhig|-"));
+test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-02-05", { month: "2027-01" }).split("|")[2], "HEUTE KAUFEN"));
+test("Zusatzsignal: grün, 1 Tranche extra", () => expect(plan("ERHOLUNG", "2027-01-20", { month: "2027-01" }, "2027-01-19"), "ZUKAUFEN|1 Tranche extra|ZUSÄTZLICHER KAUF EMPFOHLEN|buy|Gekauft"));
+test("Zusatzsignal am Kauftag: 2 Tranchen", () => expect(plan("CRASH", "2027-01-05", null, "2027-01-04").split("|")[1], "2 Tranchen"));
+test("Zusatzsignal quittiert, abgelaufen oder Phase vorbei: ruhig", () => expect([plan("ERHOLUNG", "2027-01-20", { month: "2027-01", extra: "2027-01-19" }, "2027-01-19"), plan("ERHOLUNG", "2027-02-25", { month: "2027-02" }, "2027-01-19"), plan("ABSTIEG", "2027-01-20", { month: "2027-01" }, "2027-01-19")].map((x) => x.split("|")[3]).join(), "ruhig,ruhig,ruhig"));
+test("Fehlende oder veraltete Daten: kein Kaufsignal", () => [C.buyPlan(null, null, "2027-01-05"), C.buyPlan(act("HOCH", "2026-12-20"), null, "2027-01-05")].some((p) => p.pulse || p.kind !== "none") ? "Signal ohne Daten" : "");
+test("Nie Verkaufen empfehlen", () => ["HOCH", "ABSTIEG", "CRASH", "ERHOLUNG"].some((p) => !C.buyReason(act(p, "2027-01-05")).includes("Nicht verkaufen")) ? "fehlt" : "");
 
 if (fs.existsSync(dataPath)) {
   const m = C.buildModel(JSON.parse(fs.readFileSync(dataPath, "utf8")));

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-07 | 19:50";</script>
+<script>const APP_VERSION = "2026-12-07 | 21:41";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -164,10 +164,6 @@ a.etf:active { border-color: var(--accent); }
 .kv > :nth-child(2) { flex-grow: 1; }
 .kv > :last-child { color: var(--muted); }
 
-.action { display: flex; gap: 10px; }
-.action__nr { width: 22px; height: 22px; border-radius: 999px; background: var(--line); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.action__title { font-size: 14px; font-weight: 600; }
-.action__text { font-size: 13px; color: #AEB6C0; line-height: 1.4; }
 
 .chips { display: flex; gap: 5px; flex-wrap: nowrap; }   /* immer eine Zeile */
 .chip { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; background: var(--card-inset); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; min-width: 0; }
@@ -254,6 +250,39 @@ a.etf:active { border-color: var(--accent); }
   100%     { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 }
 
+/* Kaufhinweis: "Action" und Rahmen der ETF-Kachel pulsieren, grün = kaufen, gelb = halten */
+body[data-alert="buy"]  { --alert: #3FC95A; }
+body[data-alert="hold"] { --alert: var(--yellow); }
+body[data-alert] #etfs .etf:first-child { animation: alertBorder 1.6s ease-in-out infinite; }
+body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out infinite; font-weight: 700; }
+@keyframes alertBorder { 50% { border-color: var(--alert); box-shadow: 0 0 0 1px var(--alert); } }
+@keyframes alertText { 50% { color: var(--alert); } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-alert] #etfs .etf:first-child { animation: none; border-color: var(--alert); }
+  body[data-alert] .tab[data-tab="action"] { animation: none; color: var(--alert); }
+}
+.wm { transition: opacity 0.18s; }
+.wm__main { width: max-content; padding-top: 0.22em; margin-top: -0.22em; }   /* Platz für die Punkte von Ä */
+.wm[data-word] .wm__top, .wm[data-word] .wm__claim { visibility: hidden; }   /* MARKT und Claim im gleichen Takt wie COCKPIT */
+.wm[data-word="buy"]  .wm__main { --lv: #3FC95A !important; }
+.wm[data-word="hold"] .wm__main { --lv: var(--yellow) !important; }
+#appTitle[data-tab] { cursor: pointer; }
+
+/* Tab Action */
+.buy__next { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.buy__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-radius: 10px; padding: 10px 12px; color: var(--bg); font-size: 14px; font-weight: 600; background: var(--neutral); }
+.buy__bar[data-kind="buy"]  { background: var(--green); }
+.buy__bar[data-kind="hold"] { background: var(--yellow); }
+.buy__bar b { font-size: 20px; }
+.phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 11px; text-align: center; color: var(--muted); }
+.phases span::before { content: ""; display: block; height: 6px; border-radius: 3px; margin-bottom: 4px; background: var(--c); opacity: 0.35; }
+.phases span[aria-current] { color: var(--text); font-weight: 700; }
+.phases span[aria-current]::before { opacity: 1; }
+.buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
+.buy__details summary { color: var(--accent); font-size: 13px; min-height: 32px; display: flex; align-items: center; cursor: pointer; }
+.buy__details .kv > :nth-child(2) { flex-grow: 0; }
+.buy__details .kv { justify-content: space-between; padding: 3px 0; }
+
 /* Fusszeile */
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); padding: 0 4px; }
 .footer__note { flex-basis: 100%; font-size: 10px; line-height: 1.4; opacity: 0.8; }
@@ -323,8 +352,11 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
-  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", aiOnLegacy: "cockpit.gemini.enabled" },
+  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", aiOnLegacy: "cockpit.gemini.enabled", buy: "cockpit.buy" },
 };
+
+// Kaufplan: Kauftag ist der 5., sonst der nächste Börsentag der SIX
+const BUY = { day: 5, firstMonth: "2027-01", countdownDays: 3, extraValidDays: 30, maxDataAgeDays: 5 };
 
 // Gemini-Tasten: off = Stop, nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
 const AI_MODES = ["off", "once", "on"];
@@ -621,6 +653,77 @@ function marketClock(updatedIso, now = new Date()) {
   };
 }
 
+/* ── Kaufplan ── alle Daten als "JJJJ-MM-TT" in Zürcher Zeit */
+const zurichToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Zurich" });
+const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+
+function easterSunday(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25);
+  const k = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), l = (32 + 2 * e + 2 * i - k - (c % 4)) % 7;
+  const m = Math.floor((a + 11 * k + 22 * l) / 451), s = k + l - 7 * m + 114;
+  return `${y}-${String(Math.floor(s / 31)).padStart(2, "0")}-${String((s % 31) + 1).padStart(2, "0")}`;
+}
+
+// Börsentag der SIX: kein Wochenende, kein Feiertag
+function isTradingDay(iso) {
+  const wd = new Date(iso).getUTCDay(), easter = easterSunday(Number(iso.slice(0, 4)));
+  if (wd === 0 || wd === 6 || ["01-01", "01-02", "05-01", "08-01", "12-24", "12-25", "12-26", "12-31"].includes(iso.slice(5))) return false;
+  return ![-2, 1, 39, 50].some((n) => addDays(easter, n) === iso);   // Karfreitag, Ostermontag, Auffahrt, Pfingstmontag
+}
+
+function buyDay(month) {
+  let d = `${month}-${String(BUY.day).padStart(2, "0")}`;
+  while (!isTradingDay(d)) d = addDays(d, 1);
+  return d;
+}
+const shiftMonth = (month, n) => { const d = new Date(`${month}-15`); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+
+const MARKET_PHASES = {
+  HOCH:     { label: "Hoch",     color: "var(--blue)" },
+  ABSTIEG:  { label: "Abstieg",  color: "var(--yellow)" },
+  CRASH:    { label: "Crash",    color: "#E58A3D" },
+  ERHOLUNG: { label: "Erholung", color: "var(--green)" },
+};
+
+// a = market.json "action", ack = { month, extra } (quittiert), today = "JJJJ-MM-TT"
+function buyPlan(a, ack, today) {
+  const month = today.slice(0, 7);
+  const latest = buyDay(month) <= today ? month : shiftMonth(month, -1);           // letzter erreichter Kauftag
+  const due = latest >= BUY.firstMonth && (ack?.month || "") < latest;
+  const upcoming = shiftMonth(latest, 1) < BUY.firstMonth ? BUY.firstMonth : shiftMonth(latest, 1);
+  const next = buyDay(upcoming), inDays = daysBetween(today, next);
+  const valid = Boolean(a && a.phase in MARKET_PHASES && a.date && daysBetween(a.date, today) <= BUY.maxDataAgeDays);
+  const base = { due, dueMonth: latest, next, inDays, phase: valid ? a.phase : null };
+  if (!valid) return { ...base, kind: "none", title: "KEINE DATEN", amount: "", words: null, pulse: false, button: "" };
+
+  const extra = ["CRASH", "ERHOLUNG"].includes(a.phase) && a.extra && a.extra !== ack?.extra && daysBetween(a.extra, today) <= BUY.extraValidDays ? a.extra : null;
+  const hold = a.phase === "ABSTIEG";
+  const count = (due && !hold ? 1 : 0) + (extra ? 1 : 0);
+  const when = buyDay(latest) === today ? "HEUTE" : "JETZT";
+  return {
+    ...base, extra,
+    kind: hold ? "hold" : "buy",
+    title: hold ? "HALTEN" : extra ? "ZUKAUFEN" : "KAUFEN",
+    amount: hold ? "0 Tranchen" : count === 2 ? "2 Tranchen" : extra ? "1 Tranche extra" : due ? "1 Tranche" : `1 Tranche am ${next.slice(8)}.${next.slice(5, 7)}.`,
+    words: extra ? ["ZUSÄTZLICHER", "KAUF", "EMPFOHLEN"] : due ? [when, hold ? "HALTEN" : "KAUFEN"]
+      : inDays <= BUY.countdownDays ? ["KAUF", "IN", inDays === 1 ? "1 TAG" : `${inDays} TAGEN`] : null,
+    wordKind: due && hold ? "hold" : "buy",
+    pulse: due || Boolean(extra),
+    button: due || extra ? (hold ? "Verstanden" : "Gekauft") : "",
+  };
+}
+
+function buyReason(a) {
+  const pct = Math.round(Math.abs(a.drawdownPct));
+  return {
+    HOCH: `US-Börse ${pct ? `${pct} % unter` : "am"} Höchststand. Nicht verkaufen.`,
+    ABSTIEG: `US-Börse ${pct} % unter Höchststand, kein Aufwärtstrend. Nicht verkaufen.`,
+    CRASH: `US-Börse ${pct} % unter Höchststand. Risiko hoch: Die Kurse können weiter fallen. Nicht verkaufen.`,
+    ERHOLUNG: `US-Börse ${pct} % unter Höchststand, Trend aufwärts. Nicht verkaufen.`,
+  }[a.phase];
+}
+
 // Alle Anzeigewerte an einem Ort aus den Rohdaten berechnen
 function buildModel(m) {
   const s = m.sentiment || {};
@@ -699,10 +802,9 @@ const ANALYSIS_SCHEMA = {
   type: "OBJECT",
   properties: {
     fazit: { type: "STRING" },
-    actions: { type: "ARRAY", items: { type: "OBJECT", properties: { title: { type: "STRING" }, text: { type: "STRING" } }, required: ["title", "text"] } },
     kacheln: { type: "OBJECT", properties: { sentiment: { type: "STRING" }, trend: { type: "STRING" }, struktur: { type: "STRING" }, rohstoffe: { type: "STRING" } } },
   },
-  required: ["fazit", "actions", "kacheln"],
+  required: ["fazit", "kacheln"],
 };
 
 // Gemini liefert Umlaute teils als HTML-Codes (&#228; = ä). Zurückwandeln, ohne HTML auszuführen.
@@ -781,6 +883,7 @@ REGELN:
 2. Die Welle und die Marktdiagnose sind gesetzt. Widersprich ihnen nicht.
    Nenne neben Risiken auch positive Anzeichen (Erholungs-Radar, Frühwarner), wenn die Daten sie zeigen.
 3. Ampeln zeigen das Risiko, keine Kursprognose. Leite aus Rot keinen Verkauf und aus dem Erholungs-Radar keinen Kauf ab.
+   Gib keinen Kauf-, Halte- oder Verkaufsrat. Den liefert das Cockpit selbst nach festen Regeln.
    Weder beschönigen noch dramatisieren. Chancen und Risiken gleich gewichten.
 4. Rechtschreibung: Verwende IMMER die Umlaute ä, ö, ü, Ä, Ö, Ü – niemals ae, oe, ue als Ersatz.
    Verwende NIE das Zeichen ß, schreibe immer ss (Schweizer Rechtschreibung). Du-Form.
@@ -792,10 +895,8 @@ REGELN:
    Allgemeinplätze wie "langfristig zählt das Ziel" oder "Ruhe bewahren".
 
 Antworte NUR mit diesem JSON:
-{"fazit": "2–3 kurze Sätze: Lage, wichtigste Veränderung zum Vortag, Folge für den Anleger",
- "actions": [{"title": "max. 5 Wörter", "text": "1 Satz"}],
+{"fazit": "2–3 kurze Sätze: Lage, wichtigste Veränderung zum Vortag, Einordnung des Risikos",
  "kacheln": {"sentiment": "1–2 Sätze", "trend": "1–2 Sätze", "struktur": "1–2 Sätze", "rohstoffe": "1–2 Sätze"}}
-Genau 4 Actions, handlungsorientiert.
 
 DATEN:
 ${JSON.stringify(geminiFacts(model))}`;
@@ -810,7 +911,7 @@ async function getAnalysis(model, styleIdx) {
     if (!(err instanceof SyntaxError)) throw err;          // nur bei kaputtem JSON nochmals versuchen
     out = parseJsonLoose(await callGemini(buildPrompt(model, styleIdx), ANALYSIS_SCHEMA));
   }
-  if (typeof out.fazit !== "string" || !Array.isArray(out.actions)) throw new Error("Unerwartetes Format");
+  if (typeof out.fazit !== "string") throw new Error("Unerwartetes Format");
   return cleanTexts(out);
 }
 
@@ -1058,6 +1159,8 @@ const ui = {
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
   focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
+  buyUndo: null,             // Quittung rückgängig machen
+  testAck: null,
   geminiError: null,         // letzter Fehler: { at, summary, code, detail }
 };
 
@@ -1108,11 +1211,22 @@ const PANELS = {
   },
 
   action(model) {
-    if (!ui.analysis) return analysisNote();
-    return analysisNote() + ui.analysis.actions.slice(0, 4).map((a, i) => `
-      <div class="action"><span class="action__nr">${i + 1}</span>
-        <div><div class="action__title">${esc(a.title)}</div><div class="action__text">${esc(a.text)}</div></div>
-      </div>`).join("");
+    const a = model.raw.action, p = currentPlan(model);
+    const d = (iso) => dayDate(new Date(`${iso}T12:00:00Z`));
+    const n0 = (v) => fmt(v, 0);
+    const toHigh = a ? a.high * 0.95 : null, toTrend = a ? a.sma200 * 1.01 : null;
+    const kv = (x, y) => `<div class="kv"><span>${x}</span><span class="num">${y}</span></div>`;
+    return `${TEST_MODE ? `<p class="error-text">Testansicht, nichts wird gespeichert</p>` : ""}
+      <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
+      <div class="buy__bar" data-kind="${p.kind}"><b>${p.title}</b><span>${p.amount}</span></div>
+      <div class="phases">${Object.entries(MARKET_PHASES).map(([k, x]) => `<span style="--c:${x.color}"${k === p.phase ? ' aria-current="true"' : ""}>${x.label}</span>`).join("")}</div>
+      <p>${p.phase ? esc(buyReason(a)) : "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten."}</p>
+      ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
+      ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}
+      ${p.phase ? `<details class="buy__details"><summary>Details</summary>
+        ${kv("S&P 500", n0(a.price))}${kv(`Höchststand ${isoToDayMonth(a.highDate)}${a.highDate.slice(0, 4)}`, n0(a.high))}${kv("200-Tage-Schnitt", n0(a.sma200))}
+        ${kv("Hoch ab", n0(toHigh))}${toTrend < toHigh ? kv("Erholung ab", n0(toTrend)) : ""}${kv("Crash unter", n0(a.high * 0.8))}
+      </details>` : ""}`;
   },
 
   ind(model) {
@@ -1211,6 +1325,65 @@ function renderPanel(model) {
 
 const focusTarget = () => ui.focus ? $("tabPanel").querySelector(`[data-focus-id="${CSS.escape(ui.focus)}"]`) : null;
 
+/* ── Kaufhinweis: Logo, Tab und ETF-Rahmen ─────────────────── */
+// Testansicht: ?test=kauf | zukauf | halten | countdown
+const TEST_MODE = { kauf: 1, zukauf: 1, halten: 1, countdown: 1 }[new URLSearchParams(location.search).get("test")] ? new URLSearchParams(location.search).get("test") : null;
+function currentPlan(model) {
+  if (!TEST_MODE) return buyPlan(model.raw.action, store.get(CONFIG.storage.buy), zurichToday());
+  const today = TEST_MODE === "countdown" ? addDays(buyDay("2027-01"), -3) : TEST_MODE === "zukauf" ? "2027-01-20" : buyDay("2027-01");
+  const phase = { kauf: "HOCH", zukauf: "ERHOLUNG", halten: "ABSTIEG", countdown: "HOCH" }[TEST_MODE];
+  const a = model.raw.action;
+  if (a) Object.assign(a, { phase, date: today, extra: TEST_MODE === "zukauf" ? "2027-01-19" : null });
+  return buyPlan(a, ui.testAck || (TEST_MODE === "zukauf" ? { month: "2027-01" } : null), today);
+}
+
+function ackBuy(model) {
+  const p = currentPlan(model), old = TEST_MODE ? ui.testAck : store.get(CONFIG.storage.buy);
+  const ack = { month: p.due ? p.dueMonth : old?.month || (TEST_MODE ? "2027-01" : ""), extra: p.extra || old?.extra || "" };
+  ui.buyUndo = { old: old || null };
+  if (TEST_MODE) ui.testAck = ack; else store.set(CONFIG.storage.buy, ack);
+}
+function undoBuy() {
+  if (TEST_MODE) ui.testAck = ui.buyUndo.old; else store.set(CONFIG.storage.buy, ui.buyUndo.old);
+  ui.buyUndo = null;
+}
+
+// Logo wechselt: MARKT COCKPIT 3 s, dann jedes Wort 0,9 s, dazwischen 0,3 s Pause
+let logoRun = 0, logoKey = "";
+async function runLogo(words, kind) {
+  const key = words ? `${kind}|${words.join("|")}` : "";
+  if (key === logoKey) return;
+  logoKey = key;
+  const me = ++logoRun, wm = document.querySelector(".wm"), main = wm.querySelector(".wm__main"), box = wm.querySelector(".wm__text");
+  const wait = async (ms) => { await new Promise((r) => setTimeout(r, ms)); return me === logoRun; };
+  const show = (text, word) => { main.textContent = text; if (word) wm.dataset.word = word; else delete wm.dataset.word; wm.style.opacity = 1; };
+  box.style.width = "";
+  show("COCKPIT", "");
+  if (!words) return;
+  await document.fonts?.ready;
+  if (me !== logoRun) return;
+  box.style.width = `${box.offsetWidth}px`;       // Breite festhalten, damit nichts springt
+  while (await wait(3000)) {
+    for (const w of words) {
+      wm.style.opacity = 0;
+      if (!await wait(300)) return;
+      show(w, kind);
+      if (!await wait(900)) return;
+    }
+    wm.style.opacity = 0;
+    if (!await wait(300)) return;
+    show("COCKPIT", "");
+  }
+}
+
+function renderAlert(model) {
+  const p = currentPlan(model), title = $("appTitle");
+  if (p.pulse) document.body.dataset.alert = p.wordKind; else delete document.body.dataset.alert;
+  if (p.words) title.dataset.tab = "action"; else delete title.dataset.tab;       // Tipp aufs Logo öffnet Action
+  title.setAttribute("aria-label", p.words ? `Markt-Cockpit: ${p.words.join(" ").toLowerCase()}` : "Markt-Cockpit");
+  runLogo(p.words, p.wordKind);
+}
+
 function renderAll(model) {
   renderHeader(model);
   renderSignals(model);
@@ -1218,6 +1391,7 @@ function renderAll(model) {
   renderEtfs(model);
   renderTabs();
   renderPanel(model);
+  renderAlert(model);
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -1228,6 +1402,12 @@ function bindEvents() {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
+    const buy = ev.target.closest("[data-action='buy-ack'], [data-action='buy-undo']");
+    if (buy && model) {
+      if (buy.dataset.action === "buy-ack") ackBuy(model); else undoBuy();
+      renderPanel(model); renderAlert(model);
+      return;
+    }
     const key = ev.target.closest("[data-ai-mode]");
     if (key) {                                  // Stop · Play · Wiederholen direkt wählen
       if (key.dataset.aiMode === ui.aiMode) return;

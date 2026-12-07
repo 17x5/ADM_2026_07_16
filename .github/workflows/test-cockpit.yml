@@ -15,6 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Datenskript prüfen
-        run: python3 -m py_compile scripts/update_market.py
+        run: python3 tests/test_phase.py
       - name: Ampeln prüfen
         run: node tests/test_cockpit.js
