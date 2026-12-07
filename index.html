@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-07 | 18:51";</script>
+<script>const APP_VERSION = "2026-12-07 | 19:03";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -498,12 +498,12 @@ function overallScore(signals) {
   const pct = Math.round((sum / max) * 100);
   let lvl = pct >= 67 ? "green" : pct >= 34 ? "yellow" : "red";
   if (reds >= 2) lvl = "red";                                                        // Veto: 2+ unabhängige Risiko-Smileys rot
-  if (lvl === "green" && signals.find((s) => s.key === "Fruehwarner")?.level === "red") lvl = "yellow";
+  if (lvl === "green" && ["red", "none"].includes(signals.find((s) => s.key === "Fruehwarner")?.level)) lvl = "yellow";   // Frühwarner rot oder ohne Daten: höchstens gelb
   return { pct, level: lvl };
 }
 
 function fruehwarnerLevel(fw) {
-  if (!fw) return "none";
+  if (!["smallCaps", "breadth", "credit"].every((k) => fw?.[k])) return "none";   // fehlt ein Signal: grau, nie fälschlich grün
   const reds = ["smallCaps", "breadth", "credit"].filter((k) => fw[k]?.red).length;
   return reds >= 3 ? "red" : reds === 2 ? "yellow" : "green";
 }
@@ -534,6 +534,9 @@ function diagnose(phase, fwLevel, erLevel) {
   const fwRed = fwLevel === "red";
   const fwYellow = fwLevel === "yellow";
   if (!phase) return { level: "none", title: "Keine Diagnose", text: "Es fehlen Daten." };
+  if (fwLevel === "none") return { level: "none", title: "Keine Daten", text: "Dem Frühwarner fehlen Werte. Ohne ihn gibt es keine Diagnose." };
+  if (down && erLevel === "green" && fwRed) return { level: "yellow", title: "Boden möglich, abwarten",
+    text: "Die Panik lässt nach, aber alle drei Frühwarner sind noch rot. Der Boden ist nicht bestätigt." };
   if (down && erLevel === "green") return { level: "green", title: "Boden in Sicht – Kaufgelegenheit",
     text: "Die Panik lässt nach: Angst, VIX und Kreditmarkt entspannen sich. Eine gute Phase für die nächste Tranche." };
   if (down && erLevel === "yellow" && fwYellow) return { level: "yellow", title: "Korrektur mit ersten Erholungszeichen",
@@ -547,7 +550,9 @@ function diagnose(phase, fwLevel, erLevel) {
   if (down && fwRed) return { level: "red", title: "Breiter Abwärtstrend",
     text: "Welle C kann tief laufen. Nur gestaffelt investieren." };
   if (phase === "B" && fwRed) return { level: "red", title: "Bullenfalle", text: "Die Erholung hat keine breite Basis." };
+  if (phase === "B") return { level: "yellow", title: "Mögliche Bullenfalle", text: "Die Kurse halten sich, aber nur wenige Aktien tragen den Markt." };
   if (up && fwRed) return { level: "yellow", title: "Divergenz – mögliches Top", text: "Der Index steigt, der breite Markt bröckelt." };
+  if (phase === "W5") return { level: "yellow", title: "Überhitzt", text: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." };
   return { level: "green", title: "Gesunder Trend", text: "Kein Handlungsbedarf." };
 }
 
@@ -817,7 +822,7 @@ Antworte in höchstens 4 Sätzen als Fliesstext. Nüchtern und direkt, keine Ver
    6. DARSTELLUNG
    ════════════════════════════════════════════════════════════ */
 const COLOR = { green: "var(--green)", yellow: "var(--yellow)", red: "var(--red)", none: "var(--neutral)" };
-const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "–" };
+const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "Keine Daten" };
 
 const ICONS = {
   globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3.5 3.5-3.5 14.5 0 18 3.5-3.5 3.5-14.5 0-18z"/>',
@@ -847,6 +852,9 @@ function arrow(dir) {
   }[dir] || ["", "", ""];
   return `<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="${a[2]}"><path d="${a[0]}" fill="${a[1]}"/></svg>`;
 }
+
+// Ohne Daten kein Pfeil ("unverändert" wäre falsch); der Platzhalter hält die Zeilen auf einer Linie
+const arrowFor = (x) => x.level === "none" ? `<span style="width:12px;height:12px"></span>` : arrow(x.trend);
 
 const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
 
@@ -912,7 +920,7 @@ function renderSignals(model) {
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}" aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
-      ${value}<span class="signal__range num">${s.range || ""}</span>${arrow(s.trend)}</button>`;
+      ${value}<span class="signal__range num">${s.range || ""}</span>${arrowFor(s)}</button>`;
   }).join("");
 }
 
@@ -1094,7 +1102,7 @@ const PANELS = {
       </div>
       <div class="block" data-focus-id="er"><h3>Erholungs-Radar · ${ERHOLUNG_TEXT[model.erLevel]}</h3>
         ${kv(pos(er.fearTurn), "Angst dreht", er.fearTurn ? `${fmt(er.fearTurn.value, 0)} (Tief ${fmt(er.fearTurn.min10, 0)})` : "–")}
-        ${kv(pos(er.vixCurve), "VIX entspannt", er.vixCurve ? `${fmt(er.vixCurve.vix, 1)} vs. ${fmt(er.vixCurve.vix3m, 1)}` : "–")}
+        ${kv(pos(er.vixCurve), "VIX entspannt", er.vixCurve ? isNum(er.vixCurve.limit) ? `${fmt(er.vixCurve.vix, 1)} (Ziel unter ${fmt(er.vixCurve.limit, 1)})` : `${fmt(er.vixCurve.vix, 1)} vs. ${fmt(er.vixCurve.vix3m, 1)}` : "–")}
         ${kv(pos(er.credit), "Kredit beruhigt", er.credit ? `${fmt(er.credit.value, 2)} vs. ${fmt(er.credit.sma10, 2)}` : "–")}
       </div>
       ${ph ? `<div class="block" data-focus-id="phase"><h3>Aktuelle Phase</h3>
@@ -1149,8 +1157,8 @@ function renderGroupDetail(model, id) {
     <div class="kv">${dot(g.level)}<span><b>${esc(g.name)}</b></span><span></span></div>
     <div>${g.rows.map((r) => `
       <div class="ind-row" data-focus-id="${esc(r.name)}">${dot(r.level)}<span class="ind-row__name">${esc(r.name)}</span>
-        <span class="ind-row__val num">${esc(r.value)}</span>${arrow(r.trend)}
-        <span class="ind-row__desc">${esc(r.desc)}</span></div>`).join("")}</div>
+        <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
+        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : r.desc)}</span></div>`).join("")}</div>
     ${fazit ? `<div class="kachel-fazit">${esc(fazit)}</div>` : ""}`;
 }
 
