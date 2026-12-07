@@ -147,6 +147,13 @@ def load_quotes() -> dict:
         out["gold"]["diffPct"] = rnd((c[-1] / avg - 1) * 100, 2)
     except Exception:
         pass   # Kurs bleibt erhalten, nur die Gold-Ampel fehlt dann
+    # Gold-Öl-Ratio: Durchschnitt der letzten 12 Monate als Massstab (eine fixe Grenze wäre dauerrot)
+    try:
+        gold, oil = dict(yahoo_closes(QUOTES["gold"], "1y")), dict(yahoo_closes(QUOTES["oil"], "1y"))
+        ratios = [gold[d] / oil[d] for d in gold if oil.get(d, 0) > 0]
+        out["goldOil"] = {"avg1y": rnd(sum(ratios) / len(ratios))}
+    except Exception:
+        pass   # nur die Ampel der Gold-Öl-Ratio fehlt dann
     # Bitcoin zusätzlich über 7 und 30 Kalendertage (Absturz statt Tagesrauschen)
     try:
         rows = yahoo_closes(QUOTES["bitcoin"], "3mo")
