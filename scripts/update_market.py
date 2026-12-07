@@ -46,8 +46,11 @@ CNN_PARTS = [  # CNN-Teilindikatoren (Score 0–100)
     "market_momentum_sp500", "stock_price_strength", "stock_price_breadth", "put_call_options",
     "market_volatility_vix", "junk_bond_demand", "safe_haven_demand",
 ]
-BOLLINGER_TICKER = "SWDA.L"
+BOLLINGER_TICKER = "VWRA.SW"
 SMA_DAYS = 50
+HISTORY_DAYS = 2      # Vortage für die 3-Tage-Regel der Gesamtampel
+MAX_AGE_DAYS = 5      # ältere Kurse gelten als veraltet (Feiertage und Wochenende eingerechnet)
+MAX_JUMP = {"sp500": 10, "move": 50, "gold": 10, "oil": 20, "bitcoin": 30}   # Tagesbewegung in %, darüber Meldung
 BB_DAYS, BB_STD = 20, 2
 VIX_CALM = 0.95       # "VIX entspannt" erst, wenn der VIX mindestens 5 % unter dem 3-Monats-VIX liegt
 
@@ -137,8 +140,20 @@ def load_etfs() -> dict:
     return out
 
 
-def load_quotes() -> dict:
-    out = {key: last_prev(ticker) for key, ticker in QUOTES.items()}
+def load_quotes(errors: list) -> dict:
+    # Fällt ein Kurs aus, bleiben die übrigen erhalten
+    out = {}
+    for key, ticker in QUOTES.items():
+        q = safe(lambda: last_prev(ticker), f"Kurs {key}", errors)
+        if q:
+            out[key] = q
+    # S&P 500 gegen die 200-Tage-Linie (Gesamt höchstens gelb, wenn darunter)
+    try:
+        c = [v for _, v in yahoo_closes(QUOTES["sp500"], "2y")]
+        avg = sma(c, TREND_DAYS)
+        out["sp500"].update({"sma200": rnd(avg), "below200": c[-1] < avg})
+    except Exception as e:
+        errors.append(f"S&P 500 200-Tage-Linie: {e}")
     # Gold zusätzlich gegen den 50-Tage-Schnitt (Trend statt Tagesrauschen)
     try:
         c = [v for _, v in yahoo_closes(QUOTES["gold"])]
@@ -151,9 +166,10 @@ def load_quotes() -> dict:
     try:
         gold, oil = dict(yahoo_closes(QUOTES["gold"], "1y")), dict(yahoo_closes(QUOTES["oil"], "1y"))
         ratios = [gold[d] / oil[d] for d in gold if oil.get(d, 0) > 0]
+        out["oil"]["avg1y"] = rnd(sum(oil.values()) / len(oil))
         out["goldOil"] = {"avg1y": rnd(sum(ratios) / len(ratios))}
     except Exception:
-        pass   # nur die Ampel der Gold-Öl-Ratio fehlt dann
+        pass   # nur die Ampeln von Öl und Gold-Öl-Ratio fehlen dann
     # Bitcoin zusätzlich über 7 und 30 Kalendertage (Absturz statt Tagesrauschen)
     try:
         rows = yahoo_closes(QUOTES["bitcoin"], "3mo")
@@ -205,6 +221,11 @@ def load_cnn() -> dict:
         prev = next((p for p in reversed(pts[:-1]) if day(p) < day(pts[-1])), pts[-2])
         return pts[-1]["y"], prev["y"]
 
+    def by_day(key):
+        """Letzter Wert je Tag, letzte 10 Tage."""
+        days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date().isoformat(): rnd(p["y"], 3) for p in data[key]["data"]}
+        return dict(sorted(days.items())[-10:])
+
     fg = data["fear_and_greed"]
     per_day = {}   # ein Wert pro Tag (Intraday-Duplikate zusammenfassen)
     for p in data["fear_and_greed_historical"]["data"]:
@@ -217,6 +238,8 @@ def load_cnn() -> dict:
                       "week": rnd(fg["previous_1_week"], 1), "rating": fg["rating"]},
         "vix": {"value": rnd(vix), "prev": rnd(vix_prev)},
         "putCall": {"value": rnd(pc, 3), "prev": rnd(pc_prev, 3)},
+        "days": {"fearGreed": {d.isoformat(): rnd(v, 1) for d, v in sorted(per_day.items())[-10:]},
+                 "vix": by_day("market_volatility_vix"), "putCall": by_day("put_call_options")},   # für load_history
         "parts": {k: {"score": rnd(data[k]["score"], 1), "rating": data[k]["rating"]} for k in CNN_PARTS},
         "fearGreedHistory": [rnd(v, 1) for v in hist[-15:]],   # für den Erholungs-Radar
     }
@@ -229,14 +252,19 @@ def bands(closes: list[float]) -> tuple[float, float, float]:
 
 
 def load_bollinger() -> dict:
-    closes = [c for _, c in yahoo_closes(BOLLINGER_TICKER, "3mo")]
+    closes = [c for _, c in yahoo_closes(BOLLINGER_TICKER, "5y")]
     upper, mid, lower = bands(closes)
     last = closes[-1]
+    # Übliche Schwankung = Median der Bandbreite über die verfügbare Historie
+    widths = []
+    for i in range(BB_DAYS, len(closes) + 1):
+        u, m, lo = bands(closes[i - BB_DAYS:i])
+        widths.append((u - lo) / m * 100)
     # Lag der Kurs in den letzten 5 Tagen unter dem unteren Band und ist jetzt wieder darüber?
     was_below = any(closes[-i] < bands(closes[:len(closes) - i + 1])[2] for i in range(2, 7))
     return {"ticker": BOLLINGER_TICKER, "price": rnd(last), "upper": rnd(upper), "middle": rnd(mid),
             "lower": rnd(lower), "percentB": rnd((last - lower) / (upper - lower), 3) if upper != lower else 0.5,
-            "bandwidthPct": rnd((upper - lower) / mid * 100),
+            "bandwidthPct": rnd((upper - lower) / mid * 100), "usualPct": rnd(statistics.median(widths)),
             "returnedIntoBand": was_below and last > lower}
 
 
@@ -257,22 +285,73 @@ def load_erholung(sentiment: dict | None, rates: dict | None) -> dict:
     return out
 
 
+def load_history(sentiment: dict, old: dict) -> list[dict]:
+    """Werte der letzten Börsentage vor dem aktuellen, damit das Cockpit deren Gesamtfarbe berechnen kann."""
+    spx = yahoo_closes(QUOTES["sp500"], "2y")
+    hy = fred_series("BAMLH0A0HYM2", 80)
+    funds = {"smallCaps": yahoo_closes("IWM"), "breadth": yahoo_closes("RSP")}
+    old_breadth = {d.get("date"): d.get("breadth") for d in [*(old.get("history") or []), old.get("today") or {}]}
+    out = []
+    for day in [d for d, _ in spx[:-1]][-HISTORY_DAYS:]:
+        fw = {}
+        for key, rows in funds.items():
+            c = [v for d, v in rows if d <= day]
+            fw[key] = {"red": c[-1] < sma(c, SMA_DAYS)}
+        h = [v for d, v in hy if d < day]   # FRED meldet mit einem Tag Verzögerung
+        if len(h) >= SMA_DAYS:
+            fw["credit"] = {"red": h[-1] > sma(h, SMA_DAYS)}
+        s = [v for d, v in spx if d <= day]
+        days = sentiment["days"]
+        out.append({"date": day, "fearGreed": days["fearGreed"].get(day), "vix": days["vix"].get(day),
+                    "putCall": days["putCall"].get(day), "breadth": old_breadth.get(day),
+                    "fruehwarner": fw, "below200": s[-1] < sma(s, TREND_DAYS)})
+    return out
+
+
+def check_data(result: dict) -> list[str]:
+    """Meldet veraltete Werte und auffällige Sprünge. Der Text vor dem Doppelpunkt erscheint im Cockpit."""
+    today, found = datetime.now(timezone.utc).date(), []
+    age = lambda iso: (today - date.fromisoformat(iso)).days
+    for key, q in (result["quotes"] or {}).items():
+        if q.get("date") and age(q["date"]) > MAX_AGE_DAYS:
+            found.append(f"{key} veraltet: {q['date']}")
+        if abs(q.get("changePct") or 0) > MAX_JUMP.get(key, 999):
+            found.append(f"{key} auffälliger Sprung: {q['changePct']} %")
+    for key, q in (result["rates"] or {}).items():
+        if age(q["date"]) > MAX_AGE_DAYS + 2:
+            found.append(f"{key} veraltet: {q['date']}")
+    for key, q in (result["etfs"] or {}).items():
+        if age(q["date"]) > MAX_AGE_DAYS:
+            found.append(f"ETF {key} veraltet: {q['date']}")
+    if result["sentiment"] and age(max(result["sentiment"]["days"]["vix"])) > MAX_AGE_DAYS:
+        found.append("CNN veraltet: " + max(result["sentiment"]["days"]["vix"]))
+    return found
+
+
 # ── Hauptprogramm ─────────────────────────────────────────────
 def main() -> int:
     errors: list[str] = []
+    try:
+        old = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        old = {}
     rates = safe(load_rates, "FRED", errors)
     sentiment = safe(load_cnn, "CNN", errors)
     result = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "sentiment": sentiment,
-        "quotes": safe(load_quotes, "Kurse", errors),
+        "quotes": safe(lambda: load_quotes(errors), "Kurse", errors),
         "rates": rates,
         "etfs": safe(load_etfs, "ETFs", errors),
         "fruehwarner": safe(lambda: load_fruehwarner(rates), "Frühwarner", errors),
         "bollinger": safe(load_bollinger, "Bollinger", errors),
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
+        "history": safe(lambda: load_history(sentiment, old), "Vortage", errors) if sentiment else None,
         "errors": errors,
     }
+    if sentiment and (result["quotes"] or {}).get("sp500"):   # Marktbreite von heute, morgen ein Vortag
+        result["today"] = {"date": result["quotes"]["sp500"]["date"], "breadth": sentiment["parts"]["stock_price_breadth"]["score"]}
+    errors.extend(safe(lambda: check_data(result), "Datenprüfung", errors) or [])
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

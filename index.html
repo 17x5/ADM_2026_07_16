@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-07 | 19:18";</script>
+<script>const APP_VERSION = "2026-12-07 | 19:50";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -196,7 +196,7 @@ a.etf:active { border-color: var(--accent); }
 .boll { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
 .boll__bar { position: relative; height: 12px; border-radius: 999px; overflow: visible;
   background: linear-gradient(to right,
-    var(--red) 0 25%, var(--yellow) 25% 35%, var(--blue) 35% 65%, var(--yellow) 65% 75%, var(--red) 75% 100%); }
+    var(--red) 0 25%, var(--yellow) 25% 35%, var(--blue) 35% 65%, var(--yellow) 65% 100%); }
 .boll__marker { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: var(--text); box-shadow: 0 0 0 2px var(--bg); }
 .boll__labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .button-link { font-size: 14px; font-weight: 600; text-align: center; border: 1px solid #2E3640; border-radius: 10px; padding: 12px; text-decoration: none; display: block; }
@@ -322,7 +322,7 @@ const CONFIG = {
   staleMinutes: 90,                     // ältere Daten werden gelb markiert (bei offener Börse)
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
-  tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=LSE%3ASWDA",
+  tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
   storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", aiOnLegacy: "cockpit.gemini.enabled" },
 };
 
@@ -339,7 +339,7 @@ const AI_MODE_ICON = {
 const T = {
   vix:          { yellow: 20,  red: 25 },
   putCall:      { yellow: 0.6, red: 0.8 },
-  fearGreed:    { greenLow: 45, greenHigh: 55, redLow: 25, redHigh: 75 },   // beidseitig: Angst UND Gier
+  fearGreed:    { greenLow: 45, greenHigh: 55, redLow: 25 },   // unter 25 rot, 45–55 grün, sonst gelb (auch extreme Gier)
   momentum:     { yellow: 75, red: 35, lowerIsWorse: true },
   breadth:      { yellow: 50, red: 35, lowerIsWorse: true },
   strength:     { yellow: 75, red: 35, lowerIsWorse: true },
@@ -347,8 +347,7 @@ const T = {
   move:         { yellow: 70,  red: 110 },
   yieldCurve:   { yellow: 0.5, red: 0, lowerIsWorse: true },
   goldOilRatio: { yellow: 15,  red: 30 },                  // Abstand zum eigenen 1-Jahres-Schnitt in %
-  oil:          { yellow: 60,  red: 90 },                 // teuer
-  oilLow:       { yellow: 49.99, red: 39.99, lowerIsWorse: true },   // Absturz: unter 50 gelb, unter 40 rot
+  oil:          { yellow: 20,  red: 35 },                 // Abstand zum 1-Jahres-Schnitt in %, beidseitig
   gold:         { yellow: 3,   red: 7 },                  // Abstand zum 50-Tage-Schnitt in %, beidseitig (Flucht in Sicherheit ODER Notverkäufe)
   bitcoin7d:    { yellow: -5,  red: -10, lowerIsWorse: true },   // Veränderung in %, der schlechtere der beiden Werte zählt
   bitcoin30d:   { yellow: -10, red: -20, lowerIsWorse: true },
@@ -365,7 +364,7 @@ const PHASES = {
   W3: { level: "green",  x: 150, y: 28, name: "Welle 3: Gesunder Markt", desc: "Die Stimmung ist neutral bis gierig, und die Marktbreite stützt." },
   W4: { level: "yellow", x: 186, y: 46, name: "Welle 4: Die Konsolidierung", desc: "Gewinnmitnahmen, unruhige Seitwärtsphase. Letzte gesunde Kaufgelegenheit." },
   W5: { level: "yellow", x: 236, y: 18, name: "Welle 5: Die Euphorie", desc: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." },
-  A:  { level: "red",    x: 272, y: 56, name: "Welle A: Der Warnschuss", desc: "Die Anleger sind ängstlich, oder die Marktbreite ist schwach. Das kann sich beruhigen oder in einen grösseren Rückgang übergehen." },
+  A:  { level: "yellow", x: 272, y: 56, name: "Welle A: Der Warnschuss", desc: "Die Anleger sind ängstlich, oder die Marktbreite ist schwach. Das kann sich beruhigen oder in einen grösseren Rückgang übergehen." },
   B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Mögliche Bullenfalle", desc: "Die Stimmung hält sich, aber die Marktbreite ist sehr schwach. Eine Erholung kann schnell enden." },
   C:  { level: "red",    x: 366, y: 80, name: "Welle C: Die Panik", desc: "Die Angst ist gross, und der Markt erwartet starke Schwankungen. Ein Boden ist nicht bestätigt." },
 };
@@ -443,22 +442,22 @@ function level(value, t) {
   return value >= t.red ? "red" : value >= t.yellow ? "yellow" : "green";
 }
 
-// Angst & Gier: beide Extreme sind ein Warnsignal
+// Angst & Gier: extreme Angst rot, extreme Gier gelb (Rückrechnung: danach selten Verluste)
 function fearGreedLevel(v) {
   const t = T.fearGreed;
   if (!isNum(v)) return "none";
-  if (v < t.redLow || v > t.redHigh) return "red";
+  if (v < t.redLow) return "red";
   return v >= t.greenLow && v <= t.greenHigh ? "green" : "yellow";
 }
 
 // Bitcoin: 7 und 30 Tage, die schlechtere Ampel zählt. Fehlt ein Wert, bleibt sie grau statt fälschlich grün.
 function bitcoinLevel(b) {
-  const lv = [level(b?.pct7d, T.bitcoin7d), level(b?.pct30d, T.bitcoin30d)];
+  const lv = [level(rd(b?.pct7d, 1), T.bitcoin7d), level(rd(b?.pct30d, 1), T.bitcoin30d)];
   return ["none", "red", "yellow"].find((l) => lv.includes(l)) || "green";
 }
 
-// Öl: zu teuer UND Absturz sind Warnsignale
-const oilLevel = (v) => level(v, isNum(v) && v < 50 ? T.oilLow : T.oil);
+// Auf die angezeigte Genauigkeit runden, damit Zahl und Ampelfarbe immer zusammenpassen
+const rd = (v, digits = 0) => isNum(v) ? Number(v.toFixed(digits)) + 0 : null;
 
 // Richtung ggü. Vortag aus Sicht des Marktes: worse | better | same
 function trend(value, prev, lowerIsWorse = false, tolerancePct = 1) {
@@ -477,33 +476,52 @@ function groupLevel(levels) {
   return reds >= 2 ? "red" : reds === 1 || yellows >= 2 ? "yellow" : "green";
 }
 
-// Gesamt über die fünf Smileys: 0–1 rot = grün, 2–3 = gelb, 4–5 = rot
-function overallLevel(levels) {
-  if (levels.every((l) => l === "none")) return "none";
-  const reds = levels.filter((l) => l === "red").length;
-  return reds >= 4 ? "red" : reds >= 2 ? "yellow" : "green";
-}
-
-// Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum
-// Welle nur 0,5, weil sie aus Angst & Gier abgeleitet ist (sonst Doppelzählung).
-// Erholung zählt nur bei Grün. Gelb und Rot sind neutral und fallen aus der Rechnung.
-const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 0.5, Erholung: 1 };
+// Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum.
+// Welle nur 0,5, weil sie aus Angst & Gier abgeleitet ist. Erholung zählt nicht (Rückrechnung: kein verlässliches Signal).
+const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 0.5 };
 const VETO_KEYS = ["Puls", "Schutz", "Stimmung", "Fruehwarner"];   // unabhängige Risiko-Smileys
 const SCORE_POINTS = { green: 2, yellow: 1, red: 0 };
-function overallScore(signals) {
-  let sum = 0, max = 0, reds = 0;
-  signals.forEach((s) => {
-    if (s.level === "none" || (s.key === "Erholung" && s.level !== "green")) return;
-    const w = SCORE_WEIGHTS[s.key];
-    sum += SCORE_POINTS[s.level] * w; max += 2 * w;
-    if (VETO_KEYS.includes(s.key) && s.level === "red") reds++;
+const SCORE_CAP = { green: 100, yellow: 66, red: 33 };             // Prozent und Balken passen immer zur Farbe
+const SEVERITY = ["green", "yellow", "red"];
+const HOLD_DAYS = 3;                                               // Besserung zählt erst, wenn sie so viele Börsentage hält
+
+// Farben der Risiko-Smileys für einen Tag (heute und Vortage nach derselben Regel)
+function dayLevels(d) {
+  const fg = rd(d.fearGreed), vix = rd(d.vix, 1), phase = detectPhase(fg, rd(d.breadth), vix);
+  return { Puls: level(vix, T.vix), Schutz: level(rd(d.putCall, 2), T.putCall), Stimmung: fearGreedLevel(fg),
+    Fruehwarner: fruehwarnerLevel(d.fruehwarner), Welle: phase.code ? PHASES[phase.code].level : "none" };
+}
+
+// Gesamtfarbe eines einzelnen Tages. below200 = S&P 500 unter seiner 200-Tage-Linie
+function dayScore(levels, below200) {
+  let sum = 0, max = 0;
+  Object.entries(SCORE_WEIGHTS).forEach(([k, w]) => {
+    if (!(levels[k] in SCORE_POINTS)) return;
+    sum += SCORE_POINTS[levels[k]] * w; max += 2 * w;
   });
-  if (!max) return { pct: null, level: "none" };
+  if (!max) return { pct: null, level: "none", reason: "" };
   const pct = Math.round((sum / max) * 100);
-  let lvl = pct >= 67 ? "green" : pct >= 34 ? "yellow" : "red";
-  if (reds >= 2) lvl = "red";                                                        // Veto: 2+ unabhängige Risiko-Smileys rot
-  if (lvl === "green" && ["red", "none"].includes(signals.find((s) => s.key === "Fruehwarner")?.level)) lvl = "yellow";   // Frühwarner rot oder ohne Daten: höchstens gelb
-  return { pct, level: lvl };
+  let lvl = pct >= 67 ? "green" : pct >= 34 ? "yellow" : "red", reason = "";
+  if (lvl !== "red" && VETO_KEYS.filter((k) => levels[k] === "red").length >= 2) { lvl = "red"; reason = "Mindestens zwei der Ampeln Puls, Schutz, Stimmung und Frühwarner sind rot."; }
+  if (lvl === "green") {
+    reason = VETO_KEYS.some((k) => levels[k] === "none") || typeof below200 !== "boolean" ? "Es fehlen Daten, darum höchstens Gelb."
+      : levels.Fruehwarner === "red" ? "Der Frühwarner ist rot, darum höchstens Gelb."
+      : below200 ? "Der S&P 500 liegt unter seiner 200-Tage-Linie, darum höchstens Gelb." : "";
+    if (reason) lvl = "yellow";
+  }
+  return { pct, level: lvl, reason };
+}
+
+// Gesamt = schlechteste Farbe der letzten 3 Börsentage: schlechter sofort, besser erst nach 3 Tagen
+function overallScore(levels, below200, history) {
+  const today = dayScore(levels, below200);
+  if (today.level === "none") return today;
+  const before = (history || []).slice(-(HOLD_DAYS - 1)).map((d) => dayScore(dayLevels(d), d.below200).level).filter((l) => l !== "none");
+  let { level: lvl, reason } = today;
+  const worst = before.reduce((a, b) => SEVERITY.indexOf(b) > SEVERITY.indexOf(a) ? b : a, lvl);
+  if (worst !== lvl) { lvl = worst; reason = `Die Besserung muss ${HOLD_DAYS} Börsentage halten.`; }
+  if (lvl === "green" && before.length < HOLD_DAYS - 1) { lvl = "yellow"; reason = "Es fehlen die Vortage, darum höchstens Gelb."; }
+  return { pct: Math.min(today.pct, SCORE_CAP[lvl]), level: lvl, reason };
 }
 
 function fruehwarnerLevel(fw) {
@@ -512,13 +530,13 @@ function fruehwarnerLevel(fw) {
   return reds >= 3 ? "red" : reds === 2 ? "yellow" : "green";
 }
 
-// Erholungs-Radar: 3 grün = Boden wahrscheinlich, 2 = erste Zeichen, 0–1 = noch kein Boden (rot)
+// Erholungs-Radar: 3 grün = Panik lässt nach (kein Kaufsignal), 2 = erste Zeichen, 0–1 = noch kein Boden (rot)
 function erholungLevel(er) {
   if (!er) return "none";
   const greens = ["fearTurn", "vixCurve", "credit"].filter((k) => er[k]?.green).length;
   return greens >= 3 ? "green" : greens === 2 ? "yellow" : "red";
 }
-const ERHOLUNG_TEXT = { green: "Boden wahrscheinlich", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
+const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
 
 // Wellen-Modell: Phase aus Angst & Gier, Marktbreite und VIX
 function detectPhase(fg, breadth, vix) {
@@ -532,7 +550,12 @@ function detectPhase(fg, breadth, vix) {
 }
 
 // Marktdiagnose = Welle × Frühwarner × Erholungs-Radar
-function diagnose(phase, fwLevel, erLevel) {
+function diagnose(phase, fwLevel, erLevel, overall) {
+  const d = diagnoseBase(phase, fwLevel, erLevel);
+  return d.level === "green" && overall !== "green"
+    ? { level: "yellow", title: "Erhöhtes Risiko", text: `Gesamt ist ${overall === "red" ? "rot" : "gelb"}, obwohl der Frühwarner noch grün ist.` } : d;
+}
+function diagnoseBase(phase, fwLevel, erLevel) {
   const down = phase === "A" || phase === "C";
   const up = phase === "W1" || phase === "W3" || phase === "W5";
   const mood = phase === "C" ? "Panik" : "Anspannung";
@@ -540,11 +563,9 @@ function diagnose(phase, fwLevel, erLevel) {
   const fwYellow = fwLevel === "yellow";
   if (!phase) return { level: "none", title: "Keine Diagnose", text: "Es fehlen Daten." };
   if (fwLevel === "none") return { level: "none", title: "Keine Daten", text: "Dem Frühwarner fehlen Werte. Ohne ihn gibt es keine Diagnose." };
-  if (down && erLevel === "green" && fwRed) return { level: "yellow", title: "Boden möglich, abwarten",
-    text: "Die Panik lässt nach, aber alle drei Frühwarner sind noch rot. Der Boden ist nicht bestätigt." };
-  if (down && erLevel === "green") return { level: "green", title: "Boden in Sicht – Kaufgelegenheit",
-    text: "Die Panik lässt nach: Angst, VIX und Kreditmarkt entspannen sich. Eine gute Phase für die nächste Tranche." };
-  // Welle C (Panik) ist nie grün, solange die Erholung nicht grün ist
+  if (down && erLevel === "green") return { level: "yellow", title: "Panik lässt nach, Boden nicht bestätigt",
+    text: `Angst, VIX und Kreditmarkt entspannen sich${fwRed ? ", aber alle drei Frühwarner sind noch rot" : ""}. Nach solchen Phasen fielen die Kurse oft nochmals.` };
+  // Welle C (Panik) ist nie grün
   if (phase === "C" && fwLevel === "green" && erLevel === "yellow") return { level: "yellow", title: "Panik mit ersten Erholungszeichen",
     text: "Der breite Markt hält sich, und die Panik beginnt nachzulassen. Ein Boden ist noch nicht bestätigt." };
   if (phase === "C" && fwLevel === "green" && erLevel !== "green") return { level: "yellow", title: "Panik, breiter Markt hält noch",
@@ -558,7 +579,7 @@ function diagnose(phase, fwLevel, erLevel) {
   if (down && !fwRed) return { level: "green", title: "Anspannung im gesunden Markt",
     text: "Der breite Markt hält sich noch. Kippt der Frühwarner, wird daraus ein breiter Abwärtstrend." };
   if (down && fwRed) return { level: "red", title: "Breiter Abwärtstrend",
-    text: "Welle C kann tief laufen. Nur gestaffelt investieren." };
+    text: "Alle drei Frühwarner sind rot. Der Rückgang kann tiefer gehen." };
   if (phase === "B" && fwRed) return { level: "red", title: "Bullenfalle", text: "Die Erholung hat keine breite Basis." };
   if (phase === "B") return { level: "yellow", title: "Mögliche Bullenfalle", text: "Die Stimmung hält sich, aber die Marktbreite ist sehr schwach." };
   if (up && fwRed) return { level: "yellow", title: "Divergenz – mögliches Top", text: "Der Index steigt, der breite Markt bröckelt." };
@@ -606,26 +627,28 @@ function buildModel(m) {
   const parts = s.parts || {};
   const q = m.quotes || {};
   const r = m.rates || {};
-  const score = (k) => parts[k]?.score;
+  const score = (k) => rd(parts[k]?.score);
 
-  const fg = s.fearGreed?.value;
-  const vix = s.vix?.value;
-  const breadth = score("stock_price_breadth");
+  const fg = rd(s.fearGreed?.value);
+  const vix = rd(s.vix?.value, 1);
+  const putCall = rd(s.putCall?.value, 2);
+  const breadth = rd(score("stock_price_breadth"));
   const phase = detectPhase(fg, breadth, vix);
   const phaseLevel = phase.code ? PHASES[phase.code].level : "none";
   const fwLevel = fruehwarnerLevel(m.fruehwarner);
   const erLevel = erholungLevel(m.erholung);
   const ratio = isNum(q.gold?.value) && isNum(q.oil?.value) && q.oil.value > 0 ? q.gold.value / q.oil.value : null;
-  const ratioDiff = isNum(ratio) && isNum(q.goldOil?.avg1y) ? (ratio / q.goldOil.avg1y - 1) * 100 : null;
-  const goldDiff = q.gold?.diffPct;   // Abstand zum 50-Tage-Schnitt in %
+  const ratioDiff = isNum(ratio) && isNum(q.goldOil?.avg1y) ? rd((ratio / q.goldOil.avg1y - 1) * 100, 1) : null;
+  const oilDiff = isNum(q.oil?.value) && isNum(q.oil?.avg1y) ? rd((q.oil.value / q.oil.avg1y - 1) * 100, 1) : null;
+  const goldDiff = rd(q.gold?.diffPct, 1);   // Abstand zum 50-Tage-Schnitt in %
 
   // Einzelindikatoren je Kachel
   const row = (name, value, lvl, desc, tr = null) => ({ name, value, level: lvl, desc, trend: tr });
   const groups = [
     { id: "sentiment", name: "Sentiment & Nervosität", rows: [
       row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev)),
-      row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Beide Extreme sind Warnsignale.", trend(fg, s.fearGreed?.prev, true)),
-      row("Put/Call", fmt(s.putCall?.value, 2), level(s.putCall?.value, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt).", trend(s.putCall?.value, s.putCall?.prev)),
+      row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true)),
+      row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt).", trend(s.putCall?.value, s.putCall?.prev)),
       row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true)),
     ]},
     { id: "trend", name: "Trend- & Sicherheits-Schutz", rows: [
@@ -635,33 +658,35 @@ function buildModel(m) {
     ]},
     { id: "struktur", name: "Markt-Struktur & Liquidität", rows: [
       row("Aktien-Stärke", isNum(score("stock_price_strength")) ? `${Math.round(score("stock_price_strength"))} / 100` : "–", level(score("stock_price_strength"), T.strength), "Aktien auf 52-Wochen-Hochs im Vergleich zu Tiefs."),
-      row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(r.hySpread?.value, T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev)),
-      row("MOVE-Index", fmt(q.move?.value, 1), level(q.move?.value, T.move), "Erwartete Schwankung von US-Staatsanleihen, das Gegenstück zum VIX.", trend(q.move?.value, q.move?.prev)),
+      row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev)),
+      row("MOVE-Index", fmt(q.move?.value, 1), level(rd(q.move?.value, 1), T.move), "Erwartete Schwankung von US-Staatsanleihen, das Gegenstück zum VIX.", trend(q.move?.value, q.move?.prev)),
       row("Zinskurve 10J–2J", isNum(r.yieldCurve?.value) ? fmtPct(r.yieldCurve.value, 2).replace(" %", " pp") : "–", level(r.yieldCurve?.value, T.yieldCurve), "Unter 0 ist die Kurve invertiert, historisch ein Rezessionsvorbote.", trend(r.yieldCurve?.value, r.yieldCurve?.prev, true)),
     ]},
     { id: "rohstoffe", name: "Rohstoffe: Öl & Gold", rows: [
       row("Gold-Öl-Ratio", isNum(ratio) ? `${fmt(ratio, 1)} : 1 · ${fmtPct(ratioDiff)}` : "–", level(ratioDiff, T.goldOilRatio), "So viele Fass Öl kostet eine Unze Gold. Prozent = Abstand zum 1-Jahres-Schnitt. Starker Anstieg = Krisenstimmung. Ab +15 % gelb, ab +30 % rot."),
       row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(isNum(goldDiff) ? Math.abs(goldDiff) : null, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt. Starker Anstieg = Flucht in Sicherheit, starker Fall = Notverkäufe. Ab ±3 % gelb, ab ±7 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
-      row("Öl (WTI)", isNum(q.oil?.value) ? fmt(q.oil.value, 2) + " USD" : "–", oilLevel(q.oil?.value), "Spiegel der globalen Energienachfrage. Grün von 50 bis 60 USD. Ab 60 gelb, ab 90 rot (teuer). Unter 50 gelb, unter 40 rot (Nachfrage bricht ein).", trend(q.oil?.value, q.oil?.prev, q.oil?.value < 50)),
+      row("Öl (WTI)", isNum(q.oil?.value) ? `${fmt(q.oil.value, 2)} USD · ${fmtPct(oilDiff)}` : "–", level(isNum(oilDiff) ? Math.abs(oilDiff) : null, T.oil), "Spiegel der globalen Energienachfrage. Prozent = Abstand zum 1-Jahres-Schnitt. Ab ±20 % gelb, ab ±35 % rot.", trend(q.oil?.value, q.oil?.prev, oilDiff < 0)),
     ]},
   ];
   groups.forEach((g) => { g.level = groupLevel(g.rows.map((x) => x.level)); });
 
   const signals = [
     { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 | 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
-    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 | 0,8", level: level(s.putCall?.value, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
+    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 | 0,8", level: level(putCall, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
     { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 | 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
     { key: "Fruehwarner", name: "Früh&shy;warner", src: "3 Signale", tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Welle", name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: null },
-    { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: null, inOverall: false },
+    { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
+
+  // Gesamtampel: gewichteter Score, Veto-Regeln, 200-Tage-Linie und 3-Tage-Regel
+  const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history);
 
   return {
     raw: m, groups, signals, phase, phaseLevel, fwLevel, erLevel,
-    // Gesamtampel aus dem gewichteten Score über alle sechs Smileys (inkl. Veto-Regeln)
-    score: overallScore(signals),
+    score: total,
     get overall() { return this.score.level; },
-    diag: diagnose(phase.code, fwLevel, erLevel),
+    diag: diagnose(phase.code, fwLevel, erLevel, total.level),
     clock: marketClock(m.updated),
   };
 }
@@ -734,7 +759,7 @@ function geminiFacts(model) {
     erholungs_radar: { status: ERHOLUNG_TEXT[model.erLevel], details: m.erholung },
     angst_gier: m.sentiment?.fearGreed, vix: m.sentiment?.vix, put_call: m.sentiment?.putCall,
     cnn_teilindikatoren: m.sentiment?.parts, kurse: m.quotes, zinsen: m.rates,
-    etfs: m.etfs, bollinger_swda: m.bollinger,
+    etfs: m.etfs, bollinger_vwra: m.bollinger,
     // So stehen die Werte in den Kacheln. Gemini soll genau diese Schreibweise verwenden.
     anzeige: {
       vix: fmt(m.sentiment?.vix?.value, 1), vix_vortag: fmt(m.sentiment?.vix?.prev, 1),
@@ -755,7 +780,8 @@ REGELN:
 1. Nutze ausschliesslich die Daten unten. Erfinde keine Zahlen, keine Unternehmensnachrichten.
 2. Die Welle und die Marktdiagnose sind gesetzt. Widersprich ihnen nicht.
    Nenne neben Risiken auch positive Anzeichen (Erholungs-Radar, Frühwarner), wenn die Daten sie zeigen.
-3. Weder beschönigen noch dramatisieren. Chancen und Risiken gleich gewichten.
+3. Ampeln zeigen das Risiko, keine Kursprognose. Leite aus Rot keinen Verkauf und aus dem Erholungs-Radar keinen Kauf ab.
+   Weder beschönigen noch dramatisieren. Chancen und Risiken gleich gewichten.
 4. Rechtschreibung: Verwende IMMER die Umlaute ä, ö, ü, Ä, Ö, Ü – niemals ae, oe, ue als Ersatz.
    Verwende NIE das Zeichen ß, schreibe immer ss (Schweizer Rechtschreibung). Du-Form.
    Schreibe reinen Text: keine HTML-Codes wie &#228; oder &auml;, kein Markdown.
@@ -982,7 +1008,7 @@ function renderEtfs(model) {
   });
   // Zweite Kachel: Abstand von VWRA zur 200-Tage-Linie (darüber = langfristiger Aufwärtstrend)
   const w = etfs.world;
-  const tp = w?.trendPct;
+  const tp = rd(w?.trendPct, 1);
   if (isNum(tp)) {
     const tlvl = tp >= 0 ? "green" : "red";
     tiles.push(`<div class="etf" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
@@ -996,7 +1022,7 @@ function renderEtfs(model) {
   }
 
   // Dritte Kachel: Abstand von VWRA zum Allzeithoch (ab −10 % Korrektur, ab −20 % Bärenmarkt)
-  const dd = w?.drawdownPct;
+  const dd = rd(w?.drawdownPct, 1);
   if (isNum(dd)) {
     const lvl = level(dd, T.drawdown);
     const phase = dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
@@ -1057,6 +1083,10 @@ const analysisMeta = (model) => ui.analysis && ui.analysisAt
   ? `<p class="muted" style="font-size:12px">Gemini-Analyse von ${hhmm(ui.analysisAt)}${ui.analysisFor !== model.raw.updated ? " · Marktdaten seither aktualisiert" : ""}</p>`
   : "";
 
+// Meldungen der Datenprüfung (fehlend, veraltet, auffälliger Sprung)
+const dataWarnings = (model) => model.raw.errors?.length
+  ? `<p class="error-text" style="font-size:12px">Datenprüfung: ${esc(model.raw.errors.map((e) => e.split(":")[0]).join(", "))}</p>` : "";
+
 const PANELS = {
   fazit(model) {
     const text = `${analysisNote()}${ui.analysis ? `<p>${esc(ui.analysis.fazit)}</p>${analysisMeta(model)}` : ""}`;
@@ -1087,9 +1117,8 @@ const PANELS = {
 
   ind(model) {
     if (ui.group != null) return renderGroupDetail(model, ui.group);
-    const errors = model.raw.errors?.length ? `<p class="muted" style="font-size:12px">Nicht verfügbar: ${esc(model.raw.errors.map((e) => e.split(":")[0]).join(", "))}</p>` : "";
     return `<div>${[...model.groups, { id: "bottom", name: "S&P 500 Bottom Finder", level: model.phaseLevel }].map((g) =>
-      `<button type="button" class="row-btn" data-group="${g.id}">${dot(g.level)}<span>${esc(g.name)}</span>${icon("right", 14, "#6B7480")}</button>`).join("")}</div>${errors}`;
+      `<button type="button" class="row-btn" data-group="${g.id}">${dot(g.level)}<span>${esc(g.name)}</span>${icon("right", 14, "#6B7480")}</button>`).join("")}</div>${dataWarnings(model)}`;
   },
 
   diag(model) {
@@ -1107,10 +1136,11 @@ const PANELS = {
       </div>
       <div class="verdict" data-level="${model.diag.level}">${esc(model.diag.title)}</div>
       <p class="muted">${esc(model.diag.text)}</p>
+      ${model.score.reason ? `<p class="muted" style="font-size:13px">Gesamt ${LEVEL_TEXT[model.overall]}: ${esc(model.score.reason)}</p>` : ""}${dataWarnings(model)}
       <div class="block" data-focus-id="fw"><h3>Frühwarner · vs. 50-Tage-Schnitt</h3>
-        ${kv(sig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct) : "–")}
-        ${kv(sig(fw.breadth), "Marktbreite", fw.breadth ? fmtPct(fw.breadth.diffPct) : "–")}
-        ${kv(sig(fw.credit), "Kredit-Spreads", fw.credit ? fmt(fw.credit.value, 2) + " %" : "–")}
+        ${kv(sig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) : "–")}
+        ${kv(sig(fw.breadth), "Marktbreite", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) : "–")}
+        ${kv(sig(fw.credit), "Kredit-Spreads", fw.credit ? `${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}` : "–")}
       </div>
       <div class="block" data-focus-id="er"><h3>Erholungs-Radar · ${ERHOLUNG_TEXT[model.erLevel]}</h3>
         ${kv(pos(er.fearTurn), "Angst dreht", er.fearTurn ? `${fmt(er.fearTurn.value, 0)} (Tief ${fmt(er.fearTurn.min10, 0)})` : "–")}
@@ -1123,27 +1153,27 @@ const PANELS = {
 
   boll(model) {
     const b = model.raw.bollinger;
-    if (!b) return `<p class="muted">Keine Bollinger-Daten.</p>`;
+    if (!b || b.ticker !== "VWRA.SW") return `<p class="muted">Keine Bollinger-Daten.</p>`;
     const pb = b.percentB;
     // Position auf der Skala: 0 % = deutlich unter dem Band, 100 % = deutlich darüber
     const marker = Math.max(2, Math.min(98, ((pb + 0.5) / 2) * 100));
     const zone = pb < 0 ? { lvl: "red", t: "Stark gefallen", d: "Der Kurs liegt unter seinem üblichen Bereich der letzten 20 Tage. Das ist selten und oft folgt eine Gegenbewegung. Ein Boden ist damit aber nicht bestätigt." }
-      : pb < 0.2 ? { lvl: "yellow", t: "Günstig", d: "Der Kurs liegt am unteren Rand seines üblichen Bereichs." }
-      : pb <= 0.8 ? { lvl: "blue", t: "Normal", d: "Der Kurs bewegt sich im üblichen Bereich der letzten 20 Tage." }
-      : pb <= 1 ? { lvl: "yellow", t: "Teuer", d: "Der Kurs liegt am oberen Rand seines üblichen Bereichs." }
-      : { lvl: "red", t: "Stark gestiegen", d: "Der Kurs liegt über seinem üblichen Bereich. Oft folgt eine Verschnaufpause." };
-    const swing = b.bandwidthPct > 8 ? "hoch" : b.bandwidthPct < 3 ? "tief" : "normal";
-    // tief = Band zieht sich zusammen (grosse Bewegung möglich), hoch = Stress
-    const swingLevel = !isNum(b.bandwidthPct) ? "none" : swing === "hoch" ? "red" : swing === "tief" ? "yellow" : "green";
+      : pb < 0.2 ? { lvl: "yellow", t: "Am unteren Rand", d: "Der Kurs liegt am unteren Rand seines üblichen Bereichs." }
+      : pb <= 0.8 ? { lvl: "blue", t: "Mittlerer Bereich", d: "Der Kurs liegt im mittleren Teil seiner Spanne der letzten 20 Tage. Das sagt nichts darüber, wie ruhig der Markt ist." }
+      : pb <= 1 ? { lvl: "yellow", t: "Am oberen Rand", d: "Der Kurs liegt am oberen Rand seines üblichen Bereichs." }
+      : { lvl: "yellow", t: "Stark gestiegen", d: "Der Kurs liegt über seinem üblichen Bereich. Oft folgt eine Verschnaufpause." };
+    const bw = rd(b.bandwidthPct, 1);
+    const swingLevel = !isNum(bw) ? "none" : bw > 8 ? "red" : bw > 6 ? "yellow" : "green";
+    const swing = { red: "hoch", yellow: "erhöht", green: "normal", none: "keine Daten" }[swingLevel];
     return `
-      <div class="kv"><span></span><span><b>iShares Core MSCI World</b></span><span>letzte 20 Tage</span></div>
+      <div class="kv"><span></span><span><b>Vanguard All-World (VWRA)</b></span><span>letzte 20 Tage</span></div>
       <div class="boll">
         <div class="boll__bar"><span class="boll__marker" style="left:${marker}%"></span></div>
-        <div class="boll__labels"><span>stark gefallen</span><span>üblicher Bereich</span><span>stark gestiegen</span></div>
+        <div class="boll__labels"><span>stark gefallen</span><span>mittlerer Bereich</span><span>stark gestiegen</span></div>
       </div>
       <div class="kv">${dot(zone.lvl)}<span class="verdict" data-level="${zone.lvl}">${zone.t}</span><span></span></div>
       <p>${zone.d}</p>
-      <div class="kv">${dot(swingLevel)}<span>Schwankung</span><span>${swing} (${fmt(b.bandwidthPct, 1)} %)</span></div>
+      <div class="kv">${dot(swingLevel)}<span>Schwankung</span><span>${swing} (${fmt(bw, 1)} %${isNum(b.usualPct) ? `, üblich ${fmt(b.usualPct, 1)} %` : ""})</span></div>
       ${b.returnedIntoBand
         ? (isNum(b.price) && isNum(b.middle) && b.price > b.middle
           ? `<div class="kv">${dot("green")}<span>Erholung bestätigt</span><span>über 20-Tage-Schnitt</span></div>`
