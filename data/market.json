@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T08:36+00:00",
+  "updated": "2026-12-08T08:49+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 22.41,
+      "value": 22.38,
       "prev": 23.26
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-03": 18.46,
         "2026-12-04": 21.67,
         "2026-12-07": 23.26,
-        "2026-12-08": 22.41
+        "2026-12-08": 22.38
       },
       "putCall": {
         "2026-11-23": 0.915,
@@ -117,27 +117,27 @@
       "date": "2026-12-07"
     },
     "gold": {
-      "value": 3801.7,
+      "value": 3804.6,
       "prev": 3784.8,
-      "changePct": 0.45,
+      "changePct": 0.52,
       "date": "2026-12-08",
-      "sma50": 3965.65,
-      "diffPct": -4.13
+      "sma50": 3965.71,
+      "diffPct": -4.06
     },
     "oil": {
-      "value": 82.23,
+      "value": 81.84,
       "prev": 81.59,
-      "changePct": 0.78,
+      "changePct": 0.31,
       "date": "2026-12-08",
       "avg1y": 83.37
     },
     "bitcoin": {
-      "value": 47467.46,
+      "value": 47670.78,
       "prev": 47403.43,
-      "changePct": 0.14,
+      "changePct": 0.56,
       "date": "2026-12-08",
-      "pct7d": -20.39,
-      "pct30d": -36.36
+      "pct7d": -20.05,
+      "pct30d": -36.09
     },
     "goldOil": {
       "avg1y": 55.31
@@ -160,17 +160,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 155.04,
-      "prevClose": 155.82,
-      "changePct": -0.5,
+      "price": 155.06,
+      "prevClose": 153.9,
+      "changePct": 0.75,
       "date": "2026-12-08",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.729,
-      "trendPct": 3.55,
+      "sma200": 149.818,
+      "trendPct": 3.5,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.52
+      "drawdownPct": -4.51
     }
   },
   "fruehwarner": {
@@ -194,12 +194,12 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 155.04,
-    "upper": 160.91,
-    "middle": 153.47,
-    "lower": 146.03,
-    "percentB": 0.606,
-    "bandwidthPct": 9.7,
+    "price": 155.06,
+    "upper": 160.87,
+    "middle": 153.44,
+    "lower": 146.01,
+    "percentB": 0.609,
+    "bandwidthPct": 9.68,
     "usualPct": 4.56,
     "returnedIntoBand": false
   },
@@ -210,7 +210,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 22.41,
+      "vix": 22.33,
       "vix3m": 23.8,
       "limit": 22.61,
       "green": true
