@@ -94,22 +94,36 @@ def rnd(x, n=2):
     return None if x is None else round(float(x), n)
 
 
-def yahoo_closes(ticker: str, rng: str = "6mo") -> list[tuple[str, float]]:
-    """[(Datum, Schluss)] aufsteigend. Der letzte Wert kann ein Intraday-Kurs sein."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range={rng}&interval=1d"
-    res = json.loads(get(url))["chart"]["result"][0]
-    rows = []
-    for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
-        if c is not None:
-            rows.append((datetime.fromtimestamp(ts, timezone.utc).date().isoformat(), float(c)))
+def yahoo_rows(ticker: str, rng: str = "6mo") -> list[tuple[str, float | None]]:
+    """[(Datum, Schluss)] aufsteigend, letzter Wert kann ein Intraday-Kurs sein.
+    Yahoo lässt den Vortag manchmal leer: dann kommt er aus einer zweiten Abfrage, sonst bleibt er None."""
+    base = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
+    res = json.loads(get(f"{base}?range={rng}&interval=1d"))["chart"]["result"][0]
+    rows = [(datetime.fromtimestamp(ts, timezone.utc).date().isoformat(), None if c is None else float(c))
+            for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"])]
+    while rows and rows[-1][1] is None:
+        rows.pop()
+    if len(rows) > 1 and rows[-2][1] is None:
+        try:
+            meta = json.loads(get(f"{base}?range=5d&interval=60m"))["chart"]["result"][0]["meta"]
+            same_day = datetime.fromtimestamp(meta["regularMarketTime"], timezone.utc).date().isoformat() == rows[-1][0]
+            if same_day and meta.get("previousClose"):
+                rows[-2] = (rows[-2][0], float(meta["previousClose"]))
+        except Exception:
+            pass
     return rows
 
 
+def yahoo_closes(ticker: str, rng: str = "6mo") -> list[tuple[str, float]]:
+    return [(d, v) for d, v in yahoo_rows(ticker, rng) if v is not None]
+
+
 def last_prev(ticker: str, digits: int = 2) -> dict:
-    rows = yahoo_closes(ticker, "1mo")
+    """Ohne Schlusskurs vom Vortag gibt es keine Tagesveränderung, nie einen Vergleich mit einem älteren Tag."""
+    rows = yahoo_rows(ticker, "1mo")
     last, prev = rows[-1][1], rows[-2][1]
-    return {"value": rnd(last, digits), "prev": rnd(prev, digits),
-            "changePct": rnd((last / prev - 1) * 100, 2), "date": rows[-1][0]}
+    return {"value": rnd(last, digits), "prev": None if prev is None else rnd(prev, digits),
+            "changePct": None if prev is None else rnd((last / prev - 1) * 100, 2), "date": rows[-1][0]}
 
 
 def fred_series(series_id: str, n: int = 80) -> list[tuple[str, float]]:
