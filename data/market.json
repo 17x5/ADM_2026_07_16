@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T08:49+00:00",
+  "updated": "2026-12-08T09:01+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 22.38,
+      "value": 22.36,
       "prev": 23.26
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-03": 18.46,
         "2026-12-04": 21.67,
         "2026-12-07": 23.26,
-        "2026-12-08": 22.38
+        "2026-12-08": 22.36
       },
       "putCall": {
         "2026-11-23": 0.915,
@@ -117,27 +117,27 @@
       "date": "2026-12-07"
     },
     "gold": {
-      "value": 3804.6,
+      "value": 3802.5,
       "prev": 3784.8,
-      "changePct": 0.52,
+      "changePct": 0.47,
       "date": "2026-12-08",
-      "sma50": 3965.71,
-      "diffPct": -4.06
+      "sma50": 3965.66,
+      "diffPct": -4.11
     },
     "oil": {
-      "value": 81.84,
+      "value": 81.92,
       "prev": 81.59,
-      "changePct": 0.31,
+      "changePct": 0.4,
       "date": "2026-12-08",
       "avg1y": 83.37
     },
     "bitcoin": {
-      "value": 47670.78,
+      "value": 47803.89,
       "prev": 47403.43,
-      "changePct": 0.56,
+      "changePct": 0.84,
       "date": "2026-12-08",
-      "pct7d": -20.05,
-      "pct30d": -36.09
+      "pct7d": -19.82,
+      "pct30d": -35.91
     },
     "goldOil": {
       "avg1y": 55.31
@@ -160,17 +160,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 155.06,
+      "price": 155.12,
       "prevClose": 153.9,
-      "changePct": 0.75,
+      "changePct": 0.79,
       "date": "2026-12-08",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.818,
-      "trendPct": 3.5,
+      "sma200": 149.819,
+      "trendPct": 3.54,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.51
+      "drawdownPct": -4.47
     }
   },
   "fruehwarner": {
@@ -194,12 +194,12 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 155.06,
+    "price": 155.12,
     "upper": 160.87,
     "middle": 153.44,
     "lower": 146.01,
-    "percentB": 0.609,
-    "bandwidthPct": 9.68,
+    "percentB": 0.613,
+    "bandwidthPct": 9.69,
     "usualPct": 4.56,
     "returnedIntoBand": false
   },
@@ -210,7 +210,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 22.33,
+      "vix": 22.34,
       "vix3m": 23.8,
       "limit": 22.61,
       "green": true
@@ -281,20 +281,6 @@
     },
     {
       "topic": "aktien",
-      "published": "07.12. 22:52",
-      "source": "Yahoo Finance",
-      "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQjB4NjVCSXFTQ3pTd0VQajVSN0dBVERLZm1WTDZXRHQ1UHpGXzZIVWdSek13NFJ6OUw3ek03RU84dkFYWVhXX094S2xDakh5Z0RVNE84NV9hTFBSb1ZlOHNSTUxKb2tJVGVETzMtYzJhb0ZJOUdjTEtFZEhQek0wQnVldTBoYlFWSklnSGRVZUc5MzBiMWxjNHBB?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "07.12. 22:28",
-      "source": "Yahoo! Finance Canada",
-      "title": "S&P/TSX Composite index (^GSPTSE) Charts, Data & News - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9YbVM0MzVTNWdRRERLaXBsWGFnTi1Tb3BPTHhLYTY1eDF2Uml5cFlyTlc2X0FHMGtfWEFXdGFRLVAtaGJmOVJWaGJYZS1NZFQ1UXp0S3kyZ2o?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "07.12. 17:46",
       "source": "CNBC TV18",
       "title": "US stock market today: Nasdaq, S&P 500 and Dow decline as Tesla, Nvidia lead tech sell-off",
@@ -306,6 +292,13 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSEVpS0ZwRFJVRkdXM0hjaTZnQ21sTDRHM3NoeHU4LVoyS2oweWxjZm1kVXlNR3Y1ZS1BOVdMS0VGQmVteU1UbENVVTJhSWpwQmk5TUtsaXBsSnpWZXRjYWltaXk5eVJoRm5xclBUVmdjWmpCZ3h2eU5UU3FTcUxqNXE4LU9MRWRFd05PU2dCdm8wX183eVE?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "07.12. 14:36",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Nasdaq, S&P 500 Futures Slide as Nvidia Leads Chip Stock Sell-Off, Tesla Plunges",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTlVINk1mSmRMRWRXeU50bDlSLXNERTFHdDNsUS1jVTdhLU01cHByZzlnWU1UX3pNd19WTUlSLVh2MkFwRzVHRlRFeVpxd3J6YWN0QnJZaE00TURvWjduZy1FWHZNeEt4czktWXZKUVF4bW93cXhmSmZxZ2RDUHZuTXQzSElNaFBkczdJY3VwaEstTXNpUE44?oc=5"
     },
     {
       "topic": "zinsen",
