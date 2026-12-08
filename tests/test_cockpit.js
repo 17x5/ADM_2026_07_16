@@ -8,7 +8,7 @@ const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.arg
 const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, parseFazit, fazitPrompt })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, parseFazit, fazitPrompt, parseAnswer })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -102,13 +102,16 @@ test("Fehlende oder veraltete Daten: kein Kaufsignal", () => [C.buyPlan(null, nu
 test("Nie Verkaufen empfehlen", () => ["HOCH", "ABSTIEG", "CRASH", "ERHOLUNG"].some((p) => !C.buyReason(act(p, "2027-01-05")).includes("Nicht verkaufen")) ? "fehlt" : "");
 
 // Fazit: Zahlen gegen News
-const okText = "Das Cockpit zeigt ein mittleres Risiko, und die Nachrichten erklären den Rückgang mit Sorgen um Technologiefirmen.";
-const answer = (o = {}) => `TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\nEINSTEIGER: ${o.e || okText}\nERFAHREN: ${o.f || okText}\nPROFI: ${o.p || okText}\nQUELLEN: 1, 2, 99`;
-const parse = (o) => { try { return C.parseFazit(answer(o), "VIX 23,5", 12).sources.join(); } catch (e) { return e.invalid ? "verworfen" : e.message; } };
-test("Fazit: gute Antwort wird gelesen, unbekannte Quelle ignoriert", () => expect(parse(), "1,2"));
-test("Fazit: bekannte Zahl erlaubt", () => expect(parse({ f: okText + " Der VIX liegt bei 23,5." }), "1,2"));
-test("Fazit: Unbrauchbares wird verworfen", () => expect([{ f: okText + " Der VIX liegt bei 31,2." }, { e: okText + " Der VIX steigt." }, { p: okText + " Jetzt nachkaufen." }, { f: okText.replace("Cockpit", "Bild") }, { p: okText + " x".repeat(900) }, { f: okText + " text_check_needed" }, { e: "kurz" }].map(parse).join(), Array(7).fill("verworfen").join()));
-test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit("Trend continuation. High volume.", "", 5); return "angenommen"; } catch (e) { return e.invalid ? "" : e.message; } });
+const okText = "Das Cockpit zeigt ein mittleres Risiko, und die Nachrichten erklären den Rückgang mit Sorgen um Technologiefirmen [1].";
+const facts = { cockpit: "VIX 23,5", titles: "Yields top 18%" };
+const answer = (o = {}) => `TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\nEINSTEIGER: ${o.e || okText}\nERFAHREN: ${o.f || okText}\nPROFI: ${o.p || okText}`;
+const parse = (o) => { try { return C.parseFazit(answer(o), facts, 12).sources.join(); } catch (e) { return e.invalid ? "verworfen" : e.message; } };
+test("Fazit: gute Antwort wird gelesen", () => expect(parse({ p: okText + " Auch Kredite leiden [2, 3]." }), "1,2,3"));
+test("Fazit: bekannte Zahl erlaubt", () => expect(parse({ f: okText + " Der VIX liegt bei 23,5." }), "1"));
+test("Fazit: Unbrauchbares wird verworfen", () => expect([{ f: okText + " Der VIX liegt bei 31,2." }, { e: okText + " Der VIX steigt." }, { p: okText + " Jetzt nachkaufen." }, { f: okText.replace("Cockpit", "Bild") }, { p: okText + " x".repeat(900) }, { f: okText + " text_check_needed" }, { e: "kurz" }, { f: okText + " Auch Kredite leiden [99]." }, { p: okText.replace(" [1]", "") }].map(parse).join(), Array(9).fill("verworfen").join()));
+test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit("Trend continuation. High volume.", facts, 5); return "angenommen"; } catch (e) { return e.invalid ? "" : e.message; } });
+const answerOf = (x) => { try { const r = C.parseAnswer(x, facts, 5, "Was heisst ein VIX über 30?"); return `${r.general}:${r.refs.join()}`; } catch (e) { return e.invalid ? "verworfen" : e.message; } };
+test("Frage: Marktantwort nur mit bekannten Zahlen und Quellen", () => expect(["ART: MARKT\nANTWORT: Der VIX ist bei 23,5 [2].", "ART: MARKT\nANTWORT: Unter 30.", "ART: MARKT\nANTWORT: Der VIX ist bei 41,2.", "ART: MARKT\nANTWORT: Krise [9].", "ART: ALLGEMEIN\nANTWORT: Ein ETF ist ein Fonds.", "irgendwas"].map(answerOf).join("|"), "false:2|false:|verworfen|verworfen|true:|verworfen"));
 test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLECHT", "red"], ["GUT", "red"], ["KEINE", "red"], ["GUT", "green"], ["GUT", "none"]].map((x) => C.compareTopic(...x)).join(), "news,match,numbers,numbers,match,none"));
 test("Kippt wenn: VIX 25 bei rotem Put/Call", () => expect(C.tippingPoint(C.buildModel(market({ vix: 23.5, putCall: 0.8, fearGreed: 32, fruehwarner: fw(2), below200: true }))), "Gesamt wird rot, wenn der VIX auf 25 steigt"));
 test("Fazit-Anfrage auch ohne Daten möglich", () => C.fazitPrompt(C.buildModel({}), "heute").includes("undefined") ? "undefined im Text" : "");

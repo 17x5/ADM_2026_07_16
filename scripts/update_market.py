@@ -68,6 +68,7 @@ NEWS_QUERIES = {  # Thema → Suche in Google News
     "kredit": "credit spreads high yield corporate bonds when:5d",
 }
 NEWS_SOURCES = re.compile(r"Reuters|CNBC|Bloomberg|Associated Press|AP News|Yahoo|MarketWatch|WSJ|Wall Street Journal|Barron|Financial Times|CNN|New York Times|Investopedia|Morningstar")
+NEWS_JUNK = re.compile(r"Charts, Data|Stock Price, Quote|\(\^", re.I)   # Kursseiten statt Nachrichten
 NEWS_PER_TOPIC = 5
 
 
@@ -386,10 +387,15 @@ def load_news(errors: list) -> list[dict]:
         items = []
         for i in ET.fromstring(raw).iter("item") if raw else []:
             source, title = i.findtext("source") or "", (i.findtext("title") or "").rsplit(" - ", 1)[0].strip()
-            if NEWS_SOURCES.search(source) and title and title not in seen:
+            if NEWS_SOURCES.search(source) and title and not NEWS_JUNK.search(title):
                 items.append((parsedate_to_datetime(i.findtext("pubDate")), source, title[:200], i.findtext("link") or ""))
-        for when, source, title, link in sorted(items, reverse=True)[:NEWS_PER_TOPIC]:
-            seen.add(title)
+        count = 0
+        for when, source, title, link in sorted(items, reverse=True):
+            key = re.sub(r"\W+", "", title).lower()
+            if key in seen or count == NEWS_PER_TOPIC:
+                continue
+            seen.add(key)
+            count += 1
             local = when.astimezone(ZoneInfo("Europe/Zurich"))
             out.append({"topic": topic, "published": local.strftime("%d.%m. %H:%M"), "source": source, "title": title, "link": link})
     return out
