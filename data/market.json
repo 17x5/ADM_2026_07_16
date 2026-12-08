@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-07T22:05+00:00",
+  "updated": "2026-12-08T07:09+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
-      "prev": 39.8,
-      "week": 30.0,
+      "prev": 32.0,
+      "week": 32.5,
       "rating": "fear"
     },
     "vix": {
@@ -17,7 +17,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-11-24": 11.0,
         "2026-11-25": 20.9,
         "2026-11-26": 21.3,
         "2026-11-27": 29.5,
@@ -26,7 +25,8 @@
         "2026-12-02": 43.2,
         "2026-12-03": 41.9,
         "2026-12-04": 33.7,
-        "2026-12-07": 32.0
+        "2026-12-07": 32.0,
+        "2026-12-08": 32.0
       },
       "vix": {
         "2026-11-23": 26.62,
@@ -84,7 +84,6 @@
       }
     },
     "fearGreedHistory": [
-      26.0,
       29.9,
       15.9,
       18.6,
@@ -98,6 +97,7 @@
       43.2,
       41.9,
       33.7,
+      32.0,
       32.0
     ]
   },
@@ -117,30 +117,30 @@
       "date": "2026-12-07"
     },
     "gold": {
-      "value": 3804.9,
-      "prev": 3783.3,
-      "changePct": 0.57,
-      "date": "2026-12-07",
-      "sma50": 3973.38,
-      "diffPct": -4.24
+      "value": 3810.5,
+      "prev": 3784.8,
+      "changePct": 0.68,
+      "date": "2026-12-08",
+      "sma50": 3965.82,
+      "diffPct": -3.92
     },
     "oil": {
-      "value": 81.21,
-      "prev": 83.15,
-      "changePct": -2.33,
-      "date": "2026-12-07",
-      "avg1y": 83.38
+      "value": 81.18,
+      "prev": 81.59,
+      "changePct": -0.5,
+      "date": "2026-12-08",
+      "avg1y": 83.37
     },
     "bitcoin": {
-      "value": 47787.97,
-      "prev": 46408.95,
-      "changePct": 2.97,
-      "date": "2026-12-07",
-      "pct7d": -19.73,
-      "pct30d": -36.91
+      "value": 47469.53,
+      "prev": 47403.43,
+      "changePct": 0.14,
+      "date": "2026-12-08",
+      "pct7d": -20.38,
+      "pct30d": -36.35
     },
     "goldOil": {
-      "avg1y": 55.35
+      "avg1y": 55.31
     }
   },
   "rates": {
@@ -160,17 +160,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 153.9,
-      "prevClose": 155.82,
-      "changePct": -1.23,
-      "date": "2026-12-07",
+      "price": 155.82,
+      "prevClose": 157.36,
+      "changePct": -0.98,
+      "date": "2026-12-04",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.723,
-      "trendPct": 2.79,
+      "sma200": 149.637,
+      "trendPct": 4.13,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -5.22
+      "drawdownPct": -4.04
     }
   },
   "fruehwarner": {
@@ -194,13 +194,13 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 153.9,
-    "upper": 160.82,
-    "middle": 153.41,
-    "lower": 146.0,
-    "percentB": 0.533,
+    "price": 155.82,
+    "upper": 160.83,
+    "middle": 153.42,
+    "lower": 146.01,
+    "percentB": 0.662,
     "bandwidthPct": 9.66,
-    "usualPct": 4.56,
+    "usualPct": 4.53,
     "returnedIntoBand": false
   },
   "erholung": {
@@ -274,10 +274,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "07.12. 22:00",
+      "published": "08.12. 02:17",
       "source": "Reuters",
       "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSGpWN0Y1bUNFR3Y2RHEySTRFTy1JWEhVWmNXSTk2X1YtY2VXNmV5LWVMajJlNlFDQlFuQkU1Rkl1UmtEQW4zaGN0c2NDaVhHU3FfcXdhU01rSmxkQUd2ZG9xWmhhblAtWmV3c2xXczlmZ3hDQW42RWdlaW42SGVSQTRka0R6YlpQTlFKMklkV0RuM0JKMG51RHJZcXdYMGx0N3VfNFE1OUZRa3FxYkE?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "07.12. 23:18",
+      "source": "Yahoo! Finance Canada",
+      "title": "S&P/TSX Composite index (^GSPTSE) Charts, Data & News - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9YbVM0MzVTNWdRRERLaXBsWGFnTi1Tb3BPTHhLYTY1eDF2Uml5cFlyTlc2X0FHMGtfWEFXdGFRLVAtaGJmOVJWaGJYZS1NZFQ1UXp0S3kyZ2o?oc=5"
     },
     {
       "topic": "aktien",
@@ -295,13 +302,6 @@
     },
     {
       "topic": "aktien",
-      "published": "07.12. 14:59",
-      "source": "Yahoo Finance",
-      "title": "Healthcare Stock Performance",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE54blhSSUpDbXRUaGJKaVhJNkpGT2RVNXNwdlJScjNoQ25JdlBBMkV3SXFjTWJQc1BBdmJ5TmpGZGNaTkVGUHc3TGNiUXZDcmtTQ3oyMWxhZmw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "07.12. 14:36",
       "source": "Yahoo Finance",
       "title": "Stock Market Today: Nasdaq, S&P 500 Futures Slide as Nvidia Leads Chip Stock Sell-Off, Tesla Plunges",
@@ -316,13 +316,6 @@
     },
     {
       "topic": "zinsen",
-      "published": "07.12. 13:00",
-      "source": "Bloomberg.com",
-      "title": "Trump Administration Shines a Light on an ‘Intriguing’ Fed-Treasury Idea",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOVlVajRPZXByMlQzUnZ1RlRZNVk1enJVNG9YOWt0RHlMZ1RFSDdiT1M0VEMxRkl1bzZDV0VvOXpfaDBHcWZ0STJld1lLT1ZTbHR6eUhQVlIwTHJtWXg2ODZwU2VQOHl3ODVZWVE1NE5UT3hhN2VPMmplREo1eVdNWm43LWNjRlFxMnZQeDJ0OHdGd044Z2I1X3Vta3RJTTNIcmZOeVQyTW1HYkVSUHZjUnJrYnJDQ0xrZUVUdTJtVXBYZw?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "07.12. 10:54",
       "source": "CNBC",
       "title": "Treasury yields hold steady as investors gear up for Fed decision this week",
@@ -334,20 +327,6 @@
       "source": "CNBC TV18",
       "title": "Gold, silver prices today: Why bullion is rising ahead of US Fed decision",
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbnhtbUpYLWxsVU4zUWR4QTNCeUdfRlRnQmV3R1ZGMDQzc20zcXBvVndIdkQ3UkJCV1lFWWVMWm02V29rbDB3QlV1TkE3RkpTTnlySThQWHlOZ1NtS0FQWlNydVpjSkcyNk1KblcyTEd5T0RyRVJxLTViemhUVlBZaFJpcFo1QkkwWFQ1WHBvcGR6TTF1TUN4M29nd1RGZUhwYzNIWVlrTGZYd0RsT1BleUNiVmdnQmVLaUthUW5FQdIBxAFBVV95cUxOMkZLUzlXeWhaSHYtaDJiNmVQUVpKbkhVdHI3b2s3cDFxV1FYZTRUeHFDWnAtNTU0U2Z3U01ubXAzSmdqalZEYnk4dkRFckI5MEYzT3ZMT2lNSGZHYldJY2ZNcmVpTld4M0Y0WWNZLURESkQzZHdidmVGc2FRdjJvRVZ6TlV4NUFfMGxiazNmbDZxMzhYYjRZQTZRUU9rNVljVTR0bG5JTi1ZREZTN3hRaW9mdGNqakVkY2FBb1V0T2Uycnhl?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "06.12. 22:46",
-      "source": "Bloomberg.com",
-      "title": "Fed, Bank of Canada to Kick Off Year-End Round of Rate Hikes",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOa3VGWUJKYllqaDFkXzBuZFlYa2V3WXF2dzVhbUdnYzFNODluRlRJeG5McEhwaXFBajZkUWRhQWdVVWFZY1J3bnlZb2FKQmpfemFOczM4cU5LejdleWlvZFZ5bi1MTTgwY2lKQWZpblo2QWg5LTZ3WlNESnMyWUlEa0lncE5GVTZXRUZOaFYzOXBDVmYtX2d6eEFQcDY5MkcyM1VrMlBZRUJLUUxnRGlF?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "07.12. 02:50",
-      "source": "Yahoo Finance",
-      "title": "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVnNmVncyOWh1QW5SaHVtWE1XR3o1a2xzX1JueURtVFBGYXQtUFJnRXpwNmVZNkEyOHNZcXVTRS1jeUJQQjRNRlpjZzFoT0gybHZ6QVNseVRLNmlBUFgzZmVtR0ZnZnhZOFFkeVJCelh4ci1VbXh1SThTYlhtVjR6ZG9nZXMyaDRUZTdmd1NLdFVEUE5iR21vdWpNUFpDZw?oc=5"
     },
     {
       "topic": "kredit",
