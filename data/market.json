@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T19:23+00:00",
+  "updated": "2026-12-08T19:27+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 30.4,
@@ -103,11 +103,11 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7261.17,
+      "value": 7256.25,
       "prev": 7222.54,
-      "changePct": 0.53,
+      "changePct": 0.47,
       "date": "2026-12-08",
-      "sma200": 7370.94,
+      "sma200": 7370.92,
       "below200": true
     },
     "move": {
@@ -117,27 +117,27 @@
       "date": "2026-12-08"
     },
     "gold": {
-      "value": 3792.0,
+      "value": 3793.9,
       "prev": 3784.8,
-      "changePct": 0.19,
+      "changePct": 0.24,
       "date": "2026-12-08",
-      "sma50": 3965.45,
-      "diffPct": -4.37
+      "sma50": 3965.49,
+      "diffPct": -4.33
     },
     "oil": {
-      "value": 82.1,
+      "value": 82.14,
       "prev": 81.59,
-      "changePct": 0.63,
+      "changePct": 0.67,
       "date": "2026-12-08",
       "avg1y": 83.37
     },
     "bitcoin": {
-      "value": 47592.92,
+      "value": 47489.41,
       "prev": 47403.43,
-      "changePct": 0.4,
+      "changePct": 0.18,
       "date": "2026-12-08",
-      "pct7d": -20.18,
-      "pct30d": -36.19
+      "pct7d": -20.35,
+      "pct30d": -36.33
     },
     "goldOil": {
       "avg1y": 55.31
@@ -175,15 +175,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 270.6,
+      "price": 270.42,
       "sma50": 275.69,
-      "diffPct": -1.85,
+      "diffPct": -1.91,
       "red": true
     },
     "breadth": {
-      "price": 217.9,
+      "price": 217.84,
       "sma50": 215.95,
-      "diffPct": 0.9,
+      "diffPct": 0.88,
       "red": false
     },
     "credit": {
@@ -210,9 +210,9 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 21.65,
-      "vix3m": 22.81,
-      "limit": 21.67,
+      "vix": 21.64,
+      "vix3m": 22.79,
+      "limit": 21.65,
       "green": true
     },
     "credit": {
@@ -264,11 +264,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-08",
-    "price": 7261.24,
+    "price": 7256.27,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -7.13,
-    "sma200": 7370.94,
+    "drawdownPct": -7.2,
+    "sma200": 7370.92,
     "extra": "2024-08-08"
   },
   "news": [
@@ -288,17 +288,17 @@
     },
     {
       "topic": "aktien",
+      "published": "08.12. 15:42",
+      "source": "Yahoo Finance",
+      "title": "4 High-Yield S&P 500 Dividend Stocks to Consider for 2027",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbXpwZWlwTzZ0Y0NULU9WWlFTTWJBeEhoczRnZTF0eVoxN0hZSnF5b2w5LTE5UHctYi1VSDYtLVRxU004d2o3TnJIcDYxMzJNekRmbG83bDMtOGotdmx3X2RiX3Z6MFZ1bUNRR1Z3WTY5LWFHYVRJSXp1YmZLcHRsbXRiYUJDWEZXU1JNSGlvNUJZNGpBa2lQeg?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "08.12. 15:21",
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZkJFMWFPblM5WXM2QXRIenZrRHdqbkxEdkNydUh6RnV5akZOVm9ScEhfalZOS1ZpZlVlRkkxOFR2VV94VTdfc1B1d2c1Z3FiM0N4TkdMVjNYT19fc3dqRmtZNkl0MkJvRjNqV1oxZHhfY21uRGU5UldJXzY0U2dydVFVXzlTcllCek5VTFROc0tKQkNHclE?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "08.12. 15:15",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY09tcTh6NW5TMDE3NmRIQlQ0ZGNlT1ZXMEtUS2xmbTdNSjFzM0JVbmtzdzBxbFV3blppaXJJTVJzNnJMYUtjdTBtZVlEc3hNNGd2V0Njb2oxQ2VNcUdSV3lPLTNIcC1QbEgxWjNkSXpkR2RXVjA0OWxRcXUyVzlGb05idXhickk4WnRBamkyN3ZhN28?oc=5"
     },
     {
       "topic": "aktien",
