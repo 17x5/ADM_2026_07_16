@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-08 | 11:40";</script>
+<script>const APP_VERSION = "2026-12-09 | 21:35";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -562,6 +562,12 @@ function overallScore(levels, below200, history) {
   if (lvl === "green" && before.length < HOLD_DAYS - 1) { lvl = "yellow"; reason = "Es fehlen die Vortage, darum höchstens Gelb."; }
   return { pct: Math.min(today.pct, SCORE_CAP[lvl]), level: lvl, reason };
 }
+
+// Anzeige der Frühwarner-Punkte: innerhalb ±1 % um den 50-Tage-Schnitt gelb ("knapp").
+// Die Frühwarner-Ampel zählt weiterhin nur Rot (geprüfte Regel).
+const FW_BAND = 1;
+const fwSig = (x) => !x ? "none" : x.red && !(isNum(x.diffPct) && x.diffPct > -FW_BAND) ? "red" : isNum(x.diffPct) && Math.abs(x.diffPct) <= FW_BAND ? "yellow" : x.red ? "red" : "green";
+const fwWord = (x) => !x || !isNum(x.diffPct) ? "" : Math.abs(x.diffPct) <= FW_BAND ? ` · knapp ${x.diffPct >= 0 ? "über" : "unter"} Schnitt` : "";
 
 function fruehwarnerLevel(fw) {
   if (!["smallCaps", "breadth", "credit"].every((k) => fw?.[k])) return "none";   // fehlt ein Signal: grau, nie fälschlich grün
@@ -1173,7 +1179,7 @@ function renderSignals(model) {
   const pos = (x) => (x ? (x.green ? "green" : "yellow") : "none");   // Erholung: grün = erfüllt, gelb = noch nicht, grau = keine Daten
   $("signals").innerHTML = model.signals.map((s) => {
     const value = s.lights
-      ? `<span class="lights">${dot(sig(s.lights.smallCaps), "Small Caps")}${dot(sig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}</span>`
+      ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}</span>`
       : s.recovery
       ? `<span class="lights">${dot(pos(s.recovery.fearTurn), "Angst dreht")}${dot(pos(s.recovery.vixCurve), "VIX entspannt")}${dot(pos(s.recovery.credit), "Kredit beruhigt")}</span>`
       : `<span class="signal__value num">${esc(s.value)}</span>`;
@@ -1389,8 +1395,8 @@ const PANELS = {
       <p class="muted">${esc(model.diag.text)}</p>
       ${model.score.reason ? `<p class="muted" style="font-size:13px">Gesamt ${LEVEL_TEXT[model.overall]}: ${esc(model.score.reason)}</p>` : ""}${dataWarnings(model)}
       <div class="block" data-focus-id="fw"><h3>Frühwarner · vs. 50-Tage-Schnitt</h3>
-        ${kv(sig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) : "–")}
-        ${kv(sig(fw.breadth), "Marktbreite", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) : "–")}
+        ${kv(fwSig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) + fwWord(fw.smallCaps) : "–")}
+        ${kv(fwSig(fw.breadth), "Marktbreite", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) + fwWord(fw.breadth) : "–")}
         ${kv(sig(fw.credit), "Kredit-Spreads", fw.credit ? `${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}` : "–")}
       </div>
       <div class="block" data-focus-id="er"><h3>Erholungs-Radar · ${ERHOLUNG_TEXT[model.erLevel]}</h3>
