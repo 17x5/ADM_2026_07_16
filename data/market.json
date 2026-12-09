@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-09T04:16+00:00",
+  "updated": "2026-12-09T05:57+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 30.7,
-      "prev": 32.0,
-      "week": 32.5,
+      "value": 30.6,
+      "prev": 30.7,
+      "week": 43.2,
       "rating": "fear"
     },
     "vix": {
@@ -17,7 +17,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-11-25": 20.9,
         "2026-11-26": 21.3,
         "2026-11-27": 29.5,
         "2026-11-30": 30.0,
@@ -26,7 +25,8 @@
         "2026-12-03": 41.9,
         "2026-12-04": 33.7,
         "2026-12-07": 31.3,
-        "2026-12-08": 30.7
+        "2026-12-08": 30.6,
+        "2026-12-09": 30.6
       },
       "vix": {
         "2026-11-24": 26.36,
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 18.0,
+        "score": 17.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -84,7 +84,6 @@
       }
     },
     "fearGreedHistory": [
-      29.9,
       15.9,
       18.6,
       14.9,
@@ -98,7 +97,8 @@
       41.9,
       33.7,
       31.3,
-      30.7
+      30.6,
+      30.6
     ]
   },
   "quotes": {
@@ -117,30 +117,30 @@
       "date": "2026-12-08"
     },
     "gold": {
-      "value": 3804.0,
+      "value": 3782.7,
       "prev": 3797.1,
-      "changePct": 0.18,
+      "changePct": -0.38,
       "date": "2026-12-09",
-      "sma50": 3958.04,
-      "diffPct": -3.9
+      "sma50": 3957.62,
+      "diffPct": -4.42
     },
     "oil": {
-      "value": 82.4,
+      "value": 82.32,
       "prev": 82.29,
-      "changePct": 0.13,
+      "changePct": 0.04,
       "date": "2026-12-09",
-      "avg1y": 83.37
+      "avg1y": 83.47
     },
     "bitcoin": {
-      "value": 47339.71,
+      "value": 47516.86,
       "prev": 47294.38,
-      "changePct": 0.1,
+      "changePct": 0.47,
       "date": "2026-12-09",
-      "pct7d": -19.58,
-      "pct30d": -37.07
+      "pct7d": -19.28,
+      "pct30d": -36.83
     },
     "goldOil": {
-      "avg1y": 55.28
+      "avg1y": 55.21
     }
   },
   "rates": {
@@ -205,8 +205,8 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 30.7,
-      "min10": 11.0,
+      "value": 30.6,
+      "min10": 20.9,
       "green": false
     },
     "vixCurve": {
@@ -274,20 +274,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "09.12. 02:35",
-      "source": "Yahoo Finance",
-      "title": "S&P 500, Nasdaq, Dow Stage Mild Comeback As Investors Brace For Fed Decision — NVDA, ANT, TSLA, LULU In Focus",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZmUtM253eUVMd0pENFpubnpqRndFMXpoWUl0d1dQb0M4MU41aW9FRzRYNE5oMjM4R0dmQ3lxQ2wtU29FX2tzRnJrWTVkNkpFVHp6YlRxSWNlUDhKdDB2TU02NzV4XzN4cjZaYVlaaTJ6UTMtSzlTZ29NNzdhaERBOUZ0aDJHb2hjUGFzd0QyUWY?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "08.12. 23:16",
-      "source": "MarketWatch",
-      "title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdmxoSi16X28xVFBSREQzOXpPZzR1MExncFhMQzNSVmlFYlNyd0VQZ2p1NThkYWh2OXZXUkRrT29WclhiS3hVMXduc1dCZWhIQ2ZJNmVQZkVIa1BPTjZILTA5Rk55WlZpaDF0Z2RKSVk2ZGIxQTVoSVNhUVQ0LVgzMkV0LXIxcUowYWkyUG9JVWhtZ1B3bXpnM05kWXdKRzl5eVNjc0p0U0JKZw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "08.12. 22:10",
       "source": "BNN Bloomberg",
       "title": "Technology stocks rebound, pushing the S&P 500, Dow and Nasdaq higher",
@@ -295,24 +281,24 @@
     },
     {
       "topic": "aktien",
-      "published": "08.12. 19:29",
-      "source": "MarketWatch",
-      "title": "This alternative S&P 500 approach has beaten the market as the tech sector has struggled",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRWMteGxDT19GdEM2cjJCUG1OTHdPRVZ3Uk1OOTlOcGsteXVGZnBBbEd2NlkwMWlGUGJnSzR2QVh5WkpleU53N0FxbmJ4TjdSUExXUW1NNjVyYU1OZWx2X3BRemZjQy1Pd25kUzVtcXBTVWIza2lPbUl6dDdMMzhOV3hEYjNBN2pMNjJ1U2djY1E0Mm42R09OR0Vaemp4Nm91anlLMWs3bUJWU3k4bUdoZTE3ZjhYZTFtWDRHTEtlNTgwdEZVY1FxS2JrRQ?oc=5"
+      "published": "08.12. 15:21",
+      "source": "Yahoo Finance",
+      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZkJFMWFPblM5WXM2QXRIenZrRHdqbkxEdkNydUh6RnV5akZOVm9ScEhfalZOS1ZpZlVlRkkxOFR2VV94VTdfc1B1d2c1Z3FiM0N4TkdMVjNYT19fc3dqRmtZNkl0MkJvRjNqV1oxZHhfY21uRGU5UldJXzY0U2dydVFVXzlTcllCek5VTFROc0tKQkNHclE?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "08.12. 19:07",
+      "published": "08.12. 15:15",
       "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5"
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY09tcTh6NW5TMDE3NmRIQlQ0ZGNlT1ZXMEtUS2xmbTdNSjFzM0JVbmtzdzBxbFV3blppaXJJTVJzNnJMYUtjdTBtZVlEc3hNNGd2V0Njb2oxQ2VNcUdSV3lPLTNIcC1QbEgxWjNkSXpkR2RXVjA0OWxRcXUyVzlGb05idXhickk4WnRBamkyN3ZhN28?oc=5"
     },
     {
-      "topic": "zinsen",
-      "published": "08.12. 22:53",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Rise Ahead of Fed Decision; Eurozone Bond Yields Fall",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX3lZOE1YMW9MeFZPOVp3QTU2YnE4R1JoUHBGRzU2ZnpQSEMzY084Qkw0NWNCak4tVV9ZVUg0RFYyZGQxV1NhV1dMbThFeDc4RkRIcGhpaE1fY1Y1amlTWVVjQ1NYMXQzZld5Mk5QQW9UUzhSUXJnUEFYdDRjOFFUNjZSTUg3UjhKNkhtRzVEZ3ZtVFJhZEt3dGQwOG5HdlNFN280LVhJd2hHNHJHU1VDMHJKOWJnaEpMMlF0MWhOT19ZMHRTY0lXTUdDR3RJQ0FvMWNGdGdxSlU?oc=5"
+      "topic": "aktien",
+      "published": "08.12. 14:13",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Major Indexes Are Little-Changed as Market Stabilizes After Two Days of Big Losses",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOT092NFE2bW41N21ZWGFiX0ZfUlZlYW9salE3TEhoZ2pnbkhaeWxwbks2MW1LZDJfcENDRUdvLXhqcnVzX0xMRWozTzFKTkhNMURaR0Ftd1VGenQzaVYwNUJxSzFJRGh6aDJTVGN0Q01USmh0SEhQUzBZclA3WlNGVGhsc0FZYXFnb1FhWGhBMDhUR00?oc=5"
     },
     {
       "topic": "zinsen",
