@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-09T10:06+00:00",
+  "updated": "2026-12-09T16:27+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 30.6,
+      "value": 29.9,
       "prev": 30.7,
       "week": 43.2,
       "rating": "fear"
     },
     "vix": {
-      "value": 23.06,
+      "value": 21.2,
       "prev": 21.83
     },
     "putCall": {
-      "value": 0.824,
-      "prev": 0.8
+      "value": 0.819,
+      "prev": 0.824
     },
     "days": {
       "fearGreed": {
@@ -25,8 +25,8 @@
         "2026-12-03": 41.9,
         "2026-12-04": 33.7,
         "2026-12-07": 31.3,
-        "2026-12-08": 30.6,
-        "2026-12-09": 30.6
+        "2026-12-08": 29.3,
+        "2026-12-09": 29.9
       },
       "vix": {
         "2026-11-25": 28.29,
@@ -38,10 +38,9 @@
         "2026-12-04": 21.67,
         "2026-12-07": 23.26,
         "2026-12-08": 21.83,
-        "2026-12-09": 23.06
+        "2026-12-09": 21.2
       },
       "putCall": {
-        "2026-11-24": 0.903,
         "2026-11-25": 0.917,
         "2026-11-27": 0.864,
         "2026-11-30": 0.809,
@@ -50,24 +49,25 @@
         "2026-12-03": 0.745,
         "2026-12-04": 0.771,
         "2026-12-07": 0.8,
-        "2026-12-08": 0.824
+        "2026-12-08": 0.824,
+        "2026-12-09": 0.819
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 7.6,
+        "score": 8.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 30.8,
+        "score": 31.8,
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 59.2,
+        "score": 60.2,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 27.4,
+        "score": 29.2,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 17.6,
+        "score": 15.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 21.8,
+        "score": 14.2,
         "rating": "extreme fear"
       }
     },
@@ -97,47 +97,47 @@
       41.9,
       33.7,
       31.3,
-      30.6,
-      30.6
+      29.3,
+      29.9
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7257.08,
-      "prev": 7222.54,
-      "changePct": 0.48,
-      "date": "2026-12-08",
-      "sma200": 7370.92,
+      "value": 7258.81,
+      "prev": 7257.08,
+      "changePct": 0.02,
+      "date": "2026-12-09",
+      "sma200": 7372.77,
       "below200": true
     },
     "move": {
-      "value": 93.51,
-      "prev": 94.25,
-      "changePct": -0.79,
-      "date": "2026-12-08"
+      "value": 91.38,
+      "prev": 93.51,
+      "changePct": -2.28,
+      "date": "2026-12-09"
     },
     "gold": {
-      "value": 3805.0,
+      "value": 3810.1,
       "prev": 3797.1,
-      "changePct": 0.21,
+      "changePct": 0.34,
       "date": "2026-12-09",
-      "sma50": 3958.07,
-      "diffPct": -3.86
+      "sma50": 3958.16,
+      "diffPct": -3.74
     },
     "oil": {
-      "value": 82.09,
+      "value": 82.47,
       "prev": 82.29,
-      "changePct": -0.24,
+      "changePct": 0.22,
       "date": "2026-12-09",
       "avg1y": 83.47
     },
     "bitcoin": {
-      "value": 48309.79,
+      "value": 50689.27,
       "prev": 47297.52,
-      "changePct": 2.14,
+      "changePct": 7.17,
       "date": "2026-12-09",
-      "pct7d": -17.94,
-      "pct30d": -35.78
+      "pct7d": -13.89,
+      "pct30d": -32.61
     },
     "goldOil": {
       "avg1y": 55.21
@@ -150,97 +150,78 @@
       "date": "2026-12-08"
     },
     "hySpread": {
-      "value": 3.63,
-      "prev": 3.55,
-      "date": "2026-12-07",
-      "sma50": 3.357
+      "value": 3.6,
+      "prev": 3.63,
+      "date": "2026-12-08",
+      "sma50": 3.367
     }
   },
   "etfs": {
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.56,
+      "price": 155.52,
       "prevClose": 154.28,
-      "changePct": 0.18,
+      "changePct": 0.8,
       "date": "2026-12-09",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.905,
-      "trendPct": 3.11,
+      "sma200": 149.909,
+      "trendPct": 3.74,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.82
+      "drawdownPct": -4.22
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 270.49,
-      "sma50": 275.69,
-      "diffPct": -1.89,
+      "price": 271.71,
+      "sma50": 275.54,
+      "diffPct": -1.39,
       "red": true
     },
     "breadth": {
-      "price": 217.78,
-      "sma50": 215.95,
-      "diffPct": 0.85,
+      "price": 218.13,
+      "sma50": 216.12,
+      "diffPct": 0.93,
       "red": false
     },
     "credit": {
-      "value": 3.63,
-      "sma50": 3.357,
+      "value": 3.6,
+      "sma50": 3.367,
       "red": true
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 154.56,
-    "upper": 160.36,
-    "middle": 153.23,
+    "price": 155.52,
+    "upper": 160.46,
+    "middle": 153.28,
     "lower": 146.1,
-    "percentB": 0.593,
-    "bandwidthPct": 9.31,
+    "percentB": 0.656,
+    "bandwidthPct": 9.37,
     "usualPct": 4.56,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 30.6,
+      "value": 29.9,
       "min10": 20.9,
-      "green": false
+      "green": true
     },
     "vixCurve": {
-      "vix": 23.05,
-      "vix3m": 22.82,
-      "limit": 21.68,
-      "green": false
+      "vix": 21.12,
+      "vix3m": 22.41,
+      "limit": 21.29,
+      "green": true
     },
     "credit": {
-      "value": 3.63,
-      "sma10": 3.619,
-      "green": false
+      "value": 3.6,
+      "sma10": 3.607,
+      "green": true
     }
   },
   "history": [
-    {
-      "date": "2026-12-04",
-      "fearGreed": 33.7,
-      "vix": 21.67,
-      "putCall": 0.771,
-      "breadth": null,
-      "fruehwarner": {
-        "smallCaps": {
-          "red": true
-        },
-        "breadth": {
-          "red": false
-        },
-        "credit": {
-          "red": true
-        }
-      },
-      "below200": true
-    },
     {
       "date": "2026-12-07",
       "fearGreed": 31.3,
@@ -259,19 +240,66 @@
         }
       },
       "below200": true
+    },
+    {
+      "date": "2026-12-08",
+      "fearGreed": 29.3,
+      "vix": 21.83,
+      "putCall": 0.824,
+      "breadth": 59.2,
+      "fruehwarner": {
+        "smallCaps": {
+          "red": true
+        },
+        "breadth": {
+          "red": false
+        },
+        "credit": {
+          "red": true
+        }
+      },
+      "below200": true
     }
   ],
   "action": {
     "phase": "ABSTIEG",
-    "date": "2026-12-08",
-    "price": 7257.08,
+    "date": "2026-12-09",
+    "price": 7258.36,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -7.19,
-    "sma200": 7370.92,
+    "drawdownPct": -7.17,
+    "sma200": 7372.76,
     "extra": "2024-08-08"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "09.12. 17:04",
+      "source": "Bloomberg.com",
+      "title": "Stocks Drift Before Fed Decision as Nvidia Climbs: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "09.12. 14:13",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Slip As Traders Brace For Fed Hike",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYm52RlJ0WWZIT3dBbHI3NTBHbHhzam5SMFhWT3dtTE9JY0h3WWRPclk0ZTEySjNFbXNlUUlEWkI0ZFJKTkQ1emJsVmt4M3lrVnNxX29oWDdHUWY2UW1VM2ZmcnVCUElZVnYzSmk5ejVZTVRTZUN6X08zZTA5SUxPM2dCUGVYaHJsRjdHVnd1dzJsUQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "09.12. 13:28",
+      "source": "MarketWatch",
+      "title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdmxoSi16X28xVFBSREQzOXpPZzR1MExncFhMQzNSVmlFYlNyd0VQZ2p1NThkYWh2OXZXUkRrT29WclhiS3hVMXduc1dCZWhIQ2ZJNmVQZkVIa1BPTjZILTA5Rk55WlZpaDF0Z2RKSVk2ZGIxQTVoSVNhUVQ0LVgzMkV0LXIxcUowYWkyUG9JVWhtZ1B3bXpnM05kWXdKRzl5eVNjc0p0U0JKZw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "08.12. 22:32",
+      "source": "BNN Bloomberg",
+      "title": "Tech stocks lift S&P/TSX composite higher, U.S. markets also positive",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbl9IZEtNaXVOWjJjcEs1Z0NLYkJXNEUxZng1VXZydGV1dTRMYTRuUWxWeUVNRzNacFhuQXgzaWc0RlNTbW1JejFrRE4yWlRqS0xUdklYNEJMUjVNMjYwR1FzbVctQmRUSXRvOEZzbUdTbm5IdTdOU0RMZThlRC1DRk90N1RmRmdOcW1wbnR4SWsxUTZOYzlVRDZSdFRGZTZoZTk3RVBzeFdkUQ?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "08.12. 22:10",
@@ -280,32 +308,18 @@
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQa1VwSFg2ZlVBeFBOcHJhdVh4MWFxTWFfZjljNTRKT1hvNFhpWTJ1VlBfaFc3QVk1TTRZUzlrUzhyalVzdjR3RHpFazJvS3BDMHFxNk02YXVuVlZFcUo2b05CUXlXNWZKbXFxYzk5RWpRSWRQZ0cwRk5RWjdYLTdZNE5iNU1ZSFo1RnQycUtpRmpTZ2dEVXU2VGg2QlE?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "08.12. 19:29",
-      "source": "MarketWatch",
-      "title": "This alternative S&P 500 approach has beaten the market as the tech sector has struggled",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRWMteGxDT19GdEM2cjJCUG1OTHdPRVZ3Uk1OOTlOcGsteXVGZnBBbEd2NlkwMWlGUGJnSzR2QVh5WkpleU53N0FxbmJ4TjdSUExXUW1NNjVyYU1OZWx2X3BRemZjQy1Pd25kUzVtcXBTVWIza2lPbUl6dDdMMzhOV3hEYjNBN2pMNjJ1U2djY1E0Mm42R09OR0Vaemp4Nm91anlLMWs3bUJWU3k4bUdoZTE3ZjhYZTFtWDRHTEtlNTgwdEZVY1FxS2JrRQ?oc=5"
+      "topic": "zinsen",
+      "published": "09.12. 11:25",
+      "source": "Yahoo Finance UK",
+      "title": "Gold Climbs Above $3,780 Ahead of Federal Reserve Rate Announcement and US Inflation Data",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9qVTVtRU1KVWpSaDNhSWkzMHR4SjBUU3VVNll0eTQ4TWJwQXlybFhzaXgxa0ZYVDdyaEVVZFp3R0ZVV0l5QW5DTVNqQVB1bm94RXN4RWxycC1ORHlNRlZaazUtUlZpYXM2b0JWOGgtZE1wVWJyUFBVc1pmSDg?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "08.12. 19:26",
-      "source": "Yahoo Finance",
-      "title": "How 23-hour stock trading works, and what Wall Street is learning from the rollout",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMm9vNnRHQ1ZtV2tQbWVyRTVyN25FQzZNRkN1MHBxUU5aQjEweXpWYVRkSlZTTHdyLUNQdDdobXVGc2xoWklDU3UtNVdTZm9SLVdhOW5EUkdGWmlpZFJRVFhQZDM3eTBTX3ZSYlRsOXA0cmNmVFc1OXN6VHQ0YW96aTRMcEZoSU04RE1aZm5tOVNyVkloMHQ5SElBS19IY1NvQmIwVk12YlktT3pKcjNVeFRTQll1Zi13Q3JYeERMUGtWSWpOeFQ2THdmc0diZ1hoNk9nMQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "08.12. 15:21",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZkJFMWFPblM5WXM2QXRIenZrRHdqbkxEdkNydUh6RnV5akZOVm9ScEhfalZOS1ZpZlVlRkkxOFR2VV94VTdfc1B1d2c1Z3FiM0N4TkdMVjNYT19fc3dqRmtZNkl0MkJvRjNqV1oxZHhfY21uRGU5UldJXzY0U2dydVFVXzlTcllCek5VTFROc0tKQkNHclE?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "08.12. 15:15",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY09tcTh6NW5TMDE3NmRIQlQ0ZGNlT1ZXMEtUS2xmbTdNSjFzM0JVbmtzdzBxbFV3blppaXJJTVJzNnJMYUtjdTBtZVlEc3hNNGd2V0Njb2oxQ2VNcUdSV3lPLTNIcC1QbEgxWjNkSXpkR2RXVjA0OWxRcXUyVzlGb05idXhickk4WnRBamkyN3ZhN28?oc=5"
+      "topic": "zinsen",
+      "published": "09.12. 10:20",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Fall Ahead of Expected Fed Rate Hike",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5"
     },
     {
       "topic": "zinsen",
@@ -323,24 +337,24 @@
     },
     {
       "topic": "zinsen",
-      "published": "08.12. 11:24",
-      "source": "Yahoo Finance",
-      "title": "U.S. yields edge higher ahead of auction and Fed decision",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWDBtX3ZzRmdhVkQ3ZF9CQWNpekZ0SzRhRTBWbjAxd2lRM0FhLVd2S0tNMDFUVUlvYW4tNnR5aFN5bEg4U0JzNE9HaXRlZUNxUFhsT1liVmlGTThCTlRGalEzc2N1a0V4dUVUUk5hUzY0b3oxY3pYWlRWTWxla0JObkxZV2RCencwOUdETTBZaHVwN0FzUmFTRk5PSjNMdw?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "08.12. 08:17",
       "source": "CNBC",
       "title": "Treasury yields edge higher ahead of Fed’s December meeting",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSlB6UDRYRHZMQS0ySGhNZGFBXzlhcHlIbTR3ZUJTRkw4T1FTOEJyWEo0Z0tac2RhTW42c0drbjJuaHJyMHFFdEQtdU5KQnk3U1U1ZmVISVEwQ0pjZGZSb0xDSlh5eTk5ZV8zeGJuc1FXNU9rbVZqMU9PNFloYkNUQUhoM3NGZ9IBiwFBVV95cUxPaHpiTlhnUlVna1poU2lzeERRcGJ0OTZZeTYzQXgybFd4bWJNWFNrM2FLTk94ZFdRS1gycmxSMlJULWFzTEZQcFlkaGM4Nm8xRGRxWk83b1luWUk4ZzhmU1VaRHp4MElCYnRoSFJJaThVV0hnNXlfQndobW9EYVVFM2h1UnhsNDZudkRJ?oc=5"
     },
     {
-      "topic": "zinsen",
-      "published": "07.12. 20:27",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Steady",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5"
+      "topic": "kredit",
+      "published": "09.12. 17:06",
+      "source": "Bloomberg.com",
+      "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "09.12. 15:03",
+      "source": "Reuters",
+      "title": "COMMENTARY: Not all credit stress events are created equal",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSnNncUMyUDJTdXRna19LaGMxcm1HZ2JzSnZ1SEw4bndaYWpEUmtDRkZYMHFZSkdpVldNUUh5SGZGbTI1aW5RcXN4X215cU5WU2x3emRRWWVrQnJDcTExYjdVSDFPRHRBelEwaFcwaFNhRWU2ZnRxbGQwM2t2MWV2REZoOXZWbkRtMEw5cW1RSWRfdEI2REpLclFobDhPN09iMmtsaVRKTFhVcXpyX1N1VlRJTnUwaUNLd1VLbW1FTHpKUQ?oc=5"
     },
     {
       "topic": "kredit",
@@ -352,7 +366,7 @@
   ],
   "errors": [],
   "today": {
-    "date": "2026-12-08",
-    "breadth": 59.2
+    "date": "2026-12-09",
+    "breadth": 60.2
   }
 }
