@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-10 | 21:40";</script>
+<script>const APP_VERSION = "2026-12-10 | 23:20";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -603,6 +603,17 @@ function erholungLevel(er) {
   const greens = ["fearTurn", "vixCurve", "credit"].filter((k) => er[k]?.green).length;
   return greens >= 3 ? "green" : greens === 2 ? "yellow" : "red";
 }
+// Ampel je Erholungs-Signal: grün = erfüllt, gelb = noch nicht, aber auf dem Weg, rot = läuft vom Ziel weg
+const ER_VIX_JUMP = 1.10, ER_VIX_PANIC = 30;   // VIX rot: > 10 % Anstieg zum Vortag oder über 30
+function erLight(key, m) {
+  const x = m?.erholung?.[key];
+  if (!x) return "none";
+  if (x.green) return "green";
+  const prev = { fearTurn: m.sentiment?.fearGreed?.prev, vixCurve: m.sentiment?.vix?.prev, credit: m.rates?.hySpread?.prev }[key];
+  if (key === "fearTurn") return isNum(prev) && x.value > prev ? "yellow" : "red";
+  if (key === "vixCurve") return x.vix > ER_VIX_PANIC || (isNum(prev) && x.vix > prev * ER_VIX_JUMP) ? "red" : "yellow";
+  return isNum(prev) && x.value > prev ? "red" : "yellow";
+}
 const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
 
 // Wellen-Modell: Phase aus Angst & Gier, Marktbreite und VIX
@@ -1199,12 +1210,12 @@ function renderSignals(model) {
   $("signalsCard").dataset.level = model.overall;
   $("appTitle").dataset.level = model.overall;
   const sig = (x) => (x ? (x.red ? "red" : "green") : "none");
-  const pos = (x) => (x ? (x.green ? "green" : "yellow") : "none");   // Erholung: grün = erfüllt, gelb = noch nicht, grau = keine Daten
+  const pos = (k) => erLight(k, model.raw);   // Erholung: grün = erfüllt, gelb = auf dem Weg, rot = läuft weg
   $("signals").innerHTML = model.signals.map((s) => {
     const value = s.lights
       ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}</span>`
       : s.recovery
-      ? `<span class="lights">${dot(pos(s.recovery.fearTurn), "Angst dreht")}${dot(pos(s.recovery.vixCurve), "VIX entspannt")}${dot(pos(s.recovery.credit), "Kredit beruhigt")}</span>`
+      ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>`
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}" aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
@@ -1405,7 +1416,7 @@ const PANELS = {
     const fw = model.raw.fruehwarner || {};
     const er = model.raw.erholung || {};
     const sig = (x) => (x ? (x.red ? "red" : "green") : "none");
-    const pos = (x) => (x ? (x.green ? "green" : "yellow") : "none");   // Erholung: grün = erfüllt, gelb = noch nicht, grau = keine Daten
+    const pos = (k) => erLight(k, model.raw);   // Erholung: grün = erfüllt, gelb = auf dem Weg, rot = läuft weg
     const kv = (lvl, a, b) => `<div class="kv">${dot(lvl)}<span>${a}</span><span class="num">${b}</span></div>`;
     const ph = model.phase.code ? PHASES[model.phase.code] : null;
     return `
@@ -1423,9 +1434,9 @@ const PANELS = {
         ${kv(sig(fw.credit), "Kredit-Spreads", fw.credit ? `${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}` : "–")}
       </div>
       <div class="block" data-focus-id="er"><h3>Erholungs-Radar · ${ERHOLUNG_TEXT[model.erLevel]}</h3>
-        ${kv(pos(er.fearTurn), "Angst dreht", er.fearTurn ? `${fmt(er.fearTurn.value, 0)} (Tief ${fmt(er.fearTurn.min10, 0)})` : "–")}
-        ${kv(pos(er.vixCurve), "VIX entspannt", er.vixCurve ? isNum(er.vixCurve.limit) ? `${fmt(er.vixCurve.vix, 1)} (Ziel unter ${fmt(er.vixCurve.limit, 1)})` : `${fmt(er.vixCurve.vix, 1)} vs. ${fmt(er.vixCurve.vix3m, 1)}` : "–")}
-        ${kv(pos(er.credit), "Kredit beruhigt", er.credit ? `${fmt(er.credit.value, 2)} vs. ${fmt(er.credit.sma10, 2)}` : "–")}
+        ${kv(pos("fearTurn"), "Angst dreht", er.fearTurn ? `${fmt(er.fearTurn.value, 0)} (Tief ${fmt(er.fearTurn.min10, 0)})` : "–")}
+        ${kv(pos("vixCurve"), "VIX entspannt", er.vixCurve ? isNum(er.vixCurve.limit) ? `${fmt(er.vixCurve.vix, 1)} (Ziel unter ${fmt(er.vixCurve.limit, 1)})` : `${fmt(er.vixCurve.vix, 1)} vs. ${fmt(er.vixCurve.vix3m, 1)}` : "–")}
+        ${kv(pos("credit"), "Kredit beruhigt", er.credit ? `${fmt(er.credit.value, 2)} vs. ${fmt(er.credit.sma10, 2)}` : "–")}
       </div>
       ${ph ? `<div class="block" data-focus-id="phase"><h3>Aktuelle Phase <span style="text-transform:none;letter-spacing:0">· aus Stimmung, nicht aus Kursverlauf</span></h3>
         <div class="phase" data-level="${ph.level}"><div class="phase__name">${esc(ph.name)}</div><div class="phase__desc">${esc(ph.desc)}</div></div></div>` : ""}`;

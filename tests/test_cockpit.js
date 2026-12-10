@@ -8,7 +8,7 @@ const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.arg
 const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, parseFazit, fazitPrompt, parseAnswer })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, erLight, parseFazit, fazitPrompt, parseAnswer })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -133,5 +133,14 @@ if (fs.existsSync(dataPath)) {
   test("Aktuelle Marktdaten ergeben eine Gesamtampel", () => m.overall === "none" ? "keine Farbe" : "");
   console.log(`        Aktuell: Gesamt ${m.overall} ${m.score.pct} % · Welle ${m.phase.code} · ${m.diag.title} (${m.diag.level}) ${m.score.reason}`);
 }
+// Erholungs-Radar: VIX-Sprung darf nicht gelb sein (Fall 10.12.2026: VIX 20,7 → 26,2)
+const erM = (vix, vixPrev, fg, fgPrev, cr, crPrev) => ({ sentiment: { vix: { prev: vixPrev }, fearGreed: { prev: fgPrev } }, rates: { hySpread: { prev: crPrev } },
+  erholung: { vixCurve: { vix, green: false }, fearTurn: { value: fg, green: false }, credit: { value: cr, green: false } } });
+test("Erholung: VIX +26 % → rot", () => C.erLight("vixCurve", erM(26.2, 20.7)) === "red" ? "" : "nicht rot");
+test("Erholung: VIX über 30 → rot", () => C.erLight("vixCurve", erM(31, 32)) === "red" ? "" : "nicht rot");
+test("Erholung: VIX fällt, über Ziel → gelb", () => C.erLight("vixCurve", erM(26, 28)) === "yellow" ? "" : "nicht gelb");
+test("Erholung: Angst fällt → rot, steigt → gelb", () => C.erLight("fearTurn", erM(0, 0, 24, 29)) === "red" && C.erLight("fearTurn", erM(0, 0, 24, 21)) === "yellow" ? "" : "falsch");
+test("Erholung: Spreads steigen → rot, fallen → gelb", () => C.erLight("credit", erM(0, 0, 0, 0, 3.65, 3.6)) === "red" && C.erLight("credit", erM(0, 0, 0, 0, 3.6, 3.65)) === "yellow" ? "" : "falsch");
+test("Erholung: erfüllt → grün, keine Daten → none", () => C.erLight("credit", { erholung: { credit: { green: true } } }) === "green" && C.erLight("credit", {}) === "none" ? "" : "falsch");
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);
