@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-09 | 21:35";</script>
+<script>const APP_VERSION = "2026-12-10 | 21:40";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -515,12 +515,33 @@ function groupLevel(levels) {
   return reds >= 2 ? "red" : reds === 1 || yellows >= 2 ? "yellow" : "green";
 }
 
-// Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum.
+// Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum. Die angezeigte Prozentzahl ist stufenlos (SCORE_CURVES).
 // Welle nur 0,5, weil sie aus Angst & Gier abgeleitet ist. Erholung zählt nicht (Rückrechnung: kein verlässliches Signal).
 const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 0.5 };
 const VETO_KEYS = ["Puls", "Schutz", "Stimmung", "Fruehwarner"];   // unabhängige Risiko-Smileys
 const SCORE_POINTS = { green: 2, yellow: 1, red: 0 };
 const SCORE_CAP = { green: 100, yellow: 66, red: 33 };             // Prozent und Balken passen immer zur Farbe
+const SCORE_FLOOR = { green: 67, yellow: 34, red: 0 };
+// Prozentzahl stufenlos: Punkte 0–2 je nach Lage innerhalb der Farbe (rot 0–0,5 · gelb 0,5–1,5 · grün 1,5–2).
+// Ankerpunkte [Wert, Punkte], dazwischen linear. Die Ampelfarbe rechnet weiter mit 0/1/2 (geprüfte Regel).
+// Angst & Gier: bei 50 am besten, extreme Gier fällt wieder ab (Euphorie = Risiko).
+const SCORE_CURVES = {
+  Puls:     [[15, 2], [20, 1.5], [25, 0.5], [40, 0]],
+  Schutz:   [[0.4, 2], [0.6, 1.5], [0.8, 0.5], [1.2, 0]],
+  Stimmung: [[0, 0], [25, 0.5], [45, 1.5], [50, 2], [55, 1.5], [100, 0.5]],
+};
+const POINT_BAND = { red: [0, 0.5], yellow: [0.5, 1.5], green: [1.5, 2] };
+function finePoints(key, lvl, value) {
+  const c = SCORE_CURVES[key];
+  if (!c || !isNum(value) || !POINT_BAND[lvl]) return SCORE_POINTS[lvl];
+  let p = value <= c[0][0] ? c[0][1] : c[c.length - 1][1];
+  for (let i = 1; i < c.length; i++) {
+    const [x0, y0] = c[i - 1], [x1, y1] = c[i];
+    if (value >= x0 && value <= x1) { p = y0 + (y1 - y0) * (value - x0) / (x1 - x0); break; }
+  }
+  const [lo, hi] = POINT_BAND[lvl];
+  return Math.min(hi, Math.max(lo, p));
+}
 const SEVERITY = ["green", "yellow", "red"];
 const HOLD_DAYS = 3;                                               // Besserung zählt erst, wenn sie so viele Börsentage hält
 
@@ -532,14 +553,14 @@ function dayLevels(d) {
 }
 
 // Gesamtfarbe eines einzelnen Tages. below200 = S&P 500 unter seiner 200-Tage-Linie
-function dayScore(levels, below200) {
-  let sum = 0, max = 0;
+function dayScore(levels, below200, values) {
+  let sum = 0, fine = 0, max = 0;
   Object.entries(SCORE_WEIGHTS).forEach(([k, w]) => {
     if (!(levels[k] in SCORE_POINTS)) return;
-    sum += SCORE_POINTS[levels[k]] * w; max += 2 * w;
+    sum += SCORE_POINTS[levels[k]] * w; fine += finePoints(k, levels[k], values?.[k]) * w; max += 2 * w;
   });
   if (!max) return { pct: null, level: "none", reason: "" };
-  const pct = Math.round((sum / max) * 100);
+  const pct = Math.round((sum / max) * 100), finePct = Math.round((fine / max) * 100);
   let lvl = pct >= 67 ? "green" : pct >= 34 ? "yellow" : "red", reason = "";
   if (lvl !== "red" && VETO_KEYS.filter((k) => levels[k] === "red").length >= 2) { lvl = "red"; reason = "Mindestens zwei der Ampeln Puls, Schutz, Stimmung und Frühwarner sind rot."; }
   if (lvl === "green") {
@@ -548,19 +569,20 @@ function dayScore(levels, below200) {
       : below200 ? "Der S&P 500 liegt unter seiner 200-Tage-Linie, darum höchstens Gelb." : "";
     if (reason) lvl = "yellow";
   }
-  return { pct, level: lvl, reason };
+  return { pct, finePct, level: lvl, reason };
 }
 
 // Gesamt = schlechteste Farbe der letzten 3 Börsentage: schlechter sofort, besser erst nach 3 Tagen
-function overallScore(levels, below200, history) {
-  const today = dayScore(levels, below200);
+function overallScore(levels, below200, history, values) {
+  const today = dayScore(levels, below200, values);
   if (today.level === "none") return today;
   const before = (history || []).slice(-(HOLD_DAYS - 1)).map((d) => dayScore(dayLevels(d), d.below200).level).filter((l) => l !== "none");
   let { level: lvl, reason } = today;
   const worst = before.reduce((a, b) => SEVERITY.indexOf(b) > SEVERITY.indexOf(a) ? b : a, lvl);
   if (worst !== lvl) { lvl = worst; reason = `Die Besserung muss ${HOLD_DAYS} Börsentage halten.`; }
   if (lvl === "green" && before.length < HOLD_DAYS - 1) { lvl = "yellow"; reason = "Es fehlen die Vortage, darum höchstens Gelb."; }
-  return { pct: Math.min(today.pct, SCORE_CAP[lvl]), level: lvl, reason };
+  // Angezeigt wird der stufenlose Wert, immer innerhalb des Bereichs der Farbe
+  return { pct: Math.min(SCORE_CAP[lvl], Math.max(SCORE_FLOOR[lvl], today.finePct)), level: lvl, reason };
 }
 
 // Anzeige der Frühwarner-Punkte: innerhalb ±1 % um den 50-Tage-Schnitt gelb ("knapp").
@@ -796,7 +818,8 @@ function buildModel(m) {
   ];
 
   // Gesamtampel: gewichteter Score, Veto-Regeln, 200-Tage-Linie und 3-Tage-Regel
-  const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history);
+  const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history,
+    { Puls: vix, Schutz: putCall, Stimmung: fg });
 
   return {
     raw: m, groups, signals, phase, phaseLevel, fwLevel, erLevel,

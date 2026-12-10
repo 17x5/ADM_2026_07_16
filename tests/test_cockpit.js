@@ -118,6 +118,16 @@ test("Fazit-Anfrage auch ohne Daten möglich", () => C.fazitPrompt(C.buildModel(
 
 test("09.12.2026: Marktbreite +0,14 % knapp, nicht grün", () => expect([0.14, -0.5, 2, -2, null].map((d) => C.fwSig({ diffPct: d, red: d < 0 })).join(), "yellow,yellow,green,red,green"));
 
+// 10.12.2026: Prozent stufenlos statt in Sprüngen, Farbe unverändert
+const pctOf = (o) => C.buildModel(market(o)).score.pct;
+test("10.12.2026: Ampelfarbe hängt nicht von der Feinberechnung ab", () => none((m, o) => {
+  const lv = Object.fromEntries(m.signals.map((x) => [x.key, x.level]));
+  return C.overallScore(lv, o.below200, market(o).history).level !== m.overall;
+}));
+test("10.12.2026: Knapp rot ergibt mehr Prozent als tief rot", () => pctOf({ vix: 25.5, putCall: 0.82, fearGreed: 24, fruehwarner: fw(3) }) > pctOf({ vix: 40, putCall: 1.2, fearGreed: 5, fruehwarner: fw(3) }) ? "" : "gleich oder kleiner");
+test("10.12.2026: Extreme Gier ergibt weniger Prozent als neutral", () => pctOf({ fearGreed: 90 }) < pctOf({ fearGreed: 50 }) ? "" : "nicht kleiner");
+test("10.12.2026: Ruhiger Markt nicht automatisch 100 %", () => pctOf({ vix: 19.5, putCall: 0.59, fearGreed: 46 }) < 100 ? "" : "100 %");
+
 if (fs.existsSync(dataPath)) {
   const m = C.buildModel(JSON.parse(fs.readFileSync(dataPath, "utf8")));
   test("Aktuelle Marktdaten ergeben eine Gesamtampel", () => m.overall === "none" ? "keine Farbe" : "");
