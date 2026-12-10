@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T09:17+00:00",
+  "updated": "2026-12-10T09:49+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 28.8,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 21.51,
+      "value": 21.52,
       "prev": 20.73
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-07": 23.26,
         "2026-12-08": 21.83,
         "2026-12-09": 20.73,
-        "2026-12-10": 21.51
+        "2026-12-10": 21.52
       },
       "putCall": {
         "2026-11-25": 0.917,
@@ -117,27 +117,27 @@
       "date": "2026-12-09"
     },
     "gold": {
-      "value": 3789.5,
+      "value": 3785.1,
       "prev": 3801.8,
-      "changePct": -0.32,
+      "changePct": -0.44,
       "date": "2026-12-10",
-      "sma50": 3950.05,
-      "diffPct": -4.06
+      "sma50": 3949.96,
+      "diffPct": -4.18
     },
     "oil": {
-      "value": 81.71,
+      "value": 82.13,
       "prev": 82.01,
-      "changePct": -0.37,
+      "changePct": 0.15,
       "date": "2026-12-10",
       "avg1y": 83.56
     },
     "bitcoin": {
-      "value": 47588.74,
+      "value": 47881.13,
       "prev": 50420.13,
-      "changePct": -5.62,
+      "changePct": -5.04,
       "date": "2026-12-10",
-      "pct7d": -9.8,
-      "pct30d": -35.45
+      "pct7d": -9.25,
+      "pct30d": -35.05
     },
     "goldOil": {
       "avg1y": 55.11
@@ -160,17 +160,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.62,
+      "price": 154.8,
       "prevClose": 155.3,
-      "changePct": -0.44,
+      "changePct": -0.32,
       "date": "2026-12-10",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.993,
-      "trendPct": 3.08,
+      "sma200": 149.994,
+      "trendPct": 3.2,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.78
+      "drawdownPct": -4.67
     }
   },
   "fruehwarner": {
@@ -194,12 +194,12 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 154.62,
-    "upper": 159.93,
-    "middle": 153.09,
+    "price": 154.8,
+    "upper": 159.95,
+    "middle": 153.1,
     "lower": 146.25,
-    "percentB": 0.612,
-    "bandwidthPct": 8.93,
+    "percentB": 0.624,
+    "bandwidthPct": 8.94,
     "usualPct": 4.57,
     "returnedIntoBand": false
   },
@@ -210,7 +210,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 21.52,
+      "vix": 21.5,
       "vix3m": 22.08,
       "limit": 20.98,
       "green": false
@@ -274,20 +274,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "10.12. 09:37",
-      "source": "Bloomberg.com",
-      "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "10.12. 07:17",
-      "source": "Yahoo Finance",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today?",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMUp0X3hyaVZSd3hVb0hOQlZpTHQxNG5yb1cwM1JEbF9FanFIQ3NTdWxKelVtSk1nLWNqNG9NNHdWbmtpS1VJQm10Z2FXRkl4ekQzd0NpRGtuTjdlMzRWaEVBTFdJaG12S2VNNjRmbnRiNFdRWmItRTNRSmNJN2Uwc0ZzaEltXzJ3cnVVbGNvYTNJZw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "10.12. 02:28",
       "source": "Yahoo Finance",
       "title": "META_TITLE_SECTORS",
@@ -306,6 +292,20 @@
       "source": "Yahoo Finance Singapore",
       "title": "State Street SPDR S&P 500 ETF Trust (SPY) stock price, news, quote and history",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Jckdlc3YyM2tJWGtFb2ZudWhKYUpZSnU3ZnNXQmZfbXVFcDNKazVUcWZGbUZWZmoxanFWMW5jVTFodk9oaUIxVXd5VUtCR09r?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "09.12. 14:13",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Slip As Traders Brace For Fed Hike",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYm52RlJ0WWZIT3dBbHI3NTBHbHhzam5SMFhWT3dtTE9JY0h3WWRPclk0ZTEySjNFbXNlUUlEWkI0ZFJKTkQ1emJsVmt4M3lrVnNxX29oWDdHUWY2UW1VM2ZmcnVCUElZVnYzSmk5ejVZTVRTZUN6X08zZTA5SUxPM2dCUGVYaHJsRjdHVnd1dzJsUQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "09.12. 14:02",
+      "source": "Yahoo Finance",
+      "title": "Born2trade's 2027 market outlook: S&P 500, Nasdaq 100, gold and USD/JPY",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObUd3bUtkM0R0NHowSzhfZVJMdXd2LVpEV2J2R0tqc2ZpY182MVpVWUUyYkplbE9FMFFHWlZUdnVYZ3MxeUtMMlRMZndmdjc1Zy12UmRoSGFGQnk2cVJVSnhkSnhRSXRDNHN4Tk9waTB0V1UyWUhjVjd0a1p3OE5RSjltNlI4Qkh6YVRQMnNKbW1LYzhXbEhUaTdpTEIteGM?oc=5"
     },
     {
       "topic": "zinsen",
