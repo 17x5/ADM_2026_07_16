@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-11T18:27+00:00",
+  "updated": "2026-12-11T20:40+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 25.5,
+      "value": 24.4,
       "prev": 24.1,
       "week": 33.7,
-      "rating": "fear"
+      "rating": "extreme fear"
     },
     "vix": {
-      "value": 23.07,
+      "value": 23.93,
       "prev": 26.23
     },
     "putCall": {
-      "value": 0.86,
+      "value": 0.866,
       "prev": 0.862
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-08": 29.3,
         "2026-12-09": 27.9,
         "2026-12-10": 24.5,
-        "2026-12-11": 25.5
+        "2026-12-11": 24.4
       },
       "vix": {
         "2026-11-30": 21.96,
@@ -38,7 +38,7 @@
         "2026-12-08": 21.83,
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
-        "2026-12-11": 23.07
+        "2026-12-11": 23.93
       },
       "putCall": {
         "2026-11-30": 0.809,
@@ -50,24 +50,24 @@
         "2026-12-08": 0.824,
         "2026-12-09": 0.838,
         "2026-12-10": 0.862,
-        "2026-12-11": 0.86
+        "2026-12-11": 0.866
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 3.0,
+        "score": 2.4,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 32.6,
+        "score": 32.2,
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 56.4,
-        "rating": "greed"
+        "score": 54.0,
+        "rating": "neutral"
       },
       "put_call_options": {
-        "score": 20.2,
+        "score": 18.4,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 9.4,
+        "score": 7.0,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 7.2,
+        "score": 6.2,
         "rating": "extreme fear"
       }
     },
@@ -98,46 +98,46 @@
       29.3,
       27.9,
       24.5,
-      25.5
+      24.4
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7107.15,
+      "value": 7080.3,
       "prev": 7046.57,
-      "changePct": 0.86,
+      "changePct": 0.48,
       "date": "2026-12-11",
-      "sma200": 7374.26,
+      "sma200": 7374.12,
       "below200": true
     },
     "move": {
-      "value": 89.5,
+      "value": 87.56,
       "prev": 86.09,
-      "changePct": 3.96,
+      "changePct": 1.7,
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3743.8,
+      "value": 3743.1,
       "prev": 3745.8,
-      "changePct": -0.05,
+      "changePct": -0.07,
       "date": "2026-12-11",
-      "sma50": 3940.01,
-      "diffPct": -4.98
+      "sma50": 3940.0,
+      "diffPct": -5.0
     },
     "oil": {
-      "value": 77.15,
+      "value": 76.83,
       "prev": 81.91,
-      "changePct": -5.81,
+      "changePct": -6.2,
       "date": "2026-12-11",
       "avg1y": 83.63
     },
     "bitcoin": {
-      "value": 46843.53,
+      "value": 46524.77,
       "prev": 46876.63,
-      "changePct": -0.07,
+      "changePct": -0.75,
       "date": "2026-12-11",
-      "pct7d": 3.27,
-      "pct30d": -36.67
+      "pct7d": 2.57,
+      "pct30d": -37.1
     },
     "goldOil": {
       "avg1y": 55.01
@@ -175,15 +175,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 265.23,
-      "sma50": 275.01,
-      "diffPct": -3.55,
+      "price": 263.76,
+      "sma50": 274.98,
+      "diffPct": -4.08,
       "red": true
     },
     "breadth": {
-      "price": 213.72,
-      "sma50": 216.3,
-      "diffPct": -1.19,
+      "price": 212.57,
+      "sma50": 216.28,
+      "diffPct": -1.71,
       "red": true
     },
     "credit": {
@@ -205,14 +205,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 25.5,
+      "value": 24.4,
       "min10": 24.5,
-      "green": true
+      "green": false
     },
     "vixCurve": {
-      "vix": 22.98,
-      "vix3m": 23.89,
-      "limit": 22.7,
+      "vix": 23.94,
+      "vix3m": 24.65,
+      "limit": 23.42,
       "green": false
     },
     "credit": {
@@ -264,14 +264,21 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-11",
-    "price": 7107.56,
+    "price": 7079.14,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -9.1,
-    "sma200": 7374.26,
+    "drawdownPct": -9.46,
+    "sma200": 7374.12,
     "extra": "2024-08-08"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "11.12. 16:13",
+      "source": "Yahoo Finance",
+      "title": "Future Fed rate hike fears hit Dow, S&P 500, and Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOGxoeWw1dHpfZGtoZDVEYmVkRUZHbkR2STlrZjN0YWRkZ0pOLU9hQzhkVmFRMUdMMG9sWXBOOWNmaUxab25HeENFT0F5ZXc5NS11eWVfNnpWTlhVZUZZTlowMjFvVE1xWS1jVDZWM1lHSHZRNk5RYVdZQU54b29RaEFQM0ZvajdJdFZFQ3prS0d0N3hENnVQVVFWTlVjWjV3?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "11.12. 14:58",
@@ -288,13 +295,6 @@
     },
     {
       "topic": "aktien",
-      "published": "11.12. 11:32",
-      "source": "Yahoo! Finance Canada",
-      "title": "Roblox Corporation (RBLX) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5DTnJNUXgySnkxUG9SQ1Qya3NhQ2ZmY2RONERWMzRwNDRKMklwUHNpVjhvTEpUeFZ2VGo0azQxSVpmdlowNGphb3J1OUVheGphbVE?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "11.12. 11:06",
       "source": "Yahoo Finance",
       "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
@@ -302,10 +302,10 @@
     },
     {
       "topic": "aktien",
-      "published": "11.12. 08:03",
-      "source": "Yahoo! Finance Canada",
-      "title": "Costco Wholesale Corporation (COST) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9JS29haUVPZ0FuR1BDUFltYmhBTjRyTWlfSXdJdEF2QVlLRDJoQ2R3QUNxX2tTWXFGYklXaUtmMzlQNnZacWgyZVNNNGJRc3FaNHc?oc=5"
+      "published": "11.12. 07:01",
+      "source": "Yahoo Finance",
+      "title": "If the Stock Market Crashes Again, History Shows How Fast Investors Who Kept Buying Got Back to Even",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRGIyUWV0QmFxbjJMNkFSQ0tiR3REeENxRDNVZVdJM1QySjItUUxYZF9XREEydzRMODJRV204VXZPdFIxRHAwRGJXRi1iaTFOWTd6VFMwek9RWGp5U3IySk5GcDd6aXpMTzZtWnhSSW4wV1NBdDdPbHFDRTRVWUpocFBYbkhnQjlJRC01NEFJQ3ZIRndzM3NpbUNhc2U2d1J6?oc=5"
     },
     {
       "topic": "breite",
@@ -316,6 +316,13 @@
     },
     {
       "topic": "zinsen",
+      "published": "11.12. 18:49",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Steady",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5"
+    },
+    {
+      "topic": "zinsen",
       "published": "10.12. 21:56",
       "source": "Yahoo Finance",
       "title": "Treasury Yield Curve Flattens as Markets React to Inflation, Fed Hike",
@@ -323,24 +330,24 @@
     },
     {
       "topic": "zinsen",
+      "published": "10.12. 01:44",
+      "source": "The New York Times",
+      "title": "Fed Raises Rates as Officials Signal More Increases Ahead",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1XSnNJM2F1NXczSzhLeHJiZHZsVXhsREFhZzZza3RNUzFZdjF0ZEtvMVpBblFFaEZpc2FEdE5LMGxid1gybllqLVJxQkZZNWY5THZjS2pjV2xWemp4YVBXbVJxQm1QaDVKQ0ZfQ01lSjhKMnhSRkFmVWpTbUh1Zw?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "09.12. 23:21",
+      "source": "Reuters",
+      "title": "VIEW Fed unanimously raises rates; Treasury yields pull back",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYm1zeERaeTgxcy1oSkRKMVhxRGlVYlBiOFVJZUpuM2VzWWRreW9xZnc2VUpudnExUHpRV2lrd3cwNHUzZUdfaUdmai1qMkNSS2dDTDdTRkR5M0RfcUR1UGdnNDA1X05IVm1zWnVRYVhzSDdic2htVVlYSWlRaE9PdFVTdDVFWU9PVU5pVVl0Uk51bk5zXzg3ajNmaw?oc=5"
+    },
+    {
+      "topic": "zinsen",
       "published": "09.12. 22:43",
       "source": "Reuters",
       "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "09.12. 21:22",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Choppy After Fed Rate Hike",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "09.12. 20:01",
-      "source": "CNBC",
-      "title": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUXR3QzNvNEJ1Sm1UT0kzYWhZYWcwUlAyMllnTXBneHhEWDNlNHFRUnFHa0JXMW5UclNGaDhLRmNZWHBUVDAtMG5YWWREcXZ1SUU1bHZUTVBIcEtUSDBoWUxheW50OEFOajk5VFQwZ1J5dF9wUmY3b25aQTdOWXU4M0hSUdIBiAFBVV95cUxNQnJkZ0I2YlZmMUk5c0pvWlROa2N3MTlNNE1pMWdNY2xPdUxseTQydVVoTF9FX2ZRaDRTVy1FN3dfdkdMYkRMRDZ0QVpXNlV5d3BwTnpQc3l5aTJBZHZXeGViQ1NLR0dTSkZHZ1FseFBMMnp2cWhQU3Z6WFBHckhEQ1JTWUxyM2pw?oc=5"
     },
     {
       "topic": "kredit",
@@ -374,6 +381,6 @@
   "errors": [],
   "today": {
     "date": "2026-12-11",
-    "breadth": 56.4
+    "breadth": 54.0
   }
 }
