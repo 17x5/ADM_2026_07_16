@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-11T14:32+00:00",
+  "updated": "2026-12-11T18:26+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 24.7,
+      "value": 25.5,
       "prev": 24.1,
       "week": 33.7,
-      "rating": "extreme fear"
+      "rating": "fear"
     },
     "vix": {
-      "value": 26.14,
+      "value": 23.07,
       "prev": 26.23
     },
     "putCall": {
-      "value": 0.848,
+      "value": 0.86,
       "prev": 0.862
     },
     "days": {
@@ -25,8 +25,8 @@
         "2026-12-07": 31.3,
         "2026-12-08": 29.3,
         "2026-12-09": 27.9,
-        "2026-12-10": 24.7,
-        "2026-12-11": 24.7
+        "2026-12-10": 24.5,
+        "2026-12-11": 25.5
       },
       "vix": {
         "2026-11-30": 21.96,
@@ -38,7 +38,7 @@
         "2026-12-08": 21.83,
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
-        "2026-12-11": 26.14
+        "2026-12-11": 23.07
       },
       "putCall": {
         "2026-11-30": 0.809,
@@ -50,24 +50,24 @@
         "2026-12-08": 0.824,
         "2026-12-09": 0.838,
         "2026-12-10": 0.862,
-        "2026-12-11": 0.848
+        "2026-12-11": 0.86
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 1.6,
+        "score": 3.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 30.8,
+        "score": 32.6,
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 57.4,
+        "score": 56.4,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 23.2,
+        "score": 20.2,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 5.4,
+        "score": 9.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 4.6,
+        "score": 7.2,
         "rating": "extreme fear"
       }
     },
@@ -97,47 +97,47 @@
       31.3,
       29.3,
       27.9,
-      24.7,
-      24.7
+      24.5,
+      25.5
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7046.76,
+      "value": 7108.29,
       "prev": 7046.57,
-      "changePct": 0.0,
+      "changePct": 0.88,
       "date": "2026-12-11",
-      "sma200": 7373.96,
+      "sma200": 7374.26,
       "below200": true
     },
     "move": {
-      "value": 86.09,
-      "prev": 88.74,
-      "changePct": -2.99,
-      "date": "2026-12-10"
+      "value": 89.5,
+      "prev": 86.09,
+      "changePct": 3.96,
+      "date": "2026-12-11"
     },
     "gold": {
-      "value": 3751.7,
+      "value": 3745.0,
       "prev": 3745.8,
-      "changePct": 0.16,
+      "changePct": -0.02,
       "date": "2026-12-11",
-      "sma50": 3940.17,
-      "diffPct": -4.79
+      "sma50": 3940.03,
+      "diffPct": -4.95
     },
     "oil": {
-      "value": 77.14,
+      "value": 77.21,
       "prev": 81.91,
-      "changePct": -5.82,
+      "changePct": -5.74,
       "date": "2026-12-11",
       "avg1y": 83.63
     },
     "bitcoin": {
-      "value": 46385.71,
+      "value": 46889.45,
       "prev": 46876.63,
-      "changePct": -1.05,
+      "changePct": 0.03,
       "date": "2026-12-11",
-      "pct7d": 2.27,
-      "pct30d": -37.29
+      "pct7d": 3.38,
+      "pct30d": -36.61
     },
     "goldOil": {
       "avg1y": 55.01
@@ -160,30 +160,30 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 151.82,
+      "price": 153.02,
       "prevClose": 154.06,
-      "changePct": -1.45,
+      "changePct": -0.68,
       "date": "2026-12-11",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 150.063,
-      "trendPct": 1.17,
+      "sma200": 150.069,
+      "trendPct": 1.97,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -6.5
+      "drawdownPct": -5.76
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 264.09,
-      "sma50": 274.98,
-      "diffPct": -3.96,
+      "price": 265.3,
+      "sma50": 275.01,
+      "diffPct": -3.53,
       "red": true
     },
     "breadth": {
-      "price": 212.64,
-      "sma50": 216.28,
-      "diffPct": -1.68,
+      "price": 213.76,
+      "sma50": 216.3,
+      "diffPct": -1.17,
       "red": true
     },
     "credit": {
@@ -194,25 +194,25 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 151.82,
-    "upper": 159.36,
-    "middle": 152.79,
-    "lower": 146.23,
-    "percentB": 0.426,
-    "bandwidthPct": 8.6,
+    "price": 153.02,
+    "upper": 159.41,
+    "middle": 152.85,
+    "lower": 146.3,
+    "percentB": 0.513,
+    "bandwidthPct": 8.58,
     "usualPct": 4.57,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 24.7,
-      "min10": 24.7,
-      "green": false
+      "value": 25.5,
+      "min10": 24.5,
+      "green": true
     },
     "vixCurve": {
-      "vix": 26.06,
-      "vix3m": 25.83,
-      "limit": 24.54,
+      "vix": 22.94,
+      "vix3m": 23.88,
+      "limit": 22.69,
       "green": false
     },
     "credit": {
@@ -243,7 +243,7 @@
     },
     {
       "date": "2026-12-10",
-      "fearGreed": 24.7,
+      "fearGreed": 24.5,
       "vix": 26.23,
       "putCall": 0.862,
       "breadth": 57.4,
@@ -264,14 +264,28 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-11",
-    "price": 7047.69,
+    "price": 7108.43,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -9.86,
-    "sma200": 7373.96,
+    "drawdownPct": -9.09,
+    "sma200": 7374.26,
     "extra": "2024-08-08"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "11.12. 16:13",
+      "source": "Yahoo Finance",
+      "title": "Future Fed rate hike fears hit Dow, S&P 500, and Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOGxoeWw1dHpfZGtoZDVEYmVkRUZHbkR2STlrZjN0YWRkZ0pOLU9hQzhkVmFRMUdMMG9sWXBOOWNmaUxab25HeENFT0F5ZXc5NS11eWVfNnpWTlhVZUZZTlowMjFvVE1xWS1jVDZWM1lHSHZRNk5RYVdZQU54b29RaEFQM0ZvajdJdFZFQ3prS0d0N3hENnVQVVFWTlVjWjV3?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "11.12. 14:58",
+      "source": "Bloomberg.com",
+      "title": "Wells Fargo Sees More Stock Selling Until S&P 500 Crosses 7,400",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWXpwX2JwZWNJQl9ySTB4dDFBeXhqbkRBMGM5U1BpSlo4eVRXem5Bb0k5X2dqWnZGRnFvX05ReENEVElsUHBOdjhMVTlNdzdTY3BxTktUWHJPeVN0anN0Z29NUERja2dvLXpvVnJaYlZ3LTd6MXJ4T0JzUXdKU2N6ai12bXlKNFZFbWE0bjdlNWpvUk5DMDBubU1RSVhQOGhRNFNXc0RlWU1Fc0l2YWowLThDdkw?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "11.12. 14:11",
@@ -281,17 +295,10 @@
     },
     {
       "topic": "aktien",
-      "published": "11.12. 13:11",
-      "source": "Yahoo! Finance Canada",
-      "title": "ProShares UltraPro S&P500 (UPRO) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13LURHZWR2YTdReFBNdXJENVlYWDJPM01jSWFLVjVpSHQzQ19hcXN2RjF0eVBBdmVLU005dFljamVZb0NrZDJZcDctTDdIbk5TaXc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "11.12. 12:45",
-      "source": "Bloomberg",
-      "title": "Stocks Plunge, Bonds Rally as AI Concerns Mount: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOUVpSVVxVnh5RThuNzMzYV9URXJWU2RKQXNoamhuU1ZOZW9MNkRyeU04M3RxNnRvMVU3VWN0ZGdaNEg1UFJwNEk5N1gxMFJJV1VQUk9oQUpnWVRoLWpINEN6Z3pOU3J5bGdvSTFWQXU1ZzY3RDVSZFlGaEVXUzhnREZqT0lsbEV5VlVkRlNSS1gyZGdI?oc=5"
+      "published": "11.12. 13:34",
+      "source": "Yahoo Finance UK",
+      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
     },
     {
       "topic": "aktien",
@@ -301,25 +308,18 @@
       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQckNmRHB3c2p3YzNfdHg4Q2NWUVRXZml6MHg4dFRTMGxXYi1FQ1NNeHhWY2VLamx0ZUFua0lDalNjZGJuSFZKM1QzMXpXb2NXVWlxcktBRENrQl92N3RtQUVjM01kcGpKNF81Y0ozYUZ5d1RkRzRZRmo0cDN6TVFianNzRGZpRHJaeDRlbkNjcDJZSFRpb0o0Tzhwc0dsQTdJejkxbnJFYnNiRHJaQkNTUGphbnJVNkVjVmwtRDZfVXoySWI4Y2JjSkJjNFhTSjRtR2pjNXp5SVlsOHpM?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "11.12. 09:39",
-      "source": "Yahoo Finance UK",
-      "title": "Microsoft Corporation (MSFT) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE41d2UzenppWG9mNk9od2RxVTIxSzNxTFJIYlV1U3lBX284NVY2NTBSSnRVclctbDNIODhyRTZPTFVYZ25YcHlYdVdOYUJXc3dvdnc?oc=5"
-    },
-    {
       "topic": "breite",
       "published": "10.12. 22:18",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Nasdaq 100 Plunges as Angst Around CPI, Fed Path Creeps Back",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUlJQSXFjVnBBS0xOVV82UlpnSV9Hdy1kLTJrS2VLdXV6OHVra2wxTUMzdzJESlozTkxPM1VKVEh5dmxUeXJnVjFpZHZLdEhWNUc1R0FOckFsLURCNlEwNEdPZzFQWFJrWVJZSGF0OTh3Q2JCQk1PSEcxNlp3cTF1ajFKaExZSzY2eHZTQk9MeHl4YzFuUzBYLVROOTZvTVhUbGVDNF9sSlZYNk5ySEJNUUtnWQ?oc=5"
     },
     {
       "topic": "zinsen",
-      "published": "09.12. 23:05",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Choppy After Fed Rate Hike",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5"
+      "published": "10.12. 21:56",
+      "source": "Yahoo Finance",
+      "title": "Treasury Yield Curve Flattens as Markets React to Inflation, Fed Hike",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa1JVNmVwa3hYQXBuSjRoZExha3h6bnpIWHYzanQ1UFJUNHcxNUltUy16VHdfOUVXQnFpUkFiQmp2SlRMc0dobXBJcUdTdmozbU9ObXZRdlF0aFBPVTdDeUdfb2o3VGFlcXFTSks5Z0ppc2ozODJVS0pCbDhKNkptczBZZV91QjZOS3hhd1dyMkhFTmpST1YzNXhFYXRTNFpr?oc=5"
     },
     {
       "topic": "zinsen",
@@ -330,24 +330,17 @@
     },
     {
       "topic": "zinsen",
-      "published": "09.12. 17:58",
-      "source": "The New York Times",
-      "title": "Fed Raises Rates as Officials Signal More Increases Ahead",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNjB6cmF3TXdoSDNXQmVVb3otVW45aVV0ejlQMVFuV0c4V0MxMy01dWZ1NWVvbllSRHNRYV9MZXRydDgzaU9qRnlNUjBNQWtoVEw0RDBUYXF0b3hJbDQzRzZ1Y1NhdFIxR2lkRm43ZnVfcEpqZ1E1UjhBWDZuS1FycnNxNXdYUkhlSjhPcDFoMnN5X182dXc?oc=5"
+      "published": "09.12. 21:22",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Choppy After Fed Rate Hike",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5"
     },
     {
       "topic": "zinsen",
-      "published": "09.12. 17:51",
-      "source": "Bloomberg.com",
-      "title": "US Bonds Gain as Traders Eye AI Trade Risks Before Fed Decision",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNN09yNE1lb19QMTNuSDJmOU5IOEtaOGFLOGlFd3dXZ2RIRl9lbG1PVUpWRnhQWDA4dlRsT3VwYlp6eEZaN1pCSVl3V0tIcW9OOTZqOGdrNTZVc3gwaDU4dzh5WUE4c3pnbngxd0VpdHpCWVdGMW5QeEd4ZjV5WF9iQUNoMkRobTNTV0ZKNkIzX3g4NkhWbVBWcUUyTlZpNV9fU0drbEhodTJTUS1wZGZvU0s5Yw?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "09.12. 17:50",
-      "source": "Yahoo Finance",
-      "title": "Trump’s ‘Human Printer’ Tries to Prompt the Fed Money Printer Ahead of Today’s Rate Decision. The Market Says It Won’t Work.",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQV2lpYTI1VzYwQllPaThwS2txR05SdUMtMDF1LXJnSHh6aXF0WkxmalU0LUNXX05Pem5obUpYWE9UMnU3ekFKTGZTVElGNkFkOEtBYnNXWlYzWWpVZk55aFdTU005emYxYjJlSUN6RjVaYVRILUdQUi1vSXhuS3ZuMkdmYnozMGVRdkZIYkY2N2tFQWdzcS1TeUtMMTRsZw?oc=5"
+      "published": "09.12. 20:01",
+      "source": "CNBC",
+      "title": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUXR3QzNvNEJ1Sm1UT0kzYWhZYWcwUlAyMllnTXBneHhEWDNlNHFRUnFHa0JXMW5UclNGaDhLRmNZWHBUVDAtMG5YWWREcXZ1SUU1bHZUTVBIcEtUSDBoWUxheW50OEFOajk5VFQwZ1J5dF9wUmY3b25aQTdOWXU4M0hSUdIBiAFBVV95cUxNQnJkZ0I2YlZmMUk5c0pvWlROa2N3MTlNNE1pMWdNY2xPdUxseTQydVVoTF9FX2ZRaDRTVy1FN3dfdkdMYkRMRDZ0QVpXNlV5d3BwTnpQc3l5aTJBZHZXeGViQ1NLR0dTSkZHZ1FseFBMMnp2cWhQU3Z6WFBHckhEQ1JTWUxyM2pw?oc=5"
     },
     {
       "topic": "kredit",
@@ -366,7 +359,7 @@
     {
       "topic": "kredit",
       "published": "09.12. 17:06",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
     },
@@ -381,6 +374,6 @@
   "errors": [],
   "today": {
     "date": "2026-12-11",
-    "breadth": 57.4
+    "breadth": 56.4
   }
 }
