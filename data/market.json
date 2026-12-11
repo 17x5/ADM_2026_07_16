@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T18:26+00:00",
+  "updated": "2026-12-11T18:27+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 25.5,
@@ -103,9 +103,9 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7108.29,
+      "value": 7107.15,
       "prev": 7046.57,
-      "changePct": 0.88,
+      "changePct": 0.86,
       "date": "2026-12-11",
       "sma200": 7374.26,
       "below200": true
@@ -117,27 +117,27 @@
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3745.0,
+      "value": 3743.8,
       "prev": 3745.8,
-      "changePct": -0.02,
+      "changePct": -0.05,
       "date": "2026-12-11",
-      "sma50": 3940.03,
-      "diffPct": -4.95
+      "sma50": 3940.01,
+      "diffPct": -4.98
     },
     "oil": {
-      "value": 77.21,
+      "value": 77.15,
       "prev": 81.91,
-      "changePct": -5.74,
+      "changePct": -5.81,
       "date": "2026-12-11",
       "avg1y": 83.63
     },
     "bitcoin": {
-      "value": 46889.45,
+      "value": 46843.53,
       "prev": 46876.63,
-      "changePct": 0.03,
+      "changePct": -0.07,
       "date": "2026-12-11",
-      "pct7d": 3.38,
-      "pct30d": -36.61
+      "pct7d": 3.27,
+      "pct30d": -36.67
     },
     "goldOil": {
       "avg1y": 55.01
@@ -175,15 +175,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 265.3,
+      "price": 265.23,
       "sma50": 275.01,
-      "diffPct": -3.53,
+      "diffPct": -3.55,
       "red": true
     },
     "breadth": {
-      "price": 213.76,
+      "price": 213.72,
       "sma50": 216.3,
-      "diffPct": -1.17,
+      "diffPct": -1.19,
       "red": true
     },
     "credit": {
@@ -210,9 +210,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 22.94,
-      "vix3m": 23.88,
-      "limit": 22.69,
+      "vix": 22.98,
+      "vix3m": 23.89,
+      "limit": 22.7,
       "green": false
     },
     "credit": {
@@ -264,21 +264,14 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-11",
-    "price": 7108.43,
+    "price": 7107.56,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -9.09,
+    "drawdownPct": -9.1,
     "sma200": 7374.26,
     "extra": "2024-08-08"
   },
   "news": [
-    {
-      "topic": "aktien",
-      "published": "11.12. 16:13",
-      "source": "Yahoo Finance",
-      "title": "Future Fed rate hike fears hit Dow, S&P 500, and Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOGxoeWw1dHpfZGtoZDVEYmVkRUZHbkR2STlrZjN0YWRkZ0pOLU9hQzhkVmFRMUdMMG9sWXBOOWNmaUxab25HeENFT0F5ZXc5NS11eWVfNnpWTlhVZUZZTlowMjFvVE1xWS1jVDZWM1lHSHZRNk5RYVdZQU54b29RaEFQM0ZvajdJdFZFQ3prS0d0N3hENnVQVVFWTlVjWjV3?oc=5"
-    },
     {
       "topic": "aktien",
       "published": "11.12. 14:58",
@@ -295,10 +288,10 @@
     },
     {
       "topic": "aktien",
-      "published": "11.12. 13:34",
-      "source": "Yahoo Finance UK",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
+      "published": "11.12. 11:32",
+      "source": "Yahoo! Finance Canada",
+      "title": "Roblox Corporation (RBLX) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5DTnJNUXgySnkxUG9SQ1Qya3NhQ2ZmY2RONERWMzRwNDRKMklwUHNpVjhvTEpUeFZ2VGo0azQxSVpmdlowNGphb3J1OUVheGphbVE?oc=5"
     },
     {
       "topic": "aktien",
@@ -306,6 +299,13 @@
       "source": "Yahoo Finance",
       "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQckNmRHB3c2p3YzNfdHg4Q2NWUVRXZml6MHg4dFRTMGxXYi1FQ1NNeHhWY2VLamx0ZUFua0lDalNjZGJuSFZKM1QzMXpXb2NXVWlxcktBRENrQl92N3RtQUVjM01kcGpKNF81Y0ozYUZ5d1RkRzRZRmo0cDN6TVFianNzRGZpRHJaeDRlbkNjcDJZSFRpb0o0Tzhwc0dsQTdJejkxbnJFYnNiRHJaQkNTUGphbnJVNkVjVmwtRDZfVXoySWI4Y2JjSkJjNFhTSjRtR2pjNXp5SVlsOHpM?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "11.12. 08:03",
+      "source": "Yahoo! Finance Canada",
+      "title": "Costco Wholesale Corporation (COST) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9JS29haUVPZ0FuR1BDUFltYmhBTjRyTWlfSXdJdEF2QVlLRDJoQ2R3QUNxX2tTWXFGYklXaUtmMzlQNnZacWgyZVNNNGJRc3FaNHc?oc=5"
     },
     {
       "topic": "breite",
