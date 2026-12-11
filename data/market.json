@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-10T23:57+00:00",
+  "updated": "2026-12-11T05:17+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 24.1,
-      "prev": 28.8,
-      "week": 41.9,
+      "prev": 24.1,
+      "week": 33.7,
       "rating": "extreme fear"
     },
     "vix": {
@@ -17,7 +17,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-11-27": 29.5,
         "2026-11-30": 30.0,
         "2026-12-01": 32.5,
         "2026-12-02": 43.2,
@@ -26,7 +25,8 @@
         "2026-12-07": 31.3,
         "2026-12-08": 29.3,
         "2026-12-09": 27.9,
-        "2026-12-10": 24.1
+        "2026-12-10": 24.1,
+        "2026-12-11": 24.1
       },
       "vix": {
         "2026-11-27": 23.81,
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 5.6,
+        "score": 5.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -84,7 +84,6 @@
       }
     },
     "fearGreedHistory": [
-      18.6,
       14.9,
       11.0,
       20.9,
@@ -98,6 +97,7 @@
       31.3,
       29.3,
       27.9,
+      24.1,
       24.1
     ]
   },
@@ -117,30 +117,30 @@
       "date": "2026-12-10"
     },
     "gold": {
-      "value": 3693.7,
-      "prev": 3801.8,
-      "changePct": -2.84,
-      "date": "2026-12-10",
-      "sma50": 3948.14,
-      "diffPct": -6.44
+      "value": 3675.7,
+      "prev": 3745.8,
+      "changePct": -1.87,
+      "date": "2026-12-11",
+      "sma50": 3938.65,
+      "diffPct": -6.68
     },
     "oil": {
-      "value": 81.14,
-      "prev": 82.01,
-      "changePct": -1.06,
-      "date": "2026-12-10",
-      "avg1y": 83.56
+      "value": 79.66,
+      "prev": 81.91,
+      "changePct": -2.75,
+      "date": "2026-12-11",
+      "avg1y": 83.64
     },
     "bitcoin": {
-      "value": 46810.04,
-      "prev": 50420.13,
-      "changePct": -7.16,
-      "date": "2026-12-10",
-      "pct7d": -11.26,
-      "pct30d": -36.49
+      "value": 46681.83,
+      "prev": 46875.61,
+      "changePct": -0.41,
+      "date": "2026-12-11",
+      "pct7d": 2.92,
+      "pct30d": -36.89
     },
     "goldOil": {
-      "avg1y": 55.1
+      "avg1y": 55.0
     }
   },
   "rates": {
@@ -206,7 +206,7 @@
   "erholung": {
     "fearTurn": {
       "value": 24.1,
-      "min10": 21.3,
+      "min10": 24.1,
       "green": false
     },
     "vixCurve": {
@@ -274,17 +274,31 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "11.12. 01:32",
+      "source": "Reuters",
+      "title": "Wall St tumbles around 3% as AI fears jolt tech, more rate hikes seen",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDdDZ2hodmNZQ3dVQmVNajJUalNUekI1anpPUUJhZDg2aENDRUl6dXVZVjAwemhDT0pBVUhiU0JZQ1VTVGdyeTV3bThRbk1ZLVBPMndZM3JTUWtzUllOZWVzb091V3Vwem5sSFN0LU5oSkJFME83TGQwUElITmlWcHgyUE1DSFROZllqd1d5OFJMVnJERmtQczkwWFp5VVVqUjVYVGV3Y29yQQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "10.12. 22:50",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Stocks Fall as Fed Bets, AI Jitters Rattle Trading: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "10.12. 22:46",
-      "source": "Reuters",
-      "title": "Wall St tumbles around 3% as AI fears jolt tech, more rate hikes seen",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDdDZ2hodmNZQ3dVQmVNajJUalNUekI1anpPUUJhZDg2aENDRUl6dXVZVjAwemhDT0pBVUhiU0JZQ1VTVGdyeTV3bThRbk1ZLVBPMndZM3JTUWtzUllOZWVzb091V3Vwem5sSFN0LU5oSkJFME83TGQwUElITmlWcHgyUE1DSFROZllqd1d5OFJMVnJERmtQczkwWFp5VVVqUjVYVGV3Y29yQQ?oc=5"
+      "published": "10.12. 22:47",
+      "source": "BNN Bloomberg",
+      "title": "Canadian, U.S. stock markets sink on higher U.S. rate expectations and AI stock fears",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbkN5cm9SM1hPUVR2Wk9oMG9FOExmcTlnVDZIOTkyU2RuWk5hNFNVUFB4ZnlMVnRJVzUtUTFkTzV4RElEWElvdFpxbzJNMGV3elBERUlOa0d6N3RQaTdyRHNnbzNteHQ0dlNIX2NGS1lEREwxdE1OZlAzSEpnbWVKSHlTZzNUQTA2N2N3N1IyYzlWUUR5ZDN0U3BpMU03b0RETnpZajloNHhNekxLRUdiYXlOQQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "10.12. 22:32",
+      "source": "Bloomberg.com",
+      "title": "Here’s What Wall Street Is Saying About the Stock Selloff",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN2FoSm9hc1R3Wl9malpOcDhJdmFVbnhpd0MzWExaa0tCME1NeVVLd3hoSHlHenVyLXpERUlKZlFyQng1UWpkY2cwejBDeDRIdGd1eXBxeU1DZHlwcTc1YVNpc083aXZRS3JsbE5NMkFweUZsSFhlRU5xRk05bFI2Q2JkcHIzOTFsSGFad0lEeWZmd2V1eTFhM2RUbDBTUUhxUGJHbFJXd1BxOGF4MWtHZw?oc=5"
     },
     {
       "topic": "aktien",
@@ -294,44 +308,30 @@
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYktIUm56NkhtckVsbk5fRUZqSHo1d1dXMjZ0dUxSdDMzNkJZNGdqU2xYRjV0dlRWMW5OVS1CcjVwT2E1Z0hyWkdyOHRTNVJQWUJkdGw4WTI5ZFhZbzQ1dDVqU19lazgwSjl6VmljbEFrN0tJUW0zeUtKdDB6aG5lelFoSFNvb0tZWUtQS2szOHZYZw?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "10.12. 21:29",
-      "source": "Yahoo Finance",
-      "title": "How the Fed just crushed the stock market",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObm5QbUVfUmJHeWo1b0JsMVdrVGVOSHNQMkF4UHhuRjlmMGZ4ZmoyZ09ubFdsdzJfd0paLVBBVHI5WWNPRk9RYTVNT2s1YVBNWUFYUXhEaHo0X1N4VFllOWZuaUtfMUhNZ3hhTXlSWnlXeVpqbnVPemhyelNCWEYycWZ3YWVNTWRpa3NRaWVTcHlfaEVWSm94VFRIWFRWTzA?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "10.12. 19:52",
-      "source": "Yahoo Finance",
-      "title": "Stock market sell-off wipes $1.5 trillion off Wall Street as Nvidia sinks to November low",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQckNmRHB3c2p3YzNfdHg4Q2NWUVRXZml6MHg4dFRTMGxXYi1FQ1NNeHhWY2VLamx0ZUFua0lDalNjZGJuSFZKM1QzMXpXb2NXVWlxcktBRENrQl92N3RtQUVjM01kcGpKNF81Y0ozYUZ5d1RkRzRZRmo0cDN6TVFianNzRGZpRHJaeDRlbkNjcDJZSFRpb0o0Tzhwc0dsQTdJejkxbnJFYnNiRHJaQkNTUGphbnJVNkVjVmwtRDZfVXoySWI4Y2JjSkJjNFhTSjRtR2pjNXp5SVlsOHpM?oc=5"
-    },
-    {
       "topic": "breite",
       "published": "10.12. 22:18",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Nasdaq 100 Plunges as Angst Around CPI, Fed Path Creeps Back",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUlJQSXFjVnBBS0xOVV82UlpnSV9Hdy1kLTJrS2VLdXV6OHVra2wxTUMzdzJESlozTkxPM1VKVEh5dmxUeXJnVjFpZHZLdEhWNUc1R0FOckFsLURCNlEwNEdPZzFQWFJrWVJZSGF0OTh3Q2JCQk1PSEcxNlp3cTF1ajFKaExZSzY2eHZTQk9MeHl4YzFuUzBYLVROOTZvTVhUbGVDNF9sSlZYNk5ySEJNUUtnWQ?oc=5"
     },
     {
       "topic": "zinsen",
-      "published": "09.12. 22:29",
-      "source": "Reuters",
-      "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "09.12. 21:22",
+      "published": "09.12. 23:05",
       "source": "WSJ",
       "title": "U.S. Treasury Yields Choppy After Fed Rate Hike",
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5"
     },
     {
       "topic": "zinsen",
+      "published": "09.12. 22:43",
+      "source": "Reuters",
+      "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5"
+    },
+    {
+      "topic": "zinsen",
       "published": "09.12. 17:51",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "US Bonds Gain as Traders Eye AI Trade Risks Before Fed Decision",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNN09yNE1lb19QMTNuSDJmOU5IOEtaOGFLOGlFd3dXZ2RIRl9lbG1PVUpWRnhQWDA4dlRsT3VwYlp6eEZaN1pCSVl3V0tIcW9OOTZqOGdrNTZVc3gwaDU4dzh5WUE4c3pnbngxd0VpdHpCWVdGMW5QeEd4ZjV5WF9iQUNoMkRobTNTV0ZKNkIzX3g4NkhWbVBWcUUyTlZpNV9fU0drbEhodTJTUS1wZGZvU0s5Yw?oc=5"
     },
@@ -351,17 +351,17 @@
     },
     {
       "topic": "kredit",
-      "published": "10.12. 00:30",
-      "source": "Reuters",
-      "title": "COMMENTARY: Not all credit stress events are created equal",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSnNncUMyUDJTdXRna19LaGMxcm1HZ2JzSnZ1SEw4bndaYWpEUmtDRkZYMHFZSkdpVldNUUh5SGZGbTI1aW5RcXN4X215cU5WU2x3emRRWWVrQnJDcTExYjdVSDFPRHRBelEwaFcwaFNhRWU2ZnRxbGQwM2t2MWV2REZoOXZWbkRtMEw5cW1RSWRfdEI2REpLclFobDhPN09iMmtsaVRKTFhVcXpyX1N1VlRJTnUwaUNLd1VLbW1FTHpKUQ?oc=5"
+      "published": "09.12. 17:06",
+      "source": "Bloomberg.com",
+      "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
     },
     {
       "topic": "kredit",
-      "published": "09.12. 17:06",
-      "source": "Bloomberg",
-      "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
+      "published": "09.12. 15:00",
+      "source": "Reuters",
+      "title": "COMMENTARY: Not all credit stress events are created equal",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSnNncUMyUDJTdXRna19LaGMxcm1HZ2JzSnZ1SEw4bndaYWpEUmtDRkZYMHFZSkdpVldNUUh5SGZGbTI1aW5RcXN4X215cU5WU2x3emRRWWVrQnJDcTExYjdVSDFPRHRBelEwaFcwaFNhRWU2ZnRxbGQwM2t2MWV2REZoOXZWbkRtMEw5cW1RSWRfdEI2REpLclFobDhPN09iMmtsaVRKTFhVcXpyX1N1VlRJTnUwaUNLd1VLbW1FTHpKUQ?oc=5"
     }
   ],
   "errors": [],
