@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T05:17+00:00",
+  "updated": "2026-12-11T09:53+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 24.1,
@@ -8,8 +8,8 @@
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 26.23,
-      "prev": 20.73
+      "value": 27.22,
+      "prev": 26.23
     },
     "putCall": {
       "value": 0.862,
@@ -29,7 +29,6 @@
         "2026-12-11": 24.1
       },
       "vix": {
-        "2026-11-27": 23.81,
         "2026-11-30": 21.96,
         "2026-12-01": 19.26,
         "2026-12-02": 18.38,
@@ -38,7 +37,8 @@
         "2026-12-07": 23.26,
         "2026-12-08": 21.83,
         "2026-12-09": 20.73,
-        "2026-12-10": 26.23
+        "2026-12-10": 26.23,
+        "2026-12-11": 27.22
       },
       "putCall": {
         "2026-11-27": 0.864,
@@ -117,30 +117,30 @@
       "date": "2026-12-10"
     },
     "gold": {
-      "value": 3675.7,
+      "value": 3748.5,
       "prev": 3745.8,
-      "changePct": -1.87,
+      "changePct": 0.07,
       "date": "2026-12-11",
-      "sma50": 3938.65,
-      "diffPct": -6.68
+      "sma50": 3940.1,
+      "diffPct": -4.86
     },
     "oil": {
-      "value": 79.66,
+      "value": 77.94,
       "prev": 81.91,
-      "changePct": -2.75,
+      "changePct": -4.85,
       "date": "2026-12-11",
       "avg1y": 83.64
     },
     "bitcoin": {
-      "value": 46681.83,
-      "prev": 46875.61,
-      "changePct": -0.41,
+      "value": 46796.37,
+      "prev": 46876.63,
+      "changePct": -0.17,
       "date": "2026-12-11",
-      "pct7d": 2.92,
-      "pct30d": -36.89
+      "pct7d": 3.17,
+      "pct30d": -36.73
     },
     "goldOil": {
-      "avg1y": 55.0
+      "avg1y": 55.01
     }
   },
   "rates": {
@@ -160,17 +160,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 155.3,
-      "prevClose": 154.28,
-      "changePct": 0.66,
-      "date": "2026-12-09",
+      "price": 150.28,
+      "prevClose": 154.06,
+      "changePct": -2.45,
+      "date": "2026-12-11",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 149.908,
-      "trendPct": 3.6,
+      "sma200": 150.055,
+      "trendPct": 0.15,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.36
+      "drawdownPct": -7.45
     }
   },
   "fruehwarner": {
@@ -194,13 +194,13 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 155.3,
-    "upper": 160.43,
-    "middle": 153.27,
-    "lower": 146.1,
-    "percentB": 0.642,
-    "bandwidthPct": 9.35,
-    "usualPct": 4.56,
+    "price": 150.28,
+    "upper": 159.37,
+    "middle": 152.72,
+    "lower": 146.07,
+    "percentB": 0.317,
+    "bandwidthPct": 8.71,
+    "usualPct": 4.57,
     "returnedIntoBand": false
   },
   "erholung": {
@@ -210,7 +210,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 26.23,
+      "vix": 27.2,
       "vix3m": 25.83,
       "limit": 24.54,
       "green": false
@@ -274,6 +274,27 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "11.12. 09:34",
+      "source": "Bloomberg.com",
+      "title": "Stocks Plunge, Bonds Rally as AI Concerns Mount: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOUVpSVVxVnh5RThuNzMzYV9URXJWU2RKQXNoamhuU1ZOZW9MNkRyeU04M3RxNnRvMVU3VWN0ZGdaNEg1UFJwNEk5N1gxMFJJV1VQUk9oQUpnWVRoLWpINEN6Z3pOU3J5bGdvSTFWQXU1ZzY3RDVSZFlGaEVXUzhnREZqT0lsbEV5VlVkRlNSS1gyZGdI?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "11.12. 07:01",
+      "source": "Yahoo Finance",
+      "title": "If the Stock Market Crashes Again, History Shows How Fast Investors Who Kept Buying Got Back to Even",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRGIyUWV0QmFxbjJMNkFSQ0tiR3REeENxRDNVZVdJM1QySjItUUxYZF9XREEydzRMODJRV204VXZPdFIxRHAwRGJXRi1iaTFOWTd6VFMwek9RWGp5U3IySk5GcDd6aXpMTzZtWnhSSW4wV1NBdDdPbHFDRTRVWUpocFBYbkhnQjlJRC01NEFJQ3ZIRndzM3NpbUNhc2U2d1J6?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "11.12. 03:49",
+      "source": "Yahoo Finance",
+      "title": "Nasdaq, Dow, S&P 500 Futures Extend Selloff Despite Cooler Inflation, Nvidia-Led Tech Rout Deepens — Trump Slams Fed’s ‘INSANE’ Rate Policy",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWmhWeHBvV2JMYlFzUzBqX3N6MUc5T1p1eWdGZzc2NDZDdnEyZnJFMWo2NWlPTXp4c0hselN5NXBZNTBRS3d5ejRsbHp0dy03M1lGTXVBVGl0VGdGZTZuaGhfWkVLTUFvdDlUUFg0YWRPTU1ORFB2bU1nWFRzUF9IMkxxS1ctTF9hR2F4UnkzclMyZUE?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "11.12. 01:32",
       "source": "Reuters",
       "title": "Wall St tumbles around 3% as AI fears jolt tech, more rate hikes seen",
@@ -281,31 +302,10 @@
     },
     {
       "topic": "aktien",
-      "published": "10.12. 22:50",
-      "source": "Bloomberg.com",
-      "title": "Stocks Fall as Fed Bets, AI Jitters Rattle Trading: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "10.12. 22:47",
-      "source": "BNN Bloomberg",
-      "title": "Canadian, U.S. stock markets sink on higher U.S. rate expectations and AI stock fears",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbkN5cm9SM1hPUVR2Wk9oMG9FOExmcTlnVDZIOTkyU2RuWk5hNFNVUFB4ZnlMVnRJVzUtUTFkTzV4RElEWElvdFpxbzJNMGV3elBERUlOa0d6N3RQaTdyRHNnbzNteHQ0dlNIX2NGS1lEREwxdE1OZlAzSEpnbWVKSHlTZzNUQTA2N2N3N1IyYzlWUUR5ZDN0U3BpMU03b0RETnpZajloNHhNekxLRUdiYXlOQQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "10.12. 22:32",
-      "source": "Bloomberg.com",
-      "title": "Here’s What Wall Street Is Saying About the Stock Selloff",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN2FoSm9hc1R3Wl9malpOcDhJdmFVbnhpd0MzWExaa0tCME1NeVVLd3hoSHlHenVyLXpERUlKZlFyQng1UWpkY2cwejBDeDRIdGd1eXBxeU1DZHlwcTc1YVNpc083aXZRS3JsbE5NMkFweUZsSFhlRU5xRk05bFI2Q2JkcHIzOTFsSGFad0lEeWZmd2V1eTFhM2RUbDBTUUhxUGJHbFJXd1BxOGF4MWtHZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "10.12. 22:25",
-      "source": "AP News",
-      "title": "The S&P 500 sinks 2.9%, and the Dow drops 1,500 in a wipeout on Wall Street as inflation stays high",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYktIUm56NkhtckVsbk5fRUZqSHo1d1dXMjZ0dUxSdDMzNkJZNGdqU2xYRjV0dlRWMW5OVS1CcjVwT2E1Z0hyWkdyOHRTNVJQWUJkdGw4WTI5ZFhZbzQ1dDVqU19lazgwSjl6VmljbEFrN0tJUW0zeUtKdDB6aG5lelFoSFNvb0tZWUtQS2szOHZYZw?oc=5"
+      "published": "11.12. 01:12",
+      "source": "Yahoo Finance",
+      "title": "S&P 500, Nasdaq Futures Dip As Risks Around AI Funding Emerge Amid Bets For More Rate Hikes — NVDA, AFRM, HIMS, CAT In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQMVRjQVFuSDN5U0Zvb1hpbUN5MjJYR2QwS181TzRpbV9XR21XZVNsbURVekE2WFhpYXR2UTAxdTAtOVI4R1JPQk1ma0VaSTdIcGN0dEU0Q1lqbklnUVFFaV9jZnc5WGFtbXY0ZHhrbjhRNU81VHkzVml5UzhfYXg0eGhCd05kM09aTW9WTFdnTktXZms?oc=5"
     },
     {
       "topic": "breite",
@@ -331,9 +331,16 @@
     {
       "topic": "zinsen",
       "published": "09.12. 17:51",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "US Bonds Gain as Traders Eye AI Trade Risks Before Fed Decision",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNN09yNE1lb19QMTNuSDJmOU5IOEtaOGFLOGlFd3dXZ2RIRl9lbG1PVUpWRnhQWDA4dlRsT3VwYlp6eEZaN1pCSVl3V0tIcW9OOTZqOGdrNTZVc3gwaDU4dzh5WUE4c3pnbngxd0VpdHpCWVdGMW5QeEd4ZjV5WF9iQUNoMkRobTNTV0ZKNkIzX3g4NkhWbVBWcUUyTlZpNV9fU0drbEhodTJTUS1wZGZvU0s5Yw?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "09.12. 17:50",
+      "source": "Yahoo Finance",
+      "title": "Trump’s ‘Human Printer’ Tries to Prompt the Fed Money Printer Ahead of Today’s Rate Decision. The Market Says It Won’t Work.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQV2lpYTI1VzYwQllPaThwS2txR05SdUMtMDF1LXJnSHh6aXF0WkxmalU0LUNXX05Pem5obUpYWE9UMnU3ekFKTGZTVElGNkFkOEtBYnNXWlYzWWpVZk55aFdTU005emYxYjJlSUN6RjVaYVRILUdQUi1vSXhuS3ZuMkdmYnozMGVRdkZIYkY2N2tFQWdzcS1TeUtMMTRsZw?oc=5"
     },
     {
       "topic": "zinsen",
@@ -343,11 +350,11 @@
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9qVTVtRU1KVWpSaDNhSWkzMHR4SjBUU3VVNll0eTQ4TWJwQXlybFhzaXgxa0ZYVDdyaEVVZFp3R0ZVV0l5QW5DTVNqQVB1bm94RXN4RWxycC1ORHlNRlZaazUtUlZpYXM2b0JWOGgtZE1wVWJyUFBVc1pmSDg?oc=5"
     },
     {
-      "topic": "zinsen",
-      "published": "09.12. 10:48",
-      "source": "CNBC",
-      "title": "10-year Treasury yield falls as investors bet more hikes from the Fed will knock out inflation",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9fbTRwMFNJLS1nTTNFYndmR0h4eF9PVC1hN0ZjUkR4T2FibUVnYWg0TUF2MUgxVFVLSzZDcmJmZnB2emdtTVRKOGZrT00tOTVKYWszMHB6bFpNNTY3RGRxLTAtRnpwSmlxSW5TSG1PQdIBdEFVX3lxTE9CMDFPZVIweURvTWpRSXBwZ0V0NkRYdnZGeG1SMFh5Wl92NUFHSXphcTg0VXB4MDlwSnBhLWRwZ2tENkhHa2RZLVh2RGcwSU9kdk5fNnJYNVFVRUFvN25wbVNyRjNqOVcyQTFsVzQ4TXRkbHo0?oc=5"
+      "topic": "kredit",
+      "published": "11.12. 07:20",
+      "source": "Reuters",
+      "title": "AI debt binge is starting to rattle credit markets",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYnRwUExsamI2Y0Z4eXUtYUFwdzh3OEVrblhaellyUXZZWjlyQ295UThKSm5QdW1EQXlxM0lGOGRTMXBrNnhFRUxCUFFBY3lnSEdObGVBQUU4cmc3VzRLMmNLdnhJMllDdVk1cE9taFg1OERHMUZROUFzUFFZcG40azNDd3hFbzJHSFZxaXdxWHQyR2pORWVpNS1CRG9faUk1MWhMdWJn?oc=5"
     },
     {
       "topic": "kredit",
