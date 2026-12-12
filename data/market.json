@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T21:43+00:00",
+  "updated": "2026-12-12T00:22+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 24.5,
@@ -117,27 +117,27 @@
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3749.8,
+      "value": 3753.4,
       "prev": 3745.8,
-      "changePct": 0.11,
+      "changePct": 0.2,
       "date": "2026-12-11",
-      "sma50": 3940.13,
-      "diffPct": -4.83
+      "sma50": 3940.2,
+      "diffPct": -4.74
     },
     "oil": {
-      "value": 76.97,
+      "value": 76.95,
       "prev": 81.91,
-      "changePct": -6.03,
+      "changePct": -6.06,
       "date": "2026-12-11",
       "avg1y": 83.63
     },
     "bitcoin": {
-      "value": 46636.22,
-      "prev": 46876.63,
-      "changePct": -0.51,
-      "date": "2026-12-11",
-      "pct7d": 2.82,
-      "pct30d": -36.95
+      "value": 47244.54,
+      "prev": 46934.47,
+      "changePct": 0.66,
+      "date": "2026-12-12",
+      "pct7d": 9.82,
+      "pct30d": -33.78
     },
     "goldOil": {
       "avg1y": 55.01
@@ -145,9 +145,9 @@
   },
   "rates": {
     "yieldCurve": {
-      "value": 0.15,
-      "prev": 0.14,
-      "date": "2026-12-10"
+      "value": 0.14,
+      "prev": 0.15,
+      "date": "2026-12-11"
     },
     "hySpread": {
       "value": 3.76,
@@ -160,17 +160,17 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 153.02,
-      "prevClose": 154.06,
-      "changePct": -0.68,
-      "date": "2026-12-11",
+      "price": 154.06,
+      "prevClose": 155.3,
+      "changePct": -0.8,
+      "date": "2026-12-10",
       "ticker": "VWRA.SW",
       "weight": 100,
-      "sma200": 150.069,
-      "trendPct": 1.97,
+      "sma200": 149.991,
+      "trendPct": 2.71,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -5.76
+      "drawdownPct": -5.12
     }
   },
   "fruehwarner": {
@@ -194,12 +194,12 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 153.02,
-    "upper": 159.41,
-    "middle": 152.85,
-    "lower": 146.3,
-    "percentB": 0.513,
-    "bandwidthPct": 8.58,
+    "price": 154.06,
+    "upper": 159.88,
+    "middle": 153.06,
+    "lower": 146.24,
+    "percentB": 0.573,
+    "bandwidthPct": 8.91,
     "usualPct": 4.57,
     "returnedIntoBand": false
   },
@@ -274,7 +274,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "11.12. 22:01",
+      "published": "11.12. 22:44",
       "source": "Reuters",
       "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5"
@@ -302,10 +302,10 @@
     },
     {
       "topic": "aktien",
-      "published": "11.12. 14:03",
-      "source": "Yahoo Finance Australia",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Nb3Qya2dEajFPaUk5dEVveFlBb0lMSjVhTXBHYldhYUI1TlAwUXYxZjFoZHhmRURWd3BRTjRZVDk1REF1NXNOUzRXWFhkT2d4b1E?oc=5"
+      "published": "11.12. 11:06",
+      "source": "Yahoo Finance",
+      "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQckNmRHB3c2p3YzNfdHg4Q2NWUVRXZml6MHg4dFRTMGxXYi1FQ1NNeHhWY2VLamx0ZUFua0lDalNjZGJuSFZKM1QzMXpXb2NXVWlxcktBRENrQl92N3RtQUVjM01kcGpKNF81Y0ozYUZ5d1RkRzRZRmo0cDN6TVFianNzRGZpRHJaeDRlbkNjcDJZSFRpb0o0Tzhwc0dsQTdJejkxbnJFYnNiRHJaQkNTUGphbnJVNkVjVmwtRDZfVXoySWI4Y2JjSkJjNFhTSjRtR2pjNXp5SVlsOHpM?oc=5"
     },
     {
       "topic": "breite",
@@ -334,20 +334,6 @@
       "source": "The New York Times",
       "title": "Fed Raises Rates as Officials Signal More Increases Ahead",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1XSnNJM2F1NXczSzhLeHJiZHZsVXhsREFhZzZza3RNUzFZdjF0ZEtvMVpBblFFaEZpc2FEdE5LMGxid1gybllqLVJxQkZZNWY5THZjS2pjV2xWemp4YVBXbVJxQm1QaDVKQ0ZfQ01lSjhKMnhSRkFmVWpTbUh1Zw?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "09.12. 23:33",
-      "source": "Bloomberg",
-      "title": "Stocks Fall as Fed Hikes and Signals More to Come: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "09.12. 23:21",
-      "source": "Reuters",
-      "title": "VIEW Fed unanimously raises rates; Treasury yields pull back",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYm1zeERaeTgxcy1oSkRKMVhxRGlVYlBiOFVJZUpuM2VzWWRreW9xZnc2VUpudnExUHpRV2lrd3cwNHUzZUdfaUdmai1qMkNSS2dDTDdTRkR5M0RfcUR1UGdnNDA1X05IVm1zWnVRYVhzSDdic2htVVlYSWlRaE9PdFVTdDVFWU9PVU5pVVl0Uk51bk5zXzg3ajNmaw?oc=5"
     },
     {
       "topic": "kredit",
