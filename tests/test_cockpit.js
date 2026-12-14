@@ -181,5 +181,16 @@ test("Indikator-Wert blinkt nur bei Rot und Verschlechterung", () => {
   return expect([row(m, "VIX").alert, row(m, "Angst & Gier").alert].join(), "true,false");
 });
 
+// Lagebild (14.12.2026): drei Fragen → ein Lagebild
+const lage = (o, extra = {}) => C.buildModel({ ...market(o), ...extra }).diag;
+const calm = { vix: 15, fearGreed: 50, putCall: 0.55 };
+test("Lagebild: alles ruhig → Normal", () => expect(lage(calm).title, "Normal"));
+test("Lagebild: nervös, Fundament stabil → Rücksetzer", () => expect(lage({ vix: 24, fearGreed: 35, putCall: 0.7 }).title, "Rücksetzer"));
+test("Lagebild: nervös, Frühwarner gelb → Rücksetzer mit Warnzeichen", () => expect(lage({ vix: 24, fearGreed: 35, fruehwarner: fw(2) }).title, "Rücksetzer mit Warnzeichen"));
+test("Lagebild: Rezessionssignal → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { sahm: { value: 0.6 } } }).title, "Bärenmarkt-Gefahr"));
+test("Lagebild: Finanzstress über 1 → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { stress: { value: 1.2 } } }).title, "Bärenmarkt-Gefahr"));
+test("Lagebild: ruhige Börse, Zinskurve invertiert → Ruhe mit Warnzeichen", () => expect(lage(calm, { rates: { yieldCurve: { value: -0.3 }, hySpread: { value: 3, prev: 3 } } }).title, "Ruhe mit Warnzeichen"));
+test("Lagebild hat immer drei Fragen, wenn Daten da sind", () => none((m) => m.diag.level !== "none" && m.diag.parts.length !== 3));
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

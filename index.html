@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 23:08";</script>
+<script>const APP_VERSION = "2026-12-14 | 23:32";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -195,6 +195,11 @@ button.etf { font: inherit; }
 .back-btn { background: none; border: none; color: var(--accent); display: flex; align-items: center; gap: 4px; padding: 0; min-height: 44px; font-size: 13px; align-self: flex-start; }
 .ind-row { display: grid; grid-template-columns: 10px 1fr auto 12px; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
 .ind-row__name { font-size: 13px; font-weight: 600; }
+/* Lagebild im Tab Diagnose: drei Fragen mit Antwort und Begründung */
+.lage { display: grid; grid-template-columns: 10px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.lage > .dot { margin-top: 5px; }
+.lage__q { font-size: 14px; }
+.panel .lage p { padding: 2px 0 0; }
 .ind-row[data-chart]:active { background: var(--card-inset); }
 .ind-row__val { font-size: 13px; font-weight: 600; }
 .ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; }
@@ -340,7 +345,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
   <section class="ai-error" id="aiErrorBox" role="alert" hidden></section>
 
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
-    <div class="status-bar" id="overallBar" role="status">Gesamt: –</div>
+    <div class="status-bar" id="overallBar" role="status" data-tab="diag" data-focus="lage">Gesamt: –</div>
     <div class="score-bar" id="scoreBar" aria-hidden="true"><span class="score-bar__marker" id="scoreMarker"></span></div>
     <div class="signals" id="signals"></div>
   </section>
@@ -675,42 +680,66 @@ function detectPhase(fg, breadth, vix) {
 }
 
 // Marktdiagnose = Welle × Frühwarner × Erholungs-Radar
-function diagnose(phase, fwLevel, erLevel, overall) {
-  const d = diagnoseBase(phase, fwLevel, erLevel);
-  return d.level === "green" && overall !== "green"
-    ? { level: "yellow", title: "Erhöhtes Risiko", text: `Gesamt ist ${overall === "red" ? "rot" : "gelb"}, obwohl der Frühwarner noch grün ist.` } : d;
+// Lagebild (14.12.2026): Das Cockpit vergleicht und deutet die Werte selbst, in drei Fragen.
+// Ersetzt die frühere Diagnose Welle × Frühwarner × Erholung. Nie Kauf-Wörter: das entscheidet der Tab Action.
+const LAGE_Q = { boerse: "Wie nervös ist die Börse?", fundament: "Steckt der Stress das Finanzsystem an?", wirtschaft: "Hält die Wirtschaft?" };
+
+function lageBoerse({ phase, vix, vixRatio, fg, putCall }) {
+  if (!phase) return null;
+  const curve = isNum(vixRatio) ? ` VIX-Kurve ${fmt(vixRatio, 2)}${vixRatio > 1 ? " (über 1)" : " (unter 1: keine Panik)"}.` : "";
+  if (phase === "C" || (isNum(vixRatio) && vixRatio > 1 && vix >= T.vix.red))
+    return { word: "Panik", level: "red", why: `VIX ${fmt(vix, 1)}, Angst & Gier ${Math.round(fg)}.${curve}` };
+  if (phase === "W5") return { word: "überhitzt", level: "yellow", why: `Angst & Gier ${Math.round(fg)}: extreme Gier.` };
+  if (phase === "B") return { word: "überhitzt", level: "yellow", why: "Die Stimmung ist gut, aber nur wenige Aktien steigen mit." };
+  const hits = [vix >= T.vix.yellow && `VIX ${fmt(vix, 1)}`, fg < 30 && `Angst & Gier ${Math.round(fg)}`,
+    isNum(putCall) && putCall >= T.putCall.red && `Put/Call ${fmt(putCall, 2)}`].filter(Boolean);
+  return hits.length ? { word: "nervös", level: "yellow", why: `${hits.join(", ")}.${curve}` }
+    : { word: "ruhig", level: "green", why: "VIX unter 20, keine extreme Angst, wenig Absicherung." };
 }
-function diagnoseBase(phase, fwLevel, erLevel) {
-  const down = phase === "A" || phase === "C";
-  const up = phase === "W1" || phase === "W3" || phase === "W5";
-  const mood = phase === "C" ? "Panik" : "Anspannung";
-  const fwRed = fwLevel === "red";
-  const fwYellow = fwLevel === "yellow";
-  if (!phase) return { level: "none", title: "Keine Diagnose", text: "Es fehlen Daten." };
-  if (fwLevel === "none") return { level: "none", title: "Keine Daten", text: "Dem Frühwarner fehlen Werte. Ohne ihn gibt es keine Diagnose." };
-  if (down && erLevel === "green") return { level: "yellow", title: "Panik lässt nach, Boden nicht bestätigt",
-    text: `Angst, VIX und Kreditmarkt entspannen sich${fwRed ? ", aber die Frühwarner sind noch rot" : ""}. Nach solchen Phasen fielen die Kurse oft nochmals.` };
-  // Welle C (Panik) ist nie grün
-  if (phase === "C" && fwLevel === "green" && erLevel === "yellow") return { level: "yellow", title: "Panik mit ersten Erholungszeichen",
-    text: "Der breite Markt hält sich, und die Panik beginnt nachzulassen. Ein Boden ist noch nicht bestätigt." };
-  if (phase === "C" && fwLevel === "green" && erLevel !== "green") return { level: "yellow", title: "Panik, breiter Markt hält noch",
-    text: "Die Angst ist gross, aber höchstens ein Frühwarner ist rot. Kippen weitere, droht ein breiter Abwärtstrend." };
-  if (down && erLevel === "yellow" && fwYellow) return { level: "yellow", title: `${mood} mit ersten Erholungszeichen`,
-    text: "Der Markt ist angeschlagen, die Panik beginnt aber nachzulassen. Ein Boden ist noch nicht bestätigt." };
-  if (down && erLevel === "yellow" && !fwRed) return { level: "green", title: "Anspannung mit ersten Erholungszeichen",
-    text: "Der Markt ist gesund und die Panik beginnt nachzulassen. Ein Boden ist noch nicht bestätigt." };
-  if (down && fwYellow) return { level: "yellow", title: `${mood} im angeschlagenen Markt`,
-    text: "Zwei Frühwarner sind rot. Kippt ein dritter, wird daraus ein breiter Abwärtstrend." };
-  if (down && !fwRed) return { level: "green", title: "Anspannung im gesunden Markt",
-    text: "Der breite Markt hält sich noch. Kippt der Frühwarner, wird daraus ein breiter Abwärtstrend." };
-  if (down && fwRed) return { level: "red", title: "Breiter Abwärtstrend",
-    text: "Mindestens drei Frühwarner sind rot. Der Rückgang kann tiefer gehen." };
-  if (phase === "B" && fwRed) return { level: "red", title: "Bullenfalle", text: "Die Erholung hat keine breite Basis." };
-  if (phase === "B") return { level: "yellow", title: "Mögliche Bullenfalle", text: "Die Stimmung hält sich, aber die Marktbreite ist sehr schwach." };
-  if (up && fwRed) return { level: "yellow", title: "Divergenz – mögliches Top", text: "Der Index steigt, der breite Markt bröckelt." };
-  if (phase === "W5") return { level: "yellow", title: "Überhitzt", text: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." };
-  if (fwYellow) return { level: "yellow", title: "Trend bröckelt", text: "Die Stimmung ist gut, aber zwei Frühwarner sind rot." };
-  return { level: "green", title: "Gesunder Trend", text: "Kein Handlungsbedarf." };
+
+function lageFundament({ fwLevel, fw, stress, hy }) {
+  if (fwLevel === "none") return null;
+  const reds = FW_KEYS.filter((k) => fw?.[k]?.red).length;
+  const why = [fwLevel !== "green" ? `Frühwarner ${reds} von ${fwCount(fw)} rot` : "Frühwarner grün",
+    fw?.credit?.red ? "Credit Spreads über dem 50-Tage-Schnitt" : "",
+    isNum(stress) ? `Finanzstress ${fmt(stress, 2)} (${stress > 0 ? "über" : "unter"} 0)` : ""].filter(Boolean).join(", ") + ".";
+  if ((isNum(stress) && stress > T.stress.red) || (isNum(hy) && hy >= T.hySpread.red) || (fwLevel === "red" && isNum(stress) && stress > 0))
+    return { word: "bricht", level: "red", why };
+  if (fwLevel !== "green" || fw?.credit?.red || (isNum(stress) && stress > 0)) return { word: "wackelt", level: "yellow", why };
+  return { word: "stabil", level: "green", why };
+}
+
+function lageWirtschaft({ sahm, yc }) {
+  if (!isNum(sahm) && !isNum(yc)) return { word: "unbekannt", level: "none", why: "Keine Konjunkturdaten." };
+  const why = [isNum(sahm) ? `Rezessionssignal ${fmt(sahm, 2)} (ab 0,5 Rezession)` : "", isNum(yc) ? `Zinskurve ${fmt(yc, 2)} pp${yc < 0 ? " (invertiert)" : ""}` : ""].filter(Boolean).join(", ") + ".";
+  if (isNum(sahm) && sahm >= T.sahm.red) return { word: "Rezession", level: "red", why };
+  if ((isNum(sahm) && sahm >= T.sahm.yellow) || (isNum(yc) && yc < 0)) return { word: "schwächelt", level: "yellow", why };
+  return { word: "intakt", level: "green", why };
+}
+
+function diagnose(x) {
+  const b = lageBoerse(x), f = lageFundament(x), w = lageWirtschaft(x);
+  const parts = [["boerse", b], ["fundament", f], ["wirtschaft", w]].filter(([, p]) => p).map(([k, p]) => ({ q: LAGE_Q[k], ...p }));
+  if (!b) return { level: "none", title: "Keine Diagnose", text: "Es fehlen Daten.", parts };
+  if (!f) return { level: "none", title: "Keine Daten", text: "Dem Frühwarner fehlen Werte. Ohne ihn gibt es kein Lagebild.", parts };
+  const warn = f.word === "wackelt" || w.word === "schwächelt";
+  let d;
+  if (f.word === "bricht" || w.word === "Rezession")
+    d = { level: "red", title: "Bärenmarkt-Gefahr", text: f.word === "bricht" ? "Der Stress hat das Finanzsystem erfasst. Rückgänge können tief gehen und lange dauern. Tab Action beachten." : "Die Wirtschaft kippt in eine Rezession. Grosse Rückgänge dauern dann meist länger. Tab Action beachten." };
+  else if (x.erLevel === "green" && b.word !== "ruhig")
+    d = { level: "yellow", title: "Erholung", text: f.word === "stabil" ? "Die Panik lässt nach und das Fundament hält. Ein Boden ist wahrscheinlich, aber noch nicht bestätigt." : "Die Panik lässt nach, aber das Fundament wackelt noch. Nach solchen Phasen fielen die Kurse oft nochmals." };
+  else if (b.word === "überhitzt")
+    d = { level: "yellow", title: "Überhitzt", text: "Die Stimmung ist zu gut. Das Risiko für einen Rückschlag ist erhöht. Plan beibehalten, nichts zusätzlich." };
+  else if (b.word === "ruhig")
+    d = warn ? { level: "yellow", title: "Ruhe mit Warnzeichen", text: `An der Börse ist es ruhig, aber ${f.word === "wackelt" ? "das Finanzsystem zeigt erste Risse" : "die Wirtschaft schwächelt"}. Genau hinschauen.` }
+      : { level: "green", title: "Normal", text: "Ruhige Börse, stabiles Finanzsystem, intakte Wirtschaft. Nichts zu tun, der Plan läuft." };
+  else
+    d = warn ? { level: "yellow", title: "Rücksetzer mit Warnzeichen", text: `${b.word === "Panik" ? "Panik" : "Nervosität"} an der Börse, dazu ${f.word === "wackelt" ? "erste Risse im Finanzsystem" : "eine schwächelnde Wirtschaft"}. Halten, nichts zusätzlich.` }
+      : { level: "yellow", title: "Rücksetzer", text: `${b.word === "Panik" ? "Panik" : "Angst"} an der Börse, aber ohne Ansteckung: Finanzsystem und Wirtschaft halten. Aussitzen, Plan beibehalten.` };
+  // Nie freundlicher oder strenger als die Gesamtampel
+  if (d.level === "green" && x.overall !== "green") d = { ...d, level: "yellow", text: `${d.text} Gesamt ist aber ${x.overall === "red" ? "rot" : "gelb"}.` };
+  if (d.level === "red" && x.overall === "green") d = { ...d, level: "yellow" };
+  return { ...d, parts };
 }
 
 // Zürcher Zeit: shortDate "01.12.", dayDate "Mo 23.11.", hhmm "14:05"
@@ -894,7 +923,8 @@ function buildModel(m) {
     raw: m, groups, signals, phase, phaseLevel, fwLevel, erLevel,
     score: total,
     get overall() { return this.score.level; },
-    diag: diagnose(phase.code, fwLevel, erLevel, total.level),
+    diag: diagnose({ phase: phase.code, vix, vixRatio, fg, putCall, fwLevel, fw: m.fruehwarner, stress: macro.stress?.value, hy: r.hySpread?.value,
+      sahm: macro.sahm?.value, yc: r.yieldCurve?.value, erLevel, overall: total.level }),
     clock: marketClock(m.updated),
   };
 }
@@ -1191,7 +1221,7 @@ function geminiErrorText(err) {
 async function askQuestion(model, question, styleIdx, job) {
   const d = geminiData(model), p = currentPlan(model);
   const rows = model.groups.flatMap((g) => g.rows).map((r) => `${r.name}: ${r.value} (${LEVEL_TEXT[r.level]}). ${r.desc}`).join("\n");
-  d.cockpit += `\nFrühwarner: ${LEVEL_TEXT[model.fwLevel]}. Diagnose: ${model.diag.title}.\nTab Action: ${p.title} ${p.amount}. Nächster Kauftag ${isoToDayMonth(p.next)}\n${rows}`;
+  d.cockpit += `\nFrühwarner: ${LEVEL_TEXT[model.fwLevel]}. Lagebild: ${model.diag.title} (${(model.diag.parts || []).map((p) => `${p.q} ${p.word}`).join("; ")}).\nTab Action: ${p.title} ${p.amount}. Nächster Kauftag ${isoToDayMonth(p.next)}\n${rows}`;
   const prompt = `Du beantwortest Fragen zur Börse. Sprachniveau: ${STYLE_LEVELS[styleIdx].ask}.
 
 COCKPIT (geprüfte Zahlen):
@@ -1299,7 +1329,8 @@ function renderHeader(model) {
 
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
-  $("overallBar").textContent = `Gesamt: ${LEVEL_TEXT[model.overall]}${isNum(model.score.pct) ? ` · ${model.score.pct} %` : ""}`;
+  // Kopfzeile zeigt das Lagebild statt nur der Farbe; Farbe und Prozent bleiben
+  $("overallBar").textContent = `${model.diag.level !== "none" ? model.diag.title : `Gesamt: ${LEVEL_TEXT[model.overall]}`}${isNum(model.score.pct) ? ` · ${model.score.pct} %` : ""}`;
   $("scoreBar").hidden = !isNum(model.score.pct);
   $("scoreMarker").style.left = `${Math.max(3, Math.min(97, model.score.pct ?? 0))}%`;
   $("signalsCard").dataset.level = model.overall;
@@ -1667,13 +1698,11 @@ ${analysisMeta(model)}
     const kv = (lvl, a, b) => `<div class="kv">${dot(lvl)}<span>${a}</span><span class="num">${b}</span></div>`;
     const ph = model.phase.code ? PHASES[model.phase.code] : null;
     return `
-      <div class="chips">
-        <span class="chip">${dot(model.phaseLevel)}Welle ${esc(model.phase.code || "–")}</span>
-        <span class="chip">${dot(model.fwLevel)}Frühwarner</span>
-        <span class="chip">${dot(model.erLevel)}Erholung</span>
+      <div data-focus-id="lage">
+        <div class="verdict" data-level="${model.diag.level}">${esc(model.diag.title)}</div>
+        <p>${esc(model.diag.text)}</p>
+        ${(model.diag.parts || []).map((p) => `<div class="lage">${dot(p.level)}<div><div class="lage__q">${esc(p.q)} <b>${esc(p.word)}</b></div><p class="muted fs13">${esc(p.why)}</p></div></div>`).join("")}
       </div>
-      <div class="verdict" data-level="${model.diag.level}">${esc(model.diag.title)}</div>
-      <p class="muted">${esc(model.diag.text)}</p>
       ${model.score.reason ? `<p class="muted fs13">Gesamt ${LEVEL_TEXT[model.overall]}: ${esc(model.score.reason)}</p>` : ""}${dataWarnings(model)}
       <div class="block" data-focus-id="fw"><h3>Frühwarner · ${FW_KEYS.filter((k) => fw[k]?.red).length} von ${fwCount(fw) || 3} rot</h3>
         ${kv(fwSig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) + fwWord(fw.smallCaps) : "–")}
