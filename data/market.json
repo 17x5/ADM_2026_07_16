@@ -8,7 +8,7 @@
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 23.26,
+      "value": 23.16,
       "prev": 23.25
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
-        "2026-12-14": 23.26
+        "2026-12-14": 23.16
       },
       "putCall": {
         "2026-11-30": 0.809,
@@ -117,27 +117,27 @@
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3712.2,
+      "value": 3713.3,
       "prev": 3743.7,
-      "changePct": -0.84,
+      "changePct": -0.81,
       "date": "2026-12-14",
-      "sma50": 3931.01,
-      "diffPct": -5.57
+      "sma50": 3931.03,
+      "diffPct": -5.54
     },
     "oil": {
-      "value": 78.17,
+      "value": 78.14,
       "prev": 77.2,
-      "changePct": 1.26,
+      "changePct": 1.22,
       "date": "2026-12-14",
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46802.42,
+      "value": 46796.87,
       "prev": 47585.77,
-      "changePct": -1.65,
+      "changePct": -1.66,
       "date": "2026-12-14",
-      "pct7d": -1.27,
-      "pct30d": -27.02
+      "pct7d": -1.28,
+      "pct30d": -27.03
     },
     "goldOil": {
       "avg1y": 54.82
@@ -192,13 +192,13 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46802.42,
-      "sma20": 52325.52,
-      "diffPct": -10.56,
+      "price": 46785.99,
+      "sma20": 52324.69,
+      "diffPct": -10.59,
       "below": true,
-      "vixConfirm": true,
+      "vixConfirm": false,
       "fearConfirm": true,
-      "confirms": 2,
+      "confirms": 1,
       "red": true
     }
   },
@@ -305,13 +305,6 @@
     },
     {
       "topic": "aktien",
-      "published": "14.12. 11:05",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EY3hOU1JCejYtdHZkeEN4aXBzbERlSnpMZS1mSzMxcmE3bV9fcVo2T2FlN3k0MjMtdTN5djNtdnQzTVZIcjFubGtTZkFBanRmdFBYZ2dVcENvTjVBNmYwaDZ2aDRCZncySjFpTThkclk3X2NWNFZ2SzdhVQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "14.12. 04:24",
       "source": "Yahoo Finance",
       "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Weekly Loss, Markets Await Key Inflation Data — VKTX, PFG, CCMP, ARM, FLUT Stocks In Focus",
@@ -341,9 +334,9 @@
     {
       "topic": "kredit",
       "published": "09.12. 17:06",
-      "source": "Bloomberg",
+      "source": "Yahoo Finance UK",
       "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMEtzbEVhdmwxUjBvOGNQeWhYbUNIaE5NajNMV0ZZV3ZlQmZrYUNJUGJEVklFTVYwUGhhcVJ0eE96R1JDb1lSTC1KQ1JIbVZoRmxrczU5VmhnVnlkOTFPSWQ2bThYTDFKUXRaX2lDQnZvYmVDOUE0VHc5UmFzVGR0Rm1EMkhTLVRuWkh0UmNJOEc?oc=5"
     },
     {
       "topic": "kredit",
