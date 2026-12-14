@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 13:17";</script>
+<script>const APP_VERSION = "2026-12-14 | 13:20";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -842,7 +842,8 @@ function buildModel(m) {
     { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 - 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
     { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 - 0,8", level: level(putCall, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
     { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 - 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
-    { key: "Fruehwarner", name: "Früh&shy;warner", src: btcShort(q.bitcoin?.value ?? m.fruehwarner?.bitcoin?.price) || `${fwCount(m.fruehwarner) || 3} Signale`, tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
+    { key: "Fruehwarner", name: "Früh&shy;warner", src: btcShort(q.bitcoin?.value ?? m.fruehwarner?.bitcoin?.price) || `${fwCount(m.fruehwarner) || 3} Signale`,
+      srcLevel: btcShort(q.bitcoin?.value ?? m.fruehwarner?.bitcoin?.price) ? btcLight(m.fruehwarner?.bitcoin) : null, tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Welle", name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: null },
     { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
@@ -1237,7 +1238,7 @@ function renderSignals(model) {
       ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>`
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}" aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}">
-      ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
+      ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src"${s.srcLevel ? ` style="color:var(--${{ green: "green", yellow: "yellow", red: "red" }[s.srcLevel] || "neutral"})"` : ""}>${s.src}</span>
       ${value}<span class="signal__range num">${s.range || ""}</span>${arrowFor(s)}</button>`;
   }).join("");
 }

@@ -156,6 +156,10 @@ test("Smiley zeigt Bitcoin-Kurs statt Anzahl Signale", () => {
   const src = (v) => C.buildModel(market({ quotes: { bitcoin: { value: v } }, fruehwarner: { ...fw(0), bitcoin: btc(false) } })).signals.find((x) => x.key === "Fruehwarner").src;
   return expect([src(46907), src(105400), src(null)].join(" / "), "₿ 46,9k / ₿ 105k / 4 Signale");
 });
+test("Bitcoin-Kurs hat die Farbe der 4. Ampel", () => {
+  const lv = (b) => C.buildModel(market({ quotes: { bitcoin: { value: 46907 } }, fruehwarner: { ...fw(0), bitcoin: b } })).signals.find((x) => x.key === "Fruehwarner").srcLevel;
+  return expect([lv(btc(false)), lv({ below: true, confirms: 1, red: true }), lv({ below: true, confirms: 2, red: true }), lv(undefined)].join(), "green,yellow,red,none");
+});
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);
