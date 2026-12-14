@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-14T17:35+00:00",
+  "updated": "2026-12-14T17:51+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 24.6,
+      "value": 24.4,
       "prev": 24.5,
       "week": 31.3,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 24.26,
+      "value": 24.14,
       "prev": 23.25
     },
     "putCall": {
-      "value": 0.859,
+      "value": 0.862,
       "prev": 0.871
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-09": 27.9,
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
-        "2026-12-14": 24.6
+        "2026-12-14": 24.4
       },
       "vix": {
         "2026-12-01": 19.26,
@@ -38,7 +38,7 @@
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
-        "2026-12-14": 24.26
+        "2026-12-14": 24.14
       },
       "putCall": {
         "2026-12-01": 0.8,
@@ -50,7 +50,7 @@
         "2026-12-09": 0.838,
         "2026-12-10": 0.862,
         "2026-12-11": 0.871,
-        "2026-12-14": 0.859
+        "2026-12-14": 0.862
       }
     },
     "parts": {
@@ -67,7 +67,7 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 21.2,
+        "score": 20.0,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -98,46 +98,46 @@
       27.9,
       24.5,
       27.8,
-      24.6
+      24.4
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7012.54,
+      "value": 7024.63,
       "prev": 7066.17,
-      "changePct": -0.76,
+      "changePct": -0.59,
       "date": "2026-12-14",
-      "sma200": 7374.72,
+      "sma200": 7374.78,
       "below200": true
     },
     "move": {
-      "value": 91.69,
+      "value": 91.71,
       "prev": 87.59,
-      "changePct": 4.68,
+      "changePct": 4.7,
       "date": "2026-12-14"
     },
     "gold": {
-      "value": 3679.8,
+      "value": 3686.1,
       "prev": 3743.7,
-      "changePct": -1.71,
+      "changePct": -1.54,
       "date": "2026-12-14",
-      "sma50": 3930.36,
-      "diffPct": -6.37
+      "sma50": 3930.48,
+      "diffPct": -6.22
     },
     "oil": {
-      "value": 77.93,
+      "value": 78.06,
       "prev": 77.2,
-      "changePct": 0.95,
+      "changePct": 1.11,
       "date": "2026-12-14",
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46726.07,
+      "value": 46663.24,
       "prev": 47585.77,
-      "changePct": -1.81,
+      "changePct": -1.94,
       "date": "2026-12-14",
-      "pct7d": -1.43,
-      "pct30d": -27.14
+      "pct7d": -1.56,
+      "pct30d": -27.23
     },
     "goldOil": {
       "avg1y": 54.82
@@ -175,15 +175,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 261.42,
-      "sma50": 274.56,
-      "diffPct": -4.79,
+      "price": 262.13,
+      "sma50": 274.58,
+      "diffPct": -4.53,
       "red": true
     },
     "breadth": {
-      "price": 210.82,
-      "sma50": 216.28,
-      "diffPct": -2.53,
+      "price": 211.35,
+      "sma50": 216.3,
+      "diffPct": -2.29,
       "red": true
     },
     "credit": {
@@ -192,9 +192,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46724.2,
-      "sma20": 52321.6,
-      "diffPct": -10.7,
+      "price": 46663.24,
+      "sma20": 52318.56,
+      "diffPct": -10.81,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -215,14 +215,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 24.6,
+      "value": 24.4,
       "min10": 24.5,
       "green": false
     },
     "vixCurve": {
-      "vix": 24.23,
-      "vix3m": 24.98,
-      "limit": 23.73,
+      "vix": 24.56,
+      "vix3m": 25.05,
+      "limit": 23.8,
       "green": false
     },
     "credit": {
@@ -288,20 +288,20 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-14",
-    "price": 7011.07,
+    "price": 7024.65,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -10.33,
-    "sma200": 7374.71,
+    "drawdownPct": -10.16,
+    "sma200": 7374.78,
     "extra": "2024-08-08"
   },
   "news": [
     {
       "topic": "aktien",
-      "published": "14.12. 16:05",
-      "source": "CNBC TV18",
-      "title": "US stock market today: Dow Jones, S&P 500 and Nasdaq edge higher after weekly losses",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcGo4R2MzVU9sM0JkdXBiRnJVUTR5WjFsakxZSVpEMXhTaVJlcHZjQXdfU3FIUDlHNW54blNmWWJ6QVFVX0JoSGxSdDVDT2VCZEZIRXJhU3d6SUlPZlM3M2F6R19veHptVlhTVHREYWhGd1UxTXhHMmxHTzVnSkI2Y2g3X2FiVXVUenhMNTUxc1MxNnRuRWx4Qi15WXlOVUhMRXdTZlQtdlRENUZYUktNX0h6cm16cE5LalUxS2NGbEZBcGNz0gHKAUFVX3lxTE8zdVREWGxvd25YM2E0ZlktbWstVzZFamFBTmRLOXlrRUFVeEVrRXowNEtlWlVwSjIwZDVfemlPVEMtRzhvUW5xNGRKTzhremkxNEpDSURDZ3JVZEprY0N1TEF3Yy1RSGNwd2ljeExTSTlfWWhZRjFFRjhLX2ptQU1GZTdyalJsdW9QRGV0N0tjM1ZoOFVaTlZ5MVh3YnZLRGhfS2dYeUUzLVFrUU1oN2hETGtTcHRwSjJrOGdGWnhvUWJabmxxZTNRa3c?oc=5"
+      "published": "14.12. 18:14",
+      "source": "Barron's",
+      "title": "Stock Market Rally by Christmas? Why the S&P 500 Faces More Risks.",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWFZFSS1CYjFyTDFKakRTeXg0LUxVTTJxd2tYY0gwUnZzcHBMSTJFbmZwUlFIRzZReHViTDlWYmI4VU84azZrc3BpaFpSTEpBRnlwQVlzc253ZTFyRk5IRlZwajBrYUJHa2RBaDdRX3dPMG1jaVJBcVJvU290cWlaUHhHQld0UzZnVGRJ?oc=5"
     },
     {
       "topic": "aktien",
