@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-14T15:05+00:00",
+  "updated": "2026-12-14T15:06+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 28.9,
+      "value": 29.6,
       "prev": 24.5,
       "week": 31.3,
       "rating": "fear"
     },
     "vix": {
-      "value": 22.62,
+      "value": 22.44,
       "prev": 23.25
     },
     "putCall": {
-      "value": 0.805,
+      "value": 0.814,
       "prev": 0.871
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-09": 27.9,
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
-        "2026-12-14": 28.9
+        "2026-12-14": 29.6
       },
       "vix": {
         "2026-12-01": 19.26,
@@ -38,7 +38,7 @@
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
-        "2026-12-14": 22.62
+        "2026-12-14": 22.44
       },
       "putCall": {
         "2026-12-01": 0.8,
@@ -50,12 +50,12 @@
         "2026-12-09": 0.838,
         "2026-12-10": 0.862,
         "2026-12-11": 0.871,
-        "2026-12-14": 0.805
+        "2026-12-14": 0.814
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 4.0,
+        "score": 3.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -67,7 +67,7 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 39.6,
+        "score": 34.0,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 7.8,
+        "score": 9.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -98,16 +98,16 @@
       27.9,
       24.5,
       27.8,
-      28.9
+      29.6
     ]
   },
   "quotes": {
     "sp500": {
-      "value": 7116.4,
+      "value": 7114.09,
       "prev": 7066.17,
-      "changePct": 0.71,
+      "changePct": 0.68,
       "date": "2026-12-14",
-      "sma200": 7375.24,
+      "sma200": 7375.23,
       "below200": true
     },
     "move": {
@@ -117,27 +117,27 @@
       "date": "2026-12-14"
     },
     "gold": {
-      "value": 3705.8,
+      "value": 3706.5,
       "prev": 3743.7,
-      "changePct": -1.01,
+      "changePct": -0.99,
       "date": "2026-12-14",
-      "sma50": 3930.88,
-      "diffPct": -5.73
+      "sma50": 3930.89,
+      "diffPct": -5.71
     },
     "oil": {
-      "value": 78.04,
+      "value": 78.01,
       "prev": 77.2,
-      "changePct": 1.09,
+      "changePct": 1.05,
       "date": "2026-12-14",
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46881.9,
+      "value": 46895.79,
       "prev": 47585.77,
-      "changePct": -1.48,
+      "changePct": -1.45,
       "date": "2026-12-14",
-      "pct7d": -1.1,
-      "pct30d": -26.89
+      "pct7d": -1.07,
+      "pct30d": -26.87
     },
     "goldOil": {
       "avg1y": 54.82
@@ -175,13 +175,13 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 265.23,
+      "price": 265.22,
       "sma50": 274.64,
       "diffPct": -3.43,
       "red": true
     },
     "breadth": {
-      "price": 212.8,
+      "price": 212.79,
       "sma50": 216.32,
       "diffPct": -1.63,
       "red": true
@@ -192,9 +192,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46881.9,
-      "sma20": 52329.49,
-      "diffPct": -10.41,
+      "price": 46895.79,
+      "sma20": 52330.18,
+      "diffPct": -10.38,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -215,15 +215,15 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 28.9,
+      "value": 29.6,
       "min10": 24.5,
       "green": true
     },
     "vixCurve": {
-      "vix": 22.45,
-      "vix3m": 23.61,
-      "limit": 22.43,
-      "green": false
+      "vix": 22.34,
+      "vix3m": 23.56,
+      "limit": 22.38,
+      "green": true
     },
     "credit": {
       "value": 3.76,
@@ -288,10 +288,10 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-14",
-    "price": 7115.36,
+    "price": 7114.17,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -9.0,
+    "drawdownPct": -9.01,
     "sma200": 7375.23,
     "extra": "2024-08-08"
   },
@@ -312,10 +312,24 @@
     },
     {
       "topic": "aktien",
+      "published": "14.12. 14:08",
+      "source": "Yahoo! Finance Canada",
+      "title": "US Stock Market Today: S&P 500 Futures Rise As Bond Yield Relief Builds",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9JZ1hYbzRZbUN4WXphbFh6eTJqcGVxZURKcF9Lbi1ORURraWVmY2YxMlFEMDlDMVBFU2dyWllyWDJESzlFZnl4LUZFZVVPM3NwWE5SSXlvN1dVMmhHRFp6TkpUNDJRSEtJamN1cUhnNmY2VENzcVhMd2p6Z0Q?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "14.12. 04:24",
       "source": "Yahoo Finance",
       "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Weekly Loss, Markets Await Key Inflation Data — VKTX, PFG, CCMP, ARM, FLUT Stocks In Focus",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRXJLN0Z0blNpWTB5WnE0WGFZTWNXaWVmTEVFazZkYVVhRFBLbTc2cmJIeGpYVWtqd0VzdWFDYVFaWlQ2RGJpRHdSYkV5R1laREtsZ2t1b1pTbWFCX3FZRmJ4RFlEbXZIOFFnVXRNSDBtZmEyRzE0aHdPYnY5ZW9TZlpVME1fZ0d0Nm9RbnJZUWozVzQ?oc=5"
+    },
+    {
+      "topic": "breite",
+      "published": "14.12. 14:30",
+      "source": "Yahoo Finance",
+      "title": "Gloo Holdings, Inc. Added to Membership of US Small-Cap Russell 2000® Index",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcVppZ25IZmtFdi1sSlVadVoyeEdpYk03LW5RR0RNUE4weWh2OEhHT0xSa2JxTDAyZUhLNWVHZ01laHNiMl95cWhjU01MNHZlTk80UzNuMjMzazlDc08xWllzLXE4WXNqb1RMa0xyNUFWVTRscy1JZEhuWnpRTlVJRG83U3hCTlZpdEwzVWRBZ1hnVTdobFJYemFxdnAweEEt?oc=5"
     },
     {
       "topic": "zinsen",
@@ -341,9 +355,9 @@
     {
       "topic": "kredit",
       "published": "09.12. 17:06",
-      "source": "Bloomberg",
+      "source": "Yahoo Finance UK",
       "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMEtzbEVhdmwxUjBvOGNQeWhYbUNIaE5NajNMV0ZZV3ZlQmZrYUNJUGJEVklFTVYwUGhhcVJ0eE96R1JDb1lSTC1KQ1JIbVZoRmxrczU5VmhnVnlkOTFPSWQ2bThYTDFKUXRaX2lDQnZvYmVDOUE0VHc5UmFzVGR0Rm1EMkhTLVRuWkh0UmNJOEc?oc=5"
     }
   ],
   "errors": [],
