@@ -40,7 +40,7 @@ ETFS = {  # Schlüssel → Yahoo-Ticker (ISIN nur zur Dokumentation)
     "world": {"ticker": "VWRA.SW",  "name": "All-World",      "currency": "CHF", "isin": "IE00BK5BQT80", "weight": 100},
 }
 TREND_DAYS = 200      # 200-Tage-Linie für VWRA
-CHART_DAYS = 252      # Verlauf fürs Chart-Fenster im Cockpit: rund 1 Jahr Börsentage
+CHART_DAYS = 252      # Verlauf für die Chart-Fenster im Cockpit: rund 1 Jahr Börsentage
 QUOTES = {  # Einzelwerte mit Vortagesvergleich
     "sp500":   "^GSPC",
     "move":    "^MOVE",
@@ -148,6 +148,18 @@ def sma(values: list[float], n: int) -> float:
     return sum(values[-n:]) / n
 
 
+def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2) -> list[list]:
+    """Verlauf fürs Chart-Fenster im Cockpit: [Datum, Wert] oder [Datum, Wert, Schnitt], letzte CHART_DAYS Tage."""
+    vals = [v for _, v in rows]
+    out = []
+    for i in range(max(0, len(rows) - CHART_DAYS), len(rows)):
+        r = [rows[i][0], rnd(vals[i], digits)]
+        if avg_days:
+            r.append(rnd(sma(vals[: i + 1], avg_days), digits) if i + 1 >= avg_days else None)
+        out.append(r)
+    return out
+
+
 # ── Datenquellen ──────────────────────────────────────────────
 def load_etfs() -> dict:
     out = {}
@@ -170,11 +182,7 @@ def load_etfs() -> dict:
             out[key]["high"] = rnd(high, 3)
             out[key]["highDate"] = high_date
             out[key]["drawdownPct"] = rnd((last / high - 1) * 100, 2)
-            # Verlauf fürs Chart-Fenster: [Datum, Schluss, 200-Tage-Schnitt] je Börsentag, letztes Jahr
-            out[key]["chart"] = [
-                [hist[i][0], rnd(closes[i], 2),
-                 rnd(sma(closes[: i + 1], TREND_DAYS), 2) if i + 1 >= TREND_DAYS else None]
-                for i in range(max(0, len(closes) - CHART_DAYS), len(closes))]
+            out[key]["chart"] = chart_rows(hist, TREND_DAYS)   # [Datum, Schluss, 200-Tage-Schnitt]
         except Exception:
             pass
     return out
@@ -227,11 +235,12 @@ def load_quotes(errors: list) -> dict:
 
 def load_rates() -> dict:
     zk = fred_series("T10Y2Y", 10)
-    hy = fred_series("BAMLH0A0HYM2", 80)
+    hy = fred_series("BAMLH0A0HYM2", CHART_DAYS + SMA_DAYS)   # 1 Jahr plus Vorlauf für den 50-Tage-Schnitt
     return {
         "yieldCurve": {"value": zk[-1][1], "prev": zk[-2][1], "date": zk[-1][0]},
         "hySpread": {"value": hy[-1][1], "prev": hy[-2][1], "date": hy[-1][0],
-                     "sma50": rnd(sma([v for _, v in hy], SMA_DAYS), 3)},
+                     "sma50": rnd(sma([v for _, v in hy], SMA_DAYS), 3),
+                     "chart": chart_rows(hy, SMA_DAYS)},   # [Datum, Aufschlag, 50-Tage-Schnitt]
     }
 
 
@@ -278,6 +287,11 @@ def load_cnn() -> dict:
         prev = next((p for p in reversed(pts[:-1]) if day(p) < day(pts[-1])), pts[-2])
         return pts[-1]["y"], prev["y"]
 
+    def daily(key):
+        """[[Datum, Wert]] je Tag (letzter Wert des Tages), ganzer Verlauf von CNN (rund 1 Jahr)."""
+        days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date().isoformat(): p["y"] for p in data[key]["data"]}
+        return [[d, rnd(v, 2)] for d, v in sorted(days.items())]
+
     def by_day(key):
         """Letzter Wert je Tag, letzte 10 Tage."""
         days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date().isoformat(): rnd(p["y"], 3) for p in data[key]["data"]}
@@ -299,6 +313,8 @@ def load_cnn() -> dict:
                  "vix": by_day("market_volatility_vix"), "putCall": by_day("put_call_options")},   # für load_history
         "parts": {k: {"score": rnd(data[k]["score"], 1), "rating": data[k]["rating"]} for k in CNN_PARTS},
         "fearGreedHistory": [rnd(v, 1) for v in hist[-15:]],   # für den Erholungs-Radar
+        "chart": {"vix": daily("market_volatility_vix")[-CHART_DAYS:],             # für die Chart-Fenster
+                  "fearGreed": [[d.isoformat(), rnd(v, 1)] for d, v in sorted(per_day.items())][-CHART_DAYS:]},
     }
 
 
@@ -410,7 +426,8 @@ def load_action() -> dict:
     ny = datetime.now(ZoneInfo("America/New_York"))
     closed = rows if day != ny.date().isoformat() or ny.hour >= 17 else rows[:-1]   # nur fertige Schlusskurse zählen
     return {"phase": phase_of(price, high, avg), "date": day, "price": rnd(price), "high": rnd(high), "highDate": high_date,
-            "drawdownPct": rnd((price / high - 1) * 100), "sma200": rnd(avg), "extra": extra_signal(closed)}
+            "drawdownPct": rnd((price / high - 1) * 100), "sma200": rnd(avg), "extra": extra_signal(closed),
+            "chart": chart_rows(rows, TREND_DAYS, 0)}   # [Datum, Schluss, 200-Tage-Schnitt]
 
 
 def load_news(errors: list) -> list[dict]:

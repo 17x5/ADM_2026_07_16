@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 20:35";</script>
+<script>const APP_VERSION = "2026-12-14 | 22:02";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -195,6 +195,7 @@ button.etf { font: inherit; }
 .back-btn { background: none; border: none; color: var(--accent); display: flex; align-items: center; gap: 4px; padding: 0; min-height: 44px; font-size: 13px; align-self: flex-start; }
 .ind-row { display: grid; grid-template-columns: 10px 1fr auto 12px; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
 .ind-row__name { font-size: 13px; font-weight: 600; }
+.ind-row[data-chart]:active { background: var(--card-inset); }
 .ind-row__val { font-size: 13px; font-weight: 600; }
 .ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; }
 .ref { font-size: 12px; padding: 6px 3px; text-decoration: none; }
@@ -820,11 +821,11 @@ function buildModel(m) {
   const goldDiff = rd(q.gold?.diffPct, 1);   // Abstand zum 50-Tage-Schnitt in %
 
   // Einzelindikatoren je Kachel
-  const row = (name, value, lvl, desc, tr = null) => ({ name, value, level: lvl, desc, trend: tr });
+  const row = (name, value, lvl, desc, tr = null, chart = null) => ({ name, value, level: lvl, desc, trend: tr, chart });
   const groups = [
     { id: "sentiment", name: "Sentiment & Nervosität", rows: [
-      row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev)),
-      row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true)),
+      row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev), "vix"),
+      row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
       row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true)),
     ]},
@@ -835,7 +836,7 @@ function buildModel(m) {
     ]},
     { id: "struktur", name: "Markt-Struktur & Liquidität", rows: [
       row("Aktien-Stärke", isNum(score("stock_price_strength")) ? `${Math.round(score("stock_price_strength"))} / 100` : "–", level(score("stock_price_strength"), T.strength), "Aktien auf 52-Wochen-Hochs im Vergleich zu Tiefs."),
-      row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev)),
+      row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
       row("MOVE-Index", fmt(q.move?.value, 1), level(rd(q.move?.value, 1), T.move), "Erwartete Schwankung von US-Staatsanleihen, das Gegenstück zum VIX.", trend(q.move?.value, q.move?.prev)),
       row("Zinskurve 10J–2J", isNum(r.yieldCurve?.value) ? fmtPct(r.yieldCurve.value, 2).replace(" %", " pp") : "–", level(r.yieldCurve?.value, T.yieldCurve), "Unter 0 ist die Kurve invertiert, historisch ein Rezessionsvorbote.", trend(r.yieldCurve?.value, r.yieldCurve?.prev, true)),
     ]},
@@ -1321,8 +1322,6 @@ function renderWave(model) {
     ${labels}</svg>`;
 }
 
-const ddPhase = (dd) => dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
-
 function renderEtfs(model) {
   const etfs = model.raw.etfs || {};
   const tiles = [(() => {
@@ -1371,61 +1370,118 @@ function renderEtfs(model) {
   $("etfs").innerHTML = tiles.join("");
 }
 
-/* ── Chart-Fenster: VWRA 1 Jahr mit 200-Tage-Linie und Hoch ── */
-// kind = "trend" (200-Tage-Kachel) oder "high" (vom-Hoch-Kachel). Gleiche Daten, andere Betonung.
-function chartSvg(w, kind) {
-  const rows = (w.chart || []).filter((r) => isNum(r[1]));
-  if (rows.length < 20) return `<p class="muted">Kein Kursverlauf verfügbar.</p>`;
-  const W = 360, H = 200, PL = 4, PR = 44, PT = 14, PB = 22;           // Ränder: rechts Platz für die Preisachse
-  const high = w.high, corr = isNum(high) ? high * 0.9 : null;
-  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(high, kind === "high" ? corr : null).filter(isNum);
+/* ── Chart-Fenster: Verlauf 1 Jahr, ein Aufbau für alle Werte ── */
+// Linien-Arten für Legende und Chart
+const STROKE = { solid: "", dashed: "6 4", dotted: "2 3" };
+const ddPhase = (dd) => dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
+const ddmmyy = (iso) => iso ? `${isoToDayMonth(iso)}${iso.slice(2, 4)}` : "";
+const pctWord = (v) => fmtPct(v, 1).replace(/^[+−]/, "");   // "2,0 %" ohne Vorzeichen
+
+// Je Chart: Titel, Daten, Schnittlinie, Schwellen (Linien) und Zonen (Flächen), Farbe des letzten Punkts, Text
+const CHARTS = {
+  trend: (m) => worldChart(m, "trend"),
+  high:  (m) => worldChart(m, "high"),
+  vix: (m) => {
+    const v = m.sentiment?.vix?.value;
+    return { title: "VIX · 1 Jahr", rows: m.sentiment?.chart?.vix, digits: 1,
+      lines: [[T.vix.yellow, "var(--yellow)", "dashed", "20"], [T.vix.red, "var(--red)", "dashed", "25"], [T.phase.knifeVix, "var(--red)", "dotted", "28"]],
+      level: level(rd(v, 1), T.vix),
+      text: `VIX ${fmt(v, 1)}: ${{ green: "ruhig (unter 20)", yellow: "nervös (20 - 25)", red: "Stress (über 25)" }[level(rd(v, 1), T.vix)] || "keine Daten"}. `
+        + "Ab 28 und Angst & Gier unter 30 zeigt das Cockpit Welle C (Panik)." };
+  },
+  fearGreed: (m) => {
+    const v = m.sentiment?.fearGreed?.value;
+    return { title: "Angst & Gier · 1 Jahr", rows: m.sentiment?.chart?.fearGreed, digits: 0, range: [0, 100],
+      zones: [[0, T.fearGreed.redLow, "var(--red)"], [T.fearGreed.greenLow, T.fearGreed.greenHigh, "var(--green)"]],
+      lines: [[T.fearGreed.redLow, "var(--red)", "dashed", "25"], [T.fearGreed.greenLow, "var(--green)", "dashed", "45"], [T.fearGreed.greenHigh, "var(--green)", "dashed", "55"]],
+      legend: [["unter 25 extreme Angst", "var(--red)", "solid"], ["45 - 55 neutral", "var(--green)", "solid"]],
+      level: fearGreedLevel(rd(v)),
+      text: `Angst & Gier ${fmt(v, 0)}. Grün von 45 bis 55, unter 25 rot. Für den Erholungs-Radar zählt, ob der Wert nach einem Tief wieder dreht.` };
+  },
+  credit: (m) => {
+    const h = m.rates?.hySpread || {};
+    const rows = h.chart || [];
+    const above = isNum(h.value) && isNum(h.sma50) && h.value > h.sma50;
+    return { title: "Credit Spreads · 1 Jahr · %", rows, avg: "50-Tage-Schnitt", avgBold: true, digits: 2,
+      lines: [[T.hySpread.yellow, "var(--yellow)", "dashed", "3,5"]].concat(rows.some((r) => r[1] > 4) ? [[T.hySpread.red, "var(--red)", "dashed", "5"]] : []),
+      level: above ? "red" : "green",
+      text: `Aufschlag ${fmt(h.value, 2)} %, ${above ? "über" : "unter"} dem 50-Tage-Schnitt (${fmt(h.sma50, 2)} %): `
+        + `Frühwarner Kredit ${above ? "rot. Der Stress im Kreditmarkt steigt." : "grün."}` };
+  },
+  sp500: (m) => {
+    const a = m.action || {};
+    const crash = isNum(a.high) ? a.high * 0.8 : null;
+    const low = Math.min(...(a.chart || []).map((r) => r[1]).filter(isNum));
+    return { title: "S&P 500 · 1 Jahr", rows: a.chart, avg: "200-Tage-Linie", digits: 0,
+      lines: [[a.high, "var(--red)", "dotted", "Hoch"], [isNum(a.high) ? a.high * 0.95 : null, "var(--muted)", "dashed", "−5 %"]]
+        .concat(isNum(crash) && low < a.high * 0.85 ? [[crash, "var(--red)", "dashed", "−20 %"]] : []),
+      legend: [["Grenze Hoch −5 %", "var(--muted)", "dashed"]],
+      level: { HOCH: "green", ERHOLUNG: "green", ABSTIEG: "yellow", CRASH: "red" }[a.phase] || "none",
+      text: a.phase ? `${buyReason(a)} Phase im Tab Action: ${MARKET_PHASES[a.phase].label}. Hoch bis −5 %, Crash ab −20 % ohne Aufwärtstrend.` : "Keine Daten." };
+  },
+};
+
+function worldChart(m, kind) {
+  const w = m.etfs?.world || {};
+  const tp = rd(w.trendPct, 1), dd = rd(w.drawdownPct, 1);
+  return { title: "All-World (VWRA) · 1 Jahr · CHF", rows: w.chart, avg: "200-Tage-Linie", avgBold: kind === "trend", digits: 1,
+    lines: [[w.high, "var(--red)", "dotted", "Hoch", kind === "high"]].concat(kind === "high" && isNum(w.high) ? [[w.high * 0.9, "var(--yellow)", "dashed", "−10 %"]] : []),
+    legend: kind === "high" ? [["Korrektur −10 %", "var(--yellow)", "dashed"]] : [],
+    level: kind === "trend" ? (isNum(tp) ? (tp >= 0 ? "green" : "red") : "none") : level(dd, T.drawdown),
+    text: kind === "trend"
+      ? (!isNum(tp) ? "Keine Daten zur 200-Tage-Linie." : `Der Kurs liegt ${pctWord(tp)} ${tp >= 0 ? "über" : "unter"} der 200-Tage-Linie (${fmt(w.sma200, 2)} CHF). `
+        + (tp >= 0 ? "Der langfristige Aufwärtstrend ist intakt." : "Der langfristige Aufwärtstrend ist gebrochen."))
+      : (!isNum(dd) ? "Keine Daten zum Hoch." : `Der Kurs liegt ${pctWord(dd)} unter dem Hoch vom ${ddmmyy(w.highDate)} (${fmt(w.high, 2)} CHF): ${ddPhase(dd)}. `
+        + `Korrektur ab −10 % (unter ${fmt(w.high * 0.9, 2)}), Bärenmarkt ab −20 % (unter ${fmt(w.high * 0.8, 2)}).`) };
+}
+
+// c = Eintrag aus CHARTS. rows: [Datum, Wert, Schnitt?]
+function chartSvg(c) {
+  const rows = (c.rows || []).filter((r) => isNum(r[1]));
+  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  const W = 360, H = 200, PL = 4, PR = 44, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
+  const lines = (c.lines || []).filter((l) => isNum(l[0]));
+  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(lines.map((l) => l[0])).filter(isNum);
   const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
-  const lo = Math.min(...vals) - pad, hi = Math.max(...vals) + pad;
+  const [lo, hi] = c.range || [Math.min(...vals) - pad, Math.max(...vals) + pad];
   const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR);
   const y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
-  const path = (col) => rows.map((r, i) => isNum(r[col]) ? `${x(i).toFixed(1)},${y(r[col]).toFixed(1)}` : null)
-    .filter(Boolean).join(" ");
-  const hline = (v, color, dash, width, text) => !isNum(v) ? "" : `
-    <line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>
-    <text x="${W - PR + 4}" y="${y(v) + 4}" font-size="10.5" fill="${color}">${text}</text>`;
+  const path = (col) => rows.map((r, i) => isNum(r[col]) ? `${x(i).toFixed(1)},${y(r[col]).toFixed(1)}` : null).filter(Boolean).join(" ");
+  const zones = (c.zones || []).map(([a, b, col]) =>
+    `<rect x="${PL}" y="${y(b)}" width="${W - PL - PR}" height="${y(a) - y(b)}" fill="${col}" opacity="0.12"/>`).join("");
+  const lastY = y(rows.at(-1)[1]);
+  // Beschriftung einer Schwelle weglassen, wenn sie den aktuellen Wert überdecken würde
+  const hlines = lines.map(([v, col, kind, label, bold]) => `
+    <line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="${bold ? 2 : 1.2}" stroke-dasharray="${STROKE[kind]}"/>
+    ${Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 4}" y="${y(v) + 4}" font-size="10.5" fill="${col}">${label}</text>`}`).join("");
   // Monatsbeschriftung: Jan, Apr, Jul, Okt
   const MONTH = { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
   const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)])
     .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
       <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="middle">${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}</text>`).join("");
-  const last = rows.at(-1), lvl = kind === "trend" ? (w.trendPct >= 0 ? "green" : "red") : level(rd(w.drawdownPct, 1), T.drawdown);
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kursverlauf VWRA, letztes Jahr">
-    ${ticks}
-    ${kind === "high" ? hline(corr, "var(--yellow)", "4 3", 1.2, "−10 %") : ""}
-    ${hline(high, "var(--red)", "2 3", kind === "high" ? 2 : 1.2, "Hoch")}
-    <polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${kind === "trend" ? 2.4 : 1.4}" stroke-dasharray="6 4"/>
+  const last = rows.at(-1);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
+    ${zones}${ticks}${hlines}
+    ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
     <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>
-    <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[lvl]}" stroke="var(--card)" stroke-width="1.5"/>
-    <text x="${W - PR + 4}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], 1)}</text>
+    <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
+    <text x="${W - PR + 4}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;
 }
 
-function chartText(w, kind) {
-  const hd = w.highDate ? `${isoToDayMonth(w.highDate)}${w.highDate.slice(2, 4)}` : "";
-  if (kind === "trend") {
-    const tp = rd(w.trendPct, 1);
-    return !isNum(tp) ? "Keine Daten zur 200-Tage-Linie." : `Der Kurs liegt ${fmtPct(tp, 1).replace(/^[+−]/, "")} ${tp >= 0 ? "über" : "unter"} der 200-Tage-Linie (${fmt(w.sma200, 2)} CHF). `
-      + (tp >= 0 ? "Der langfristige Aufwärtstrend ist intakt." : "Der langfristige Aufwärtstrend ist gebrochen.");
-  }
-  const dd = rd(w.drawdownPct, 1);
-  return !isNum(dd) ? "Keine Daten zum Hoch." : `Der Kurs liegt ${fmtPct(dd, 1).replace(/^[+−]/, "")} unter dem Hoch vom ${hd} (${fmt(w.high, 2)} CHF): ${ddPhase(dd)}. `
-    + `Korrektur ab −10 % (unter ${fmt(w.high * 0.9, 2)}), Bärenmarkt ab −20 % (unter ${fmt(w.high * 0.8, 2)}).`;
-}
-
 function openChart(model, kind) {
-  const w = model.raw.etfs?.world || {}, sheet = $("chartSheet");
-  const legend = [["Kurs", "var(--text)", "solid"], ["200-Tage-Linie", "var(--blue)", "dashed"], ["Hoch", "var(--red)", "dotted"]]
-    .concat(kind === "high" ? [["Korrektur −10 %", "var(--yellow)", "dashed"]] : []);
-  sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="Chart All-World">
-    <div class="sheet__head"><span>All-World (VWRA) · 1 Jahr · CHF</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
-    ${chartSvg(w, kind)}
-    <div class="legend">${legend.map(([t, c, s]) => `<span style="--c:${c};--s:${s}">${t}</span>`).join("")}</div>
-    <p>${esc(chartText(w, kind))}</p>
+  const c = CHARTS[kind]?.(model.raw);
+  if (!c) return;
+  const legend = [["Verlauf", "var(--text)", "solid"]]
+    .concat(c.avg ? [[c.avg, "var(--blue)", "dashed"]] : [])
+    .concat((c.lines || []).filter((l) => l[3] === "Hoch").map(() => ["Hoch", "var(--red)", "dotted"]))
+    .concat(c.legend || []);
+  const sheet = $("chartSheet");
+  sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
+    <div class="sheet__head"><span>${esc(c.title)}</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
+    ${chartSvg(c)}
+    <div class="legend">${legend.map(([t, col, s]) => `<span style="--c:${col};--s:${s}">${esc(t)}</span>`).join("")}</div>
+    <p>${esc(c.text)}</p>
   </div>`;
   sheet.hidden = false;
   document.body.style.overflow = "hidden";        // Seite dahinter scrollt nicht mit
@@ -1515,6 +1571,7 @@ ${analysisMeta(model)}
       <div class="buy__bar" data-kind="${p.kind}"><b>${p.title}</b><span>${p.amount}</span></div>
       <div class="phases">${Object.entries(MARKET_PHASES).map(([k, x]) => `<span style="--c:${x.color}"${k === p.phase ? ' aria-current="true"' : ""}>${x.label}</span>`).join("")}</div>
       <p>${p.phase ? esc(buyReason(a)) : "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten."}</p>
+      ${a?.chart ? `<button type="button" class="row-btn" data-action="chart" data-chart="sp500">${icon("trend", 14)}<span>S&amp;P 500 Chart · 1 Jahr</span>${icon("right", 14, "#6B7480")}</button>` : ""}
       ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
       ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}
       ${p.phase ? `<details class="buy__details"><summary>Details</summary>
@@ -1606,7 +1663,7 @@ function renderGroupDetail(model, id) {
   return `${back}
     <div class="kv">${dot(g.level)}<span><b>${esc(g.name)}</b></span><span></span></div>
     <div>${g.rows.map((r) => `
-      <div class="ind-row" data-focus-id="${esc(r.name)}">${dot(r.level)}<span class="ind-row__name">${esc(r.name)}</span>
+      <div class="ind-row" data-focus-id="${esc(r.name)}"${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
         <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
         <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : r.desc)}</span></div>`).join("")}</div>`;
 }
