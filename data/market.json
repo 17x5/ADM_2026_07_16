@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T11:16+00:00",
+  "updated": "2026-12-14T07:27+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 24.5,
@@ -117,30 +117,30 @@
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3743.7,
-      "prev": 3745.8,
-      "changePct": -0.06,
-      "date": "2026-12-11",
-      "sma50": 3940.01,
-      "diffPct": -4.98
+      "value": 3732.0,
+      "prev": 3743.7,
+      "changePct": -0.31,
+      "date": "2026-12-14",
+      "sma50": 3931.4,
+      "diffPct": -5.08
     },
     "oil": {
-      "value": 77.2,
-      "prev": 81.91,
-      "changePct": -5.75,
-      "date": "2026-12-11",
-      "avg1y": 83.74
+      "value": 77.63,
+      "prev": 77.2,
+      "changePct": 0.56,
+      "date": "2026-12-14",
+      "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 47752.35,
-      "prev": 46930.45,
-      "changePct": 1.75,
-      "date": "2026-12-12",
-      "pct7d": 11.0,
-      "pct30d": -33.07
+      "value": 47210.17,
+      "prev": 47585.77,
+      "changePct": -0.79,
+      "date": "2026-12-14",
+      "pct7d": -0.41,
+      "pct30d": -26.38
     },
     "goldOil": {
-      "avg1y": 54.93
+      "avg1y": 54.82
     }
   },
   "rates": {
@@ -274,73 +274,52 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "12.12. 02:16",
-      "source": "Reuters",
-      "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5"
+      "published": "14.12. 04:24",
+      "source": "Yahoo Finance",
+      "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Weekly Loss, Markets Await Key Inflation Data — VKTX, PFG, CCMP, ARM, FLUT Stocks In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRXJLN0Z0blNpWTB5WnE0WGFZTWNXaWVmTEVFazZkYVVhRFBLbTc2cmJIeGpYVWtqd0VzdWFDYVFaWlQ2RGJpRHdSYkV5R1laREtsZ2t1b1pTbWFCX3FZRmJ4RFlEbXZIOFFnVXRNSDBtZmEyRzE0aHdPYnY5ZW9TZlpVME1fZ0d0Nm9RbnJZUWozVzQ?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "11.12. 23:08",
-      "source": "MarketWatch",
-      "title": "The 5 most-traded S&P 500 stocks during overnight hours since 23/5 trading began",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTUlVelNEa2MzeWMyZDFzT3pDY2pTdUNSOGt3cjVaVnp6dlJjeDA0ejZYVWJZMWdGMzZJRmF1bXlyR0JfRHRLcGZOLUExNjBDMFo3WFYzT2JvUUVJOV91OF91em9aZERzYmVEUFlQZ3VTdnY4ZFdKSWVkSHhUbW1aTlYyUnRSOWY1eHR2aFExTnJkTkdCSTBMZ0ZwOWxTb0t2eURLQkE5dTRrQ1BFdjFfOEtkUFlfVWJMNnpKaWdGT1A?oc=5"
+      "published": "13.12. 11:21",
+      "source": "Yahoo Finance",
+      "title": "Is Cognizant Technology Solutions Stock Outperforming the S&P 500?",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQm1kX003RWhMWkcyNTNHSVVDQ0F1MkhoQWh2SVhhdWdoUjlQWEp1VnEtci1CYUVfV0lwdUlTbHUyT0k4X1ZOazBDMHYtdWZrY0FFNDJiX0UyMjdZbjF6OTJKYVMyczRYM0dKbWVKN0F4MnozREFMUEllekM3QVlYdUVfQUo3RFpLdUd5M3prMUJqUDhvREYwWjI3eUNQX09PaWhuLVBDM0hMS2xCU2dJNzAxOEp4UQ?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "11.12. 22:14",
-      "source": "Yahoo Finance",
-      "title": "Stocks Are Mixed Despite Crude Oil's Collapse: Stock Market Today",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOanFTVW9pVlVCQWwwWUZ6Mm92dzFMV1hiNnRQODQtQW82bE1ZWGh2ejZubVRZc1JESnhtMXhLOFVVSEhHVWhrdjZ4Y1hiVkNLMWFJenVvcDNMWmFGOHJ6ZEhWV0kwNVJYZF96TVlXTnlPc2pqVHRiM3dLamlHZXpjXzBjbmNHMkZKRjZyUmR3MXh4T28xYkFGRFFmQ2c?oc=5"
+      "published": "13.12. 11:00",
+      "source": "Yahoo Finance UK",
+      "title": "Should I buy this ‘cheap’ S&P 500 stock with a 4.3% yield?",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1EVnRjMkJURXBadDg3Q0o1cFd2ZHFQUjRNb0dSV0MyazdoNUpKLUNTT3dnR3RldlJ4TE5kMUFxQ3BaSmpieDNtNlM5LXRSOGIxMjZFNUx2dGcwMkFIM3VoVW1NOXpKWnR2ZXNycl9ZcjBKSkxpWlVIRHJ3?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "11.12. 16:13",
-      "source": "Yahoo Finance",
-      "title": "Future Fed rate hike fears hit Dow, S&P 500, and Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOGxoeWw1dHpfZGtoZDVEYmVkRUZHbkR2STlrZjN0YWRkZ0pOLU9hQzhkVmFRMUdMMG9sWXBOOWNmaUxab25HeENFT0F5ZXc5NS11eWVfNnpWTlhVZUZZTlowMjFvVE1xWS1jVDZWM1lHSHZRNk5RYVdZQU54b29RaEFQM0ZvajdJdFZFQ3prS0d0N3hENnVQVVFWTlVjWjV3?oc=5"
+      "published": "13.12. 09:06",
+      "source": "Yahoo Finance UK",
+      "title": "Is now a good time to invest in the stock market?",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOakxiRnNKUi01NDZ5VnozOGgwRjIxdm4zN2R3MlNjd2MzdEJyLU5Ra3lZcU1iQ1h5c2NXWUZhMnFNMldOS0l5NDdHczJVT094MzZwNkZndHY0WXNqX09XOHhlNDJma0Q4WUw0VUZpbFZFV1dmVW5EcDJtVXdKWEgwNQ?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "11.12. 14:58",
+      "published": "13.12. 09:00",
       "source": "Yahoo Finance",
-      "title": "Wells Fargo Sees More Stock Selling Until S&P 500 Crosses 7,400",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTFpKLXRGQTg5bWNSMEFXVkt2WmR6RG5HSlg5U09nUHE2M1lTb09EODlIVkVNeHU3WnpRTFEtWkpFQU02N1piLTlhT2lXakk0WmJxN1czQUx2YWl5WUlNcDRvTlUzRnY1bDFLMWRFcTFOUWl0WFlVV3oyZkFDbl9jLS01NVg5cUptVW9XaHlRRlJMX19rSHRB?oc=5"
-    },
-    {
-      "topic": "breite",
-      "published": "10.12. 22:18",
-      "source": "Bloomberg",
-      "title": "Nasdaq 100 Plunges as Angst Around CPI, Fed Path Creeps Back",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUlJQSXFjVnBBS0xOVV82UlpnSV9Hdy1kLTJrS2VLdXV6OHVra2wxTUMzdzJESlozTkxPM1VKVEh5dmxUeXJnVjFpZHZLdEhWNUc1R0FOckFsLURCNlEwNEdPZzFQWFJrWVJZSGF0OTh3Q2JCQk1PSEcxNlp3cTF1ajFKaExZSzY2eHZTQk9MeHl4YzFuUzBYLVROOTZvTVhUbGVDNF9sSlZYNk5ySEJNUUtnWQ?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "11.12. 21:45",
-      "source": "Yahoo Finance",
-      "title": "Fed's Cook says central bank has more rate hikes ahead of it",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMnVEcVVaMG1WM1p5QUJobEpGcmxsTHlrZHVWNzJNVmVkTUVDZ2NBUTA0dzFiY2RzdUdUVzZVWWI1ckV6VDN6Z1ZCUzZOVzVyVF9XdmhRdkltdU56QWw4ZWd2c3AyMWJ4cUo4V0hZTlVoeEUzdmRZTEdObjdjZlRYOTNOeFY4dVZkODQ4eGxRZUJHYW1oQmNXMzdjZ2Y?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "11.12. 18:49",
-      "source": "WSJ",
-      "title": "U.S. Treasury Yields Steady",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5"
+      "title": "Is the S&P 500 Heading Into a Bear Market? Bank of America's 10-Point Checklist Weighs In",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOX0lQdy1NaE1XcjdKcHRaOWNiSXJJUXFqY0FfcXBjV1RoalhWeE1JWjh0cWo1azFmRU5vdk5vOE40S2UzS2ZtY2FhTE1vNDk5X05oYjlkLTQwVXp6SVhxTE9NdEl5aVYxZzlTMHBOa3puWk9kWGxmX0xNZ3dyVXpva09jX2t3NTBjZmJYeGc2RnJ2WkJP?oc=5"
     },
     {
       "topic": "kredit",
-      "published": "11.12. 13:29",
+      "published": "11.12. 13:47",
+      "source": "Yahoo Finance",
+      "title": "The market is starting to separate the AI winners from the losers",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWVdfcHVZOXREVGZSWTJWbzFlS0dkbEpXOHNTZFVSMTdablpKVG5kWWJqdUdhT2xJRUdxR2xPYTlCWlkteGtYVHh1c0lhUm9RbHNkd0FnangxcU1NZ2NGRXhVd2xBOTJtU3MwSzNuT05yYzV2UkxvZnpKSEdOYTUwdFJ5OWJNaFVmaDM4V0VNcHBfUEVqY2NlcEpFa2NLTVJB?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "11.12. 13:31",
       "source": "Reuters",
       "title": "AI debt binge is starting to rattle credit markets",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYnRwUExsamI2Y0Z4eXUtYUFwdzh3OEVrblhaellyUXZZWjlyQ295UThKSm5QdW1EQXlxM0lGOGRTMXBrNnhFRUxCUFFBY3lnSEdObGVBQUU4cmc3VzRLMmNLdnhJMllDdVk1cE9taFg1OERHMUZROUFzUFFZcG40azNDd3hFbzJHSFZxaXdxWHQyR2pORWVpNS1CRG9faUk1MWhMdWJn?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "11.12. 11:00",
-      "source": "CNN",
-      "title": "The market is starting to separate the AI winners from the losers",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSkF0TVNxVUUzdnNzY3p1UUFIRVpyV1RLMjhzTk96X0RzR2dKTlZvZ3B3SnZpejRYMWd5eUlnUlpxaFVVYWExeE0tVGszWHJuWGs1V1ZEUGdNLWo4dDdhMl9zSFllc2l6OFFGajY0WEo3NTE4WVpLZjh3VldKUnNiZFU3SG9fcEplakdpUER0eW5ESGVscGdPaWc3ZloyZ1BPYWxR?oc=5"
     },
     {
       "topic": "kredit",
