@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 09:06";</script>
+<script>const APP_VERSION = "2026-12-14 | 09:18";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -132,6 +132,9 @@ button, input, select { font-family: inherit; }
 /* Wellen-Zyklus */
 .wave { padding: 4px 12px; }
 .wave svg { display: block; width: 100%; height: auto; }
+/* Fingerzeig überall, wo man klicken kann */
+button, summary, [data-tab], [data-group], [data-action], [data-style], [data-ai-mode] { cursor: pointer; }
+button:disabled { cursor: default; }
 
 /* ETFs */
 .etfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
