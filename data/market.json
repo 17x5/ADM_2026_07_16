@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 23.35,
+      "value": 23.47,
       "prev": 23.25
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
-        "2026-12-14": 23.35
+        "2026-12-14": 23.47
       },
       "putCall": {
         "2026-12-01": 0.8,
@@ -117,12 +117,12 @@
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3732.4,
+      "value": 3731.5,
       "prev": 3743.7,
-      "changePct": -0.3,
+      "changePct": -0.33,
       "date": "2026-12-14",
-      "sma50": 3931.41,
-      "diffPct": -5.06
+      "sma50": 3931.39,
+      "diffPct": -5.08
     },
     "oil": {
       "value": 77.89,
@@ -132,12 +132,12 @@
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46864.5,
+      "value": 46886.18,
       "prev": 47585.77,
-      "changePct": -1.52,
+      "changePct": -1.47,
       "date": "2026-12-14",
-      "pct7d": -1.14,
-      "pct30d": -26.92
+      "pct7d": -1.09,
+      "pct30d": -26.89
     },
     "goldOil": {
       "avg1y": 54.82
@@ -192,9 +192,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46864.5,
-      "sma20": 52328.62,
-      "diffPct": -10.44,
+      "price": 46886.18,
+      "sma20": 52329.7,
+      "diffPct": -10.4,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -220,7 +220,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 23.33,
+      "vix": 23.32,
       "vix3m": 24.22,
       "limit": 23.01,
       "green": false
@@ -298,13 +298,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "14.12. 14:11",
-      "source": "MarketWatch",
-      "title": "The S&P 500 will rise 21% next year, according to these strategists. Here’s what investors are getting wrong about tech stocks.",
-      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQNDMzem9VcTQtY2JjY0ZvbjBQSEdCcnhHVmhWUjFab1VnV1draVFFOUR1bGo0QUMzX0dPSFlKU3BYUzBwTlViTDRXc0JGNTAyRmpRelVaY1ROSlVKZkt1MFhpaVVaZFZuajZLem43dGdwOVRQdVZRb0FxZGVZTFVBdFpPSWJiS2hmRUJoQWpqLTdydnBOb3VYRHpBOU5UNEpDODFZa0prYlJfTmtpTF96WnhGelh2enJMMVRWWGczRTN5REhLOUJoUFJDR1h3SHIzRDY2bzBxWUo5djJEOGdjbjRVc1lzcHJLQktwVFhrQ1lXWHpKTVhoNQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "14.12. 14:08",
       "source": "Yahoo Finance",
       "title": "US Stock Market Today: S&P 500 Futures Rise As Bond Yield Relief Builds",
@@ -350,7 +343,7 @@
       "published": "11.12. 11:00",
       "source": "CNN",
       "title": "The market is starting to separate the AI winners from the losers",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQU3ZUWHc3dHduUjFNMXBXUF8zcWtWaHFnM0FzR2tYQjFiNmNiUHFJaWxDa2dZMlhBTGg0WmhId18ycXBvZHRVQlZpR3ZWaVo5dW9CNk13Q29zejNVMG93MzFzUTVLdy0ydzVmZXh4VDF2SDFobjJRUllUQXJWV2JSZkZhZUx5cVFqSTVEVDZfTGxIbFBfeFI4WGR1Y1M0TW5FVktRTGtER3Q?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQamF2U2VtdUthTXl6b1VSZHhOQ1dmNUk1aGs0MjlsVF93dXVyWnBlS0gzU0ljNkpqWTlpZmVZaW5sRGtlZ2QteTNERWxNMXY2RHVDV3FWVFZGUC11dnlFUjR5NzFXdU0tZ0FiTkg3ZU5LM1ZxYTBfUlRMSm0yN0NQNjZiM292WFgzQVMxdG9Sa0tQUWVQbkZFUG5OZExOb1JsbkE?oc=5"
     },
     {
       "topic": "kredit",
