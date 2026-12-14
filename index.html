@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 19:25";</script>
+<script>const APP_VERSION = "2026-12-14 | 19:43";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -47,6 +47,8 @@ html, body { overflow-x: hidden; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-text-size-adjust: 100%; }
 a { color: var(--accent); }
 button, input, select { font-family: inherit; }
+button, summary, [data-tab], [data-group], [data-action], [data-style], [data-ai-mode] { cursor: pointer; }   /* Fingerzeig überall, wo man tippen kann */
+button:disabled { cursor: default; }
 .app { max-width: 480px; margin: 0 auto; padding: 12px 12px 16px; display: flex; flex-direction: column; gap: var(--gap); }
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
@@ -54,59 +56,57 @@ button, input, select { font-family: inherit; }
 /* ════════════════════════════════════════════════════════════
    3. KOMPONENTEN
    ════════════════════════════════════════════════════════════ */
+/* Ampelfarbe: jedes Element mit data-level bekommt --lc (unbekannt/none = grau) */
+[data-level]               { --lc: var(--neutral); }
+[data-level="green"]       { --lc: var(--green); }
+[data-level="yellow"]      { --lc: var(--yellow); }
+[data-level="red"]         { --lc: var(--red); }
+[data-level="blue"]        { --lc: var(--blue); }
+
 .card { background: var(--card); border: 1px solid var(--frame); border-radius: var(--radius); overflow: hidden; }
-.card[data-level="green"]  { border: 1.5px solid var(--green); }
-.card[data-level="yellow"] { border: 1.5px solid var(--yellow); }
-.card[data-level="red"]    { border: 1.5px solid var(--red); }
+.card[data-level]:not([data-level="none"]) { border: 1.5px solid var(--lc); }
 
 .status-bar { color: var(--bg); background: var(--neutral); padding: 1px 12px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.3; position: relative; }
-.status-bar[data-level="green"]  { background: var(--green); }
-.status-bar[data-level="yellow"] { background: var(--yellow); }
-.status-bar[data-level="red"]    { background: var(--red); }
+.status-bar[data-level] { background: var(--lc); }
 .status-bar a { position: absolute; right: 12px; color: var(--bg); }
 
 .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; background: var(--neutral); }
-.dot[data-level="green"]  { background: var(--green); }
-.dot[data-level="yellow"] { background: var(--yellow); }
-.dot[data-level="red"]    { background: var(--red); }
-.dot[data-level="blue"]   { background: var(--blue); }
+.dot[data-level] { background: var(--lc); }
 
 /* Kopfzeile */
 .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap;
-  padding: 4px 0; }
+.header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; padding: 4px 0;
+  display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 1; }   /* Titel darf auf schmalen Handys schrumpfen */
 /* Zwei Einheiten rechts in der Kopfzeile: oben Gemini + Tasten, unten US-Status + Datenstand + Refresh */
 .unit { display: flex; align-items: center; justify-content: space-between; gap: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px 3px 7px; white-space: nowrap; }   /* beide Einheiten gleich breit, Tasten rechts übereinander */
 .unit .ai-badge { min-height: 24px; }
-.deck__key--refresh { color: var(--accent); }
-.deck__key.deck__key--refresh { color: var(--accent); }
+.deck__key.deck__key--refresh { color: var(--accent); }   /* doppelte Klasse schlägt .deck__key */
 .deck__key--refresh[data-busy="true"] svg { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.live { display: flex; flex-direction: column; align-items: stretch; gap: 5px; font-size: 12px; color: var(--muted); }
+.live { display: flex; flex-direction: column; align-items: stretch; gap: 5px; font-size: 12px; color: var(--muted); flex-shrink: 0; }
 .live__badge { display: flex; align-items: center; gap: 5px; font-weight: 600; }
 .live__badge::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--neutral); }
 .live__badge[data-state="live"] { color: var(--green-text); }
 .live__badge[data-state="live"]::before { background: var(--green); }
 .live__badge[data-state="offline"], .live__badge[data-state="closed"] { color: var(--red-text); }
-.live__badge[data-state="closed"]::before { background: var(--red); }
-.live__badge[data-state="offline"]::before { background: var(--red); }
+.live__badge[data-state="offline"]::before, .live__badge[data-state="closed"]::before { background: var(--red); }
 .live__info[data-stale="true"] { color: var(--yellow); }
-.ai-badge { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--muted); background: none; border: none; padding: 0; font: inherit; font-weight: 600; min-height: 28px; cursor: pointer; }
-.ai-badge[data-state="fail"] { color: var(--red-text); text-decoration: underline dotted; text-underline-offset: 3px; }
-.ai-error { background: var(--card); border: 1px solid var(--red); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
-.ai-error[hidden] { display: none; }
-.ai-error__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
-.ai-error__close { background: none; border: none; color: var(--muted); font-size: 18px; min-width: 44px; min-height: 32px; margin: -6px -10px -6px 0; cursor: pointer; }
-.ai-error__detail { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted); white-space: pre-wrap; word-break: break-word; background: var(--card-inset); border-radius: 6px; padding: 6px 8px; }
+.ai-badge { display: flex; align-items: center; gap: 5px; color: var(--muted); background: none; border: none; padding: 0; font: inherit; font-weight: 600; min-height: 28px; }
 .ai-badge::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--neutral); }
 .ai-badge[data-state="ok"]::before   { background: var(--green); }
 .ai-badge[data-state="busy"]::before { background: var(--yellow); }
 .ai-badge[data-state="fail"]::before { background: var(--red); }
+.ai-badge[data-state="fail"] { color: var(--red-text); text-decoration: underline dotted; text-underline-offset: 3px; }
 .ai-badge[data-state="off"] { opacity: 0.6; }
+.ai-error { background: var(--card); border: 1px solid var(--red); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+.ai-error[hidden] { display: none; }
+.ai-error__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+.ai-error__close { background: none; border: none; color: var(--muted); font-size: 18px; min-width: 44px; min-height: 32px; margin: -6px -10px -6px 0; }
+.ai-error__detail { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted); white-space: pre-wrap; word-break: break-word; background: var(--card-inset); border-radius: 6px; padding: 6px 8px; }
 /* Gemini-Tasten wie beim Tape-Rekorder: Stop · Play · Wiederholen. Gedrückte Taste sitzt tiefer und leuchtet. */
 .deck { display: flex; align-items: center; gap: 3px; }
 .deck__key { width: 24px; height: 24px; border: none; border-radius: 5px; padding: 0; background: #46505C; color: var(--text);   /* hell genug, dass man die Tasten als Tasten erkennt */
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
 .deck__key[aria-pressed="true"] { background: var(--card); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
 .deck__key[data-mode="off"][aria-pressed="true"]  { color: var(--red); }   /* Stopp gedrückt = rot, wie beim Tape-Rekorder */
@@ -121,7 +121,7 @@ button, input, select { font-family: inherit; }
   background: linear-gradient(to right, var(--red) 0 34%, var(--yellow) 34% 67%, var(--green) 67% 100%); }
 .score-bar__marker { position: absolute; top: -3px; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px;
   background: #fff; box-shadow: 0 0 0 3px var(--card); }
-.signal { background: none; border: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; min-height: 44px; min-width: 0; cursor: pointer; }
+.signal { background: none; border: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; min-height: 44px; min-width: 0; }
 /* Name darf nur an &shy; umbrechen (Früh-warner); feste Höhe hält die Zeilen darunter auf einer Linie */
 .signal__name { font-size: clamp(10px, 2.7vw, 11.5px); font-weight: 600; line-height: 13px; height: 26px; display: flex; align-items: center; text-align: center; hyphens: manual; }
 .signal__src { font-size: clamp(10px, 2.6vw, 11px); color: var(--muted); white-space: nowrap; }
@@ -132,9 +132,6 @@ button, input, select { font-family: inherit; }
 /* Wellen-Zyklus */
 .wave { padding: 4px 12px; }
 .wave svg { display: block; width: 100%; height: auto; }
-/* Fingerzeig überall, wo man klicken kann */
-button, summary, [data-tab], [data-group], [data-action], [data-style], [data-ai-mode] { cursor: pointer; }
-button:disabled { cursor: default; }
 
 /* ETFs */
 .etfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -153,12 +150,19 @@ a.etf:active { border-color: var(--accent); }
 
 /* Tabs */
 .tablist { display: grid; grid-template-columns: 0.9fr 1fr 1.1fr 1.25fr 1.1fr 0.85fr;   /* Fazit, Action, Diagnose, Indikatoren, Bollinger, Frage */ border-bottom: 1px solid var(--line); }
-.tab { background: none; border: none; min-height: 44px; padding: 0; font-size: clamp(10px, 2.7vw, 12px); min-width: 0; color: var(--muted); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.tab { background: none; border: none; min-height: 44px; padding: 0; font-size: clamp(10px, 2.7vw, 12px); min-width: 0; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .tab[aria-selected="true"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
 .panel { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 .panel p { margin: 0; font-size: 14px; line-height: 1.45; }
 .panel h3 { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
 .panel h3.plain { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.panel h3 .plain { text-transform: none; letter-spacing: 0; }
+.panel .fs12 { font-size: 12px; }
+.panel .fs13 { font-size: 13px; }
+.panel .src { font-size: 12px; padding: 3px 0; }      /* Quellenliste */
+.panel .sec { padding: 4px 0; }                       /* Fazit-Abschnitt */
+.panel .tip { font-size: 13px; padding: 6px 0; }      /* Kipppunkt im Fazit */
+.arrow-gap { width: 12px; height: 12px; }
 .block { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
 .loading { color: var(--muted); font-size: 13px; animation: waitBlink 1.6s ease-in-out infinite; }   /* wartet auf Gemini */
 @keyframes waitBlink { 50% { color: var(--yellow); } }
@@ -181,15 +185,13 @@ a.etf:active { border-color: var(--accent); }
 .verdict[data-level="blue"]   { color: #8DB8F0; }
 
 .phase { background: var(--card-inset); border-left: 3px solid var(--neutral); border-radius: 0 8px 8px 0; padding: 8px 10px; }
-.phase[data-level="green"]  { border-left-color: var(--green); }
-.phase[data-level="yellow"] { border-left-color: var(--yellow); }
-.phase[data-level="red"]    { border-left-color: var(--red); }
+.phase[data-level] { border-left-color: var(--lc); }
 .phase__name { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
 .phase__desc { font-size: 13px; color: var(--text-2); line-height: 1.4; margin-top: 2px; }
 
-.row-btn { background: none; border: none; border-bottom: 1px solid var(--line-soft); color: var(--text); display: flex; align-items: center; gap: 10px; padding: 0; min-height: 44px; font-size: 13px; text-align: left; cursor: pointer; width: 100%; }
+.row-btn { background: none; border: none; border-bottom: 1px solid var(--line-soft); color: var(--text); display: flex; align-items: center; gap: 10px; padding: 0; min-height: 44px; font-size: 13px; text-align: left; width: 100%; }
 .row-btn > :nth-child(2) { flex-grow: 1; }
-.back-btn { background: none; border: none; color: var(--accent); display: flex; align-items: center; gap: 4px; padding: 0; min-height: 44px; font-size: 13px; cursor: pointer; align-self: flex-start; }
+.back-btn { background: none; border: none; color: var(--accent); display: flex; align-items: center; gap: 4px; padding: 0; min-height: 44px; font-size: 13px; align-self: flex-start; }
 .ind-row { display: grid; grid-template-columns: 10px 1fr auto 12px; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
 .ind-row__name { font-size: 13px; font-weight: 600; }
 .ind-row__val { font-size: 13px; font-weight: 600; }
@@ -206,7 +208,7 @@ a.etf:active { border-color: var(--accent); }
 .boll__labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .button-link { font-size: 14px; font-weight: 600; text-align: center; border: 1px solid #2E3640; border-radius: 10px; padding: 12px; text-decoration: none; display: block; }
 .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.seg button { background: none; border: 1px solid var(--c); border-radius: 10px; color: var(--muted); font-size: 12px; min-height: 36px; cursor: pointer; }
+.seg button { background: none; border: 1px solid var(--c); border-radius: 10px; color: var(--muted); font-size: 12px; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--text); font-weight: 600; }
 .seg button[data-style="0"] { --c: var(--green); }
 .seg button[data-style="1"] { --c: var(--yellow); }
@@ -214,29 +216,25 @@ a.etf:active { border-color: var(--accent); }
 .ask { display: flex; gap: 8px; }
 .ask input { flex: 1; min-width: 0; background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-size: 14px; padding: 10px 12px; min-height: 44px; }
 .ask input:focus { outline: none; border-color: var(--accent); }
-.ask button { background: var(--line); border: none; border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600; padding: 0 14px; min-height: 44px; cursor: pointer; }
+.ask button { background: var(--line); border: none; border-radius: 10px; color: var(--text); font-size: 13px; font-weight: 600; padding: 0 14px; min-height: 44px; }
 .ask button:disabled, .ask input:disabled { opacity: 0.5; }
 
-.header h1 { display: flex; align-items: center; gap: 8px; }
 /* Schriftzug Poster: MARKT senkrecht in Ampelfarben, COCKPIT in der Farbe der Gesamtampel */
-.wm { display: flex; align-items: center; gap: 4px; line-height: 1; }
+.wm { display: flex; align-items: center; gap: 4px; line-height: 1; transition: opacity 0.18s; }
 .wm__top { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9.5px; font-weight: 800; letter-spacing: 0.28em;
   background: linear-gradient(to top, var(--red) 0 36%, var(--yellow) 36% 64%, var(--green) 64% 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .wm__main { --lv: var(--text); font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 28px; letter-spacing: 1px; line-height: 0.95;
+  width: max-content; padding-top: 0.22em; margin-top: -0.22em;   /* Platz für die Punkte von Ä */
   background: linear-gradient(180deg, color-mix(in srgb, var(--lv) 55%, #fff), var(--lv) 55%, color-mix(in srgb, var(--lv) 65%, #000));
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* Claim unter COCKPIT: gedämpftes Weiss, auf Breite von COCKPIT gestreckt */
 .wm__text { display: inline-flex; flex-direction: column; line-height: 1; }
 .wm__claim { margin-top: 3px; font-size: 9px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase;
   color: #E6E6E6; opacity: 0.7; text-align: justify; text-align-last: justify; white-space: nowrap; }
-#appTitle[data-level="green"]  .wm__main { --lv: var(--green); }
-#appTitle[data-level="yellow"] .wm__main { --lv: var(--yellow); }
-#appTitle[data-level="red"]    .wm__main { --lv: var(--red); }
+#appTitle:not([data-level="none"]) .wm__main { --lv: var(--lc); }
 
-/* Kopfzeile auf schmalen Handys: Titel darf schrumpfen, rechte Seite kompakter */
-.header h1 { min-width: 0; flex-shrink: 1; }
-.live { flex-shrink: 0; }
+/* Kopfzeile auf schmalen Handys: rechte Seite kompakter */
 @media (max-width: 420px) {
   .header { gap: 6px; }
   .live { font-size: 11px; }
@@ -270,12 +268,9 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
   body[data-alert] #etfs .etf:first-child { animation: none; border-color: var(--alert); }
   body[data-alert] .tab[data-tab="action"] { animation: none; color: var(--alert); }
 }
-.wm { transition: opacity 0.18s; }
-.wm__main { width: max-content; padding-top: 0.22em; margin-top: -0.22em; }   /* Platz für die Punkte von Ä */
 .wm[data-word] .wm__top, .wm[data-word] .wm__claim { visibility: hidden; }   /* MARKT und Claim im gleichen Takt wie COCKPIT */
 .wm[data-word="buy"]  .wm__main { --lv: #3FC95A !important; }
 .wm[data-word="hold"] .wm__main { --lv: var(--yellow) !important; }
-#appTitle[data-tab] { cursor: pointer; }
 
 /* Tab Action */
 .buy__next { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
@@ -287,8 +282,8 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
 .phases span::before { content: ""; display: block; height: 6px; border-radius: 3px; margin-bottom: 4px; background: var(--c); opacity: 0.35; }
 .phases span[aria-current] { color: var(--text); font-weight: 700; }
 .phases span[aria-current]::before { opacity: 1; }
-.buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
-.buy__details summary { color: var(--accent); font-size: 13px; min-height: 32px; display: flex; align-items: center; cursor: pointer; }
+.buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
+.buy__details summary { color: var(--accent); font-size: 13px; min-height: 32px; display: flex; align-items: center; }
 .buy__details .kv > :nth-child(2) { flex-grow: 0; }
 .buy__details .kv { justify-content: space-between; padding: 3px 0; }
 
@@ -362,7 +357,7 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
-  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", aiOnLegacy: "cockpit.gemini.enabled", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
+  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
 // Kaufplan: Kauftag ist der 5., sonst der nächste Börsentag der SIX
@@ -421,11 +416,9 @@ const TABS = [
   { id: "frage",  label: "Frage" },
 ];
 
-const ETF_ICONS = { world: "globe" };
-const ETF_WEIGHTS = { world: 100 };   // Zielgewichte in %, Fallback falls market.json keine liefert
-// Absprung zur Kursquelle (Yahoo Finance, gleiche Börse und Währung wie in data/market.json).
-// Fallback, falls market.json noch keinen Ticker enthält.
-const ETF_TICKERS = { world: "VWRA.SW" };
+// Welt-ETF. weight und ticker sind Fallbacks, falls market.json keine liefert.
+// Der Ticker öffnet die Kursquelle (Yahoo Finance, gleiche Börse und Währung wie in data/market.json).
+const ETF = { key: "world", icon: "globe", weight: 100, ticker: "VWRA.SW" };
 const etfUrl = (ticker) => `https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}/`;
 
 // key = Zeile in der Gemini-Antwort, ask = Vorgabe für den Tab Frage
@@ -596,6 +589,7 @@ function overallScore(levels, below200, history, values) {
 // Die Frühwarner-Ampel zählt weiterhin nur Rot (geprüfte Regel).
 const FW_BAND = 1;
 const fwSig = (x) => !x ? "none" : x.red && !(isNum(x.diffPct) && x.diffPct > -FW_BAND) ? "red" : isNum(x.diffPct) && Math.abs(x.diffPct) <= FW_BAND ? "yellow" : x.red ? "red" : "green";
+const redGreen = (x) => (x ? (x.red ? "red" : "green") : "none");   // Kredit-Signal: nur rot oder grün
 const fwWord = (x) => !x || !isNum(x.diffPct) ? "" : Math.abs(x.diffPct) <= FW_BAND ? ` · knapp ${x.diffPct >= 0 ? "über" : "unter"} Schnitt` : "";
 
 // Bitcoin ist das 4. Signal: zählt nur, wenn er unter dem 20-Tage-Schnitt liegt UND VIX oder Angst & Gier es bestätigen.
@@ -689,19 +683,14 @@ function diagnoseBase(phase, fwLevel, erLevel) {
   return { level: "green", title: "Gesunder Trend", text: "Kein Handlungsbedarf." };
 }
 
-// "Mo 23.11." in Zürcher Zeit
-function dayDate(d) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("de-CH", { timeZone: "Europe/Zurich", weekday: "short", day: "2-digit", month: "2-digit" })
+// Zürcher Zeit: shortDate "01.12.", dayDate "Mo 23.11.", hhmm "14:05"
+function shortDate(d, weekday = false) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("de-CH", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit", ...(weekday && { weekday: "short" }) })
     .formatToParts(d).map((x) => [x.type, x.value]));
-  return `${p.weekday.replace(".", "")} ${p.day}.${p.month}.`;
+  return `${weekday ? `${p.weekday.replace(".", "")} ` : ""}${p.day}.${p.month}.`;
 }
-
-// "01.12." in Zürcher Zeit (Kopfzeile, ohne Wochentag)
-function shortDate(d) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("de-CH", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit" })
-    .formatToParts(d).map((x) => [x.type, x.value]));
-  return `${p.day}.${p.month}.`;
-}
+const dayDate = (d) => shortDate(d, true);
+const hhmm = (d) => d.toLocaleTimeString("de-CH", { timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit" });
 
 // "2026-11-20" → "20.11."
 const isoToDayMonth = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
@@ -711,14 +700,13 @@ function marketClock(updatedIso, now = new Date()) {
   const day = ny.getDay();
   const mins = ny.getHours() * 60 + ny.getMinutes();
   const open = day >= 1 && day <= 5 && mins >= 570 && mins < 960;          // 9:30–16:00 New York
-  const zh = (d) => d.toLocaleTimeString("de-CH", { timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit" });
   const updated = updatedIso ? new Date(updatedIso) : null;
   const ageMin = updated ? (now - updated) / 60000 : Infinity;
   const tooOld = ageMin > CONFIG.maxAgeHours * 60;
   return {
     open,
     stale: (open && ageMin > CONFIG.staleMinutes) || tooOld,
-    label: updated ? `${shortDate(updated)} ${zh(updated)}` : "Keine Daten",   // ohne Wochentag, spart Platz   // veraltet = gelb (siehe stale)
+    label: updated ? `${shortDate(updated)} ${hhmm(updated)}` : "Keine Daten",   // ohne Wochentag, spart Platz
   };
 }
 
@@ -1062,12 +1050,14 @@ function decodeEntities(t) {
 // Schreibweise absichern: echte Umlaute, nie ß (Schweiz)
 const swissSpelling = (t) => decodeEntities(String(t ?? "")).replace(/ß/g, "ss");
 
-// Einfacher Text statt JSON und keine tiefe Temperatur: beides führte bei Gemini 3 zu Endlostexten
 // Laufende Abfrage: Startzeit für den Timer, Versuch und Abbruch
 const newJob = () => ({ start: Date.now(), attempt: 1, ctrl: new AbortController() });
 const jobTime = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 const jobTimer = (job) => `<span class="num" data-since="${job.start}">${jobTime(Date.now() - job.start)}</span>${job.attempt > 1 ? " · 2. Versuch" : ""}`;
 setInterval(() => document.querySelectorAll("[data-since]").forEach((el) => { el.textContent = jobTime(Date.now() - Number(el.dataset.since)); }), 1000);
+const cancelled = () => Object.assign(new Error("Abgebrochen"), { cancelled: true });
+
+// Einfacher Text statt JSON und keine tiefe Temperatur: beides führte bei Gemini 3 zu Endlostexten
 
 async function callGemini(prompt, job) {
   const body = {
@@ -1086,7 +1076,7 @@ async function callGemini(prompt, job) {
     setGeminiStatus("ok");
     return swissSpelling(text);
   } catch (err) {
-    if (job.ctrl.signal.aborted) { setGeminiStatus("ok"); throw Object.assign(new Error("Abgebrochen"), { cancelled: true }); }
+    if (job.ctrl.signal.aborted) { setGeminiStatus("ok"); throw cancelled(); }
     rememberGeminiError(err);
     setGeminiStatus("fail");
     throw err;
@@ -1101,7 +1091,17 @@ async function getAnalysis(model, job) {
   const prompt = fazitPrompt(model, new Date().toLocaleString("de-CH", { timeZone: "Europe/Zurich", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }));
   const ask = async () => parseFazit(await callGemini(prompt, job), geminiData(model), model.raw.news.length);
   let out;
-  try { out = await ask(); } catch (err) { if (!err.invalid) throw err; console.warn("[Cockpit] Fazit verworfen:", err.message); job.attempt = 2; renderPanel(model); await new Promise((r) => setTimeout(r, CONFIG.retryPauseMs)); if (job.ctrl.signal.aborted) throw Object.assign(new Error("Abgebrochen"), { cancelled: true }); out = await ask(); }
+  try {
+    out = await ask();
+  } catch (err) {
+    if (!err.invalid) throw err;
+    console.warn("[Cockpit] Fazit verworfen:", err.message);
+    job.attempt = 2;
+    renderPanel(model);
+    await new Promise((r) => setTimeout(r, CONFIG.retryPauseMs));
+    if (job.ctrl.signal.aborted) throw cancelled();
+    out = await ask();
+  }
   const topics = cockpitTopics(model), v = newsVerdict(out.tones, topics);
   return { texts: out.texts, title: v.title, level: v.level, tip: tippingPoint(model),
     topics: Object.keys(TOPICS).map((k) => ({ name: TOPICS[k], tone: out.tones[k], text: topics[k].text, result: v.res[k] })),
@@ -1124,9 +1124,8 @@ function renderAiErrorBox(show) {
   const box = $("aiErrorBox");
   if (!show) { box.hidden = true; return; }
   const e = ui.geminiError;
-  const time = (d) => d.toLocaleTimeString("de-CH", { timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit" });
   box.innerHTML = e
-    ? `<div class="ai-error__head"><span>Gemini-Fehler · ${time(e.at)}</span><button type="button" class="ai-error__close" data-action="ai-info-close" aria-label="Schliessen">×</button></div>
+    ? `<div class="ai-error__head"><span>Gemini-Fehler · ${hhmm(e.at)}</span><button type="button" class="ai-error__close" data-action="ai-info-close" aria-label="Schliessen">×</button></div>
        <div>${esc(e.summary)}</div>
        <div class="ai-error__detail">${esc(e.code)}${e.detail && e.detail !== e.code ? `\n${esc(e.detail)}` : ""}</div>`
     : `<div class="ai-error__head"><span>${esc(GEMINI_STATUS_TEXT[$("aiBadge").dataset.state] || "Gemini")}</span><button type="button" class="ai-error__close" data-action="ai-info-close" aria-label="Schliessen">×</button></div>
@@ -1179,9 +1178,6 @@ const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "Keine Da
 
 const ICONS = {
   globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3.5 3.5-3.5 14.5 0 18 3.5-3.5 3.5-14.5 0-18z"/>',
-  bars:   '<path d="M3 21h18"/><rect x="4.5" y="8" width="3.5" height="13" rx="1"/><rect x="10.25" y="8" width="3.5" height="13" rx="1"/><rect x="16" y="8" width="3.5" height="13" rx="1"/>',
-  cross:  '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7.5v9"/><path d="M7.5 12h9"/>',
-  pie:    '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
   trend:  '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 14h18" stroke-dasharray="2 2"/>',
   peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
   right:  '<path d="M9 6l6 6-6 6"/>',
@@ -1193,8 +1189,8 @@ const icon = (name, size = 13, color = "var(--accent)") =>
 function smiley(lvl, size = 36) {
   const mouth = { green: "M13 27 Q22 35 31 27", red: "M13 32 Q22 24 31 32" }[lvl] || "M13 29 L31 29";
   return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${COLOR[lvl]}"/>`
-    + `<circle cx="15" cy="17" r="2.6" fill="#0B0E13"/><circle cx="29" cy="17" r="2.6" fill="#0B0E13"/>`
-    + `<path d="${mouth}" stroke="#0B0E13" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+    + `<circle cx="15" cy="17" r="2.6" fill="var(--bg)"/><circle cx="29" cy="17" r="2.6" fill="var(--bg)"/>`
+    + `<path d="${mouth}" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 }
 
 function arrow(dir) {
@@ -1207,12 +1203,11 @@ function arrow(dir) {
 }
 
 // Ohne Daten oder ohne Vortagesvergleich kein Pfeil ("unverändert" wäre falsch); der Platzhalter hält die Zeilen auf einer Linie
-const arrowFor = (x) => x.level === "none" || !x.trend ? `<span style="width:12px;height:12px"></span>` : arrow(x.trend);
+const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap"></span>` : arrow(x.trend);
 
 const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
 
 const GEMINI_STATUS_TEXT = { off: "Gemini: ausgeschaltet", idle: "Gemini: noch nicht abgefragt", busy: "Gemini: Anfrage läuft", ok: "Gemini: letzte Antwort erfolgreich", fail: "Gemini: nicht erreichbar" };
-const hhmm = (d) => d.toLocaleTimeString("de-CH", { timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit" });
 let geminiBusy = 0;
 // Badge zeigt das Ergebnis des letzten echten Aufrufs (grün/rot), unabhängig von der Schalterstellung
 function setGeminiStatus(state) {
@@ -1264,14 +1259,13 @@ function renderSignals(model) {
   $("scoreMarker").style.left = `${Math.max(3, Math.min(97, model.score.pct ?? 0))}%`;
   $("signalsCard").dataset.level = model.overall;
   $("appTitle").dataset.level = model.overall;
-  const sig = (x) => (x ? (x.red ? "red" : "green") : "none");
   const pos = (k) => erLight(k, model.raw);   // Erholung: grün = erfüllt, gelb = auf dem Weg, rot = läuft weg
   $("signals").innerHTML = model.signals.map((s) => {
-    const fwDots = s.lights ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}${s.lights.bitcoin ? dot(btcLight(s.lights.bitcoin), "Bitcoin") : ""}</span>` : "";
+    const fwDots = s.lights ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(redGreen(s.lights.credit), "Kredit")}${s.lights.bitcoin ? dot(btcLight(s.lights.bitcoin), "Bitcoin") : ""}</span>` : "";
     const value = s.lights && s.btcValue
-      ? `<span class="signal__value num" style="color:var(--${{ green: "green", yellow: "yellow", red: "red" }[s.btcLevel] || "neutral"})">${s.btcValue}</span>`
+      ? `<span class="signal__value num" style="color:${COLOR[s.btcLevel] || COLOR.none}">${s.btcValue}</span>`
       : s.lights
-      ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}${s.lights.bitcoin ? dot(btcLight(s.lights.bitcoin), "Bitcoin") : ""}</span>`
+      ? fwDots
       : s.recovery
       ? `<span class="signal__value num"></span>`   // Erholungs-Punkte stehen eine Zeile tiefer, auf Höhe der Frühwarner-Punkte
       : `<span class="signal__value num">${esc(s.value)}</span>`;
@@ -1312,19 +1306,19 @@ function renderWave(model) {
 
 function renderEtfs(model) {
   const etfs = model.raw.etfs || {};
-  const tiles = Object.entries(ETF_ICONS).map(([key, ic]) => {
-    const e = etfs[key];
-    const w = e?.weight ?? ETF_WEIGHTS[key];
+  const tiles = [(() => {
+    const e = etfs[ETF.key], ic = ETF.icon;
+    const w = e?.weight ?? ETF.weight;
     if (!e) return `<div class="etf"><span class="etf__name">${icon(ic)}${w} % · –</span></div>`;
     const dir = e.changePct > 0 ? "up" : e.changePct < 0 ? "down" : "flat";
-    const ticker = e.ticker || ETF_TICKERS[key];
+    const ticker = e.ticker || ETF.ticker;
     return `<a class="etf" href="${etfUrl(ticker)}" target="_blank" rel="noopener" aria-label="${esc(e.name)} auf Yahoo Finance öffnen (${esc(ticker)})">
       <span class="etf__name">${icon(ic)}${w} % · ${esc(e.name)}</span>
       <span class="etf__price num">${fmt(e.price, 2)}<span class="etf__cur"> ${esc(e.currency)}</span></span>
       <span class="etf__chg num" data-dir="${dir}">${isNum(e.changePct) ? arrow(dir === "up" ? "better" : dir === "down" ? "worse" : "same") : ""}${fmtPct(e.changePct)}</span>
       ${e.date ? `<span class="etf__date num">Kurs ${isoToDayMonth(e.date)}</span>` : ""}
     </a>`;
-  });
+  })()];
   // Zweite Kachel: Abstand von VWRA zur 200-Tage-Linie (darüber = langfristiger Aufwärtstrend)
   const w = etfs.world;
   const tp = rd(w?.trendPct, 1);
@@ -1359,30 +1353,6 @@ function renderEtfs(model) {
 }
 
 /* ── Tabs ───────────────────────────────────────────────────── */
-const ui = {
-  tab: "fazit",
-  group: null,               // geöffnete Kachel im Indikatoren-Tab
-  analysis: null,            // letztes gutes Fazit, bleibt auch nach dem Neuladen stehen
-  analysisAt: null,
-  analysisFor: null,         // market.json "updated", auf dem das Fazit beruht
-  analysisState: "idle",     // idle | loading | ok | error | nodata
-  analysisError: "",
-  analysisBusy: false,
-  triedKey: null,            // "updated" der letzten Anfrage (Modus An: nur bei neuen Daten)
-  answer: null,
-  draft: "",                 // Text im Fragefeld, bleibt beim Neuzeichnen stehen
-  askJob: null,              // laufende Frage
-  analysisJob: null,         // laufendes Fazit
-  style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
-  aiMode: AI_MODES.includes(store.get(CONFIG.storage.aiMode)) ? store.get(CONFIG.storage.aiMode)
-    : store.get(CONFIG.storage.aiOnLegacy) === false ? "off" : "once",
-  geminiState: null,         // ok | fail nach dem letzten Aufruf
-  geminiOkAt: null,
-  focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
-  buyUndo: null,             // Quittung rückgängig machen
-  testAck: null,
-  geminiError: null,         // letzter Fehler: { at, summary, code, detail }
-};
 
 function renderTabs() {
   $("tablist").innerHTML = TABS.map((t) =>
@@ -1393,7 +1363,7 @@ function renderTabs() {
 const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">Noch keine Marktdaten. Starte auf GitHub unter Actions den Workflow „Marktdaten aktualisieren“.</p>`
   : ui.analysisState === "loading"
-  ? `<p class="loading">Gemini vergleicht Zahlen und News… ${jobTimer(ui.analysisJob)}</p><p class="muted" style="font-size:12px">Abbrechen mit der Stop-Taste oben</p>`
+  ? `<p class="loading">Gemini vergleicht Zahlen und News… ${jobTimer(ui.analysisJob)}</p><p class="muted fs12">Abbrechen mit der Stop-Taste oben</p>`
   : ui.analysisState === "error"
   ? `<p class="error-text">${esc(ui.analysisError)}</p>`
   : ui.analysis ? ""
@@ -1407,18 +1377,18 @@ const withRefs = (text, sources) => esc(text).replace(/\s*\[(\d+)\]/g, (_, n) =>
   const s = sources.find((x) => x.n === Number(n));
   return s ? `&nbsp;<a class="ref" href="${newsHref(s)}" target="_blank" rel="noopener" title="${esc(s.title)}" aria-label="Quelle ${n}: ${esc(s.title)}">[${n}]</a>` : "";
 });
-const sourceList = (sources) => sources.map((s) => `<p style="font-size:12px;padding:3px 0">${s.n ? `[${s.n}] ` : ""}<a href="${newsHref(s)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted">${esc(s.source)}</span></p>`).join("");
+const sourceList = (sources) => sources.map((s) => `<p class="src">${s.n ? `[${s.n}] ` : ""}<a href="${newsHref(s)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted">${esc(s.source)}</span></p>`).join("");
 
 // Herkunft des Fazits: Zeitpunkt, Warnung falls die Daten seither neu sind
-const analysisMeta = (model) => `<p class="muted" style="font-size:12px">Stand ${shortDate(new Date(ui.analysisAt))} ${hhmm(new Date(ui.analysisAt))}${ui.analysisFor !== model.raw.updated ? " · Marktdaten seither aktualisiert, Play für neues Fazit" : ""}</p>`;
+const analysisMeta = (model) => `<p class="muted fs12">Stand ${shortDate(new Date(ui.analysisAt))} ${hhmm(new Date(ui.analysisAt))}${ui.analysisFor !== model.raw.updated ? " · Marktdaten seither aktualisiert, Play für neues Fazit" : ""}</p>`;
 
 // Meldungen der Datenprüfung (fehlend, veraltet, auffälliger Sprung)
 const dataWarnings = (model) => model.raw.errors?.length
-  ? `<p class="error-text" style="font-size:12px">Datenprüfung: ${esc(model.raw.errors.map((e) => e.split(":")[0]).join(", "))}</p>` : "";
+  ? `<p class="error-text fs12">Datenprüfung: ${esc(model.raw.errors.map((e) => e.split(":")[0]).join(", "))}</p>` : "";
 
 // Fazit in Abschnitten: Titel fett, Text auf neuer Zeile. Altes Fazit (ein Block) bleibt lesbar
 const fazitText = (t, sources) => Array.isArray(t)
-  ? t.map((part, i) => `<p style="padding:4px 0"><b>${SECTIONS[i]}</b><br>${withRefs(part, sources)}</p>`).join("")
+  ? t.map((part, i) => `<p class="sec"><b>${SECTIONS[i]}</b><br>${withRefs(part, sources)}</p>`).join("")
   : `<p>${withRefs(t, sources)}</p>`;
 
 const PANELS = {
@@ -1430,7 +1400,7 @@ ${analysisMeta(model)}
       ${fazitText(x.texts[ui.style], x.sources)}
       <details class="buy__details"><summary>Details und Quellen</summary>
         ${x.topics.map((t) => `<div class="news-row">${dot(dots[t.result])}<span><b>${esc(t.name)}:</b> ${COMPARE_TEXT[t.result]}</span><span>News: ${tone[t.tone]}. Cockpit: ${esc(t.text)}.</span></div>`).join("")}
-        ${x.tip ? `<p style="font-size:13px;padding:6px 0">${esc(x.tip)}.</p>` : ""}
+        ${x.tip ? `<p class="tip">${esc(x.tip)}.</p>` : ""}
         ${sourceList(x.sources)}
       </details>` : ""}`;
     return `${text}
@@ -1447,8 +1417,8 @@ ${analysisMeta(model)}
         <input type="text" name="q" placeholder="z. B. Was bedeutet ein MOVE über 110?" aria-label="Frage an Gemini" value="${esc(ui.draft)}" ${ui.askJob ? "readonly" : ""}>
         ${ui.askJob ? `<button type="button" data-action="ask-cancel">Abbrechen</button>` : `<button type="submit">Fragen</button>`}
       </form>
-      ${ui.askJob ? `<p class="loading">Gemini antwortet… ${jobTimer(ui.askJob)}</p><p class="muted" style="font-size:12px">Automatischer Abbruch nach 1:35</p>` : ui.answer?.error ? `<p class="error-text">${esc(ui.answer.error)}</p>`
-        : ui.answer ? `<p><b>${esc(ui.answer.question)}</b></p><p>${withRefs(ui.answer.text, ui.answer.sources)}</p><p class="muted" style="font-size:12px">${ui.answer.general ? "Allgemeines KI-Wissen, nicht geprüft" : "Zahlen mit dem Cockpit abgeglichen, Deutung von Gemini"} · ${ui.answer.took}</p>${sourceList(ui.answer.sources)}` : ""}`;
+      ${ui.askJob ? `<p class="loading">Gemini antwortet… ${jobTimer(ui.askJob)}</p><p class="muted fs12">Automatischer Abbruch nach 1:35</p>` : ui.answer?.error ? `<p class="error-text">${esc(ui.answer.error)}</p>`
+        : ui.answer ? `<p><b>${esc(ui.answer.question)}</b></p><p>${withRefs(ui.answer.text, ui.answer.sources)}</p><p class="muted fs12">${ui.answer.general ? "Allgemeines KI-Wissen, nicht geprüft" : "Zahlen mit dem Cockpit abgeglichen, Deutung von Gemini"} · ${ui.answer.took}</p>${sourceList(ui.answer.sources)}` : ""}`;
   },
 
   action(model) {
@@ -1479,8 +1449,7 @@ ${analysisMeta(model)}
   diag(model) {
     const fw = model.raw.fruehwarner || {};
     const er = model.raw.erholung || {};
-    const sig = (x) => (x ? (x.red ? "red" : "green") : "none");
-    const pos = (k) => erLight(k, model.raw);   // Erholung: grün = erfüllt, gelb = auf dem Weg, rot = läuft weg
+    const pos = (k) => erLight(k, model.raw);
     const kv = (lvl, a, b) => `<div class="kv">${dot(lvl)}<span>${a}</span><span class="num">${b}</span></div>`;
     const ph = model.phase.code ? PHASES[model.phase.code] : null;
     return `
@@ -1491,20 +1460,20 @@ ${analysisMeta(model)}
       </div>
       <div class="verdict" data-level="${model.diag.level}">${esc(model.diag.title)}</div>
       <p class="muted">${esc(model.diag.text)}</p>
-      ${model.score.reason ? `<p class="muted" style="font-size:13px">Gesamt ${LEVEL_TEXT[model.overall]}: ${esc(model.score.reason)}</p>` : ""}${dataWarnings(model)}
+      ${model.score.reason ? `<p class="muted fs13">Gesamt ${LEVEL_TEXT[model.overall]}: ${esc(model.score.reason)}</p>` : ""}${dataWarnings(model)}
       <div class="block" data-focus-id="fw"><h3>Frühwarner · ${FW_KEYS.filter((k) => fw[k]?.red).length} von ${fwCount(fw) || 3} rot</h3>
         ${kv(fwSig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) + fwWord(fw.smallCaps) : "–")}
         ${kv(fwSig(fw.breadth), "Marktbreite", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) + fwWord(fw.breadth) : "–")}
-        ${kv(sig(fw.credit), "Kredit-Spreads", fw.credit ? `${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}` : "–")}
+        ${kv(redGreen(fw.credit), "Kredit-Spreads", fw.credit ? `${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}` : "–")}
         ${kv(btcLight(fw.bitcoin), "Bitcoin", btcText(fw.bitcoin))}
-        <p class="muted" style="font-size:13px">Small Caps und Marktbreite gegen den 50-Tage-Schnitt. Bitcoin zählt nur, wenn er unter dem 20-Tage-Schnitt liegt und VIX (über 20 und steigend) oder Angst & Gier (unter 45) es bestätigen.</p>
+        <p class="muted fs13">Small Caps und Marktbreite gegen den 50-Tage-Schnitt. Bitcoin zählt nur, wenn er unter dem 20-Tage-Schnitt liegt und VIX (über 20 und steigend) oder Angst & Gier (unter 45) es bestätigen.</p>
       </div>
       <div class="block" data-focus-id="er"><h3>Erholungs-Radar · ${ERHOLUNG_TEXT[model.erLevel]}</h3>
         ${kv(pos("fearTurn"), "Angst dreht", er.fearTurn ? `${fmt(er.fearTurn.value, 0)} (Tief ${fmt(er.fearTurn.min10, 0)})` : "–")}
         ${kv(pos("vixCurve"), "VIX entspannt", er.vixCurve ? isNum(er.vixCurve.limit) ? `${fmt(er.vixCurve.vix, 1)} (Ziel unter ${fmt(er.vixCurve.limit, 1)})` : `${fmt(er.vixCurve.vix, 1)} vs. ${fmt(er.vixCurve.vix3m, 1)}` : "–")}
         ${kv(pos("credit"), "Kredit beruhigt", er.credit ? `${fmt(er.credit.value, 2)} vs. ${fmt(er.credit.sma10, 2)}` : "–")}
       </div>
-      ${ph ? `<div class="block" data-focus-id="phase"><h3>Aktuelle Phase <span style="text-transform:none;letter-spacing:0">· aus Stimmung, nicht aus Kursverlauf</span></h3>
+      ${ph ? `<div class="block" data-focus-id="phase"><h3>Aktuelle Phase <span class="plain">· aus Stimmung, nicht aus Kursverlauf</span></h3>
         <div class="phase" data-level="${ph.level}"><div class="phase__name">${esc(ph.name)}</div><div class="phase__desc">${esc(ph.desc)}</div></div></div>` : ""}`;
   },
 
@@ -1545,9 +1514,9 @@ function renderGroupDetail(model, id) {
   if (id === "bottom") {
     return `${back}
       <div class="kv">${dot(model.phaseLevel)}<span><b>Status: ${esc(model.phase.status)}</b></span><span>Welle ${esc(model.phase.code || "–")}</span></div>
-      <p class="muted" style="font-size:13px">Angst & Gier ${fmt(model.raw.sentiment?.fearGreed?.value, 0)} / 100 · Marktbreite ${fmt(model.raw.sentiment?.parts?.stock_price_breadth?.score, 0)} / 100</p>
-      <div class="block"><h3>Pre-Bottom-Signal (blau)</h3><p class="muted" style="font-size:13px">Weniger als 20 % der S&P-500-Aktien über ihrem 50-Tage-Schnitt (S5FI &lt; 20). Extrem schwache Breite, Gegenbewegung möglich.</p></div>
-      <div class="block"><h3>Bottom-Signal (grün)</h3><p class="muted" style="font-size:13px">50-Tage-Schnitt der NYSE-Advance-Decline-Differenz steigt ggü. vor 10 Tagen, plus blaues Signal in den letzten 10 Bars.</p></div>
+      <p class="muted fs13">Angst & Gier ${fmt(model.raw.sentiment?.fearGreed?.value, 0)} / 100 · Marktbreite ${fmt(model.raw.sentiment?.parts?.stock_price_breadth?.score, 0)} / 100</p>
+      <div class="block"><h3>Pre-Bottom-Signal (blau)</h3><p class="muted fs13">Weniger als 20 % der S&P-500-Aktien über ihrem 50-Tage-Schnitt (S5FI &lt; 20). Extrem schwache Breite, Gegenbewegung möglich.</p></div>
+      <div class="block"><h3>Bottom-Signal (grün)</h3><p class="muted fs13">50-Tage-Schnitt der NYSE-Advance-Decline-Differenz steigt ggü. vor 10 Tagen, plus blaues Signal in den letzten 10 Bars.</p></div>
       <a class="button-link" href="${CONFIG.bottomFinderUrl}" target="_blank" rel="noopener">Script in TradingView öffnen ↗</a>`;
   }
   const g = model.groups.find((x) => x.id === id);
@@ -1567,8 +1536,6 @@ function renderPanel(model) {
 const focusTarget = () => ui.focus ? $("tabPanel").querySelector(`[data-focus-id="${CSS.escape(ui.focus)}"]`) : null;
 
 /* ── Kaufhinweis: Logo, Tab und ETF-Rahmen ─────────────────── */
-// Testansicht: ?test=kauf | zukauf | halten | countdown
-const TEST_MODE = { kauf: 1, zukauf: 1, halten: 1, countdown: 1 }[new URLSearchParams(location.search).get("test")] ? new URLSearchParams(location.search).get("test") : null;
 function currentPlan(model) {
   if (!TEST_MODE) return buyPlan(model.raw.action, store.get(CONFIG.storage.buy), zurichToday());
   const today = TEST_MODE === "countdown" ? addDays(buyDay("2027-01"), -3) : TEST_MODE === "zukauf" ? "2027-01-20" : buyDay("2027-01");
@@ -1708,15 +1675,41 @@ function bindEvents() {
 }
 
 /* ════════════════════════════════════════════════════════════
-   8. START
+   8. ZUSTAND UND START
    ════════════════════════════════════════════════════════════ */
 let model = null;
+const ui = {
+  tab: "fazit",
+  group: null,               // geöffnete Kachel im Indikatoren-Tab
+  analysis: null,            // letztes gutes Fazit, bleibt auch nach dem Neuladen stehen
+  analysisAt: null,
+  analysisFor: null,         // market.json "updated", auf dem das Fazit beruht
+  analysisState: "idle",     // idle | loading | ok | error | nodata
+  analysisError: "",
+  analysisBusy: false,
+  triedKey: null,            // "updated" der letzten Anfrage (Modus An: nur bei neuen Daten)
+  answer: null,
+  draft: "",                 // Text im Fragefeld, bleibt beim Neuzeichnen stehen
+  askJob: null,              // laufende Frage
+  analysisJob: null,         // laufendes Fazit
+  style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
+  aiMode: AI_MODES.includes(store.get(CONFIG.storage.aiMode)) ? store.get(CONFIG.storage.aiMode) : "once",
+  geminiState: null,         // ok | fail nach dem letzten Aufruf
+  geminiOkAt: null,
+  focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
+  buyUndo: null,             // Quittung rückgängig machen
+  testAck: null,
+  geminiError: null,         // letzter Fehler: { at, summary, code, detail }
+};
+
+// Testansicht: ?test=kauf | zukauf | halten | countdown
+const TEST_MODE = ((t) => ["kauf", "zukauf", "halten", "countdown"].includes(t) ? t : null)(new URLSearchParams(location.search).get("test"));
 
 // Wann Gemini gefragt wird:
-//   Aus → nie automatisch
-//   1×  → sofort einmal; nach erfolgreicher Antwort springt die Taste auf Stop
-//   An  → nur wenn neue Marktdaten da sind (market.json "updated" geändert) 
-// force = Tipp auf eine Taste: im Modus An sofort neu fragen
+//   Stop        → nie automatisch
+//   Play        → sofort einmal; nach erfolgreicher Antwort springt die Taste auf Stop
+//   Wiederholen → nur wenn neue Marktdaten da sind (market.json "updated" geändert)
+// force = Tipp auf eine Taste: bei Wiederholen sofort neu fragen
 async function loadAnalysis(force = false) {
   if (!model?.raw?.updated) { renderPanel(model); return; }
   const key = model.raw.updated;
@@ -1791,7 +1784,6 @@ async function manualRefresh() {
   }
 }
 
-try { localStorage.removeItem("cockpit.gemini.v7"); } catch { /* alter Analyse-Cache, nicht mehr verwendet */ }
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
 bindEvents();
