@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T21:26+00:00",
+  "updated": "2026-12-14T21:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 23.9,
@@ -8,7 +8,7 @@
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 24.81,
+      "value": 24.61,
       "prev": 23.25
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
-        "2026-12-14": 24.81
+        "2026-12-14": 24.61
       },
       "putCall": {
         "2026-12-01": 0.8,
@@ -1100,7 +1100,7 @@
         ],
         [
           "2026-12-14",
-          24.81
+          24.61
         ]
       ],
       "fearGreed": [
@@ -2121,33 +2121,33 @@
       "below200": true
     },
     "move": {
-      "value": 92.34,
+      "value": 92.36,
       "prev": 87.59,
-      "changePct": 5.42,
+      "changePct": 5.44,
       "date": "2026-12-14"
     },
     "gold": {
-      "value": 3685.4,
+      "value": 3683.0,
       "prev": 3743.7,
-      "changePct": -1.56,
+      "changePct": -1.62,
       "date": "2026-12-14",
-      "sma50": 3930.47,
-      "diffPct": -6.24
+      "sma50": 3930.42,
+      "diffPct": -6.3
     },
     "oil": {
-      "value": 77.6,
+      "value": 77.55,
       "prev": 77.2,
-      "changePct": 0.52,
+      "changePct": 0.45,
       "date": "2026-12-14",
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46326.36,
+      "value": 46389.01,
       "prev": 47585.77,
-      "changePct": -2.65,
+      "changePct": -2.51,
       "date": "2026-12-14",
-      "pct7d": -2.3,
-      "pct30d": -27.78
+      "pct7d": -2.16,
+      "pct30d": -27.67
     },
     "goldOil": {
       "avg1y": 54.82
@@ -4709,9 +4709,9 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 260.86,
+      "price": 260.92,
       "sma50": 274.55,
-      "diffPct": -4.99,
+      "diffPct": -4.97,
       "red": true
     },
     "breadth": {
@@ -4726,9 +4726,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46315.16,
-      "sma20": 52301.15,
-      "diffPct": -11.45,
+      "price": 46389.01,
+      "sma20": 52304.84,
+      "diffPct": -11.31,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -4754,9 +4754,9 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 24.49,
-      "vix3m": 25.0,
-      "limit": 23.75,
+      "vix": 24.61,
+      "vix3m": 25.06,
+      "limit": 23.81,
       "green": false,
       "chart": [
         [
@@ -5765,7 +5765,7 @@
         ],
         [
           "2026-12-14",
-          0.98
+          0.982
         ]
       ]
     },
@@ -7697,17 +7697,31 @@
     },
     {
       "topic": "aktien",
+      "published": "14.12. 16:05",
+      "source": "CNBC TV18",
+      "title": "US stock market today: Dow Jones, S&P 500 and Nasdaq edge higher after weekly losses",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcGo4R2MzVU9sM0JkdXBiRnJVUTR5WjFsakxZSVpEMXhTaVJlcHZjQXdfU3FIUDlHNW54blNmWWJ6QVFVX0JoSGxSdDVDT2VCZEZIRXJhU3d6SUlPZlM3M2F6R19veHptVlhTVHREYWhGd1UxTXhHMmxHTzVnSkI2Y2g3X2FiVXVUenhMNTUxc1MxNnRuRWx4Qi15WXlOVUhMRXdTZlQtdlRENUZYUktNX0h6cm16cE5LalUxS2NGbEZBcGNz0gHKAUFVX3lxTE8zdVREWGxvd25YM2E0ZlktbWstVzZFamFBTmRLOXlrRUFVeEVrRXowNEtlWlVwSjIwZDVfemlPVEMtRzhvUW5xNGRKTzhremkxNEpDSURDZ3JVZEprY0N1TEF3Yy1RSGNwd2ljeExTSTlfWWhZRjFFRjhLX2ptQU1GZTdyalJsdW9QRGV0N0tjM1ZoOFVaTlZ5MVh3YnZLRGhfS2dYeUUzLVFrUU1oN2hETGtTcHRwSjJrOGdGWnhvUWJabmxxZTNRa3c?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "14.12. 15:47",
       "source": "Yahoo Finance",
       "title": "Suze Orman Says the S&P 500 Needs to Reclaim 7,400 Before the Market Can Turn Around",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTGJyclk1UUVORlhkc3VTOVplRTMtRWlub05BdGRleFpkdlZtSkdjREd3M0J0aTY2bDA0MW11amF5N1ByZHZUXzhfODRWbHZBb1NKZ0NIU2xaNDVqZG1hVk00YjlOTzFlZFdGWWtlZWotZ1A5cUxrcGRfak5CcVBiVTBpRm16MHJlOTZuNEE2cw?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "14.12. 15:15",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUHZXSkF1VGVUby1CeGhDOGdGc3lwWVlibXA1UWRhRy1teEc0blRUWFg2cW1maTdYbjN0ZzFRUWpFT2VzcWFEcktHZ00zUzZYT3VWYTJtVTZtQU53Q1QxVFhIVUJoTnJoUFFEMXlZNHBaUUJNckI2TmE1RnIxUGpFWHJPNkhKTmJyeGJpY1NFM2EtbzQ?oc=5"
+      "topic": "zinsen",
+      "published": "14.12. 22:28",
+      "source": "WSJ",
+      "title": "Week Ahead for FX, Bonds: Deluge of Rate Decisions, Key Data in Focus",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOHZETTRMOTVRNlVJSEtudVpFaDY2QXVxdjF1cGF3U1dyZEZNR3ZrRVZRVnowZzdRVlp3Q2JsUUYyMnhYTlFxNWxucEZwLWRnMlJvWXBOUHVFTWZmQXdxM3oxTEhFbjA0VzBFa3hCd3hqcy1ERWlYSFRqczFUTTFBZ1JOYVMxLThsQUlTQWx0MER5ZWN6YjhnRTRWMGxDbDhPWWpNc3pn?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "14.12. 21:01",
+      "source": "WSJ",
+      "title": "U.S. Stocks Up Ahead of Fed Decision",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMEczUERLZ1NUMlh5QXl6aFBkX1kteWRsaDVBc3N0QllIcENvRzFGc0VTMlhrU2taYUtvd1lzYlZZWG9nZXRZV2J0ZFBwa0tIbnFyS251MTJOeUZtQldzMmlCbnR0WUZKS3AtVkdEUnZUb1pCa2tfUjR4RmZfV0hMcVVtbWtHdw?oc=5"
     },
     {
       "topic": "kredit",
