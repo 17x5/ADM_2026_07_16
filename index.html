@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 18:50";</script>
+<script>const APP_VERSION = "2026-12-14 | 18:56";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1000,15 +1000,18 @@ function parseFazit(text, data, newsCount) {
   const get = (key) => text.match(new RegExp(`^\\W*${key}\\W*:\\s*(.+)$`, "m"))?.[1].trim() || "";
   const tones = Object.fromEntries(Object.keys(TOPICS).map((k) => [k, get("TON").match(new RegExp(`${k}\\s*=\\s*(GUT|NEUTRAL|SCHLECHT|KEINE)`, "i"))?.[1].toUpperCase()]));
   if (Object.values(tones).some((t) => !t)) invalidAnswer("Vergleich fehlt");
+  // Text darf über mehrere Zeilen gehen (bis zum nächsten Schlüssel); Trenner || oder |, Zeilenumbruch auch erlaubt
+  const block = (key) => text.match(new RegExp(`^\\W*${key}\\W*:\\s*([\\s\\S]*?)(?=^\\W*(?:TON|EINSTEIGER|ERFAHREN|PROFI)\\W*:|(?![\\s\\S]))`, "m"))?.[1].replace(/\*\*/g, "").trim() || "";
+  const label = new RegExp(`^(?:${SECTIONS.join("|")})\\s*:\\s*`, "i");
   const used = new Set();
   const texts = STYLE_LEVELS.map(({ key }, i) => {
-    const raw = get(key);
-    if (raw.length < 80 || raw.length > 1000) invalidAnswer(`${key}: Länge ${raw.length}`);
+    const raw = block(key);
+    if (raw.length < 80 || raw.length > 1400) invalidAnswer(`${key}: Länge ${raw.length}`);
     if (!/Cockpit/i.test(raw)) invalidAnswer(`${key}: ohne Cockpit-Bezug`);
     if (/[_{}<>]|https?:/.test(raw)) invalidAnswer(`${key}: Fremdtext`);
     if (ADVICE.test(raw)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
     if (i === 0 && JARGON.test(raw)) invalidAnswer(`${key}: Fachwort`);
-    const parts = raw.split("||").map((x) => x.trim());
+    const parts = raw.split(/\s*\|\|?\s*|\s*\n+\s*/).map((x) => x.replace(label, "").trim()).filter(Boolean);
     if (parts.length !== SECTIONS.length || parts.some((x) => x.length < 10)) invalidAnswer(`${key}: ${parts.length} statt ${SECTIONS.length} Abschnitte`);
     const checked = parts.map((x) => checkFacts(x, data, newsCount));
     const refs = checked.flatMap((c) => c.refs);
@@ -1115,7 +1118,7 @@ function renderAiErrorBox(show) {
 
 // Verständliche Fehlermeldung je nach Ursache
 function geminiErrorText(err) {
-  if (err?.invalid) return "Gemini hat zweimal unbrauchbar geantwortet. Später nochmals Play drücken.";
+  if (err?.invalid) return `Gemini hat zweimal unbrauchbar geantwortet (${err.message}). Später nochmals Play drücken.`;
   if (err?.noNews) return "Es sind keine Schlagzeilen geladen. Ohne sie gibt es keinen Vergleich.";
   if (err?.status === 429) return "Das Gemini-Kontingent der Gratis-Stufe ist aufgebraucht. Später nochmals versuchen.";
   if (err?.name === "AbortError" || err?.status === 524) return "Gemini hat zu lange gebraucht. Später nochmals versuchen.";
