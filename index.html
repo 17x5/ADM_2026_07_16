@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 22:51";</script>
+<script>const APP_VERSION = "2026-12-14 | 22:53";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -262,8 +262,8 @@ button.etf { font: inherit; }
 /* Kritisch, jetzt beachten: rot UND heute neu rot oder weiter schlechter (Regel in buildModel).
    Blinken: Smiley und Wert auf der Startseite, Wert in den Indikatoren, Punkt der Gruppe */
 .signal[data-alert] > svg:first-child, .signal[data-alert] .signal__value, .signal[data-alert] .lights,
-.ind-row[data-alert] .ind-row__val, .ind-row[data-alert] > .dot, .row-btn[data-alert] > .dot { animation: critBlink 1.2s ease-in-out infinite; }
-@keyframes critBlink { 50% { opacity: 0.2; } }   /* blinkt bewusst auch bei "Animationen entfernen" (Wunsch 14.12.2026) */
+.ind-row[data-alert] .ind-row__val, .ind-row[data-alert] > .dot, .row-btn[data-alert] > .dot { animation: critBlink 3s ease-in-out infinite; }
+@keyframes critBlink { 50% { opacity: 0.35; } }   /* langsames Ein- und Ausblenden statt hartem Blinken */   /* blinkt bewusst auch bei "Animationen entfernen" (Wunsch 14.12.2026) */
 
 /* Kaufhinweis: "Action" und Rahmen der ETF-Kachel pulsieren, grün = kaufen, gelb = halten */
 body[data-alert="buy"]  { --alert: #3FC95A; }
