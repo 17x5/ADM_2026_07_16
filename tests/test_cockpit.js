@@ -8,7 +8,7 @@ const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.arg
 const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, erLight, parseFazit, fazitPrompt, parseAnswer })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -142,5 +142,20 @@ test("Erholung: VIX fällt, über Ziel → gelb", () => C.erLight("vixCurve", er
 test("Erholung: Angst fällt → rot, steigt → gelb", () => C.erLight("fearTurn", erM(0, 0, 24, 29)) === "red" && C.erLight("fearTurn", erM(0, 0, 24, 21)) === "yellow" ? "" : "falsch");
 test("Erholung: Spreads steigen → rot, fallen → gelb", () => C.erLight("credit", erM(0, 0, 0, 0, 3.65, 3.6)) === "red" && C.erLight("credit", erM(0, 0, 0, 0, 3.6, 3.65)) === "yellow" ? "" : "falsch");
 test("Erholung: erfüllt → grün, keine Daten → none", () => C.erLight("credit", { erholung: { credit: { green: true } } }) === "green" && C.erLight("credit", {}) === "none" ? "" : "falsch");
+
+// 14.12.2026: Bitcoin als 4. Frühwarner (zählt nur mit Bestätigung durch VIX oder Angst & Gier)
+const btc = (red, confirms = red ? 1 : 0) => ({ below: confirms > 0 || red, confirms, red, diffPct: -5 });
+test("Frühwarner: ohne Bitcoin unverändert (2 rot = gelb)", () => expect(C.fruehwarnerLevel(fw(2)), "yellow"));
+test("Frühwarner: 2 rot + Bitcoin bestätigt = rot", () => expect(C.fruehwarnerLevel({ ...fw(2), bitcoin: btc(true) }), "red"));
+test("Frühwarner: 1 rot + Bitcoin bestätigt = gelb", () => expect(C.fruehwarnerLevel({ ...fw(1), bitcoin: btc(true) }), "yellow"));
+test("Frühwarner: Bitcoin unbestätigt zählt nicht", () => expect(C.fruehwarnerLevel({ ...fw(1), bitcoin: { below: true, confirms: 0, red: false } }), "green"));
+test("Frühwarner: nur Bitcoin vorhanden reicht nicht", () => expect(C.fruehwarnerLevel({ bitcoin: btc(true) }), "none"));
+test("Bitcoin-Anzeige: grün / gelb / rot", () => expect([C.btcLight({ below: false, confirms: 0 }), C.btcLight({ below: true, confirms: 0 }),
+  C.btcLight({ below: true, confirms: 1 }), C.btcLight({ below: true, confirms: 2 }), C.btcLight(null)].join(), "green,green,yellow,red,none"));
+test("Smiley zeigt 4 Signale, wenn Bitcoin da ist", () => {
+  const m = C.buildModel(market({ fruehwarner: { ...fw(0), bitcoin: btc(false) } }));
+  return expect(m.signals.find((x) => x.key === "Fruehwarner").src, "4 Signale");
+});
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

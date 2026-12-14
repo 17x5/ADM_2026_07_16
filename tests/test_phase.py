@@ -42,3 +42,13 @@ um.get = fake_yahoo(None)
 assert um.last_prev("X")["changePct"] is None and um.last_prev("X")["value"] == 155.04
 assert len(um.yahoo_closes("X")) == 2
 print("Phasen- und Kurs-Tests bestanden")
+
+# 14.12.2026: Bitcoin im Frühwarner zählt nur mit Bestätigung durch VIX oder Angst & Gier
+assert um.btc_signal(False, 30, 25, 20)["red"] is False                       # über dem Schnitt: nie rot
+assert um.btc_signal(True, 15, 14, 60)["red"] is False                        # unter dem Schnitt, unbestätigt
+assert um.btc_signal(True, 22, 21, 60) == {"below": True, "vixConfirm": True, "fearConfirm": False, "confirms": 1, "red": True}
+assert um.btc_signal(True, 22, 23, 60)["red"] is False                        # VIX über 20, aber fallend
+assert um.btc_signal(True, 15, 14, 40)["confirms"] == 1
+assert um.btc_signal(True, 22, 21, 40)["confirms"] == 2
+assert um.btc_signal(True, None, None, None)["red"] is False                   # fehlende Werte bestätigen nicht
+print("Bitcoin-Signal ok")

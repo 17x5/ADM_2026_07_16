@@ -58,6 +58,9 @@ HISTORY_DAYS = 2      # Vortage für die 3-Tage-Regel der Gesamtampel
 MAX_AGE_DAYS = 5      # ältere Kurse gelten als veraltet (Feiertage und Wochenende eingerechnet)
 MAX_JUMP = {"sp500": 10, "move": 50, "gold": 10, "oil": 20, "bitcoin": 30}   # Tagesbewegung in %, darüber Meldung
 BB_DAYS, BB_STD = 20, 2
+BTC_SMA_DAYS = 20     # Bitcoin im Frühwarner: 20-Tage-Schnitt (Bitcoin kippt schnell, 50 Tage wären zu träge)
+BTC_VIX = 20          # Bestätigung 1: VIX über 20 und steigend
+BTC_FEAR = 45         # Bestätigung 2: Angst & Gier unter 45
 VIX_CALM = 0.95       # "VIX entspannt" erst, wenn der VIX mindestens 5 % unter dem 3-Monats-VIX liegt
 
 
@@ -226,7 +229,15 @@ def load_rates() -> dict:
     }
 
 
-def load_fruehwarner(rates: dict | None) -> dict:
+def btc_signal(below: bool, vix, vix_prev, fear) -> dict:
+    """Bitcoin unter dem 20-Tage-Schnitt zählt erst, wenn VIX oder Angst & Gier es bestätigen (sonst Krypto-eigener Grund)."""
+    vix_ok = vix is not None and vix_prev is not None and vix > BTC_VIX and vix > vix_prev
+    fear_ok = fear is not None and fear < BTC_FEAR
+    n = int(vix_ok) + int(fear_ok)
+    return {"below": below, "vixConfirm": vix_ok, "fearConfirm": fear_ok, "confirms": n if below else 0, "red": below and n >= 1}
+
+
+def load_fruehwarner(rates: dict | None, sentiment: dict | None = None) -> dict:
     """Frühwarner: fallen Small Caps und der breite Markt UNTER ihren 50-Tage-Schnitt?
     Absolut gemessen (nicht im Vergleich zum S&P 500), damit ein breiter Absturz sicher erkannt wird."""
     def trend_signal(ticker: str) -> dict:
@@ -239,6 +250,15 @@ def load_fruehwarner(rates: dict | None) -> dict:
     if rates:
         hy = rates["hySpread"]
         out["credit"] = {"value": hy["value"], "sma50": hy["sma50"], "red": hy["value"] > hy["sma50"]}
+    if sentiment:   # Bitcoin als 4. Signal; fällt es aus, bleiben die drei anderen gültig
+        try:
+            c = [v for _, v in yahoo_closes("BTC-USD", "3mo")]
+            avg = sma(c, BTC_SMA_DAYS)
+            out["bitcoin"] = {"price": rnd(c[-1]), "sma20": rnd(avg), "diffPct": rnd((c[-1] / avg - 1) * 100, 2),
+                              **btc_signal(c[-1] < avg, sentiment["vix"]["value"], sentiment["vix"]["prev"],
+                                           sentiment["fearGreed"]["value"])}
+        except Exception:
+            pass
     return out
 
 
@@ -321,6 +341,10 @@ def load_history(sentiment: dict, old: dict) -> list[dict]:
     spx = yahoo_closes(QUOTES["sp500"], "2y")
     hy = fred_series("BAMLH0A0HYM2", 80)
     funds = {"smallCaps": yahoo_closes("IWM"), "breadth": yahoo_closes("RSP")}
+    try:
+        btc = yahoo_closes("BTC-USD", "3mo")
+    except Exception:
+        btc = []
     old_breadth = {d.get("date"): d.get("breadth") for d in [*(old.get("history") or []), old.get("today") or {}]}
     out = []
     for day in [d for d, _ in spx[:-1]][-HISTORY_DAYS:]:
@@ -333,6 +357,11 @@ def load_history(sentiment: dict, old: dict) -> list[dict]:
             fw["credit"] = {"red": h[-1] > sma(h, SMA_DAYS)}
         s = [v for d, v in spx if d <= day]
         days = sentiment["days"]
+        b = [v for d, v in btc if d <= day]
+        vix_days = sorted(d for d in days["vix"] if d <= day)
+        if len(b) >= BTC_SMA_DAYS and len(vix_days) >= 2 and vix_days[-1] == day:
+            fw["bitcoin"] = btc_signal(b[-1] < sma(b, BTC_SMA_DAYS), days["vix"][day], days["vix"][vix_days[-2]],
+                                       days["fearGreed"].get(day))
         out.append({"date": day, "fearGreed": days["fearGreed"].get(day), "vix": days["vix"].get(day),
                     "putCall": days["putCall"].get(day), "breadth": old_breadth.get(day),
                     "fruehwarner": fw, "below200": s[-1] < sma(s, TREND_DAYS)})
@@ -436,7 +465,7 @@ def main() -> int:
         "quotes": safe(lambda: load_quotes(errors), "Kurse", errors),
         "rates": rates,
         "etfs": safe(load_etfs, "ETFs", errors),
-        "fruehwarner": safe(lambda: load_fruehwarner(rates), "Frühwarner", errors),
+        "fruehwarner": safe(lambda: load_fruehwarner(rates, sentiment), "Frühwarner", errors),
         "bollinger": safe(load_bollinger, "Bollinger", errors),
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
         "history": safe(lambda: load_history(sentiment, old), "Vortage", errors) if sentiment else None,

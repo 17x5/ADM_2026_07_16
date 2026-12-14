@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 09:18";</script>
+<script>const APP_VERSION = "2026-12-14 | 12:58";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -594,10 +594,24 @@ const FW_BAND = 1;
 const fwSig = (x) => !x ? "none" : x.red && !(isNum(x.diffPct) && x.diffPct > -FW_BAND) ? "red" : isNum(x.diffPct) && Math.abs(x.diffPct) <= FW_BAND ? "yellow" : x.red ? "red" : "green";
 const fwWord = (x) => !x || !isNum(x.diffPct) ? "" : Math.abs(x.diffPct) <= FW_BAND ? ` · knapp ${x.diffPct >= 0 ? "über" : "unter"} Schnitt` : "";
 
+// Bitcoin ist das 4. Signal: zählt nur, wenn er unter dem 20-Tage-Schnitt liegt UND VIX oder Angst & Gier es bestätigen.
+// Fehlt Bitcoin, gelten die drei übrigen (0–1 rot = grün, 2 = gelb, 3+ = rot).
+const FW_KEYS = ["smallCaps", "breadth", "credit", "bitcoin"];
 function fruehwarnerLevel(fw) {
-  if (!["smallCaps", "breadth", "credit"].every((k) => fw?.[k])) return "none";   // fehlt ein Signal: grau, nie fälschlich grün
-  const reds = ["smallCaps", "breadth", "credit"].filter((k) => fw[k]?.red).length;
+  if (!["smallCaps", "breadth", "credit"].every((k) => fw?.[k])) return "none";   // fehlt ein Kernsignal: grau, nie fälschlich grün
+  const reds = FW_KEYS.filter((k) => fw[k]?.red).length;
   return reds >= 3 ? "red" : reds === 2 ? "yellow" : "green";
+}
+const fwCount = (fw) => FW_KEYS.filter((k) => fw?.[k]).length;
+// Anzeige Bitcoin: über Schnitt oder unbestätigt grün, 1 Bestätigung gelb, 2 Bestätigungen rot
+function btcLight(b) {
+  if (!b) return "none";
+  return !b.below || !b.confirms ? "green" : b.confirms >= 2 ? "red" : "yellow";
+}
+function btcText(b) {
+  if (!b || !isNum(b.diffPct)) return "–";
+  const conf = b.below ? ` · VIX ${b.vixConfirm ? "✓" : "✗"} Angst ${b.fearConfirm ? "✓" : "✗"}` : "";
+  return `${fmtPct(b.diffPct, 1)} vs. 20T${conf}`;
 }
 
 // Erholungs-Radar: 3 grün = Panik lässt nach (kein Kaufsignal), 2 = erste Zeichen, 0–1 = noch kein Boden (rot)
@@ -645,7 +659,7 @@ function diagnoseBase(phase, fwLevel, erLevel) {
   if (!phase) return { level: "none", title: "Keine Diagnose", text: "Es fehlen Daten." };
   if (fwLevel === "none") return { level: "none", title: "Keine Daten", text: "Dem Frühwarner fehlen Werte. Ohne ihn gibt es keine Diagnose." };
   if (down && erLevel === "green") return { level: "yellow", title: "Panik lässt nach, Boden nicht bestätigt",
-    text: `Angst, VIX und Kreditmarkt entspannen sich${fwRed ? ", aber alle drei Frühwarner sind noch rot" : ""}. Nach solchen Phasen fielen die Kurse oft nochmals.` };
+    text: `Angst, VIX und Kreditmarkt entspannen sich${fwRed ? ", aber die Frühwarner sind noch rot" : ""}. Nach solchen Phasen fielen die Kurse oft nochmals.` };
   // Welle C (Panik) ist nie grün
   if (phase === "C" && fwLevel === "green" && erLevel === "yellow") return { level: "yellow", title: "Panik mit ersten Erholungszeichen",
     text: "Der breite Markt hält sich, und die Panik beginnt nachzulassen. Ein Boden ist noch nicht bestätigt." };
@@ -656,16 +670,16 @@ function diagnoseBase(phase, fwLevel, erLevel) {
   if (down && erLevel === "yellow" && !fwRed) return { level: "green", title: "Anspannung mit ersten Erholungszeichen",
     text: "Der Markt ist gesund und die Panik beginnt nachzulassen. Ein Boden ist noch nicht bestätigt." };
   if (down && fwYellow) return { level: "yellow", title: `${mood} im angeschlagenen Markt`,
-    text: "Zwei von drei Frühwarnern sind rot. Kippt auch der dritte, wird daraus ein breiter Abwärtstrend." };
+    text: "Zwei Frühwarner sind rot. Kippt ein dritter, wird daraus ein breiter Abwärtstrend." };
   if (down && !fwRed) return { level: "green", title: "Anspannung im gesunden Markt",
     text: "Der breite Markt hält sich noch. Kippt der Frühwarner, wird daraus ein breiter Abwärtstrend." };
   if (down && fwRed) return { level: "red", title: "Breiter Abwärtstrend",
-    text: "Alle drei Frühwarner sind rot. Der Rückgang kann tiefer gehen." };
+    text: "Mindestens drei Frühwarner sind rot. Der Rückgang kann tiefer gehen." };
   if (phase === "B" && fwRed) return { level: "red", title: "Bullenfalle", text: "Die Erholung hat keine breite Basis." };
   if (phase === "B") return { level: "yellow", title: "Mögliche Bullenfalle", text: "Die Stimmung hält sich, aber die Marktbreite ist sehr schwach." };
   if (up && fwRed) return { level: "yellow", title: "Divergenz – mögliches Top", text: "Der Index steigt, der breite Markt bröckelt." };
   if (phase === "W5") return { level: "yellow", title: "Überhitzt", text: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." };
-  if (fwYellow) return { level: "yellow", title: "Trend bröckelt", text: "Die Stimmung ist gut, aber zwei von drei Frühwarnern sind rot." };
+  if (fwYellow) return { level: "yellow", title: "Trend bröckelt", text: "Die Stimmung ist gut, aber zwei Frühwarner sind rot." };
   return { level: "green", title: "Gesunder Trend", text: "Kein Handlungsbedarf." };
 }
 
@@ -826,7 +840,7 @@ function buildModel(m) {
     { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 | 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
     { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 | 0,8", level: level(putCall, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
     { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 | 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
-    { key: "Fruehwarner", name: "Früh&shy;warner", src: "3 Signale", tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
+    { key: "Fruehwarner", name: "Früh&shy;warner", src: `${fwCount(m.fruehwarner) || 3} Signale`, tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Welle", name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: null },
     { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
@@ -893,7 +907,7 @@ function tippingPoint(model) {
   if (!["green", "yellow"].includes(now)) return "";
   const worse = { green: "yellow", yellow: "red" };
   const tries = [["Puls", { yellow: "der VIX auf 20 steigt", red: "der VIX auf 25 steigt" }], ["Stimmung", { red: "Angst & Gier unter 25 fällt" }],
-    ["Schutz", { yellow: "Put/Call auf 0,6 steigt", red: "Put/Call auf 0,8 steigt" }], ["Fruehwarner", { yellow: "ein weiterer Frühwarner rot wird", red: "auch der dritte Frühwarner rot wird" }]];
+    ["Schutz", { yellow: "Put/Call auf 0,6 steigt", red: "Put/Call auf 0,8 steigt" }], ["Fruehwarner", { yellow: "ein weiterer Frühwarner rot wird", red: "ein dritter Frühwarner rot wird" }]];
   for (const [k, text] of tries) {
     const next = worse[lv[k]];
     if (!next || !text[next]) continue;
@@ -1431,10 +1445,12 @@ const PANELS = {
       <div class="verdict" data-level="${model.diag.level}">${esc(model.diag.title)}</div>
       <p class="muted">${esc(model.diag.text)}</p>
       ${model.score.reason ? `<p class="muted" style="font-size:13px">Gesamt ${LEVEL_TEXT[model.overall]}: ${esc(model.score.reason)}</p>` : ""}${dataWarnings(model)}
-      <div class="block" data-focus-id="fw"><h3>Frühwarner · vs. 50-Tage-Schnitt</h3>
+      <div class="block" data-focus-id="fw"><h3>Frühwarner · ${FW_KEYS.filter((k) => fw[k]?.red).length} von ${fwCount(fw) || 3} rot</h3>
         ${kv(fwSig(fw.smallCaps), "Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) + fwWord(fw.smallCaps) : "–")}
         ${kv(fwSig(fw.breadth), "Marktbreite", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) + fwWord(fw.breadth) : "–")}
         ${kv(sig(fw.credit), "Kredit-Spreads", fw.credit ? `${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}` : "–")}
+        ${kv(btcLight(fw.bitcoin), "Bitcoin", btcText(fw.bitcoin))}
+        <p class="muted" style="font-size:13px">Small Caps und Marktbreite gegen den 50-Tage-Schnitt. Bitcoin zählt nur, wenn er unter dem 20-Tage-Schnitt liegt und VIX (über 20 und steigend) oder Angst & Gier (unter 45) es bestätigen.</p>
       </div>
       <div class="block" data-focus-id="er"><h3>Erholungs-Radar · ${ERHOLUNG_TEXT[model.erLevel]}</h3>
         ${kv(pos("fearTurn"), "Angst dreht", er.fearTurn ? `${fmt(er.fearTurn.value, 0)} (Tief ${fmt(er.fearTurn.min10, 0)})` : "–")}
