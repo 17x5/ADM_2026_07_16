@@ -152,9 +152,9 @@ test("Frühwarner: Bitcoin unbestätigt zählt nicht", () => expect(C.fruehwarne
 test("Frühwarner: nur Bitcoin vorhanden reicht nicht", () => expect(C.fruehwarnerLevel({ bitcoin: btc(true) }), "none"));
 test("Bitcoin-Anzeige: grün / gelb / rot", () => expect([C.btcLight({ below: false, confirms: 0 }), C.btcLight({ below: true, confirms: 0 }),
   C.btcLight({ below: true, confirms: 1 }), C.btcLight({ below: true, confirms: 2 }), C.btcLight(null)].join(), "green,green,yellow,red,none"));
-test("Smiley zeigt 4 Signale, wenn Bitcoin da ist", () => {
-  const m = C.buildModel(market({ fruehwarner: { ...fw(0), bitcoin: btc(false) } }));
-  return expect(m.signals.find((x) => x.key === "Fruehwarner").src, "4 Signale");
+test("Smiley zeigt Bitcoin-Kurs statt Anzahl Signale", () => {
+  const src = (v) => C.buildModel(market({ quotes: { bitcoin: { value: v } }, fruehwarner: { ...fw(0), bitcoin: btc(false) } })).signals.find((x) => x.key === "Fruehwarner").src;
+  return expect([src(46907), src(105400), src(null)].join(" / "), "₿ 46,9k / ₿ 105k / 4 Signale");
 });
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);

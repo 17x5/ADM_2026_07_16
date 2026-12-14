@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 12:58";</script>
+<script>const APP_VERSION = "2026-12-14 | 13:17";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -608,6 +608,8 @@ function btcLight(b) {
   if (!b) return "none";
   return !b.below || !b.confirms ? "green" : b.confirms >= 2 ? "red" : "yellow";
 }
+// Kurzform für die Smiley-Reihe: "₿ 46,9k", ab 100'000 ohne Nachkommastelle ("₿ 105k")
+const btcShort = (v) => isNum(v) && v > 0 ? `₿ ${fmt(v / 1000, v < 1e5 ? 1 : 0)}k` : "";
 function btcText(b) {
   if (!b || !isNum(b.diffPct)) return "–";
   const conf = b.below ? ` · VIX ${b.vixConfirm ? "✓" : "✗"} Angst ${b.fearConfirm ? "✓" : "✗"}` : "";
@@ -814,7 +816,7 @@ function buildModel(m) {
     { id: "sentiment", name: "Sentiment & Nervosität", rows: [
       row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev)),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true)),
-      row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt).", trend(s.putCall?.value, s.putCall?.prev)),
+      row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
       row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true)),
     ]},
     { id: "trend", name: "Trend- & Sicherheits-Schutz", rows: [
@@ -837,10 +839,10 @@ function buildModel(m) {
   groups.forEach((g) => { g.level = groupLevel(g.rows.map((x) => x.level)); });
 
   const signals = [
-    { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 | 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
-    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 | 0,8", level: level(putCall, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
-    { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 | 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
-    { key: "Fruehwarner", name: "Früh&shy;warner", src: `${fwCount(m.fruehwarner) || 3} Signale`, tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
+    { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "sentiment", focus: "VIX", value: fmt(vix, 1), range: "20 - 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
+    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "sentiment", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 - 0,8", level: level(putCall, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
+    { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "sentiment", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 - 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
+    { key: "Fruehwarner", name: "Früh&shy;warner", src: btcShort(q.bitcoin?.value ?? m.fruehwarner?.bitcoin?.price) || `${fwCount(m.fruehwarner) || 3} Signale`, tab: "diag", focus: "fw", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Welle", name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: null },
     { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
@@ -1230,7 +1232,7 @@ function renderSignals(model) {
   const pos = (k) => erLight(k, model.raw);   // Erholung: grün = erfüllt, gelb = auf dem Weg, rot = läuft weg
   $("signals").innerHTML = model.signals.map((s) => {
     const value = s.lights
-      ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}</span>`
+      ? `<span class="lights">${dot(fwSig(s.lights.smallCaps), "Small Caps")}${dot(fwSig(s.lights.breadth), "Breite")}${dot(sig(s.lights.credit), "Kredit")}${s.lights.bitcoin ? dot(btcLight(s.lights.bitcoin), "Bitcoin") : ""}</span>`
       : s.recovery
       ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>`
       : `<span class="signal__value num">${esc(s.value)}</span>`;
