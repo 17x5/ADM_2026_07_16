@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T18:05+00:00",
+  "updated": "2026-12-14T18:14+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 24.5,
@@ -55,7 +55,7 @@
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 2.2,
+        "score": 1.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -63,7 +63,7 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 49.8,
+        "score": 49.4,
         "rating": "neutral"
       },
       "put_call_options": {
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 5.0,
+        "score": 5.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -103,11 +103,11 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7015.52,
+      "value": 7027.62,
       "prev": 7066.17,
-      "changePct": -0.72,
+      "changePct": -0.55,
       "date": "2026-12-14",
-      "sma200": 7374.73,
+      "sma200": 7374.79,
       "below200": true
     },
     "move": {
@@ -117,27 +117,27 @@
       "date": "2026-12-14"
     },
     "gold": {
-      "value": 3685.8,
+      "value": 3681.9,
       "prev": 3743.7,
-      "changePct": -1.55,
+      "changePct": -1.65,
       "date": "2026-12-14",
-      "sma50": 3930.48,
-      "diffPct": -6.23
+      "sma50": 3930.4,
+      "diffPct": -6.32
     },
     "oil": {
-      "value": 77.93,
+      "value": 77.72,
       "prev": 77.2,
-      "changePct": 0.95,
+      "changePct": 0.67,
       "date": "2026-12-14",
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46486.28,
+      "value": 46472.72,
       "prev": 47585.77,
-      "changePct": -2.31,
+      "changePct": -2.34,
       "date": "2026-12-14",
-      "pct7d": -1.93,
-      "pct30d": -27.51
+      "pct7d": -1.98,
+      "pct30d": -27.54
     },
     "goldOil": {
       "avg1y": 54.82
@@ -175,15 +175,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 261.7,
-      "sma50": 274.57,
-      "diffPct": -4.69,
+      "price": 262.03,
+      "sma50": 274.58,
+      "diffPct": -4.57,
       "red": true
     },
     "breadth": {
-      "price": 211.1,
-      "sma50": 216.29,
-      "diffPct": -2.4,
+      "price": 211.46,
+      "sma50": 216.3,
+      "diffPct": -2.24,
       "red": true
     },
     "credit": {
@@ -192,9 +192,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46486.28,
-      "sma20": 52309.71,
-      "diffPct": -11.13,
+      "price": 46465.73,
+      "sma20": 52308.68,
+      "diffPct": -11.17,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -220,9 +220,9 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 23.96,
-      "vix3m": 24.77,
-      "limit": 23.53,
+      "vix": 24.46,
+      "vix3m": 25.14,
+      "limit": 23.88,
       "green": false
     },
     "credit": {
@@ -288,28 +288,14 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-14",
-    "price": 7016.51,
+    "price": 7027.73,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -10.26,
-    "sma200": 7374.74,
+    "drawdownPct": -10.12,
+    "sma200": 7374.8,
     "extra": "2024-08-08"
   },
   "news": [
-    {
-      "topic": "aktien",
-      "published": "14.12. 18:14",
-      "source": "Barron's",
-      "title": "Stock Market Rally by Christmas? Why the S&P 500 Faces More Risks.",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWFZFSS1CYjFyTDFKakRTeXg0LUxVTTJxd2tYY0gwUnZzcHBMSTJFbmZwUlFIRzZReHViTDlWYmI4VU84azZrc3BpaFpSTEpBRnlwQVlzc253ZTFyRk5IRlZwajBrYUJHa2RBaDdRX3dPMG1jaVJBcVJvU290cWlaUHhHQld0UzZnVGRJ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "14.12. 16:05",
-      "source": "CNBC TV18",
-      "title": "US stock market today: Dow Jones, S&P 500 and Nasdaq edge higher after weekly losses",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcGo4R2MzVU9sM0JkdXBiRnJVUTR5WjFsakxZSVpEMXhTaVJlcHZjQXdfU3FIUDlHNW54blNmWWJ6QVFVX0JoSGxSdDVDT2VCZEZIRXJhU3d6SUlPZlM3M2F6R19veHptVlhTVHREYWhGd1UxTXhHMmxHTzVnSkI2Y2g3X2FiVXVUenhMNTUxc1MxNnRuRWx4Qi15WXlOVUhMRXdTZlQtdlRENUZYUktNX0h6cm16cE5LalUxS2NGbEZBcGNz0gHKAUFVX3lxTE8zdVREWGxvd25YM2E0ZlktbWstVzZFamFBTmRLOXlrRUFVeEVrRXowNEtlWlVwSjIwZDVfemlPVEMtRzhvUW5xNGRKTzhremkxNEpDSURDZ3JVZEprY0N1TEF3Yy1RSGNwd2ljeExTSTlfWWhZRjFFRjhLX2ptQU1GZTdyalJsdW9QRGV0N0tjM1ZoOFVaTlZ5MVh3YnZLRGhfS2dYeUUzLVFrUU1oN2hETGtTcHRwSjJrOGdGWnhvUWJabmxxZTNRa3c?oc=5"
-    },
     {
       "topic": "aktien",
       "published": "14.12. 15:59",
@@ -332,6 +318,20 @@
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUHZXSkF1VGVUby1CeGhDOGdGc3lwWVlibXA1UWRhRy1teEc0blRUWFg2cW1maTdYbjN0ZzFRUWpFT2VzcWFEcktHZ00zUzZYT3VWYTJtVTZtQU53Q1QxVFhIVUJoTnJoUFFEMXlZNHBaUUJNckI2TmE1RnIxUGpFWHJPNkhKTmJyeGJpY1NFM2EtbzQ?oc=5"
     },
     {
+      "topic": "aktien",
+      "published": "14.12. 14:38",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Dow, S&P 500 Futures Tick Higher as Market Looks to Rebound from Losing Week",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWEZ0d196RzNlZG1qX3VkbV90LWNhR21QQWF4ekNraXBjdjRTNzFfaUEwYTJ5NFdScmxIQVNDdWFOQkY1ODFXTUVWTnRabG1jUDFxbXlyYWVaeDE0Y2hObGZIaWdndmkxN09fSHF1c3dubUx6eUtnVHRVbmgtblRYS0plT21wU1NUU01pbWxaRkJnRlE?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "14.12. 14:08",
+      "source": "Yahoo! Finance Canada",
+      "title": "US Stock Market Today: S&P 500 Futures Rise As Bond Yield Relief Builds",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9JZ1hYbzRZbUN4WXphbFh6eTJqcGVxZURKcF9Lbi1ORURraWVmY2YxMlFEMDlDMVBFU2dyWllyWDJESzlFZnl4LUZFZVVPM3NwWE5SSXlvN1dVMmhHRFp6TkpUNDJRSEtJamN1cUhnNmY2VENzcVhMd2p6Z0Q?oc=5"
+    },
+    {
       "topic": "kredit",
       "published": "11.12. 13:31",
       "source": "Reuters",
@@ -349,6 +349,6 @@
   "errors": [],
   "today": {
     "date": "2026-12-14",
-    "breadth": 49.8
+    "breadth": 49.4
   }
 }
