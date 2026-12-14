@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 22:57";</script>
+<script>const APP_VERSION = "2026-12-14 | 23:08";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -261,9 +261,10 @@ button.etf { font: inherit; }
 
 /* Kritisch, jetzt beachten: rot UND heute neu rot oder weiter schlechter (Regel in buildModel).
    Blinken: Smiley und Wert auf der Startseite, Wert in den Indikatoren, Punkt der Gruppe */
-/* Smileys und Punkte: langsames Ein- und Ausblenden. Werte: blinken, damit sie auffallen */
-.signal[data-alert] > svg:first-child, .ind-row[data-alert] > .dot, .row-btn[data-alert] > .dot { animation: critFade 3s ease-in-out infinite; }
-.signal[data-alert] .signal__value, .signal[data-alert] .lights, .ind-row[data-alert] .ind-row__val { animation: critBlink 1.2s ease-in-out infinite; }
+/* Startseite: Smiley und sein Wert faden im gleichen Takt. Indikatoren: Punkte faden, Werte blinken */
+.signal[data-alert] > svg:first-child, .signal[data-alert] .signal__value, .signal[data-alert] .lights,
+.ind-row[data-alert] > .dot, .row-btn[data-alert] > .dot { animation: critFade 3s ease-in-out infinite; }
+.ind-row[data-alert] .ind-row__val { animation: critBlink 1.2s ease-in-out infinite; }
 @keyframes critFade { 50% { opacity: 0.35; } }
 @keyframes critBlink { 50% { opacity: 0.2; } }   /* blinkt bewusst auch bei "Animationen entfernen" (Wunsch 14.12.2026) */
 
