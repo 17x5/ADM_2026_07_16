@@ -112,6 +112,9 @@ test("Fazit: Unbrauchbares wird verworfen", () => expect([{ f: okText + " Der VI
 test("14.12.2026: Fazit hat genau 4 Abschnitte", () => expect([okText, okText.split(" || ").slice(0, 3).join(" || "), okText + " || Noch ein Satz zu viel."].map((e) => parse({ e })).join(), "1,verworfen,verworfen"));
 const multi = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => `${k}:\nWas passiert: ${okText.split(" || ").join("\n**Was passt:** ")}`).join("\n");
 test("14.12.2026: Abschnitte auf mehreren Zeilen, mit Titeln oder einfachem | werden gelesen", () => expect([multi, answer({ e: okText.replace(/ \|\| /g, " | ") })].map((x) => C.parseFazit(x, facts, 12).texts.map((t) => t.length).join()).join(" "), "4,4,4 4,4,4"));
+const lined = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => okText.split(" || ").map((x, i) => `${k} ${i + 1}: ${x}`).join("\n")).join("\n");
+test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[3]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));
+test("14.12.2026: 4 Sätze am Stück werden aufgeteilt, 5 nicht", () => expect([okText.replace(/ \|\| /g, " "), okText.replace(/ \|\| /g, " ") + " Noch ein Satz."].map((e) => parse({ e })).join(), "1,verworfen"));
 test("14.12.2026: Abschnitte bleiben getrennt", () => expect(C.parseFazit(answer(), facts, 12).texts[1].length, 4));
 test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit("Trend continuation. High volume.", facts, 5); return "angenommen"; } catch (e) { return e.invalid ? "" : e.message; } });
 const answerOf = (x) => { try { const r = C.parseAnswer(x, facts, 5, "Was heisst ein VIX über 30?"); return `${r.general}:${r.refs.join()}`; } catch (e) { return e.invalid ? "verworfen" : e.message; } };

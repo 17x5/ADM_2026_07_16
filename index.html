@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 18:56";</script>
+<script>const APP_VERSION = "2026-12-14 | 19:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -945,12 +945,11 @@ ${d.news}
 
 AUFGABE:
 1. Beurteile den Ton der Schlagzeilen je Thema: GUT, NEUTRAL, SCHLECHT oder KEINE (keine passende Schlagzeile).
-2. Schreibe drei Texte. Kernfrage: Passen die Zahlen zu den Nachrichten oder nicht? Jeder Text hat genau 4 Abschnitte in dieser Reihenfolge, getrennt durch ||:
-   WAS PASSIERT: der Markt und der Grund laut Nachrichten
-   WAS PASST: wo die Cockpit-Zahlen die Nachrichten bestätigen
-   WAS AUFFÄLLT: was das Cockpit zeigt, ohne dass die Nachrichten es erklären (sonst: im Cockpit fällt nichts weiter auf)
-   WORAUF ACHTEN: welche Entwicklung als Nächstes wichtig ist
-   Schreibe die Abschnittsnamen nicht hin, nur die Sätze.
+2. Schreibe drei Texte (EINSTEIGER, ERFAHREN, PROFI). Kernfrage: Passen die Zahlen zu den Nachrichten oder nicht? Jeder Text hat genau 4 Abschnitte, jeder Abschnitt steht auf einer eigenen Zeile mit seiner Nummer:
+   1 = was passiert: der Markt und der Grund laut Nachrichten
+   2 = was passt: wo die Cockpit-Zahlen die Nachrichten bestätigen
+   3 = was auffällt: was das Cockpit zeigt, ohne dass die Nachrichten es erklären (sonst: im Cockpit fällt nichts weiter auf)
+   4 = worauf achten: welche Entwicklung als Nächstes wichtig ist
 
 REGELN:
 - ${NO_FICTION}
@@ -966,13 +965,25 @@ REGELN:
 - PROFI: 4 bis 5 knappe Sätze mit Kennzahlen, Zusammenhängen und Widersprüchen.
 
 STILVORBILD (nur der Ton, Inhalt nicht übernehmen):
-"Die Börse gab am Dienstag nach, und die Nachrichten nennen schwache Firmengewinne als Grund. || Im Cockpit ist davon wenig zu sehen: Die Anleger bleiben ruhig. || Auffällig ist nur der Anleihenmarkt, über den kaum jemand schreibt. || Wird er noch unruhiger, lohnt sich ein zweiter Blick."
+1: Die Börse gab am Dienstag nach, und die Nachrichten nennen schwache Firmengewinne als Grund.
+2: Im Cockpit ist davon wenig zu sehen: Die Anleger bleiben ruhig.
+3: Auffällig ist nur der Anleihenmarkt, über den kaum jemand schreibt.
+4: Wird er noch unruhiger, lohnt sich ein zweiter Blick.
 
-Antworte mit genau diesen 4 Zeilen und sonst nichts:
+Antworte mit genau diesen 13 Zeilen und sonst nichts:
 TON: aktien=…, breite=…, zinsen=…, kredit=…
-EINSTEIGER: … || … || … || …
-ERFAHREN: … || … || … || …
-PROFI: … || … || … || …`;
+EINSTEIGER 1: …
+EINSTEIGER 2: …
+EINSTEIGER 3: …
+EINSTEIGER 4: …
+ERFAHREN 1: …
+ERFAHREN 2: …
+ERFAHREN 3: …
+ERFAHREN 4: …
+PROFI 1: …
+PROFI 2: …
+PROFI 3: …
+PROFI 4: …`;
 }
 
 // Antwort einlesen und prüfen. Unbrauchbares wird nie angezeigt.
@@ -1005,13 +1016,16 @@ function parseFazit(text, data, newsCount) {
   const label = new RegExp(`^(?:${SECTIONS.join("|")})\\s*:\\s*`, "i");
   const used = new Set();
   const texts = STYLE_LEVELS.map(({ key }, i) => {
-    const raw = block(key);
+    // 1. Wahl: eine Zeile je Abschnitt (EINSTEIGER 1: …). Sonst Block mit Trennern, notfalls genau 4 Sätze
+    const lines = SECTIONS.map((_, n) => text.match(new RegExp(`^\\W*${key}\\W*${n + 1}\\W*:\\s*(.+)$`, "m"))?.[1].replace(/\*\*/g, "").replace(label, "").trim() || "");
+    const raw = lines.every(Boolean) ? lines.join(" || ") : block(key);
     if (raw.length < 80 || raw.length > 1400) invalidAnswer(`${key}: Länge ${raw.length}`);
     if (!/Cockpit/i.test(raw)) invalidAnswer(`${key}: ohne Cockpit-Bezug`);
     if (/[_{}<>]|https?:/.test(raw)) invalidAnswer(`${key}: Fremdtext`);
     if (ADVICE.test(raw)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
     if (i === 0 && JARGON.test(raw)) invalidAnswer(`${key}: Fachwort`);
-    const parts = raw.split(/\s*\|\|?\s*|\s*\n+\s*/).map((x) => x.replace(label, "").trim()).filter(Boolean);
+    let parts = raw.split(/\s*\|\|?\s*|\s*\n+\s*/).map((x) => x.replace(label, "").trim()).filter(Boolean);
+    if (parts.length === 1) parts = parts[0].split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/);
     if (parts.length !== SECTIONS.length || parts.some((x) => x.length < 10)) invalidAnswer(`${key}: ${parts.length} statt ${SECTIONS.length} Abschnitte`);
     const checked = parts.map((x) => checkFacts(x, data, newsCount));
     const refs = checked.flatMap((c) => c.refs);
