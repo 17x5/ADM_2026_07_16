@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 13:30";</script>
+<script>const APP_VERSION = "2026-12-14 | 16:13";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -105,11 +105,11 @@ button, input, select { font-family: inherit; }
 .ai-badge[data-state="off"] { opacity: 0.6; }
 /* Gemini-Tasten wie beim Tape-Rekorder: Stop · Play · Wiederholen. Gedrückte Taste sitzt tiefer und leuchtet. */
 .deck { display: flex; align-items: center; gap: 3px; }
-.deck__key { width: 24px; height: 24px; border: none; border-radius: 5px; padding: 0; background: var(--line); color: var(--neutral);
+.deck__key { width: 24px; height: 24px; border: none; border-radius: 5px; padding: 0; background: var(--line); color: var(--text);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   box-shadow: 0 2px 0 #000, inset 0 1px 0 #3A424D; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
 .deck__key[aria-pressed="true"] { background: var(--card); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
-.deck__key[data-mode="off"][aria-pressed="true"]  { color: var(--text); }
+.deck__key[data-mode="off"][aria-pressed="true"]  { color: var(--red); }   /* Stopp gedrückt = rot, wie beim Tape-Rekorder */
 .deck__key[data-mode="once"][aria-pressed="true"] { color: var(--green-text); }
 .deck__key[data-mode="on"][aria-pressed="true"]   { color: var(--green-text); }
 .deck__key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
