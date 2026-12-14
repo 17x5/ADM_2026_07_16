@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 20:20";</script>
+<script>const APP_VERSION = "2026-12-14 | 20:35";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -136,7 +136,8 @@ button:disabled { cursor: default; }
 /* ETFs */
 .etfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .etf { background: var(--card); border: 1px solid var(--frame); border-radius: 12px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; color: var(--text); text-decoration: none; }
-a.etf:active { border-color: var(--accent); }
+a.etf:active, button.etf:active { border-color: var(--accent); }
+button.etf { font: inherit; }
 .etf__name { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; }
 .etf__price { font-size: 15px; font-weight: 700; }
 .etf__cur { font-size: 11px; font-weight: 500; color: var(--muted); }
@@ -287,6 +288,20 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
 .buy__details .kv > :nth-child(2) { flex-grow: 0; }
 .buy__details .kv { justify-content: space-between; padding: 3px 0; }
 
+/* Chart-Fenster (Antippen der Kacheln 200-Tage und vom Hoch) */
+.sheet { position: fixed; inset: 0; z-index: 10; background: rgb(0 0 0 / 0.55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet[hidden] { display: none; }
+.sheet__box { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--frame); border-bottom: none; border-radius: 16px 16px 0 0;
+  padding: 8px 14px 20px; display: flex; flex-direction: column; gap: 8px; animation: sheetUp 0.2s ease-out; }
+@keyframes sheetUp { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .sheet__box { animation: none; } }
+.sheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
+.sheet__close { background: none; border: none; color: var(--muted); font-size: 22px; min-width: 44px; min-height: 44px; margin-right: -10px; }
+.sheet svg { display: block; width: 100%; height: auto; }
+.sheet p { margin: 0; font-size: 14px; line-height: 1.45; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 14px; margin-right: 5px; vertical-align: middle; border-top: 2px var(--s, solid) var(--c); }
+
 /* Fusszeile */
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); padding: 0 4px; }
 .footer__note { flex-basis: 100%; font-size: 10px; line-height: 1.4; opacity: 0.8; }
@@ -340,6 +355,8 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
 
 </main>
 
+<div class="sheet" id="chartSheet" hidden></div>
+
 <script>
 "use strict";
 
@@ -356,8 +373,7 @@ const CONFIG = {
   staleMinutes: 90,                     // ältere Daten werden gelb markiert (bei offener Börse)
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
-  tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",   // eigenes Layout, auch für die Kachel 200-Tage
-  tradingViewHighUrl: "https://www.tradingview.com/chart/?symbol=SIX%3AVWRA&interval=W",   // Wochenchart für die Kachel vom Hoch
+  tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
   storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
@@ -1305,6 +1321,8 @@ function renderWave(model) {
     ${labels}</svg>`;
 }
 
+const ddPhase = (dd) => dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
+
 function renderEtfs(model) {
   const etfs = model.raw.etfs || {};
   const tiles = [(() => {
@@ -1325,12 +1343,12 @@ function renderEtfs(model) {
   const tp = rd(w?.trendPct, 1);
   if (isNum(tp)) {
     const tlvl = tp >= 0 ? "green" : "red";
-    tiles.push(`<a class="etf" href="${CONFIG.tradingViewUrl}" target="_blank" rel="noopener" aria-label="Chart mit 200-Tage-Linie in TradingView öffnen" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
+    tiles.push(`<button type="button" class="etf" data-action="chart" data-chart="trend" aria-label="Chart: Kurs und 200-Tage-Linie" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
       <span class="etf__name">${icon("trend")}200-Tage</span>
       <span class="etf__price num">${fmtPct(tp, 1)}</span>
       <span class="etf__chg num" data-level="${tlvl}">${dot(tlvl)}${tp >= 0 ? "Trend intakt" : "Trend gebrochen"}</span>
       ${isNum(w.sma200) ? `<span class="etf__date num">Linie ${fmt(w.sma200, 2)}</span>` : ""}
-    </a>`);
+    </button>`);
   } else {
     tiles.push(`<div class="etf"><span class="etf__name">${icon("trend")}200-Tage · –</span></div>`);
   }
@@ -1339,18 +1357,82 @@ function renderEtfs(model) {
   const dd = rd(w?.drawdownPct, 1);
   if (isNum(dd)) {
     const lvl = level(dd, T.drawdown);
-    const phase = dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
+    const phase = ddPhase(dd);
     const hd = w.highDate ? `${isoToDayMonth(w.highDate)}${w.highDate.slice(2, 4)}` : "";
-    tiles.push(`<a class="etf" href="${CONFIG.tradingViewHighUrl}" target="_blank" rel="noopener" aria-label="Wochenchart in TradingView öffnen" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
+    tiles.push(`<button type="button" class="etf" data-action="chart" data-chart="high" aria-label="Chart: Kurs und Abstand zum Hoch" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
       <span class="etf__name">${icon("peak")}vom Hoch</span>
       <span class="etf__price num">${fmtPct(dd, 1)}</span>
       <span class="etf__chg num" data-level="${lvl}">${dot(lvl)}${phase}</span>
       ${hd ? `<span class="etf__date num">Hoch ${hd}</span>` : ""}
-    </a>`);
+    </button>`);
   } else {
     tiles.push(`<div class="etf"><span class="etf__name">${icon("peak")}vom Hoch · –</span></div>`);
   }
   $("etfs").innerHTML = tiles.join("");
+}
+
+/* ── Chart-Fenster: VWRA 1 Jahr mit 200-Tage-Linie und Hoch ── */
+// kind = "trend" (200-Tage-Kachel) oder "high" (vom-Hoch-Kachel). Gleiche Daten, andere Betonung.
+function chartSvg(w, kind) {
+  const rows = (w.chart || []).filter((r) => isNum(r[1]));
+  if (rows.length < 20) return `<p class="muted">Kein Kursverlauf verfügbar.</p>`;
+  const W = 360, H = 200, PL = 4, PR = 44, PT = 14, PB = 22;           // Ränder: rechts Platz für die Preisachse
+  const high = w.high, corr = isNum(high) ? high * 0.9 : null;
+  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(high, kind === "high" ? corr : null).filter(isNum);
+  const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
+  const lo = Math.min(...vals) - pad, hi = Math.max(...vals) + pad;
+  const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR);
+  const y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
+  const path = (col) => rows.map((r, i) => isNum(r[col]) ? `${x(i).toFixed(1)},${y(r[col]).toFixed(1)}` : null)
+    .filter(Boolean).join(" ");
+  const hline = (v, color, dash, width, text) => !isNum(v) ? "" : `
+    <line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>
+    <text x="${W - PR + 4}" y="${y(v) + 4}" font-size="10.5" fill="${color}">${text}</text>`;
+  // Monatsbeschriftung: Jan, Apr, Jul, Okt
+  const MONTH = { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
+  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)])
+    .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="middle">${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}</text>`).join("");
+  const last = rows.at(-1), lvl = kind === "trend" ? (w.trendPct >= 0 ? "green" : "red") : level(rd(w.drawdownPct, 1), T.drawdown);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kursverlauf VWRA, letztes Jahr">
+    ${ticks}
+    ${kind === "high" ? hline(corr, "var(--yellow)", "4 3", 1.2, "−10 %") : ""}
+    ${hline(high, "var(--red)", "2 3", kind === "high" ? 2 : 1.2, "Hoch")}
+    <polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${kind === "trend" ? 2.4 : 1.4}" stroke-dasharray="6 4"/>
+    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[lvl]}" stroke="var(--card)" stroke-width="1.5"/>
+    <text x="${W - PR + 4}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], 1)}</text>
+  </svg>`;
+}
+
+function chartText(w, kind) {
+  const hd = w.highDate ? `${isoToDayMonth(w.highDate)}${w.highDate.slice(2, 4)}` : "";
+  if (kind === "trend") {
+    const tp = rd(w.trendPct, 1);
+    return !isNum(tp) ? "Keine Daten zur 200-Tage-Linie." : `Der Kurs liegt ${fmtPct(tp, 1).replace(/^[+−]/, "")} ${tp >= 0 ? "über" : "unter"} der 200-Tage-Linie (${fmt(w.sma200, 2)} CHF). `
+      + (tp >= 0 ? "Der langfristige Aufwärtstrend ist intakt." : "Der langfristige Aufwärtstrend ist gebrochen.");
+  }
+  const dd = rd(w.drawdownPct, 1);
+  return !isNum(dd) ? "Keine Daten zum Hoch." : `Der Kurs liegt ${fmtPct(dd, 1).replace(/^[+−]/, "")} unter dem Hoch vom ${hd} (${fmt(w.high, 2)} CHF): ${ddPhase(dd)}. `
+    + `Korrektur ab −10 % (unter ${fmt(w.high * 0.9, 2)}), Bärenmarkt ab −20 % (unter ${fmt(w.high * 0.8, 2)}).`;
+}
+
+function openChart(model, kind) {
+  const w = model.raw.etfs?.world || {}, sheet = $("chartSheet");
+  const legend = [["Kurs", "var(--text)", "solid"], ["200-Tage-Linie", "var(--blue)", "dashed"], ["Hoch", "var(--red)", "dotted"]]
+    .concat(kind === "high" ? [["Korrektur −10 %", "var(--yellow)", "dashed"]] : []);
+  sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="Chart All-World">
+    <div class="sheet__head"><span>All-World (VWRA) · 1 Jahr · CHF</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
+    ${chartSvg(w, kind)}
+    <div class="legend">${legend.map(([t, c, s]) => `<span style="--c:${c};--s:${s}">${t}</span>`).join("")}</div>
+    <p>${esc(chartText(w, kind))}</p>
+  </div>`;
+  sheet.hidden = false;
+  document.body.style.overflow = "hidden";        // Seite dahinter scrollt nicht mit
+}
+function closeChart() {
+  $("chartSheet").hidden = true;
+  document.body.style.overflow = "";
 }
 
 /* ── Tabs ───────────────────────────────────────────────────── */
@@ -1609,6 +1691,9 @@ function renderAll(model) {
 function bindEvents() {
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
+    const chart = ev.target.closest("[data-action='chart']");
+    if (chart && model) { openChart(model, chart.dataset.chart); return; }
+    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
     const buy = ev.target.closest("[data-action='buy-ack'], [data-action='buy-undo']");

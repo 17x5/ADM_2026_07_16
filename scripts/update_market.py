@@ -40,6 +40,7 @@ ETFS = {  # Schlüssel → Yahoo-Ticker (ISIN nur zur Dokumentation)
     "world": {"ticker": "VWRA.SW",  "name": "All-World",      "currency": "CHF", "isin": "IE00BK5BQT80", "weight": 100},
 }
 TREND_DAYS = 200      # 200-Tage-Linie für VWRA
+CHART_DAYS = 252      # Verlauf fürs Chart-Fenster im Cockpit: rund 1 Jahr Börsentage
 QUOTES = {  # Einzelwerte mit Vortagesvergleich
     "sp500":   "^GSPC",
     "move":    "^MOVE",
@@ -169,6 +170,11 @@ def load_etfs() -> dict:
             out[key]["high"] = rnd(high, 3)
             out[key]["highDate"] = high_date
             out[key]["drawdownPct"] = rnd((last / high - 1) * 100, 2)
+            # Verlauf fürs Chart-Fenster: [Datum, Schluss, 200-Tage-Schnitt] je Börsentag, letztes Jahr
+            out[key]["chart"] = [
+                [hist[i][0], rnd(closes[i], 2),
+                 rnd(sma(closes[: i + 1], TREND_DAYS), 2) if i + 1 >= TREND_DAYS else None]
+                for i in range(max(0, len(closes) - CHART_DAYS), len(closes))]
         except Exception:
             pass
     return out
