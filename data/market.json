@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T11:36+00:00",
+  "updated": "2026-12-14T12:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 24.5,
@@ -8,7 +8,7 @@
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 23.53,
+      "value": 23.26,
       "prev": 23.25
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-09": 20.73,
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
-        "2026-12-14": 23.53
+        "2026-12-14": 23.26
       },
       "putCall": {
         "2026-11-30": 0.809,
@@ -117,27 +117,27 @@
       "date": "2026-12-11"
     },
     "gold": {
-      "value": 3708.6,
+      "value": 3712.2,
       "prev": 3743.7,
-      "changePct": -0.94,
+      "changePct": -0.84,
       "date": "2026-12-14",
-      "sma50": 3930.93,
-      "diffPct": -5.66
+      "sma50": 3931.01,
+      "diffPct": -5.57
     },
     "oil": {
-      "value": 78.23,
+      "value": 78.17,
       "prev": 77.2,
-      "changePct": 1.33,
+      "changePct": 1.26,
       "date": "2026-12-14",
       "avg1y": 83.82
     },
     "bitcoin": {
-      "value": 46820.25,
+      "value": 46802.42,
       "prev": 47585.77,
-      "changePct": -1.61,
+      "changePct": -1.65,
       "date": "2026-12-14",
-      "pct7d": -1.23,
-      "pct30d": -26.99
+      "pct7d": -1.27,
+      "pct30d": -27.02
     },
     "goldOil": {
       "avg1y": 54.82
@@ -190,6 +190,16 @@
       "value": 3.76,
       "sma50": 3.388,
       "red": true
+    },
+    "bitcoin": {
+      "price": 46802.42,
+      "sma20": 52325.52,
+      "diffPct": -10.56,
+      "below": true,
+      "vixConfirm": true,
+      "fearConfirm": true,
+      "confirms": 2,
+      "red": true
     }
   },
   "bollinger": {
@@ -210,7 +220,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 23.52,
+      "vix": 23.17,
       "vix3m": 24.22,
       "limit": 23.01,
       "green": false
@@ -237,6 +247,13 @@
         },
         "credit": {
           "red": true
+        },
+        "bitcoin": {
+          "below": true,
+          "vixConfirm": false,
+          "fearConfirm": true,
+          "confirms": 1,
+          "red": true
         }
       },
       "below200": true
@@ -256,6 +273,13 @@
         },
         "credit": {
           "red": true
+        },
+        "bitcoin": {
+          "below": true,
+          "vixConfirm": true,
+          "fearConfirm": true,
+          "confirms": 2,
+          "red": true
         }
       },
       "below200": true
@@ -274,7 +298,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "14.12. 12:12",
+      "published": "14.12. 12:25",
       "source": "Bloomberg.com",
       "title": "Asia Stocks Set for Tight Range as AI Fears Linger: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSGJWaFlfSjlQMFEyUGNXM0tjTl9td1BVNUxaem1HUUN3dEt2QzVkbUEzUXRobFc0eUxTeWVYcVNydjdLSkRLWVFEX01NdjgwQXh1SHBqc21iOHlwOHRneWw5UEpfLTVBME15Tnd3dm1Ic1pqaUhmWGpqUU9lQkdiV2hoRWhFS0xVN3RkYjItTGpfamw4?oc=5"
@@ -317,9 +341,9 @@
     {
       "topic": "kredit",
       "published": "09.12. 17:06",
-      "source": "Yahoo Finance UK",
+      "source": "Bloomberg",
       "title": "Citadel Securities Warns Credit ‘Regime Shift’ to Widen Spreads",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMEtzbEVhdmwxUjBvOGNQeWhYbUNIaE5NajNMV0ZZV3ZlQmZrYUNJUGJEVklFTVYwUGhhcVJ0eE96R1JDb1lSTC1KQ1JIbVZoRmxrczU5VmhnVnlkOTFPSWQ2bThYTDFKUXRaX2lDQnZvYmVDOUE0VHc5UmFzVGR0Rm1EMkhTLVRuWkh0UmNJOEc?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVzZzRkNyRlpLckJhaUJZY2NoYWQ0NjJZTERQQ3h2T0NlU0hnbUhYbmQxcTFQWXR1T1pwRm5kOW1QOVl3X1JyT3pCR2pVeDdkTmZvU3BaNFVjQkxDV25MOVJubHRZalU5TnQwd3EtS2R5RmRvT2stVWpTcTZKemUzVVNDWnZWSnJfOGUtc0ptZV92LXhVR2xjb1hMME5zdTV3ZkFaZEhOZENnZGFwbUZRRkVR?oc=5"
     },
     {
       "topic": "kredit",
