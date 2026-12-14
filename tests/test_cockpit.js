@@ -153,11 +153,11 @@ test("Frühwarner: nur Bitcoin vorhanden reicht nicht", () => expect(C.fruehwarn
 test("Bitcoin-Anzeige: grün / gelb / rot", () => expect([C.btcLight({ below: false, confirms: 0 }), C.btcLight({ below: true, confirms: 0 }),
   C.btcLight({ below: true, confirms: 1 }), C.btcLight({ below: true, confirms: 2 }), C.btcLight(null)].join(), "green,green,yellow,red,none"));
 test("Smiley zeigt Bitcoin-Kurs statt Anzahl Signale", () => {
-  const src = (v) => C.buildModel(market({ quotes: { bitcoin: { value: v } }, fruehwarner: { ...fw(0), bitcoin: btc(false) } })).signals.find((x) => x.key === "Fruehwarner").src;
-  return expect([src(46907), src(105400), src(null)].join(" / "), "₿ 46,9k / ₿ 105k / 4 Signale");
+  const sg = (v) => C.buildModel(market({ quotes: { bitcoin: { value: v } }, fruehwarner: { ...fw(0), bitcoin: btc(false) } })).signals.find((x) => x.key === "Fruehwarner");
+  return expect([46907, 105400, null].map((v) => `${sg(v).src} ${sg(v).btcValue}`).join(" / "), "Bitcoin 46,9k / Bitcoin 105k / 4 Signale ");
 });
 test("Bitcoin-Kurs hat die Farbe der 4. Ampel", () => {
-  const lv = (b) => C.buildModel(market({ quotes: { bitcoin: { value: 46907 } }, fruehwarner: { ...fw(0), bitcoin: b } })).signals.find((x) => x.key === "Fruehwarner").srcLevel;
+  const lv = (b) => C.buildModel(market({ quotes: { bitcoin: { value: 46907 } }, fruehwarner: { ...fw(0), bitcoin: b } })).signals.find((x) => x.key === "Fruehwarner").btcLevel;
   return expect([lv(btc(false)), lv({ below: true, confirms: 1, red: true }), lv({ below: true, confirms: 2, red: true }), lv(undefined)].join(), "green,yellow,red,none");
 });
 
