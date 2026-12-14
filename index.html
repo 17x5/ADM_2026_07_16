@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 19:08";</script>
+<script>const APP_VERSION = "2026-12-14 | 19:13";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -160,7 +160,9 @@ a.etf:active { border-color: var(--accent); }
 .panel h3 { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
 .panel h3.plain { text-transform: none; letter-spacing: 0; font-size: 12px; }
 .block { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
-.loading { color: var(--muted); font-size: 13px; }
+.loading { color: var(--muted); font-size: 13px; animation: waitBlink 1.6s ease-in-out infinite; }   /* wartet auf Gemini */
+@keyframes waitBlink { 50% { color: var(--yellow); } }
+@media (prefers-reduced-motion: reduce) { .loading { animation: none; color: var(--yellow); } }
 .error-text { color: var(--red-text); font-size: 13px; }
 
 .kv { display: flex; align-items: center; gap: 8px; font-size: 13px; }
