@@ -169,5 +169,17 @@ test("Bitcoin-Kurs hat die Farbe der 4. Ampel", () => {
   return expect([lv(btc(false)), lv({ below: true, confirms: 1, red: true }), lv({ below: true, confirms: 2, red: true }), lv(undefined)].join(), "green,yellow,red,none");
 });
 
+// Blinken (14.12.2026): nur rot UND (heute neu rot ODER weiter schlechter); Erholung nie
+const sig = (o, key) => C.buildModel(market(o)).signals.find((x) => x.key === key);
+test("Blinken nur bei Rot", () => none((m) => m.signals.some((x) => x.alert && x.level !== "red")));
+test("Erholung blinkt nie", () => none((m) => m.signals.find((x) => x.key === "Erholung").alert));
+test("Frühwarner blinkt, wenn heute neu rot", () => expect(sig({ fruehwarner: fw(3), history: [day(), day()] }, "Fruehwarner").alert, true));
+test("Frühwarner blinkt nicht, wenn schon gestern rot", () => expect(sig({ fruehwarner: fw(3), history: [day({ fruehwarner: fw(3) }), day({ fruehwarner: fw(3) })] }, "Fruehwarner").alert, false));
+test("Puls blinkt bei Rot und steigendem VIX", () => expect(sig({ vix: 30 }, "Puls").alert, true));
+test("Indikator-Wert blinkt nur bei Rot und Verschlechterung", () => {
+  const m = C.buildModel(market({ vix: 30 }));
+  return expect([row(m, "VIX").alert, row(m, "Angst & Gier").alert].join(), "true,false");
+});
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

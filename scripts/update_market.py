@@ -148,11 +148,11 @@ def sma(values: list[float], n: int) -> float:
     return sum(values[-n:]) / n
 
 
-def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2) -> list[list]:
-    """Verlauf fürs Chart-Fenster im Cockpit: [Datum, Wert] oder [Datum, Wert, Schnitt], letzte CHART_DAYS Tage."""
+def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2, n: int = CHART_DAYS) -> list[list]:
+    """Verlauf fürs Chart-Fenster im Cockpit: [Datum, Wert] oder [Datum, Wert, Schnitt], letzte n Tage."""
     vals = [v for _, v in rows]
     out = []
-    for i in range(max(0, len(rows) - CHART_DAYS), len(rows)):
+    for i in range(max(0, len(rows) - n), len(rows)):
         r = [rows[i][0], rnd(vals[i], digits)]
         if avg_days:
             r.append(rnd(sma(vals[: i + 1], avg_days), digits) if i + 1 >= avg_days else None)
@@ -267,11 +267,13 @@ def load_fruehwarner(rates: dict | None, sentiment: dict | None = None) -> dict:
         out["credit"] = {"value": hy["value"], "sma50": hy["sma50"], "red": hy["value"] > hy["sma50"]}
     if sentiment:   # Bitcoin als 4. Signal; fällt es aus, bleiben die drei anderen gültig
         try:
-            c = [v for _, v in yahoo_closes("BTC-USD", "3mo")]
+            rows = yahoo_closes("BTC-USD", "2y")
+            c = [v for _, v in rows]
             avg = sma(c, BTC_SMA_DAYS)
             out["bitcoin"] = {"price": rnd(c[-1]), "sma20": rnd(avg), "diffPct": rnd((c[-1] / avg - 1) * 100, 2),
                               **btc_signal(c[-1] < avg, sentiment["vix"]["value"], sentiment["vix"]["prev"],
-                                           sentiment["fearGreed"]["value"])}
+                                           sentiment["fearGreed"]["value"]),
+                              "chart": chart_rows(rows, BTC_SMA_DAYS, 0, 365)}   # Bitcoin handelt täglich: 365 Tage = 1 Jahr
         except Exception:
             pass
     return out

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 22:26";</script>
+<script>const APP_VERSION = "2026-12-14 | 22:46";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -257,6 +257,16 @@ button.etf { font: inherit; }
   55%, 70% { background: color-mix(in srgb, var(--accent) 28%, transparent); }
   80%      { background: transparent; }
   100%     { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+}
+
+/* Kritisch, jetzt beachten: rot UND heute neu rot oder weiter schlechter (Regel in buildModel).
+   Blinken: Smiley und Wert auf der Startseite, Wert in den Indikatoren, Punkt der Gruppe */
+.signal[data-alert] > svg:first-child, .signal[data-alert] .signal__value, .signal[data-alert] .lights,
+.ind-row[data-alert] .ind-row__val, .ind-row[data-alert] > .dot, .row-btn[data-alert] > .dot { animation: critBlink 1.2s ease-in-out infinite; }
+@keyframes critBlink { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) {
+  .signal[data-alert] > svg:first-child, .signal[data-alert] .signal__value, .signal[data-alert] .lights,
+  .ind-row[data-alert] .ind-row__val, .ind-row[data-alert] > .dot, .row-btn[data-alert] > .dot { animation: none; outline: 2px solid var(--red); outline-offset: 2px; border-radius: 999px; }
 }
 
 /* Kaufhinweis: "Action" und Rahmen der ETF-Kachel pulsieren, grün = kaufen, gelb = halten */
@@ -833,7 +843,7 @@ function buildModel(m) {
       row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
-      row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true)),
+      row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true), "bitcoin"),
     ]},
     { id: "trend", name: "Trend- & Sicherheits-Schutz", rows: [
       row("Sicherheits-Ampel", phase.status, phaseLevel, phase.code ? PHASES[phase.code].name : "–"),
@@ -866,6 +876,16 @@ function buildModel(m) {
     { key: "Welle", name: "Welle", src: "Elliott", tab: "diag", focus: "phase", value: phase.code || "–", level: phaseLevel, trend: null },
     { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "diag", focus: "er", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
+
+  // Blinken = jetzt beachten: rot UND (heute neu rot ODER heute weiter verschlechtert).
+  // Erholung rot heisst nur "noch kein Boden", keine Gefahr: blinkt nie.
+  const yesterday = m.history?.length ? dayLevels(m.history.at(-1)) : {};
+  const newRed = (k, lvl) => lvl === "red" && ["green", "yellow"].includes(yesterday[k]);
+  signals.forEach((x) => { x.alert = x.key !== "Erholung" && x.level === "red" && (x.trend === "worse" || newRed(x.key, x.level)); });
+  groups.forEach((g) => {
+    g.rows.forEach((r) => { r.alert = r.level === "red" && r.trend === "worse"; });
+    g.alert = g.rows.some((r) => r.alert);
+  });
 
   // Gesamtampel: gewichteter Score, Veto-Regeln, 200-Tage-Linie und 3-Tage-Regel
   const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history,
@@ -1295,7 +1315,7 @@ function renderSignals(model) {
       : s.recovery
       ? `<span class="signal__value num"></span>`   // Erholungs-Punkte stehen eine Zeile tiefer, auf Höhe der Frühwarner-Punkte
       : `<span class="signal__value num">${esc(s.value)}</span>`;
-    return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}" aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}">
+    return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
       ${value}${s.lights && s.btcValue ? fwDots : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>` : `<span class="signal__range num">${s.range || ""}</span>`}${arrowFor(s)}</button>`;
   }).join("");
@@ -1449,6 +1469,18 @@ Object.assign(CHARTS, {
       level: lvl,
       text: `Index ${fmt(x.value, 2)} (Stand ${ddmmyy(x.date)}): ${{ green: "weniger Stress als im Durchschnitt.", yellow: "erhöhter Stress.", red: "deutlicher Stress im Finanzsystem." }[lvl] || "keine Daten."} `
         + "Erscheint wöchentlich mit einigen Tagen Verzögerung." };
+  },
+  bitcoin: (m) => {
+    const b = m.fruehwarner?.bitcoin || {};
+    const rows = b.chart || [];
+    const high = rows.reduce((a, r) => (isNum(r[1]) && (!a || r[1] > a[1]) ? r : a), null);
+    const lvl = btcLight(b);
+    return { title: "Bitcoin · 1 Jahr · USD", rows, avg: "20-Tage-Schnitt", avgBold: true, digits: 0,
+      lines: high ? [[high[1], "var(--red)", "dotted", "Hoch"]] : [],
+      level: lvl,
+      text: !isNum(b.diffPct) ? "Keine Daten." : `Bitcoin ${fmt(b.price, 0)} USD liegt ${pctWord(b.diffPct)} ${b.diffPct >= 0 ? "über" : "unter"} dem 20-Tage-Schnitt`
+        + (high ? ` und ${pctWord((b.price / high[1] - 1) * 100)} unter dem Jahreshoch vom ${ddmmyy(high[0])}` : "") + ". "
+        + `Im Frühwarner zählt Bitcoin nur, wenn er unter dem 20-Tage-Schnitt liegt und VIX (über 20, steigend) oder Angst & Gier (unter 45) es bestätigen: ${{ green: "heute nicht ausgelöst.", yellow: "heute einfach bestätigt.", red: "heute doppelt bestätigt." }[lvl] || ""}` };
   },
   sahm: (m) => {
     const x = m.macro?.sahm || {};
@@ -1626,7 +1658,7 @@ ${analysisMeta(model)}
   ind(model) {
     if (ui.group != null) return renderGroupDetail(model, ui.group);
     return `<div>${[...model.groups, { id: "bottom", name: "S&P 500 Bottom Finder", level: model.phaseLevel }].map((g) =>
-      `<button type="button" class="row-btn" data-group="${g.id}">${dot(g.level)}<span>${esc(g.name)}</span>${icon("right", 14, "#6B7480")}</button>`).join("")}</div>${dataWarnings(model)}`;
+      `<button type="button" class="row-btn" data-group="${g.id}"${g.alert ? ' data-alert="true"' : ""}>${dot(g.level)}<span>${esc(g.name)}</span>${icon("right", 14, "#6B7480")}</button>`).join("")}</div>${dataWarnings(model)}`;
   },
 
   diag(model) {
@@ -1706,7 +1738,7 @@ function renderGroupDetail(model, id) {
   return `${back}
     <div class="kv">${dot(g.level)}<span><b>${esc(g.name)}</b></span><span></span></div>
     <div>${g.rows.map((r) => `
-      <div class="ind-row" data-focus-id="${esc(r.name)}"${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
+      <div class="ind-row" data-focus-id="${esc(r.name)}"${r.alert ? ' data-alert="true"' : ""}${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
         <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
         <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : r.desc)}</span></div>`).join("")}</div>`;
 }
