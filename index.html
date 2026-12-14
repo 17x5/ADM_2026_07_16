@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 00:16";</script>
+<script>const APP_VERSION = "2026-12-15 | 00:22";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -199,13 +199,12 @@ button.etf { font: inherit; }
 .lage { border-bottom: 1px solid var(--line-soft); }
 .lage > summary { display: grid; grid-template-columns: 10px 1fr auto 12px; gap: 10px; align-items: center; min-height: 40px; font-size: 14px; list-style: none; }
 .lage > summary::-webkit-details-marker { display: none; }
-.mark { width: 10px; text-align: center; font-weight: 700; color: var(--muted); }   /* ✓ passt, ≈ teilweise, ≠ weicht ab */
 .lage > summary::after { content: "›"; color: var(--muted); font-size: 16px; transition: transform 0.15s; justify-self: end; }
 .lage[open] > summary::after { transform: rotate(90deg); }
 .lage[open] { padding-bottom: 8px; }
 .ind-row[data-chart]:active { background: var(--card-inset); }
 .ind-row__val { font-size: 13px; font-weight: 600; }
-.ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; white-space: pre-line; }
 .ref { font-size: 12px; padding: 6px 3px; text-decoration: none; }
 .news-row { display: grid; grid-template-columns: 10px 1fr; gap: 2px 8px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line-soft); }
 .news-row span:last-child { grid-column: 2; color: var(--muted); }
@@ -444,6 +443,25 @@ const PHASES = {
   C:  { level: "red",    x: 366, y: 80, name: "Welle C: Die Panik", desc: "Die Angst ist gross, und der Markt erwartet starke Schwankungen. Ein Boden ist nicht bestätigt." },
 };
 const PHASE_ORDER = ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"];
+// Woran das Cockpit die Welle erkennt (Regeln in detectPhase) und wie es weitergehen kann
+const PHASE_MORE = {
+  W3: { rule: "Angst & Gier zwischen 45 und 75, Marktbreite über 45.",
+        next: "Steigt Angst & Gier auf 76 oder mehr: Welle 5. Fällt Angst & Gier oder die Marktbreite unter 45: Welle A." },
+  W5: { rule: "Angst & Gier bei 76 oder mehr: extreme Gier.",
+        next: "Kippt die Stimmung, folgt meist Welle A. Bleibt die Gier hoch, kann der Anstieg noch weiterlaufen." },
+  A:  { rule: "Angst & Gier unter 45 oder Marktbreite unter 45, aber noch keine Panik.",
+        next: "Beruhigt sich der Markt (Angst & Gier und Marktbreite wieder über 45): zurück zu Welle 3. Steigt der VIX über 28 und fällt Angst & Gier unter 30: Welle C." },
+  B:  { rule: "Angst & Gier bei 35 oder mehr, aber Marktbreite unter 35: nur wenige grosse Aktien tragen den Markt.",
+        next: "Steigt die Marktbreite wieder: Welle 3. Kippt die Stimmung: Welle A oder C." },
+  C:  { rule: "VIX über 28 und Angst & Gier unter 30.",
+        next: "Fällt der VIX unter 28 oder steigt Angst & Gier über 30: zurück zu Welle A. Ob ein Boden wahrscheinlich ist, zeigt der Erholungs-Radar." },
+};
+function phaseExplain(code, fg, breadth, vix) {
+  if (!code) return "–";
+  const p = PHASES[code], more = PHASE_MORE[code] || {};
+  return [`${p.name}. ${p.desc}`, more.rule && `Erkannt an: ${more.rule}`,
+    `Heute: Angst & Gier ${fmt(fg, 0)}, Marktbreite ${fmt(breadth, 0)}, VIX ${fmt(vix, 1)}.`, more.next && `Wie es weitergeht: ${more.next}`].filter(Boolean).join("\n");   // Zeilenumbrüche: .ind-row__desc pre-line
+}
 
 const TABS = [
   { id: "lage",   label: "Lage" },        // Lagebild, Gemini und Details (ersetzt Fazit und Diagnose, 14.12.2026)
@@ -916,7 +934,7 @@ function buildModel(m) {
       row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
-      row("Welle (Stimmungsphase)", phase.status, phaseLevel, phase.code ? PHASES[phase.code].name : "–"),
+      row("Welle (Stimmungsphase)", phase.code ? `${phase.code} · ${phase.status}` : phase.status, phaseLevel, phaseExplain(phase.code, fg, breadth, vix)),
     ]},
     { id: "finanz", name: "Finanzsystem: Steckt es sich an?", rows: [
       row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
@@ -1698,8 +1716,8 @@ const PANELS = {
   lage(model) {
     const d = model.diag, x = ui.analysis;
     const parts = x && Array.isArray(x.texts[ui.style]) ? x.texts[ui.style] : null;
-    // Abgleich Cockpit und News: Zeichen statt Farben (eine blaue Ampel versteht niemand)
-    const mark = (r) => `<span class="mark" aria-hidden="true">${{ match: "✓", partly: "≈", news: "≠", numbers: "≠" }[r] || "–"}</span>`;
+    // Abgleich Cockpit und News als Ampel: grün passt, gelb teilweise, rot weicht ab (kein Blau)
+    const mark = (r) => dot({ match: "green", partly: "yellow", news: "red", numbers: "red" }[r] || "none");
     const tone = { GUT: "gut", NEUTRAL: "neutral", SCHLECHT: "schlecht", KEINE: "keine Schlagzeile" };
     return `
       <div class="seg" role="group" aria-label="Sprachniveau">${STYLE_LEVELS.map((st, i) =>
@@ -1711,7 +1729,7 @@ const PANELS = {
       </div>${dataWarnings(model)}
       ${analysisNote()}
       ${x ? `${parts ? parts.slice(2).map((t, i) => `<p class="sec"><b>${SECTIONS[i + 2]}</b><br>${withRefs(t, x.sources)}</p>`).join("") : fazitText(x.texts[ui.style], x.sources)}
-        <details class="lage"><summary>${mark(x.level === "blue" ? "match" : x.level === "none" ? "none" : "partly")}<span>${esc(x.title)}</span><span></span></summary>
+        <details class="lage"><summary>${mark(x.level === "blue" ? "match" : x.level === "none" ? "none" : x.title.includes("schlimmer") ? "news" : "partly")}<span>${esc(x.title)}</span><span></span></summary>
           ${x.topics.map((t) => `<div class="news-row">${mark(t.result)}<span><b>${esc(t.name)}:</b> ${COMPARE_TEXT[t.result]}</span><span>News: ${tone[t.tone]}. Cockpit: ${esc(t.text)}.</span></div>`).join("")}
           ${x.tip ? `<p class="tip">${esc(x.tip)}.</p>` : ""}
           ${sourceList(x.sources)}
