@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 19:43";</script>
+<script>const APP_VERSION = "2026-12-14 | 20:20";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -356,7 +356,8 @@ const CONFIG = {
   staleMinutes: 90,                     // ältere Daten werden gelb markiert (bei offener Börse)
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
-  tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
+  tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",   // eigenes Layout, auch für die Kachel 200-Tage
+  tradingViewHighUrl: "https://www.tradingview.com/chart/?symbol=SIX%3AVWRA&interval=W",   // Wochenchart für die Kachel vom Hoch
   storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
@@ -1324,12 +1325,12 @@ function renderEtfs(model) {
   const tp = rd(w?.trendPct, 1);
   if (isNum(tp)) {
     const tlvl = tp >= 0 ? "green" : "red";
-    tiles.push(`<div class="etf" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
+    tiles.push(`<a class="etf" href="${CONFIG.tradingViewUrl}" target="_blank" rel="noopener" aria-label="Chart mit 200-Tage-Linie in TradingView öffnen" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
       <span class="etf__name">${icon("trend")}200-Tage</span>
       <span class="etf__price num">${fmtPct(tp, 1)}</span>
       <span class="etf__chg num" data-level="${tlvl}">${dot(tlvl)}${tp >= 0 ? "Trend intakt" : "Trend gebrochen"}</span>
       ${isNum(w.sma200) ? `<span class="etf__date num">Linie ${fmt(w.sma200, 2)}</span>` : ""}
-    </div>`);
+    </a>`);
   } else {
     tiles.push(`<div class="etf"><span class="etf__name">${icon("trend")}200-Tage · –</span></div>`);
   }
@@ -1340,12 +1341,12 @@ function renderEtfs(model) {
     const lvl = level(dd, T.drawdown);
     const phase = dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
     const hd = w.highDate ? `${isoToDayMonth(w.highDate)}${w.highDate.slice(2, 4)}` : "";
-    tiles.push(`<div class="etf" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
+    tiles.push(`<a class="etf" href="${CONFIG.tradingViewHighUrl}" target="_blank" rel="noopener" aria-label="Wochenchart in TradingView öffnen" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
       <span class="etf__name">${icon("peak")}vom Hoch</span>
       <span class="etf__price num">${fmtPct(dd, 1)}</span>
       <span class="etf__chg num" data-level="${lvl}">${dot(lvl)}${phase}</span>
       ${hd ? `<span class="etf__date num">Hoch ${hd}</span>` : ""}
-    </div>`);
+    </a>`);
   } else {
     tiles.push(`<div class="etf"><span class="etf__name">${icon("peak")}vom Hoch · –</span></div>`);
   }
