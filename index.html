@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 00:30";</script>
+<script>const APP_VERSION = "2026-12-15 | 01:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -766,45 +766,69 @@ function diagnose(x) {
   return { ...d, parts, facts: x };
 }
 
-// Lagebild als Fliesstext in drei Sprachstufen (0 Einsteiger, 1 Erfahren, 2 Profi). Beschreibt nur die Lage, keine Handlung:
-// was zu tun ist, sagt der Tab Action.
-function lageText(d, style) {
-  const x = d.facts || {}, [b, f, w] = ["boerse", "fundament", "wirtschaft"].map((k) => (d.parts || []).find((p) => p.q === LAGE_Q[k]));
-  if (!b || !f) return d.text;
-  const S = (e, m, pr) => [e, m, pr][style] ?? m;
+// Tab Lage: nur Smileys, die auffallen (rot oder heute Farbe gewechselt), von links nach rechts; Erholung nur, wenn sie
+// gelb oder grün wird (Hoffnungszeichen). Am Schluss immer der Hintergrund. style: 0 Einsteiger, 1 Erfahren, 2 Profi.
+// Beschreibt nur die Lage, keine Handlung: was zu tun ist, sagt der Tab Action.
+const LEVEL_WORD = { green: "grün", yellow: "gelb", red: "rot" };
+const andList = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} und ${a.at(-1)}`;
+function lageItems(model, style) {
+  const m = model.raw, s = m.sentiment || {}, fw = m.fruehwarner || {}, er = m.erholung || {}, d = model.diag, x = d.facts || {};
+  const S = (e, mid, pr) => [e, mid, pr][style] ?? mid;
   const vix = fmt(x.vix, 1), fg = Math.round(x.fg), pc = fmt(x.putCall, 2), ratio = fmt(x.vixRatio, 2);
-  const reds = FW_KEYS.filter((k) => x.fw?.[k]?.red).length, n = fwCount(x.fw);
-  const boerse = {
-    ruhig: S("An der Börse ist es ruhig.", `Die Börse ist ruhig: VIX ${vix}, Angst & Gier ${fg}.`, `Börse ruhig: VIX ${vix}, Angst & Gier ${fg}, Put/Call ${pc}.`),
-    nervös: S("Die Anleger sind nervös, aber es herrscht keine Panik.", `Die Börse ist nervös: Angst & Gier steht bei ${fg}, der VIX bei ${vix}, aber ohne Panik.`,
-      `Börse nervös: VIX ${vix}, VIX-Kurve ${ratio}, Angst & Gier ${fg}, Put/Call ${pc}. Keine Panik, solange die VIX-Kurve unter 1 bleibt.`),
-    Panik: S("An der Börse herrscht Panik. Solche Phasen liegen oft nahe am Tief, sind aber schmerzhaft.", `Panik an der Börse: VIX ${vix}, Angst & Gier ${fg}. Solche Phasen liegen oft nahe am Tief.`,
-      `Panik: VIX ${vix}, VIX-Kurve ${ratio}, Angst & Gier ${fg}, Put/Call ${pc}.`),
-    überhitzt: S("Die Stimmung ist zu gut, die Anleger sind gierig.", `Die Stimmung ist überhitzt: Angst & Gier ${fg}.`, `Überhitzt: Angst & Gier ${fg}, Welle ${esc(x.phase)}.`),
-  }[b.word];
-  const fund = {
-    stabil: S("Das Finanzsystem ist stabil.", "Das Finanzsystem ist stabil, die Frühwarner sind ruhig.", `Finanzsystem stabil: Frühwarner ${reds} von ${n} rot, Finanzstress ${fmt(x.stress, 2)}.`),
-    wackelt: S("Im Finanzsystem zeigen sich erste Risse.", `Gleichzeitig zeigen sich erste Risse im Finanzsystem: ${reds} von ${n} Frühwarnern sind rot${x.fw?.credit?.red ? ", die Kreditaufschläge steigen" : ""}.`,
-      `Finanzsystem wackelt: Frühwarner ${reds} von ${n} rot, Credit Spreads ${fmt(x.hy, 2)} %${x.fw?.credit?.red ? " (über dem 50-Tage-Schnitt)" : ""}, Finanzstress ${fmt(x.stress, 2)}.`),
-    bricht: S("Der Stress hat das Finanzsystem erfasst.", `Der Stress hat das Finanzsystem erfasst: Finanzstress ${fmt(x.stress, 2)}, Credit Spreads ${fmt(x.hy, 2)} %.`,
-      `Finanzsystem bricht: Finanzstress ${fmt(x.stress, 2)}, Credit Spreads ${fmt(x.hy, 2)} %, Frühwarner ${reds} von ${n} rot.`),
-  }[f.word];
-  const wirt = !w || w.word === "unbekannt" ? "" : {
-    intakt: S("Die Wirtschaft hält.", "Die Wirtschaft hält, ein Rezessionssignal gibt es nicht.", `Wirtschaft intakt: Rezessionssignal ${fmt(x.sahm, 2)}, Zinskurve ${fmt(x.yc, 2)} pp.`),
-    schwächelt: S("Die Wirtschaft schwächelt.", `Die Wirtschaft schwächelt: ${isNum(x.sahm) && x.sahm >= T.sahm.yellow ? "die Arbeitslosigkeit steigt" : "die Zinskurve ist invertiert"}.`,
-      `Wirtschaft schwächelt: Rezessionssignal ${fmt(x.sahm, 2)}, Zinskurve ${fmt(x.yc, 2)} pp.`),
-    Rezession: S("Die Wirtschaft rutscht in eine Rezession.", `Rezessionssignal: Die Arbeitslosigkeit steigt deutlich (${fmt(x.sahm, 2)}).`,
-      `Rezession wahrscheinlich: Rezessionssignal ${fmt(x.sahm, 2)}, Zinskurve ${fmt(x.yc, 2)} pp.`),
-  }[w.word];
-  const sense = {
-    "Rücksetzer": "Bisher ist es ein Rücksetzer ohne Ansteckung.",
-    "Rücksetzer mit Warnzeichen": "Noch ist es ein Rücksetzer. Nehmen die Warnzeichen zu, kann daraus mehr werden.",
-    "Bärenmarkt-Gefahr": "Rückgänge können dann tief gehen und lange dauern.",
-    "Erholung": "Die Panik lässt nach, ein Boden ist aber noch nicht bestätigt.",
-    "Überhitzt": "Das Risiko für einen Rückschlag ist erhöht.",
-    "Ruhe mit Warnzeichen": "Die Ruhe an der Börse könnte täuschen.",
-  }[d.title] || "";
-  return [boerse, fund, wirt, sense].filter(Boolean).join(" ");
+  const yesterday = m.history?.length ? dayLevels(m.history.at(-1)) : {};
+  const reds = FW_KEYS.filter((k) => fw[k]?.red), n = fwCount(fw);
+  const FW_NAME = { smallCaps: "kleine Firmen", breadth: "der breite Markt", credit: "die Kredite", bitcoin: "Bitcoin" };
+  const fwPro = [fw.smallCaps && `Small Caps ${fmtPct(fw.smallCaps.diffPct, 1)}`, fw.breadth && `breiter Markt ${fmtPct(fw.breadth.diffPct, 1)}`,
+    fw.credit && `Credit Spreads ${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}`, fw.bitcoin && `Bitcoin ${fmtPct(fw.bitcoin.diffPct, 1)} vs. 20 Tage`].filter(Boolean).join(", ");
+  const code = model.phase.code, more = PHASE_MORE[code] || {};
+  const TEXT = {
+    Puls: { red: S("Die Schwankungen sind stark, die Anleger erwarten unruhige Tage.", `Der VIX steht bei ${vix}: Die Anleger erwarten starke Schwankungen.`, `VIX ${vix} (über 25), VIX-Kurve ${ratio}${x.vixRatio > 1 ? ", über 1: akute Angst" : ""}.`),
+      yellow: S("Die Börse ist unruhiger geworden.", `Der VIX steht bei ${vix}: erhöhte Nervosität, aber kein Stress.`, `VIX ${vix} (20 - 25), VIX-Kurve ${ratio}.`),
+      green: S("Die Börse hat sich beruhigt.", `Der VIX ist auf ${vix} gesunken: Die Börse ist ruhig.`, `VIX ${vix} (unter 20).`) },
+    Schutz: { red: S("Viele Anleger sichern sich gegen Verluste ab. Sie verkaufen nicht, sondern warten ab.", `Viele Anleger sichern sich gegen Verluste ab (Put/Call ${pc}). Sie verkaufen nicht, sondern warten ab.`, `Put/Call ${pc} (ab 0,8 nervös): viel Absicherung statt Verkäufe.`),
+      yellow: S("Die Anleger sichern sich etwas mehr ab.", `Put/Call ${pc}: Die Anleger sind vorsichtig.`, `Put/Call ${pc} (0,6 - 0,8).`),
+      green: S("Kaum jemand sichert sich noch ab.", `Put/Call ${pc}: wenig Absicherung, die Anleger sind entspannt.`, `Put/Call ${pc} (unter 0,6).`) },
+    Stimmung: { red: S("Die Anleger haben grosse Angst. Das kommt oft in der Nähe von Tiefs vor, ist aber noch kein Zeichen für einen Boden.",
+        `Angst & Gier ist auf ${fg} gefallen, das ist extreme Angst. Solche Werte kommen oft in der Nähe von Tiefs vor, bestätigen aber noch keinen Boden.`,
+        `Angst & Gier ${fg} (unter 25: extreme Angst), Vortag ${fmt(s.fearGreed?.prev, 0)}.`),
+      yellow: S(fg < 45 ? "Die Anleger sind vorsichtig." : "Die Anleger werden gierig.", `Angst & Gier ${fg}: ${fg < 45 ? "Angst" : "Gier"}, aber nicht extrem.`, `Angst & Gier ${fg}, Vortag ${fmt(s.fearGreed?.prev, 0)}.`),
+      green: S("Die Stimmung ist ausgeglichen.", `Angst & Gier ${fg}: Die Stimmung ist neutral.`, `Angst & Gier ${fg} (45 - 55).`) },
+    Fruehwarner: { red: S("Fast alle Warnlampen leuchten: Die Schwäche zieht sich durch den ganzen Markt.",
+        `${reds.length} von ${n} sind rot. ${andList(reds.map((k) => FW_NAME[k])).replace(/^./, (c) => c.toUpperCase())} schwächeln gleichzeitig. Der Rückgang ist breit, nicht nur bei einzelnen Aktien.`,
+        `${reds.length} von ${n} rot: ${fwPro}.`),
+      yellow: S("Einige Warnlampen leuchten.", `${reds.length} von ${n} sind rot: ${andList(reds.map((k) => FW_NAME[k]))}. Kippt ein weiterer, wird es ernst.`, `${reds.length} von ${n} rot: ${fwPro}.`),
+      green: S("Die Warnlampen sind wieder aus.", "Die Frühwarner sind wieder grün: Der Markt ist breit abgestützt.", `${reds.length} von ${n} rot: ${fwPro}.`) },
+    Welle: code ? { red: S("An der Börse herrscht Panik.", `${PHASES[code].name}. ${PHASES[code].desc}`, `Welle ${code}: ${more.rule || ""} Heute VIX ${vix}, Angst & Gier ${fg}.`),
+      yellow: S(PHASES[code].desc, `${PHASES[code].name}. ${PHASES[code].desc}`, `Welle ${code}: ${more.rule || ""} ${more.next || ""}`),
+      green: S("Der Markt ist gesund.", `${PHASES[code].name}. ${PHASES[code].desc}`, `Welle ${code}: ${more.rule || ""}`) } : {},
+  };
+  const NAME = { Puls: "Puls", Schutz: "Schutz", Stimmung: "Stimmung", Fruehwarner: "Frühwarner", Welle: code ? `Welle ${code}` : "Welle" };
+  const items = model.signals.filter((g) => g.key !== "Erholung" && g.level !== "none").flatMap((g) => {
+    const prev = yesterday[g.key], changed = prev && prev !== "none" && prev !== g.level;
+    if (g.level !== "red" && !changed) return [];
+    const head = `${NAME[g.key]}${changed ? (g.level === "red" ? ", heute neu rot" : `, heute ${LEVEL_WORD[g.level]}`) : ""}`;
+    return TEXT[g.key]?.[g.level] ? [{ head, text: TEXT[g.key][g.level] }] : [];
+  });
+  // Erholung: nur Hoffnungszeichen erwähnen
+  if (["yellow", "green"].includes(model.erLevel)) {
+    const ok = [er.fearTurn?.green && "die Angst dreht", er.vixCurve?.green && "der VIX entspannt sich", er.credit?.green && "der Kredit beruhigt sich"].filter(Boolean);
+    items.push({ head: "Erholung", text: model.erLevel === "green"
+      ? S("Die Panik lässt nach, ein Boden wird wahrscheinlicher.", `Alle drei Erholungszeichen sind erfüllt: ${andList(ok)}. Ein Boden wird wahrscheinlicher.`, `Erholungs-Radar 3 von 3: ${andList(ok)}.`)
+      : S("Erste Zeichen, dass die Angst nachlässt.", `Erste Erholungszeichen: ${andList(ok) || "auf dem Weg"}. Ein Boden ist noch nicht bestätigt.`, `Erholungs-Radar 2 von 3: ${andList(ok)}.`) });
+  }
+  if (!items.length) items.push({ head: "Smileys", text: S("Keine besonderen Signale.", "Keine besonderen Signale, alle Smileys im normalen Bereich.", "Kein Smiley rot, keiner hat seit gestern die Farbe gewechselt.") });
+  // Hintergrund: Wirtschaft und Finanzsystem (Finanzstress, Credit Spreads), entscheidet Rücksetzer oder Bärenmarkt
+  const wirt = (d.parts || []).find((p) => p.q === LAGE_Q.wirtschaft)?.word;
+  const fin = (isNum(x.stress) && x.stress > T.stress.red) || (isNum(x.hy) && x.hy >= T.hySpread.red) ? "bricht" : isNum(x.stress) && x.stress > 0 ? "angespannt" : isNum(x.stress) ? "ruhig" : null;
+  const wirtE = { intakt: "Die Wirtschaft hält", schwächelt: "Die Wirtschaft schwächelt", Rezession: "Die Wirtschaft rutscht in eine Rezession" }[wirt];
+  const finE = { ruhig: "das Finanzsystem ist ruhig", angespannt: "im Finanzsystem steigt der Stress", bricht: "der Stress hat das Finanzsystem erfasst" }[fin];
+  const sense = { "Rücksetzer": "Deshalb bleibt es vorerst ein Rücksetzer.", "Rücksetzer mit Warnzeichen": "Deshalb bleibt es vorerst ein Rücksetzer.",
+    "Bärenmarkt-Gefahr": "Damit droht ein längerer Rückgang.", "Erholung": "Gute Voraussetzungen, dass die Erholung hält." }[d.title] || "";
+  if (wirtE || finE) items.push({ head: "Hintergrund", text: S(
+    `${[wirtE, finE].filter(Boolean).join(", ")}. ${sense}`,
+    `${[wirtE && `${wirtE}${isNum(x.sahm) ? ` (Rezessionssignal ${fmt(x.sahm, 2)})` : ""}`, finE && `${finE}${isNum(x.stress) ? ` (Finanzstress ${fmt(x.stress, 2)})` : ""}`].filter(Boolean).join(", ")}. ${sense}`,
+    `Rezessionssignal ${fmt(x.sahm, 2)}, Zinskurve ${fmt(x.yc, 2)} pp, Finanzstress ${fmt(x.stress, 2)}, Credit Spreads ${fmt(x.hy, 2)} %. ${sense}`).trim() });
+  return items;
 }
 
 // Zürcher Zeit: shortDate "01.12.", dayDate "Mo 23.11.", hhmm "14:05"
@@ -1737,7 +1761,7 @@ const PANELS = {
       ${x ? `<p class="muted fs12">Stand ${shortDate(new Date(ui.analysisAt))} ${hhmm(new Date(ui.analysisAt))}</p>` : ""}
       <div data-focus-id="lage">
         <div class="verdict" data-level="${d.level}">${esc(d.title)}</div>
-        <p>${esc(lageText(d, ui.style))}</p>
+        ${lageItems(model, ui.style).map((it) => `<p class="sec"><b>${esc(it.head)}</b><br>${esc(it.text)}</p>`).join("")}
       </div>${dataWarnings(model)}
       ${analysisNote()}
       ${x ? `${parts ? parts.slice(2).map((t, i) => `<p class="sec"><b>${SECTIONS[i + 2]}</b><br>${withRefs(t, x.sources)}</p>`).join("") : fazitText(x.texts[ui.style], x.sources)}

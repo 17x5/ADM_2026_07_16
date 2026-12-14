@@ -8,7 +8,7 @@ const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.arg
 const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase, lageItems })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -191,6 +191,13 @@ test("Lagebild: Rezessionssignal → Bärenmarkt-Gefahr", () => expect(lage({ vi
 test("Lagebild: Finanzstress über 1 → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { stress: { value: 1.2 } } }).title, "Bärenmarkt-Gefahr"));
 test("Lagebild: ruhige Börse, Zinskurve invertiert → Ruhe mit Warnzeichen", () => expect(lage(calm, { rates: { yieldCurve: { value: -0.3 }, hySpread: { value: 3, prev: 3 } } }).title, "Ruhe mit Warnzeichen"));
 test("Lagebild hat immer drei Fragen, wenn Daten da sind", () => none((m) => m.diag.level !== "none" && m.diag.parts.length !== 3));
+
+// Tab Lage: nur auffällige Smileys (15.12.2026)
+const heads = (o, style = 1) => C.lageItems(C.buildModel(market(o)), style).map((i) => i.head).join("|");
+test("Lage: ruhiger Markt → keine besonderen Signale", () => expect(heads(calm).split("|")[0], "Smileys"));
+test("Lage: Stimmung heute neu rot wird genannt", () => heads({ fearGreed: 20 }).includes("Stimmung, heute neu rot") ? "" : heads({ fearGreed: 20 }));
+test("Lage: rote Erholung wird nie genannt", () => none((m) => C.lageItems(m, 1).some((i) => i.head === "Erholung") && m.erLevel === "red"));
+test("Lage: Texte ohne undefined oder NaN", () => none((m) => [0, 1, 2].some((st) => C.lageItems(m, st).some((i) => /undefined|NaN/.test(i.head + i.text)))));
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);
