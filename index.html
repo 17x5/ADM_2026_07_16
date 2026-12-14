@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-14 | 22:02";</script>
+<script>const APP_VERSION = "2026-12-14 | 22:26";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -407,6 +407,9 @@ const T = {
   bitcoin7d:    { yellow: -5,  red: -10, lowerIsWorse: true },   // Veränderung in %, der schlechtere der beiden Werte zählt
   bitcoin30d:   { yellow: -10, red: -20, lowerIsWorse: true },
   drawdown:     { yellow: -10, red: -20, lowerIsWorse: true },   // Abstand zum Allzeithoch in %: ab −10 % Korrektur, ab −20 % Bärenmarkt
+  vixCurve:     { yellow: 0.95, red: 1 },                // VIX ÷ VIX3M: bis 0,95 entspannt (wie Erholungs-Radar), über 1 Panik
+  stress:       { yellow: 0,   red: 1 },                  // Finanzstress-Index St. Louis Fed: 0 = Durchschnitt
+  sahm:         { yellow: 0.3, red: 0.5 },                // Sahm-Regel: ab 0,5 Rezessionssignal
   // Wellen-Modell (aus dem bisherigen Cockpit übernommen)
   phase: { overheatScore: 76, illusionBreadth: 35, illusionScoreMin: 35,
            knifeScore: 30, knifeVix: 28, correctionScore: 45, correctionBreadth: 45 },
@@ -819,12 +822,15 @@ function buildModel(m) {
   const ratioDiff = isNum(ratio) && isNum(q.goldOil?.avg1y) ? rd((ratio / q.goldOil.avg1y - 1) * 100, 1) : null;
   const oilDiff = isNum(q.oil?.value) && isNum(q.oil?.avg1y) ? rd((q.oil.value / q.oil.avg1y - 1) * 100, 1) : null;
   const goldDiff = rd(q.gold?.diffPct, 1);   // Abstand zum 50-Tage-Schnitt in %
+  const vixRatio = isNum(m.erholung?.vixCurve?.vix) && m.erholung.vixCurve.vix3m > 0 ? rd(m.erholung.vixCurve.vix / m.erholung.vixCurve.vix3m, 2) : null;
+  const macro = m.macro || {};
 
   // Einzelindikatoren je Kachel
   const row = (name, value, lvl, desc, tr = null, chart = null) => ({ name, value, level: lvl, desc, trend: tr, chart });
   const groups = [
     { id: "sentiment", name: "Sentiment & Nervosität", rows: [
       row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev), "vix"),
+      row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
       row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true)),
@@ -839,6 +845,8 @@ function buildModel(m) {
       row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
       row("MOVE-Index", fmt(q.move?.value, 1), level(rd(q.move?.value, 1), T.move), "Erwartete Schwankung von US-Staatsanleihen, das Gegenstück zum VIX.", trend(q.move?.value, q.move?.prev)),
       row("Zinskurve 10J–2J", isNum(r.yieldCurve?.value) ? fmtPct(r.yieldCurve.value, 2).replace(" %", " pp") : "–", level(r.yieldCurve?.value, T.yieldCurve), "Unter 0 ist die Kurve invertiert, historisch ein Rezessionsvorbote.", trend(r.yieldCurve?.value, r.yieldCurve?.prev, true)),
+      row("Finanzstress", fmt(macro.stress?.value, 2), level(rd(macro.stress?.value, 2), T.stress), "Index der St. Louis Fed aus 18 Werten (Zinsen, Kreditaufschläge, Volatilität). 0 = Durchschnitt, über 0 erhöht, über 1 deutlicher Stress. Wöchentlich.", trend(macro.stress?.value, macro.stress?.prev), "stress"),
+      row("Rezessionssignal", fmt(macro.sahm?.value, 2), level(rd(macro.sahm?.value, 2), T.sahm), "Sahm-Regel: Anstieg der US-Arbeitslosigkeit gegenüber dem Tief der letzten 12 Monate. Ab 0,5 Rezession wahrscheinlich. Monatlich.", trend(macro.sahm?.value, macro.sahm?.prev), "sahm"),
     ]},
     { id: "rohstoffe", name: "Rohstoffe: Öl & Gold", rows: [
       row("Gold-Öl-Ratio", isNum(ratio) ? `${fmt(ratio, 1)} : 1 · ${fmtPct(ratioDiff)}` : "–", level(ratioDiff, T.goldOilRatio), "So viele Fass Öl kostet eine Unze Gold. Prozent = Abstand zum 1-Jahres-Schnitt. Starker Anstieg = Krisenstimmung. Ab +15 % gelb, ab +30 % rot."),
@@ -1421,6 +1429,39 @@ const CHARTS = {
   },
 };
 
+Object.assign(CHARTS, {
+  vixCurve: (m) => {
+    const c = m.erholung?.vixCurve || {};
+    const v = isNum(c.vix) && c.vix3m > 0 ? c.vix / c.vix3m : null;
+    const lvl = level(rd(v, 2), T.vixCurve);
+    return { title: "VIX-Kurve (VIX ÷ VIX3M) · 1 Jahr", rows: c.chart, digits: 2,
+      lines: [[T.vixCurve.yellow, "var(--green)", "dashed", "0,95"], [T.vixCurve.red, "var(--red)", "dashed", "1"]],
+      level: lvl,
+      text: `Quotient ${fmt(v, 2)}: ${{ green: "entspannt.", yellow: "nervös, aber keine Panik.", red: "Panik, die kurzfristige Angst ist grösser als die für die nächsten 3 Monate." }[lvl] || "keine Daten."} `
+        + "Bis 0,95 zählt er im Erholungs-Radar als entspannt." };
+  },
+  stress: (m) => {
+    const x = m.macro?.stress || {};
+    const lvl = level(rd(x.value, 2), T.stress);
+    return { title: "Finanzstress (St. Louis Fed) · 2 Jahre", rows: x.chart, digits: 2,
+      lines: [[0, "var(--muted)", "dashed", "0"], [T.stress.red, "var(--red)", "dashed", "1"]],
+      legend: [["0 = Durchschnitt", "var(--muted)", "dashed"]],
+      level: lvl,
+      text: `Index ${fmt(x.value, 2)} (Stand ${ddmmyy(x.date)}): ${{ green: "weniger Stress als im Durchschnitt.", yellow: "erhöhter Stress.", red: "deutlicher Stress im Finanzsystem." }[lvl] || "keine Daten."} `
+        + "Erscheint wöchentlich mit einigen Tagen Verzögerung." };
+  },
+  sahm: (m) => {
+    const x = m.macro?.sahm || {};
+    const lvl = level(rd(x.value, 2), T.sahm);
+    return { title: "Rezessionssignal (Sahm-Regel) · 3 Jahre", rows: x.chart, digits: 2,
+      lines: [[T.sahm.yellow, "var(--yellow)", "dashed", "0,3"], [T.sahm.red, "var(--red)", "dashed", "0,5"]],
+      level: lvl,
+      text: `Wert ${fmt(x.value, 2)} (Stand ${x.date ? MONTH_NAME[x.date.slice(5, 7)] + " " + x.date.slice(2, 4) : "–"}): ${{ green: "kein Rezessionssignal.", yellow: "die Arbeitslosigkeit steigt, noch kein Signal.", red: "Rezessionssignal: grosse Rückgänge dauern dann meist länger." }[lvl] || "keine Daten."} `
+        + "Ab 0,5 gilt eine Rezession als wahrscheinlich. Fehlalarme kommen vor: Im August 2024 lag sie bei 0,57, ohne dass eine Rezession folgte." };
+  },
+});
+const MONTH_NAME = { "01": "Jan", "02": "Feb", "03": "Mär", "04": "Apr", "05": "Mai", "06": "Jun", "07": "Jul", "08": "Aug", "09": "Sep", "10": "Okt", "11": "Nov", "12": "Dez" };
+
 function worldChart(m, kind) {
   const w = m.etfs?.world || {};
   const tp = rd(w.trendPct, 1), dd = rd(w.drawdownPct, 1);
@@ -1455,10 +1496,11 @@ function chartSvg(c) {
     <line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="${bold ? 2 : 1.2}" stroke-dasharray="${STROKE[kind]}"/>
     ${Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 4}" y="${y(v) + 4}" font-size="10.5" fill="${col}">${label}</text>`}`).join("");
   // Monatsbeschriftung: Jan, Apr, Jul, Okt
-  const MONTH = { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
+  const long = (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5 > 500;   // über 1,5 Jahre: nur Januar beschriften
+  const MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
   const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)])
     .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
-      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="middle">${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}</text>`).join("");
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}</text>`).join("");
   const last = rows.at(-1);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
@@ -1571,6 +1613,7 @@ ${analysisMeta(model)}
       <div class="buy__bar" data-kind="${p.kind}"><b>${p.title}</b><span>${p.amount}</span></div>
       <div class="phases">${Object.entries(MARKET_PHASES).map(([k, x]) => `<span style="--c:${x.color}"${k === p.phase ? ' aria-current="true"' : ""}>${x.label}</span>`).join("")}</div>
       <p>${p.phase ? esc(buyReason(a)) : "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten."}</p>
+      ${["ABSTIEG", "CRASH"].includes(p.phase) && model.raw.macro?.sahm?.value >= T.sahm.red ? `<p class="error-text fs13">Rezessionssignal aktiv (Sahm-Regel): Grosse Rückgänge dauern dann meist länger.</p>` : ""}
       ${a?.chart ? `<button type="button" class="row-btn" data-action="chart" data-chart="sp500">${icon("trend", 14)}<span>S&amp;P 500 Chart · 1 Jahr</span>${icon("right", 14, "#6B7480")}</button>` : ""}
       ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
       ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}

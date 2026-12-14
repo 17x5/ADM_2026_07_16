@@ -351,11 +351,24 @@ def load_erholung(sentiment: dict | None, rates: dict | None) -> dict:
     vix, vix3m = last_prev("^VIX")["value"], last_prev("^VIX3M")["value"]
     limit = vix3m * VIX_CALM
     out["vixCurve"] = {"vix": vix, "vix3m": vix3m, "limit": rnd(limit), "green": vix <= limit}
+    # Verlauf VIX ÷ VIX3M fürs Chart-Fenster (nur Tage, an denen beide einen Schlusskurs haben)
+    v3 = dict(yahoo_closes("^VIX3M", "2y"))
+    out["vixCurve"]["chart"] = chart_rows([(d, v / v3[d]) for d, v in yahoo_closes("^VIX", "2y") if v3.get(d)], digits=3)
     if rates:
         hy = fred_series("BAMLH0A0HYM2", 15)
         vals = [v for _, v in hy]
         out["credit"] = {"value": vals[-1], "sma10": rnd(sma(vals, 10), 3), "green": vals[-1] < sma(vals, 10)}
     return out
+
+
+def load_macro() -> dict:
+    """Konjunktur und Finanzstress (FRED): Sahm-Regel monatlich, Finanzstress-Index wöchentlich."""
+    sahm = fred_series("SAHMREALTIME", 36)       # 3 Jahre
+    stress = fred_series("STLFSI4", 104)         # 2 Jahre
+    return {
+        "sahm":   {"value": sahm[-1][1], "prev": sahm[-2][1], "date": sahm[-1][0], "chart": [[d, rnd(v, 2)] for d, v in sahm]},
+        "stress": {"value": stress[-1][1], "prev": stress[-2][1], "date": stress[-1][0], "chart": [[d, rnd(v, 3)] for d, v in stress]},
+    }
 
 
 def load_history(sentiment: dict, old: dict) -> list[dict]:
@@ -493,6 +506,7 @@ def main() -> int:
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
         "history": safe(lambda: load_history(sentiment, old), "Vortage", errors) if sentiment else None,
         "action": safe(load_action, "Action", errors),
+        "macro": safe(load_macro, "Konjunktur", errors),
         "news": safe(lambda: load_news(errors), "News", errors),
         "errors": errors,
     }
