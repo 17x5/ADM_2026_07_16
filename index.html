@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 19:55";</script>
+<script>const APP_VERSION = "2026-12-15 | 20:25";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -477,15 +477,24 @@ const PHASE_MORE = {
 };
 // Wellen-Text nach Stufe (15.12.2026): Tendenz und nächste Welle für alle; Erfahren dazu Herkunft, Dauer und mögliche Wege;
 // Profi dazu Werte und Schwellen. Nur Fakten aus Regeln und Daten, keine Prognosen. Gibt [Einsteiger, Erfahren, Profi] zurück.
-const WAVE_TREND = {
-  W1: ["Erste Erholung nach der Panik. Oft folgt noch ein Rücksetzer.", "W2"],
-  W2: ["Rücksetzer nach dem Aufbruch. Danach folgt oft der stärkste Anstieg.", "W3"],
-  W3: ["Gesunder Anstieg, meist der stärkste Teil. Irgendwann folgt eine Pause.", "W4"],
-  W4: ["Pause im gesunden Markt. Oft folgt noch ein letzter Anstieg.", "W5"],
-  W5: ["Letzter Anstieg mit grosser Gier. Das Hoch ist meist nahe.", "A"],
-  A:  ["Erster Rückgang. Oft folgt eine Gegenbewegung nach oben.", "B"],
-  B:  ["Gegenbewegung nach oben, aber wenig abgestützt. Oft folgt noch ein Rückgang.", "C"],
-  C:  ["Starker Rückgang mit Panik. Danach beginnt ein neuer Zyklus.", "W1"],
+// [Phase und Bedeutung für den ETF, Tendenz, anderer möglicher Weg]
+const WAVE_TEXT = {
+  W1: ["Welle 1, der Aufbruch. Die Panik ist vorbei, erste Anleger kaufen wieder. Für deinen ETF heisst das: Die Kurse erholen sich, bleiben aber unsicher. Rückschläge sind häufig.",
+       "Tendenz: Meist folgt noch ein Rücksetzer (Welle 2).", "Kehrt die Panik zurück, folgt wieder Welle C."],
+  W2: ["Welle 2, der Rückstau. Nach der ersten Erholung kehrt die Angst zurück. Für deinen ETF heisst das: Die Kurse geben wieder nach, meist aber nicht unter das letzte Tief.",
+       "Tendenz: Danach folgt meist der stärkste Anstieg (Welle 3).", "Kehrt die Panik zurück, folgt wieder Welle C."],
+  W3: ["Welle 3, gesunder Markt. Die Stimmung ist ausgeglichen, und viele Aktien steigen mit. Für deinen ETF heisst das: gute Bedingungen, die Kurse steigen meist stetig.",
+       "Tendenz: Der Anstieg läuft meist weiter. Irgendwann folgt eine Pause (Welle 4).", "Wird die Gier extrem, folgt Welle 5."],
+  W4: ["Welle 4, die Konsolidierung. Nach dem Anstieg nehmen Anleger Gewinne mit. Für deinen ETF heisst das: Die Kurse treten an Ort oder geben etwas nach, der Aufwärtstrend ist aber nicht gebrochen.",
+       "Tendenz: Meist folgt noch ein letzter Anstieg (Welle 5).", "Wird die Angst gross, folgt Welle A, bei Panik Welle C."],
+  W5: ["Welle 5, die Euphorie. Die Anleger sind sehr gierig. Für deinen ETF heisst das: Die Kurse steigen noch, aber das Risiko eines Rückschlags ist hoch.",
+       "Tendenz: Das Hoch ist meist nahe, danach folgt der erste Rückgang (Welle A).", "Bleibt die Gier hoch, kann der Anstieg noch weiterlaufen."],
+  A:  ["Welle A, der Warnschuss. Die Anleger sind ängstlich geworden, und viele verkaufen. Für deinen ETF heisst das: Die Kurse schwanken stärker und können weiter fallen. Ein grösserer Rückgang ist möglich, aber nicht sicher.",
+       "Tendenz: Meist folgt eine Gegenbewegung nach oben (Welle B).", "Kippt die Angst in Panik, folgt direkt Welle C."],
+  B:  ["Welle B, mögliche Bullenfalle. Der Markt erholt sich, aber nur wenige Aktien tragen die Erholung. Für deinen ETF heisst das: Die Kurse steigen wieder, die Erholung kann aber schnell enden.",
+       "Tendenz: Oft folgt noch ein Rückgang (Welle C).", "Steigen wieder viele Aktien mit, wird daraus ein gesunder Markt (Welle 3)."],
+  C:  ["Welle C, die Panik. Die Anleger haben grosse Angst und verkaufen. Für deinen ETF heisst das: Starke Verluste in kurzer Zeit sind möglich. Ein Boden ist noch nicht bestätigt.",
+       "Tendenz: Nach der Panik beginnt ein neuer Zyklus (Welle 1).", "Ob ein Boden naht, zeigt der Erholungs-Radar."],
 };
 // Wege aus jeder Welle (wie next_wave in scripts/update_market.py). any: eine Bedingung genügt.
 const PANIC = { to: "C", conds: [["vix", ">", 28], ["fg", "<", 30]] };
@@ -499,30 +508,51 @@ const WAVE_PATHS = {
   B:  () => [{ to: "W3", conds: [["fg", ">=", 55], ["breadth", ">=", 50]] }, { to: "A", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, PANIC],
   C:  () => [{ to: "W1", any: true, conds: [["vix", "<=", 28], ["fg", ">=", 30]] }],
 };
-const COND_NAME = { fg: "Angst & Gier", breadth: "Marktbreite", vix: "VIX" };
+const COND_NAME = { fg: "Angst & Gier", breadth: "Die Marktbreite", vix: "Der VIX" };
 const COND_WORD = { ">": "über", ">=": "ab", "<": "unter", "<=": "bis" };
+// Was eine Schwelle bedeutet (für den Profi-Text): Schlüssel "wert op schwelle"
+const COND_MEANING = {
+  "vix>28": "Ab 28 rechnet der Markt mit Panik-Schwankungen", "vix<=28": "Bis 28 lässt die Panik nach",
+  "fg<30": "Unter 30 herrscht starke Angst", "fg>=30": "Ab 30 lässt die extreme Angst nach",
+  "fg>=45": "Ab 45 ist die Angst verflogen", "fg<45": "Unter 45 überwiegt die Angst",
+  "fg>=55": "Ab 55 ist die Stimmung klar positiv", "fg<60": "Unter 60 lässt die Gier deutlich nach", "fg>=76": "Ab 76 herrscht extreme Gier",
+  "breadth>=45": "Ab 45 steigen wieder genug Aktien mit", "breadth<45": "Unter 45 tragen zu wenige Aktien den Markt",
+  "breadth>=50": "Ab 50 ist der Anstieg breit abgestützt",
+};
 const waveName = (c) => `Welle ${String(c).replace(/^W/, "")}`;   // W4 → Welle 4, A → Welle A
+// Text je Stufe (15.12.2026): Einsteiger = Phase, Bedeutung für den ETF, Tendenz. Erfahren = dazu Dauer und der andere Weg.
+// Profi = dazu, welche Zahl jetzt entscheidet und warum. Nur Fakten aus Regeln und Daten. Gibt [Einsteiger, Erfahren, Profi] zurück.
 function waveTexts(code, vals, wave) {
-  if (!code || !WAVE_TREND[code]) return ["–", "–", "–"];
-  const [trend, nxt] = WAVE_TREND[code], nextName = PHASES[nxt].name.replace(/^Welle \w+: /, "");
-  const base = `${trend} Als Nächstes meist: ${waveName(nxt)} (${nextName}).`;
-  // Herkunft und Dauer aus dem Verlauf, nur wenn der Beginn der Welle im Verlauf liegt
+  if (!code || !WAVE_TEXT[code]) return ["–", "–", "–"];
+  const [meaning, trend, alt] = WAVE_TEXT[code];
+  const easy = `${meaning} ${trend}`;
   const log = Object.entries(wave?.log || {}).sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => c);
   let n = 0; while (n < log.length && log[log.length - 1 - n] === code) n++;
   const since = log.at(-1) === code && n < log.length ? ` Seit ${n} ${n === 1 ? "Börsentag" : "Börsentagen"} in ${waveName(code)}, vorher ${waveName(log[log.length - 1 - n])}.` : "";
+  const mid = `${easy} ${alt}${since}`;
+  // Profi: Weg mit den meisten erfüllten Bedingungen, bei Gleichstand der mit der kleinsten fehlenden Lücke
+  const d = (k) => k === "vix" ? 1 : 0, f = (k, v) => fmt(v, d(k));
   const ok = ([k, op, v]) => isNum(vals[k]) && ({ ">": vals[k] > v, ">=": vals[k] >= v, "<": vals[k] < v, "<=": vals[k] <= v })[op];
-  const paths = WAVE_PATHS[code](wave?.code === code ? wave?.peak : null).filter(Boolean);
-  const words = paths.map((p) => `${waveName(p.to)}, wenn ${p.conds.map(([k, op, v]) => `${COND_NAME[k]} ${COND_WORD[op]} ${fmt(v, k === "vix" ? 0 : 0)}`).join(p.any ? " oder " : " und ")}`);
-  const mid = `${base}${since} Mögliche Wege: ${words.join("; ")}.`;
-  const share = (p) => p.conds.filter(ok).length / p.conds.length;
-  const pro = paths.map((p) => `→ ${waveName(p.to)}: ${p.conds.map((c) => {
-    const [k, op, v] = c, d = k === "vix" ? 1 : 0, val = vals[k];
-    if (!isNum(val)) return `${COND_NAME[k]} fehlt`;
-    return `${COND_NAME[k]} ${fmt(val, d)} (${COND_WORD[op]} ${fmt(v, 0)}${ok(c) ? " ✓" : `, ${val < v ? "+" : "−"}${fmt(Math.abs(v - val), d)}`})`;
-  }).join(p.any ? " oder " : ", ")}`);
-  const ranked = paths.filter((p) => !p.any).map((p) => [p.to, share(p)]).sort((a, b) => b[1] - a[1]);
-  const nearest = ranked.length > 1 && ranked[0][1] > ranked[1][1] ? ` Am nächsten: ${waveName(ranked[0][0])} (${ranked[0][1] * 100 | 0} % der Bedingungen erfüllt).` : "";
-  return [base, mid, `${base}${since}\n${pro.join("\n")}${nearest ? "\n" + nearest.trim() : ""}`];   // Profi: Wege als Zahlen statt Worte
+  const gap = ([k, , v]) => Math.abs(v - vals[k]) / Math.max(Math.abs(v), 1);
+  const paths = WAVE_PATHS[code](wave?.code === code ? wave?.peak : null).filter(Boolean)
+    .filter((p) => p.conds.every(([k]) => isNum(vals[k])))
+    .map((p) => { const miss = p.conds.filter((c) => !ok(c)); return { ...p, miss, done: p.conds.filter(ok), share: p.any ? (miss.length < p.conds.length ? 1 : 0) : 1 - miss.length / p.conds.length, gap: miss.length ? Math.min(...miss.map(gap)) : 0 }; })
+    .sort((a, b) => b.share - a.share || a.gap - b.gap);
+  if (!paths.length) return [easy, mid, mid];
+  const thr = (k, v) => fmt(v, Number.isInteger(v) ? 0 : d(k));
+  const say = ([k, op, v]) => COND_MEANING[`${k}${op}${v}`] || `Die Schwelle liegt ${COND_WORD[op]} ${thr(k, v)}`;
+  const low = (k) => COND_NAME[k].replace(/^(Der|Die) /, (m) => m.toLowerCase());
+  const needs = (p) => `Für ${waveName(p.to)} müsste ${p.miss.map(([k, op, v]) => `${low(k)} ${op.startsWith(">") ? "auf" : "unter"} ${thr(k, v)} ${op.startsWith(">") ? "steigen" : "fallen"} (heute ${f(k, vals[k])}, ${fmt(Math.abs(v - vals[k]), d(k))} Punkte entfernt)`).join(p.any ? " oder " : " und ")}.`;
+  const [top, ...rest] = paths;
+  const key = (top.any || top.miss.length === 1) ? top.miss.slice().sort((a, b) => gap(a) - gap(b))[0] : null;
+  let pro;
+  if (!top.miss.length) pro = `Die Bedingungen für ${waveName(top.to)} sind erfüllt.`;
+  else if (key) {   // nur eine Zahl fehlt: sie entscheidet
+    pro = `Entscheidend ist jetzt ${low(key[0])}. ${COND_NAME[key[0]]} steht bei ${f(key[0], vals[key[0]])}. ${say(key)}. Ist diese Schwelle erreicht, folgt ${waveName(top.to)}.`;
+    if (top.done.length && !top.any) pro += ` ${top.done.map(([k, op, v]) => `${COND_NAME[k]} ist mit ${f(k, vals[k])} schon ${COND_WORD[op]} ${thr(k, v)}`).join(", ")}. Für ${waveName(top.to)} fehlt nur noch ${low(key[0])}.`;
+  } else pro = needs(top);
+  for (const p of rest.slice(0, 1)) if (p.miss.length) pro += ` ${needs(p)}`;
+  return [easy, mid, `${mid} ${pro}`];
 }
 
 const TABS = [
