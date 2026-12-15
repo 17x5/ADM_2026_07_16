@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 19:05";</script>
+<script>const APP_VERSION = "2026-12-15 | 19:10";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1521,7 +1521,7 @@ function renderWave(model) {
 
   $("waveCard").dataset.level = lvl;
   $("waveBar").dataset.level = lvl;
-  $("waveBar").innerHTML = `Welle ${esc(code || "–")} · ${esc(model.phase.status)} <a href="#tabsCard" data-tab="ind" data-open="boerse" data-focus="Welle (Stimmungsphase)">Details</a>`;
+  $("waveBar").textContent = `Welle ${code || "–"} · ${model.phase.status}`;   // Details-Link entfernt: Antippen der Grafik führt dorthin
   $("waveChart").innerHTML = `<svg viewBox="0 0 388 100" role="img" aria-label="Wellen-Zyklus, aktuell Welle ${esc(code || "unbekannt")}">
     <rect x="236" y="14" width="68" height="50" fill="var(--red)" opacity="0.08"/>
     <line x1="0" y1="18" x2="388" y2="18" stroke="var(--line)" stroke-dasharray="3 3"/>
