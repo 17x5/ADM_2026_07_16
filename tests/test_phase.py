@@ -52,3 +52,20 @@ assert um.btc_signal(True, 15, 14, 40)["confirms"] == 1
 assert um.btc_signal(True, 22, 21, 40)["confirms"] == 2
 assert um.btc_signal(True, None, None, None)["red"] is False                   # fehlende Werte bestätigen nicht
 print("Bitcoin-Signal ok")
+
+# SIX-Handelstage und ETF-Quelle (15.12.2026: Yahoo lieferte den Montag nicht)
+from datetime import date, datetime  # noqa: E402
+at = lambda s: um.last_six_close(datetime.fromisoformat(s + "+00:00"))
+assert um.easter(2027) == date(2027, 3, 28)
+assert at("2026-12-15T05:30") == "2026-12-14"      # Dienstag früh → Montag
+assert at("2026-12-15T17:30") == "2026-12-15"      # 18:30 Zürich → heute
+assert at("2026-12-14T06:00") == "2026-12-11"      # Montag früh → Freitag
+assert at("2026-12-28T08:00") == "2026-12-23"      # 24.–26.12. kein Handel
+assert at("2027-01-04T08:00") == "2026-12-30"      # 31.12., 1./2.1. kein Handel
+six = {"value": 153.14, "prev": 153.02, "changePct": 0.08, "date": "2026-12-14"}
+yah = {"value": 153.02, "prev": 154.06, "changePct": -0.68, "date": "2026-12-11"}
+um.six_quote, um.last_prev = (lambda *a: dict(six)), (lambda *a: dict(yah))
+assert um.etf_quote({"isin": "X", "currency": "CHF", "ticker": "T"})["source"] == "SIX"    # neuerer Tag gewinnt
+um.six_quote = lambda *a: None
+assert um.etf_quote({"isin": "X", "currency": "CHF", "ticker": "T"})["source"] == "Yahoo"  # SIX fällt aus
+print("SIX-Handelstage und ETF-Quelle ok")

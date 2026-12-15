@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 01:06";</script>
+<script>const APP_VERSION = "2026-12-15 | 06:49";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -145,6 +145,7 @@ button.etf { font: inherit; }
 .etf__chg[data-dir="down"] { color: var(--red-text); }
 .etf__chg[data-dir="up"]   { color: var(--green-text); }
 .etf__date { font-size: 10px; color: var(--muted); }
+.etf__date[data-stale="true"] { color: var(--yellow); }
 .etf__chg[data-level="green"]  { color: var(--green-text); }
 .etf__chg[data-level="yellow"] { color: var(--yellow); }
 .etf__chg[data-level="red"]    { color: var(--red-text); }
@@ -1525,7 +1526,7 @@ function renderEtfs(model) {
       <span class="etf__name">${icon(ic)}${w} % · ${esc(e.name)}</span>
       <span class="etf__price num">${fmt(e.price, 2)}<span class="etf__cur"> ${esc(e.currency)}</span></span>
       <span class="etf__chg num" data-dir="${dir}">${isNum(e.changePct) ? arrow(dir === "up" ? "better" : dir === "down" ? "worse" : "same") : ""}${fmtPct(e.changePct)}</span>
-      ${e.date ? `<span class="etf__date num">Kurs ${isoToDayMonth(e.date)}</span>` : ""}
+      ${e.date ? `<span class="etf__date num"${e.stale ? ' data-stale="true" title="Neuerer Schlusskurs fehlt"' : ""}>Kurs ${isoToDayMonth(e.date)}${e.stale ? " · veraltet" : ""}</span>` : ""}
     </a>`;
   })()];
   // Zweite Kachel: Abstand von VWRA zur 200-Tage-Linie (darüber = langfristiger Aufwärtstrend)

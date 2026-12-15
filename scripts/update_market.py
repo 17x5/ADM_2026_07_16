@@ -6,6 +6,7 @@ Ersetzt die fünf Einzel-Workflows (ETF, Gold, Öl, MOVE, Zinskurve).
 Eine Quelle darf ausfallen, die übrigen Werte bleiben erhalten.
 
 Quellen (alle ohne Pflicht-Key):
+  SIX            → ETF-Kurs und Vortag (Yahoo als Ersatz)
   Yahoo Finance  → ETF inkl. 200-Tage-Linie und Allzeithoch, S&P 500, MOVE, Gold, Öl, Bitcoin, Frühwarner, Bollinger
   FRED           → Zinskurve (T10Y2Y), Credit Spreads (BAMLH0A0HYM2)
                    mit Secret FRED_API_KEY über die offizielle API, sonst CSV
@@ -36,7 +37,7 @@ CNN_HEADERS = {**UA, "Referer": "https://edition.cnn.com/", "Origin": "https://e
                "Accept": "application/json, text/plain, */*"}   # ohne diese Header: HTTP 418
 FRED_KEY = os.environ.get("FRED_API_KEY", "").strip()
 
-ETFS = {  # Schlüssel → Yahoo-Ticker (ISIN nur zur Dokumentation)
+ETFS = {  # Schlüssel → Yahoo-Ticker; ISIN + Währung für die SIX-Abfrage
     "world": {"ticker": "VWRA.SW",  "name": "All-World",      "currency": "CHF", "isin": "IE00BK5BQT80", "weight": 100},
 }
 TREND_DAYS = 200      # 200-Tage-Linie für VWRA
@@ -106,6 +107,11 @@ def yahoo_rows(ticker: str, rng: str = "6mo") -> list[tuple[str, float | None]]:
     res = json.loads(get(f"{base}?range={rng}&interval=1d"))["chart"]["result"][0]
     rows = [(datetime.fromtimestamp(ts, timezone.utc).date().isoformat(), None if c is None else float(c))
             for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"])]
+    # Yahoo lässt den letzten Tag manchmal leer, obwohl regularMarketPrice ihn kennt: dann damit füllen statt verwerfen
+    meta = res.get("meta") or {}
+    if rows and rows[-1][1] is None and meta.get("regularMarketPrice") and meta.get("regularMarketTime"):
+        if datetime.fromtimestamp(meta["regularMarketTime"], timezone.utc).date().isoformat() == rows[-1][0]:
+            rows[-1] = (rows[-1][0], float(meta["regularMarketPrice"]))
     while rows and rows[-1][1] is None:
         rows.pop()
     if len(rows) > 1 and rows[-2][1] is None:
@@ -161,17 +167,81 @@ def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digit
 
 
 # ── Datenquellen ──────────────────────────────────────────────
+def six_quote(isin: str, currency: str) -> dict | None:
+    """Schlusskurs direkt von der SIX (Börse Zürich, 15 Min. verzögert, ohne Key). None, wenn nichts Brauchbares kommt."""
+    url = ("https://www.six-group.com/fqs/snap.json?select=ValorId,ClosingPrice,ClosingPerformance,"
+           f"PreviousClosingPrice,MarketDate&where=ValorId={isin}{currency}4")
+    row = dict(zip(*(lambda j: (j["colNames"], j["rowData"][0]))(json.loads(get(url)))))
+    last, prev, d = row.get("ClosingPrice"), row.get("PreviousClosingPrice"), str(row.get("MarketDate") or "")
+    if not last or not re.fullmatch(r"\d{8}", d):
+        return None
+    return {"value": rnd(float(last), 3), "prev": rnd(float(prev), 3) if prev else None,
+            "changePct": rnd((last / prev - 1) * 100, 2) if prev else None, "date": f"{d[:4]}-{d[4:6]}-{d[6:]}"}
+
+
+def easter(y: int) -> date:
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    n = h + l - 7 * m + 114
+    return date(y, n // 31, n % 31 + 1)
+
+
+def six_holidays(y: int) -> set[date]:
+    """Tage ohne Handel an der SIX."""
+    e = easter(y)
+    return {date(y, 1, 1), date(y, 1, 2), e - timedelta(2), e + timedelta(1), date(y, 5, 1), e + timedelta(39),
+            e + timedelta(50), date(y, 8, 1), date(y, 12, 24), date(y, 12, 25), date(y, 12, 26), date(y, 12, 31)}
+
+
+def six_trading_day(d: date) -> bool:
+    return d.weekday() < 5 and d not in six_holidays(d.year)
+
+
+def last_six_close(now: datetime | None = None) -> str:
+    """Letzter SIX-Handelstag mit Schlusskurs (Schluss 17:30, mit Verzögerung ab 18:00 Zürcher Zeit)."""
+    now = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Europe/Zurich"))
+    d = now.date() if now.hour >= 18 else now.date() - timedelta(1)
+    while not six_trading_day(d):
+        d -= timedelta(1)
+    return d.isoformat()
+
+
+def etf_quote(cfg: dict) -> dict:
+    """Kurs und Vortag: SIX zuerst, Yahoo als Ersatz. Gewinnt der neuere Tag, bei Gleichstand die SIX."""
+    six = yahoo = None
+    try:
+        six = six_quote(cfg["isin"], cfg["currency"])
+    except Exception:
+        pass
+    try:
+        yahoo = last_prev(cfg["ticker"], 3)
+    except Exception:
+        if not six:
+            raise
+    q = max((x for x in (six, yahoo) if x), key=lambda x: (x["date"], x is six))
+    q["source"] = "SIX" if q is six else "Yahoo"
+    return q
+
+
 def load_etfs() -> dict:
-    out = {}
+    out, expected = {}, last_six_close()
     for key, cfg in ETFS.items():
-        q = last_prev(cfg["ticker"], 3)
+        q = etf_quote(cfg)
         out[key] = {"name": cfg["name"], "currency": cfg["currency"],
                     "price": q["value"], "prevClose": q["prev"], "changePct": q["changePct"],
-                    "date": q["date"], "ticker": cfg["ticker"], "weight": cfg["weight"]}
+                    "date": q["date"], "ticker": cfg["ticker"], "weight": cfg["weight"], "source": q["source"],
+                    "expected": expected, "stale": q["date"] < expected}
         # 200-Tage-Linie und Abstand zum Allzeithoch (Schlusskurse seit Auflage).
         # Fällt das aus, bleibt der Kurs erhalten.
         try:
             hist = yahoo_closes(cfg["ticker"], "max")
+            if hist and hist[-1][0] < q["date"]:
+                hist.append((q["date"], q["value"]))   # Yahoo hinkt nach: aktuellen Kurs anhängen
             closes = [v for _, v in hist]
             last = closes[-1]
             if len(closes) >= TREND_DAYS:
@@ -481,7 +551,7 @@ def check_data(result: dict) -> list[str]:
         if age(q["date"]) > MAX_AGE_DAYS + 2:
             found.append(f"{key} veraltet: {q['date']}")
     for key, q in (result["etfs"] or {}).items():
-        if age(q["date"]) > MAX_AGE_DAYS:
+        if q.get("stale") or age(q["date"]) > MAX_AGE_DAYS:
             found.append(f"ETF {key} veraltet: {q['date']}")
     if result["sentiment"] and age(max(result["sentiment"]["days"]["vix"])) > MAX_AGE_DAYS:
         found.append("CNN veraltet: " + max(result["sentiment"]["days"]["vix"]))
