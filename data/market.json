@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-15T17:35+00:00",
+  "updated": "2026-12-15T18:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 23.1,
+      "value": 23.0,
       "prev": 23.9,
       "week": 29.3,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 25.14,
+      "value": 25.21,
       "prev": 24.61
     },
     "putCall": {
-      "value": 0.886,
+      "value": 0.888,
       "prev": 0.865
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
-        "2026-12-15": 23.1
+        "2026-12-15": 23.0
       },
       "vix": {
         "2026-12-02": 18.38,
@@ -38,7 +38,7 @@
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
         "2026-12-14": 24.61,
-        "2026-12-15": 25.14
+        "2026-12-15": 25.21
       },
       "putCall": {
         "2026-12-02": 0.761,
@@ -50,7 +50,7 @@
         "2026-12-10": 0.862,
         "2026-12-11": 0.871,
         "2026-12-14": 0.865,
-        "2026-12-15": 0.886
+        "2026-12-15": 0.888
       }
     },
     "parts": {
@@ -67,7 +67,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 14.6,
+        "score": 14.4,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 5.0,
+        "score": 4.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -98,7 +98,7 @@
       24.5,
       27.8,
       25.8,
-      23.1
+      23.0
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-15",
-          25.14
+          25.21
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-15",
-          23.1
+          23.0
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 6932.23,
+      "value": 6953.06,
       "prev": 6984.58,
-      "changePct": -0.75,
+      "changePct": -0.45,
       "date": "2026-12-15",
-      "sma200": 7374.83,
+      "sma200": 7374.94,
       "below200": true
     },
     "move": {
-      "value": 92.15,
+      "value": 92.18,
       "prev": 92.36,
-      "changePct": -0.22,
+      "changePct": -0.2,
       "date": "2026-12-15"
     },
     "gold": {
-      "value": 3726.5,
+      "value": 3736.5,
       "prev": 3689.6,
-      "changePct": 1.0,
+      "changePct": 1.27,
       "date": "2026-12-15",
-      "sma50": 3921.95,
-      "diffPct": -4.98
+      "sma50": 3922.15,
+      "diffPct": -4.73
     },
     "oil": {
-      "value": 75.89,
+      "value": 75.95,
       "prev": 77.52,
-      "changePct": -2.1,
+      "changePct": -2.03,
       "date": "2026-12-15",
       "avg1y": 83.79
     },
     "bitcoin": {
-      "value": 44780.68,
+      "value": 45303.77,
       "prev": 45696.64,
-      "changePct": -2.0,
+      "changePct": -0.86,
       "date": "2026-12-15",
-      "pct7d": -5.32,
-      "pct30d": -31.43
+      "pct7d": -4.22,
+      "pct30d": -30.63
     },
     "goldOil": {
       "avg1y": 54.8
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 258.28,
-      "sma50": 274.05,
-      "diffPct": -5.76,
+      "price": 259.46,
+      "sma50": 274.08,
+      "diffPct": -5.33,
       "red": true
     },
     "breadth": {
-      "price": 208.32,
-      "sma50": 216.22,
-      "diffPct": -3.65,
+      "price": 209.01,
+      "sma50": 216.23,
+      "diffPct": -3.34,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44783.55,
-      "sma20": 51490.49,
-      "diffPct": -13.03,
+      "price": 45303.77,
+      "sma20": 51516.5,
+      "diffPct": -12.06,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-15",
-          44784.0,
-          51490.0
+          45304.0,
+          51517.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 23.1,
+      "value": 23.0,
       "min10": 24.5,
       "green": false
     },
     "vixCurve": {
-      "vix": 25.14,
-      "vix3m": 25.58,
-      "limit": 24.3,
+      "vix": 25.23,
+      "vix3m": 25.65,
+      "limit": 24.37,
       "green": false,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-15",
-          0.983
+          0.984
         ]
       ]
     },
@@ -7638,7 +7638,8 @@
           "red": true
         }
       },
-      "below200": true
+      "below200": true,
+      "wave": null
     },
     {
       "date": "2026-12-14",
@@ -7664,17 +7665,18 @@
           "red": true
         }
       },
-      "below200": true
+      "below200": true,
+      "wave": null
     }
   ],
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-15",
-    "price": 6931.65,
+    "price": 6954.63,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -11.35,
-    "sma200": 7374.83,
+    "drawdownPct": -11.05,
+    "sma200": 7374.94,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8934,7 +8936,7 @@
       ],
       [
         "2026-12-15",
-        6932.0,
+        6955.0,
         7375.0
       ]
     ]
@@ -9556,13 +9558,6 @@
     },
     {
       "topic": "zinsen",
-      "published": "15.12. 09:50",
-      "source": "WSJ",
-      "title": "U.K. Jobs Market Cools More Than Expected as BOE Mulls Rate Decision",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOejZiQVZaX0V5Q2NqbjRlRzNVbmZIQjFJZnF1cGo3czlIZTNTM2JVLU82aFM4dkxQTmc2Y0NfMTB1YnFHSXR6TG1DZ2dFN1ZxeURGcmlxeGxtWE5uQTUyanJyWUhnaHNCMk1YdVc2bnh1TGtvS21TQmVXM0JNdy1hYmwtVzN4RHVSNkx3SEh4MA?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "14.12. 22:02",
       "source": "Yahoo Finance",
       "title": "U.S. Treasury Yield Spread Narrows to Two-Year Low on Prospect of More Fed Hikes",
@@ -9591,6 +9586,19 @@
     }
   ],
   "errors": [],
+  "wave": {
+    "date": "2026-12-15",
+    "code": "A",
+    "peak": null,
+    "base": {
+      "date": null,
+      "code": null,
+      "peak": null
+    },
+    "log": {
+      "2026-12-15": "A"
+    }
+  },
   "today": {
     "date": "2026-12-15",
     "breadth": 44.8
