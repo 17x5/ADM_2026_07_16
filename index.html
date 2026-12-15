@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 20:25";</script>
+<script>const APP_VERSION = "2026-12-15 | 23:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1130,6 +1130,16 @@ function buildModel(m) {
     g.rows.forEach((r) => { r.alert = r.level === "red" && r.trend === "worse"; });
     g.alert = g.rows.some((r) => r.alert);
   });
+  // S&P 500 als erste Zeile der Gruppe Börse (15.12.2026, aus Tab Action verschoben).
+  // Nur Anzeige: erst nach Gruppenampel und Blinken eingefügt, zählt nicht fürs Lagebild.
+  const sp = m.action;
+  if (sp && sp.phase in MARKET_PHASES) {
+    const pct = Math.round(Math.abs(sp.drawdownPct));
+    groups.find((g) => g.id === "boerse").rows.unshift(row("S&P 500", fmt(sp.price, 0),
+      { HOCH: "green", ERHOLUNG: "green", ABSTIEG: "yellow", CRASH: "red" }[sp.phase],
+      `US-Leitindex. Phase: ${MARKET_PHASES[sp.phase].label}, ${pct ? `${pct} % unter dem Höchststand vom ${isoToDayMonth(sp.highDate)}${sp.highDate.slice(0, 4)}` : "am Höchststand"}. Hoch bis −5 %, Crash ab −20 % ohne Aufwärtstrend.`,
+      trend(q.sp500?.value, q.sp500?.prev, true), sp.chart ? "sp500" : null));
+  }
 
   // Gesamtampel: gewichteter Score, Veto-Regeln, 200-Tage-Linie und 3-Tage-Regel
   const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history,
@@ -1900,11 +1910,8 @@ const PANELS = {
   },
 
   action(model) {
-    const a = model.raw.action, p = currentPlan(model), ctx = p.ctx;
+    const p = currentPlan(model), ctx = p.ctx;
     const d = (iso) => dayDate(new Date(`${iso}T12:00:00Z`));
-    const n0 = (v) => fmt(v, 0);
-    const toHigh = a ? a.high * 0.95 : null, toTrend = a ? a.sma200 * 1.01 : null;
-    const kv = (x, y) => `<div class="kv"><span>${x}</span><span class="num">${y}</span></div>`;
     return `${TEST_MODE ? `<p class="error-text">Testansicht, nichts wird gespeichert</p>` : ""}
       <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
       <div class="buy__bar" data-kind="${p.kind}" data-now="${p.pulse}"><b>${p.title}</b><span>${p.amount}</span></div>
@@ -1914,13 +1921,8 @@ const PANELS = {
       <details class="lage"><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
-      ${a?.chart ? `<button type="button" class="row-btn" data-action="chart" data-chart="sp500">${icon("trend", 14)}<span>S&amp;P 500 Chart · 1 Jahr</span>${icon("right", 14, "#6B7480")}</button>` : ""}
       ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
-      ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}
-      ${p.phase ? `<details class="buy__details"><summary>Details</summary>
-        ${kv("Phase S&P 500", MARKET_PHASES[a.phase].label)}${kv("S&P 500", n0(a.price))}${kv(`Höchststand ${isoToDayMonth(a.highDate)}${a.highDate.slice(0, 4)}`, n0(a.high))}${kv("200-Tage-Schnitt", n0(a.sma200))}
-        ${kv("Hoch ab", n0(toHigh))}${toTrend < toHigh ? kv("Erholung ab", n0(toTrend)) : ""}${kv("Crash unter", n0(a.high * 0.8))}
-      </details>` : ""}`;
+      ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}`;
   },
 
   ind(model) {
