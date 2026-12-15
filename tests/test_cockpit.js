@@ -11,7 +11,7 @@ const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_V
 try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase, lageItems })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase, lageItems, waveTexts })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -124,6 +124,12 @@ const multi = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\
 test("14.12.2026: Abschnitte auf mehreren Zeilen, mit Titeln oder einfachem | werden gelesen", () => expect([multi, answer({ e: okText.replace(/ \|\| /g, " | ") })].map((x) => C.parseFazit(x, facts, 12).texts.map((t) => t.length).join()).join(" "), "4,4,4 4,4,4"));
 const lined = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => okText.split(" || ").map((x, i) => `${k} ${i + 1}: ${x}`).join("\n")).join("\n");
 test("15.12.2026: Welle aus market.json hat Vorrang, ohne sie gilt die alte Regel", () => expect([C.detectPhase(40, 50, 20, "W4").code, C.detectPhase(40, 50, 20).code, C.detectPhase(40, 50, 20, "x").code, C.detectPhase(null, 50, 20, "W1").code].join(), "W4,A,A,"));
+test("15.12.2026: Wellen-Text je Stufe – Tendenz für alle, Wege ab Erfahren, Zahlen nur Profi", () => {
+  const v = { fg: 23, breadth: 45, vix: 25.1 }, w = { log: { "2026-12-11": "W4", "2026-12-14": "A", "2026-12-15": "A" } };
+  const bad = ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"].filter((k) => { const [e, m, p] = C.waveTexts(k, v, { log: {} }); return !e.includes("Als Nächstes") || !m.includes("Mögliche Wege") || !p.includes("→"); });
+  const [e, m, p] = C.waveTexts("A", v, w);
+  return bad.join() || (e.includes("Wege") ? "Einsteiger mit Wegen" : "") || (!m.includes("Seit 2 Börsentagen in Welle A, vorher Welle 4") ? m : "") || (!p.includes("VIX 25,1 (über 28, +2,9)") ? p : "");
+});
 test("15.12.2026: Alle 8 Wellen haben Erklärung und Status", () => ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"].filter((k) => !C.detectPhase(50, 50, 20, k).status || !C.PHASES[k]).join());
 test("14.12.2026: Welle C erst ab VIX über 28", () => expect([[24.5, 50, 24.11], [24.5, 50, 28], [24.5, 50, 28.1], [31, 50, 35]].map((x) => C.detectPhase(...x).code).join(), "A,A,C,A"));
 test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[3]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 19:10";</script>
+<script>const APP_VERSION = "2026-12-15 | 19:55";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -475,11 +475,54 @@ const PHASE_MORE = {
   C:  { rule: "VIX über 28 und Angst & Gier unter 30.",
         next: "Fällt der VIX unter 28 oder steigt Angst & Gier über 30: Welle 1 (Aufbruch). Ob ein Boden wahrscheinlich ist, zeigt der Erholungs-Radar." },
 };
-function phaseExplain(code, fg, breadth, vix) {
-  if (!code) return "–";
-  const p = PHASES[code], more = PHASE_MORE[code] || {};
-  return [`${p.name}. ${p.desc}`, more.rule && `Erkannt an: ${more.rule}`,
-    `Heute: Angst & Gier ${fmt(fg, 0)}, Marktbreite ${fmt(breadth, 0)}, VIX ${fmt(vix, 1)}.`, more.next && `Wie es weitergeht: ${more.next}`].filter(Boolean).join("\n");   // Zeilenumbrüche: .ind-row__desc pre-line
+// Wellen-Text nach Stufe (15.12.2026): Tendenz und nächste Welle für alle; Erfahren dazu Herkunft, Dauer und mögliche Wege;
+// Profi dazu Werte und Schwellen. Nur Fakten aus Regeln und Daten, keine Prognosen. Gibt [Einsteiger, Erfahren, Profi] zurück.
+const WAVE_TREND = {
+  W1: ["Erste Erholung nach der Panik. Oft folgt noch ein Rücksetzer.", "W2"],
+  W2: ["Rücksetzer nach dem Aufbruch. Danach folgt oft der stärkste Anstieg.", "W3"],
+  W3: ["Gesunder Anstieg, meist der stärkste Teil. Irgendwann folgt eine Pause.", "W4"],
+  W4: ["Pause im gesunden Markt. Oft folgt noch ein letzter Anstieg.", "W5"],
+  W5: ["Letzter Anstieg mit grosser Gier. Das Hoch ist meist nahe.", "A"],
+  A:  ["Erster Rückgang. Oft folgt eine Gegenbewegung nach oben.", "B"],
+  B:  ["Gegenbewegung nach oben, aber wenig abgestützt. Oft folgt noch ein Rückgang.", "C"],
+  C:  ["Starker Rückgang mit Panik. Danach beginnt ein neuer Zyklus.", "W1"],
+};
+// Wege aus jeder Welle (wie next_wave in scripts/update_market.py). any: eine Bedingung genügt.
+const PANIC = { to: "C", conds: [["vix", ">", 28], ["fg", "<", 30]] };
+const WAVE_PATHS = {
+  W1: (pk) => [{ to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, isNum(pk) && { to: "W2", conds: [["fg", "<=", pk - 5]] }, PANIC],
+  W2: () => [{ to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, PANIC],
+  W3: () => [{ to: "W5", conds: [["fg", ">=", 76]] }, { to: "W4", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }],
+  W4: () => [{ to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, { to: "A", conds: [["fg", "<", 30]] }, PANIC],
+  W5: () => [{ to: "A", any: true, conds: [["fg", "<", 60], ["breadth", "<", 45]] }],
+  A:  () => [{ to: "B", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, PANIC],
+  B:  () => [{ to: "W3", conds: [["fg", ">=", 55], ["breadth", ">=", 50]] }, { to: "A", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, PANIC],
+  C:  () => [{ to: "W1", any: true, conds: [["vix", "<=", 28], ["fg", ">=", 30]] }],
+};
+const COND_NAME = { fg: "Angst & Gier", breadth: "Marktbreite", vix: "VIX" };
+const COND_WORD = { ">": "über", ">=": "ab", "<": "unter", "<=": "bis" };
+const waveName = (c) => `Welle ${String(c).replace(/^W/, "")}`;   // W4 → Welle 4, A → Welle A
+function waveTexts(code, vals, wave) {
+  if (!code || !WAVE_TREND[code]) return ["–", "–", "–"];
+  const [trend, nxt] = WAVE_TREND[code], nextName = PHASES[nxt].name.replace(/^Welle \w+: /, "");
+  const base = `${trend} Als Nächstes meist: ${waveName(nxt)} (${nextName}).`;
+  // Herkunft und Dauer aus dem Verlauf, nur wenn der Beginn der Welle im Verlauf liegt
+  const log = Object.entries(wave?.log || {}).sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => c);
+  let n = 0; while (n < log.length && log[log.length - 1 - n] === code) n++;
+  const since = log.at(-1) === code && n < log.length ? ` Seit ${n} ${n === 1 ? "Börsentag" : "Börsentagen"} in ${waveName(code)}, vorher ${waveName(log[log.length - 1 - n])}.` : "";
+  const ok = ([k, op, v]) => isNum(vals[k]) && ({ ">": vals[k] > v, ">=": vals[k] >= v, "<": vals[k] < v, "<=": vals[k] <= v })[op];
+  const paths = WAVE_PATHS[code](wave?.code === code ? wave?.peak : null).filter(Boolean);
+  const words = paths.map((p) => `${waveName(p.to)}, wenn ${p.conds.map(([k, op, v]) => `${COND_NAME[k]} ${COND_WORD[op]} ${fmt(v, k === "vix" ? 0 : 0)}`).join(p.any ? " oder " : " und ")}`);
+  const mid = `${base}${since} Mögliche Wege: ${words.join("; ")}.`;
+  const share = (p) => p.conds.filter(ok).length / p.conds.length;
+  const pro = paths.map((p) => `→ ${waveName(p.to)}: ${p.conds.map((c) => {
+    const [k, op, v] = c, d = k === "vix" ? 1 : 0, val = vals[k];
+    if (!isNum(val)) return `${COND_NAME[k]} fehlt`;
+    return `${COND_NAME[k]} ${fmt(val, d)} (${COND_WORD[op]} ${fmt(v, 0)}${ok(c) ? " ✓" : `, ${val < v ? "+" : "−"}${fmt(Math.abs(v - val), d)}`})`;
+  }).join(p.any ? " oder " : ", ")}`);
+  const ranked = paths.filter((p) => !p.any).map((p) => [p.to, share(p)]).sort((a, b) => b[1] - a[1]);
+  const nearest = ranked.length > 1 && ranked[0][1] > ranked[1][1] ? ` Am nächsten: ${waveName(ranked[0][0])} (${ranked[0][1] * 100 | 0} % der Bedingungen erfüllt).` : "";
+  return [base, mid, `${base}${since}\n${pro.join("\n")}${nearest ? "\n" + nearest.trim() : ""}`];   // Profi: Wege als Zahlen statt Worte
 }
 
 const TABS = [
@@ -495,6 +538,7 @@ const ETF = { key: "world", icon: "globe", weight: 100, ticker: "VWRA.SW" };
 const etfUrl = (ticker) => `https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}/`;
 
 // key = Zeile in der Gemini-Antwort, ask = Vorgabe für den Tab Frage
+const descText = (d, style) => Array.isArray(d) ? d[style] ?? d[1] : d;   // Text je Stufe oder ein Text für alle
 const STYLE_LEVELS = [
   { key: "EINSTEIGER", label: "Einsteiger", ask: "Alltagssprache, kurze Sätze, jedes Fachwort zuerst einfach erklären" },
   { key: "ERFAHREN",   label: "Erfahren",   ask: "gängige Börsenbegriffe ohne Erklärung" },
@@ -815,9 +859,7 @@ function lageItems(model, style) {
         `${reds.length} von ${n} rot: ${fwPro}.`),
       yellow: S("Einige Warnlampen leuchten.", `${reds.length} von ${n} sind rot: ${andList(reds.map((k) => FW_NAME[k]))}. Kippt ein weiterer, wird es ernst.`, `${reds.length} von ${n} rot: ${fwPro}.`),
       green: S("Die Warnlampen sind wieder aus.", "Die Frühwarner sind wieder grün: Der Markt ist breit abgestützt.", `${reds.length} von ${n} rot: ${fwPro}.`) },
-    Welle: code ? { red: S("An der Börse herrscht Panik.", `${PHASES[code].name}. ${PHASES[code].desc}`, `Welle ${code}: ${more.rule || ""} Heute VIX ${vix}, Angst & Gier ${fg}.`),
-      yellow: S(PHASES[code].desc, `${PHASES[code].name}. ${PHASES[code].desc}`, `Welle ${code}: ${more.rule || ""} ${more.next || ""}`),
-      green: S("Der Markt ist gesund.", `${PHASES[code].name}. ${PHASES[code].desc}`, `Welle ${code}: ${more.rule || ""}`) } : {},
+    Welle: code ? Object.fromEntries(["red", "yellow", "green"].map((l) => [l, waveTexts(code, { fg: rd(s.fearGreed?.value), breadth: rd(s.parts?.stock_price_breadth?.score), vix: rd(s.vix?.value, 1) }, model.raw.wave)[style] ])) : {},
   };
   const NAME = { Puls: "Puls", Schutz: "Schutz", Stimmung: "Stimmung", Fruehwarner: "Frühwarner", Welle: code ? `Welle ${code}` : "Welle" };
   const items = model.signals.filter((g) => g.key !== "Erholung" && g.level !== "none").flatMap((g) => {
@@ -1007,7 +1049,7 @@ function buildModel(m) {
       row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
-      row("Welle (Stimmungsphase)", phase.code ? `${phase.code} · ${phase.status}` : phase.status, phaseLevel, phaseExplain(phase.code, fg, breadth, vix)),
+      row("Welle (Stimmungsphase)", phase.code ? `${phase.code} · ${phase.status}` : phase.status, phaseLevel, waveTexts(phase.code, { fg, breadth, vix }, m.wave)),
     ]},
     { id: "finanz", name: "Finanzsystem: Steckt es sich an?", rows: [
       row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
@@ -1372,7 +1414,7 @@ function geminiErrorText(err) {
 
 async function askQuestion(model, question, styleIdx, job) {
   const d = geminiData(model), p = currentPlan(model);
-  const rows = model.groups.flatMap((g) => g.rows).map((r) => `${r.name}: ${r.value} (${LEVEL_TEXT[r.level]}). ${r.desc}`).join("\n");
+  const rows = model.groups.flatMap((g) => g.rows).map((r) => `${r.name}: ${r.value} (${LEVEL_TEXT[r.level]}). ${descText(r.desc, 1)}`).join("\n");
   d.cockpit += `\nFrühwarner: ${LEVEL_TEXT[model.fwLevel]}. Lagebild: ${model.diag.title} (${(model.diag.parts || []).map((p) => `${p.q} ${p.word}`).join("; ")}).\nTab Action: ${p.title} ${p.amount}. Nächster Kauftag ${isoToDayMonth(p.next)}\n${rows}`;
   const prompt = `Du beantwortest Fragen zur Börse. Sprachniveau: ${STYLE_LEVELS[styleIdx].ask}.
 
@@ -1807,7 +1849,7 @@ const PANELS = {
       ${analysisNote()}
       <div data-focus-id="lage">
         <div class="verdict" data-level="${d.level}">${esc(d.title)}</div>
-        ${lageItems(model, ui.style).map((it) => `<p class="sec"><b>${esc(it.head)}</b><br>${esc(it.text)}</p>`).join("")}
+        ${lageItems(model, ui.style).map((it) => `<p class="sec"><b>${esc(it.head)}</b><br>${esc(it.text).replace(/\n/g, "<br>")}</p>`).join("")}
       </div>${dataWarnings(model)}
       ${x ? `${parts ? parts.slice(2).map((t, i) => `<p class="sec"><b>${SECTIONS[i + 2]}</b><br>${withRefs(t, x.sources)}</p>`).join("") : fazitText(x.texts[ui.style], x.sources)}
         <details class="lage"><summary>${mark(sumKind)}<span>${esc(title)}</span><span></span></summary>
@@ -1908,7 +1950,7 @@ function renderGroupDetail(model, id) {
     <div>${g.rows.map((r) => `
       <div class="ind-row" data-focus-id="${esc(r.name)}"${r.alert ? ' data-alert="true"' : ""}${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
         <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
-        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : r.desc)}</span></div>`).join("")}</div>`;
+        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>`).join("")}</div>`;
 }
 
 function renderPanel(model) {
