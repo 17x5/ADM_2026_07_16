@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-15T20:46+00:00",
+  "updated": "2026-12-15T21:06+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 22.8,
+      "value": 22.3,
       "prev": 23.9,
       "week": 29.3,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 24.53,
+      "value": 25.03,
       "prev": 24.61
     },
     "putCall": {
-      "value": 0.889,
+      "value": 0.891,
       "prev": 0.865
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
-        "2026-12-15": 22.8
+        "2026-12-15": 22.3
       },
       "vix": {
         "2026-12-02": 18.38,
@@ -38,7 +38,7 @@
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
         "2026-12-14": 24.61,
-        "2026-12-15": 24.53
+        "2026-12-15": 25.03
       },
       "putCall": {
         "2026-12-02": 0.761,
@@ -50,12 +50,12 @@
         "2026-12-10": 0.862,
         "2026-12-11": 0.871,
         "2026-12-14": 0.865,
-        "2026-12-15": 0.889
+        "2026-12-15": 0.891
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 1.4,
+        "score": 1.2,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -63,11 +63,11 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 44.8,
+        "score": 44.6,
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 13.0,
+        "score": 12.4,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 5.0,
+        "score": 4.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 10.2,
+        "score": 8.0,
         "rating": "extreme fear"
       }
     },
@@ -98,7 +98,7 @@
       24.5,
       27.8,
       25.8,
-      22.8
+      22.3
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-15",
-          24.53
+          25.03
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-15",
-          22.8
+          22.3
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 6931.05,
+      "value": 6893.46,
       "prev": 6984.58,
-      "changePct": -0.77,
+      "changePct": -1.3,
       "date": "2026-12-15",
-      "sma200": 7374.83,
+      "sma200": 7374.64,
       "below200": true
     },
     "move": {
-      "value": 92.6,
+      "value": 92.61,
       "prev": 92.36,
-      "changePct": 0.26,
+      "changePct": 0.27,
       "date": "2026-12-15"
     },
     "gold": {
-      "value": 3730.3,
+      "value": 3727.7,
       "prev": 3689.6,
-      "changePct": 1.1,
+      "changePct": 1.03,
       "date": "2026-12-15",
-      "sma50": 3922.02,
-      "diffPct": -4.89
+      "sma50": 3921.98,
+      "diffPct": -4.95
     },
     "oil": {
-      "value": 76.0,
+      "value": 75.93,
       "prev": 77.52,
-      "changePct": -1.96,
+      "changePct": -2.05,
       "date": "2026-12-15",
       "avg1y": 83.79
     },
     "bitcoin": {
-      "value": 45439.51,
+      "value": 45341.02,
       "prev": 45696.64,
-      "changePct": -0.56,
+      "changePct": -0.78,
       "date": "2026-12-15",
-      "pct7d": -3.93,
-      "pct30d": -30.42
+      "pct7d": -4.14,
+      "pct30d": -30.57
     },
     "goldOil": {
       "avg1y": 54.8
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 257.33,
-      "sma50": 274.03,
-      "diffPct": -6.1,
+      "price": 256.56,
+      "sma50": 274.02,
+      "diffPct": -6.37,
       "red": true
     },
     "breadth": {
-      "price": 208.24,
-      "sma50": 216.22,
-      "diffPct": -3.69,
+      "price": 207.39,
+      "sma50": 216.2,
+      "diffPct": -4.07,
       "red": true
     },
     "credit": {
@@ -4737,13 +4737,13 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45439.51,
-      "sma20": 51523.29,
-      "diffPct": -11.81,
+      "price": 45341.02,
+      "sma20": 51518.37,
+      "diffPct": -11.99,
       "below": true,
-      "vixConfirm": false,
+      "vixConfirm": true,
       "fearConfirm": true,
-      "confirms": 1,
+      "confirms": 2,
       "red": true,
       "chart": [
         [
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-15",
-          45440.0,
-          51523.0
+          45341.0,
+          51518.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 22.8,
+      "value": 22.3,
       "min10": 24.5,
       "green": false
     },
     "vixCurve": {
-      "vix": 24.46,
-      "vix3m": 25.12,
-      "limit": 23.86,
+      "vix": 24.99,
+      "vix3m": 25.49,
+      "limit": 24.22,
       "green": false,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-15",
-          0.974
+          0.98
         ]
       ]
     },
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-15",
-    "price": 6930.62,
+    "price": 6893.46,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -11.36,
-    "sma200": 7374.82,
+    "drawdownPct": -11.84,
+    "sma200": 7374.64,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-15",
-        6931.0,
+        6893.0,
         7375.0
       ]
     ]
@@ -9516,9 +9516,9 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "15.12. 20:34",
+      "published": "15.12. 22:02",
       "source": "Reuters",
-      "title": "Oracle jumps but US stocks decline as oil weighs",
+      "title": "Oracle jumps but US stocks close down as energy shares weigh",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5"
     },
     {
@@ -9601,6 +9601,6 @@
   },
   "today": {
     "date": "2026-12-15",
-    "breadth": 44.8
+    "breadth": 44.6
   }
 }
