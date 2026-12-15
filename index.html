@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 06:49";</script>
+<script>const APP_VERSION = "2026-12-15 | 09:15";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -302,6 +302,12 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
 .buy__bar[data-kind="buy"]  { background: var(--green); }
 .buy__bar[data-kind="hold"] { background: var(--yellow); }
 .buy__bar b { font-size: 15px; }
+/* 15.12.2026: gefüllt = heute handeln, nur Rahmen = Lage, aber nichts zu tun */
+.buy__bar[data-now="false"] { background: transparent; border: 2px solid var(--neutral); color: var(--text); padding: 4px 10px; }
+.buy__bar[data-now="false"][data-kind="buy"]  { border-color: var(--green); }
+.buy__bar[data-now="false"][data-kind="buy"] b { color: var(--green); }
+.buy__bar[data-now="false"][data-kind="hold"] { border-color: var(--yellow); }
+.buy__bar[data-now="false"][data-kind="hold"] b { color: var(--yellow); }
 .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 11px; text-align: center; color: var(--muted); }
 .phases span::before { content: ""; display: block; height: 6px; border-radius: 3px; margin-bottom: 4px; background: var(--c); opacity: 0.35; }
 .phases span[aria-current] { color: var(--text); font-weight: 700; }
@@ -913,8 +919,10 @@ function buyPlan(a, ack, today, ctx = {}) {
   return {
     ...base, extra,
     kind: hold ? "hold" : "buy",
-    title: hold ? "HALTEN" : extra ? "ZUKAUFEN" : "KAUFEN",
-    amount: hold ? "0 Tranchen" : count === 2 ? "2 Tranchen" : extra ? "1 Tranche extra" : due ? "1 Tranche" : `1 Tranche am ${next.slice(8)}.${next.slice(5, 7)}.`,
+    // 15.12.2026: Handlung immer mit Zeitpunkt. Ohne fälligen Kauf kein "KAUFEN", sondern die Lage + "Heute: nichts tun"
+    title: hold ? "HALTEN" : extra ? "HEUTE ZUKAUFEN" : due ? `${when} KAUFEN`
+      : ctx.basis === "gesund" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
+    amount: hold ? "0 Tranchen" : count === 2 ? "2 Tranchen" : extra ? "1 Tranche extra" : due ? "1 Tranche" : "Heute: nichts tun",
     words: extra ? ["ZUSÄTZLICHER", "KAUF", "EMPFOHLEN"] : due ? [when, hold ? "HALTEN" : "KAUFEN"]
       : inDays <= BUY.countdownDays ? ["KAUF", "IN", inDays === 1 ? "1 TAG" : `${inDays} TAGEN`] : null,
     wordKind: due && hold ? "hold" : "buy",
@@ -1817,7 +1825,7 @@ const PANELS = {
     const kv = (x, y) => `<div class="kv"><span>${x}</span><span class="num">${y}</span></div>`;
     return `${TEST_MODE ? `<p class="error-text">Testansicht, nichts wird gespeichert</p>` : ""}
       <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
-      <div class="buy__bar" data-kind="${p.kind}"><b>${p.title}</b><span>${p.amount}</span></div>
+      <div class="buy__bar" data-kind="${p.kind}" data-now="${p.pulse}"><b>${p.title}</b><span>${p.amount}</span></div>
       <p>${esc(actionReason(p, ctx))}</p>
       <div class="kv">${dot({ gesund: "green", angeschlagen: "yellow", krank: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
       <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
