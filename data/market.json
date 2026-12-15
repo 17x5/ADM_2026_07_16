@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-15T19:05+00:00",
+  "updated": "2026-12-15T19:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 22.9,
+      "value": 23.0,
       "prev": 23.9,
       "week": 29.3,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 25.18,
+      "value": 24.41,
       "prev": 24.61
     },
     "putCall": {
-      "value": 0.886,
+      "value": 0.884,
       "prev": 0.865
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
-        "2026-12-15": 22.9
+        "2026-12-15": 23.0
       },
       "vix": {
         "2026-12-02": 18.38,
@@ -38,7 +38,7 @@
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
         "2026-12-14": 24.61,
-        "2026-12-15": 25.18
+        "2026-12-15": 24.41
       },
       "putCall": {
         "2026-12-02": 0.761,
@@ -50,7 +50,7 @@
         "2026-12-10": 0.862,
         "2026-12-11": 0.871,
         "2026-12-14": 0.865,
-        "2026-12-15": 0.886
+        "2026-12-15": 0.884
       }
     },
     "parts": {
@@ -63,11 +63,11 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 45.0,
-        "rating": "fear"
+        "score": 45.2,
+        "rating": "neutral"
       },
       "put_call_options": {
-        "score": 14.6,
+        "score": 14.8,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 4.2,
+        "score": 4.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 9.8,
+        "score": 10.8,
         "rating": "extreme fear"
       }
     },
@@ -98,7 +98,7 @@
       24.5,
       27.8,
       25.8,
-      22.9
+      23.0
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-15",
-          25.18
+          24.41
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-15",
-          22.9
+          23.0
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 6928.22,
+      "value": 6946.23,
       "prev": 6984.58,
-      "changePct": -0.81,
+      "changePct": -0.55,
       "date": "2026-12-15",
-      "sma200": 7374.81,
+      "sma200": 7374.9,
       "below200": true
     },
     "move": {
-      "value": 93.12,
+      "value": 93.16,
       "prev": 92.36,
-      "changePct": 0.83,
+      "changePct": 0.87,
       "date": "2026-12-15"
     },
     "gold": {
-      "value": 3737.4,
+      "value": 3736.2,
       "prev": 3689.6,
-      "changePct": 1.3,
+      "changePct": 1.26,
       "date": "2026-12-15",
-      "sma50": 3922.17,
-      "diffPct": -4.71
+      "sma50": 3922.14,
+      "diffPct": -4.74
     },
     "oil": {
-      "value": 75.77,
+      "value": 76.25,
       "prev": 77.52,
-      "changePct": -2.26,
+      "changePct": -1.64,
       "date": "2026-12-15",
       "avg1y": 83.79
     },
     "bitcoin": {
-      "value": 45348.15,
+      "value": 45531.94,
       "prev": 45696.64,
-      "changePct": -0.76,
+      "changePct": -0.36,
       "date": "2026-12-15",
-      "pct7d": -4.12,
-      "pct30d": -30.56
+      "pct7d": -3.73,
+      "pct30d": -30.28
     },
     "goldOil": {
       "avg1y": 54.8
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 258.41,
-      "sma50": 274.05,
-      "diffPct": -5.71,
+      "price": 258.53,
+      "sma50": 274.06,
+      "diffPct": -5.67,
       "red": true
     },
     "breadth": {
-      "price": 208.45,
+      "price": 208.69,
       "sma50": 216.22,
-      "diffPct": -3.59,
+      "diffPct": -3.48,
       "red": true
     },
     "credit": {
@@ -4737,13 +4737,13 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45334.78,
-      "sma20": 51518.06,
-      "diffPct": -12.0,
+      "price": 45531.94,
+      "sma20": 51527.91,
+      "diffPct": -11.64,
       "below": true,
-      "vixConfirm": true,
+      "vixConfirm": false,
       "fearConfirm": true,
-      "confirms": 2,
+      "confirms": 1,
       "red": true,
       "chart": [
         [
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-15",
-          45335.0,
-          51518.0
+          45532.0,
+          51528.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 22.9,
+      "value": 23.0,
       "min10": 24.5,
       "green": false
     },
     "vixCurve": {
-      "vix": 25.1,
-      "vix3m": 25.6,
-      "limit": 24.32,
+      "vix": 24.46,
+      "vix3m": 25.17,
+      "limit": 23.91,
       "green": false,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-15",
-          0.98
+          0.972
         ]
       ]
     },
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-15",
-    "price": 6927.51,
+    "price": 6945.35,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -11.4,
-    "sma200": 7374.81,
+    "drawdownPct": -11.17,
+    "sma200": 7374.9,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-15",
-        6928.0,
+        6945.0,
         7375.0
       ]
     ]
@@ -9530,13 +9530,6 @@
     },
     {
       "topic": "aktien",
-      "published": "15.12. 14:08",
-      "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Rebound On Key Inflation Data Watch",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNa1RvdHJlREE1Y1docHQ2SEJyMzJDVjJfLTZpSjEzdG9PQ2hJdHQxaFNSdUhlLW1lSF9ZSkg5WktkWVUtRF9RT2xJN2VENThPYnNPRzRoTDJ1UEdiREExRXhyUGRnck9KT3lFYkNEQ05wX3A4S01Ga0JpZEZoamgtUUFMUzNDT2RsajU2SzNCVHp6UQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "15.12. 13:50",
       "source": "Yahoo Finance",
       "title": "The S&P 500 is having its fourth-worst start to December since 1950, but history says a Santa Claus rally could still be coming",
@@ -9548,6 +9541,13 @@
       "source": "Yahoo Finance",
       "title": "Stock Futures Rise After the S&P 500 Slides Back Into a Correction",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY0FaZ0ZzT2lhcFgzc210aUFLRGx4b2Z1dXExcjJwbnVpQXo4ajhJZHhuSWs2bzVncjlPX0ZUbVRUTXZIVzNKOTFaX3hqMEF2WUdDTDZkYm92UklwQzU1R19venlmOUJIU3k2Q2QzelZvMExkMmhVU1VjM29IcUR5ekp4Nkx5WHJpS2VUeXNlN0tfRG8?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "15.12. 12:52",
+      "source": "Yahoo Finance",
+      "title": "JPMorgan says the Fed is the biggest risk as stocks face a potential 20% wipeout",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNenRDSDVTb3ZMd3hQTmxEdHdRZ1BkblVfSVdqNmhpcVNJQ3NpMzNXQjNwdDk5NklmYmVqbUlHSTlmcGhqaktsb19OTG1HOGR1WjNMU0kzbkk4bzN6T0ZscmxSSXNNeE1CNmZSMVNxak10Q3VJSTJwSUpDTnlvOXB3MjJOb1EwNnZNcVZwWHdxZXRtX1Ntd0JXSS1KRXJhVWZ6dFhjYjhVbVhCUTdzdnJocVU1QkR1NXlKVTYzaXpCdEZORTNEU1dKZnd6TWludk50VWc?oc=5"
     },
     {
       "topic": "zinsen",
@@ -9562,13 +9562,6 @@
       "source": "Yahoo Finance",
       "title": "U.S. Treasury Yield Spread Narrows to Two-Year Low on Prospect of More Fed Hikes",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZE9SV25KbXVNblR3MG84LTVESUxHaDVZc3lnQk01bWVWUDh0MTRFRmlNT3RqMmVtN0RIRVZneFhNbWc1a3poVGw0b3NMakstS2RJOW1WMkFTNHhpSDNnRF9lTTdlbWJIdVJJOTNIZmFIR3M0WmZKeDRLZ0tnLU9BQ3lCcDFKZWhWaThxa193cw?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
-      "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     },
     {
       "topic": "kredit",
@@ -9601,6 +9594,6 @@
   },
   "today": {
     "date": "2026-12-15",
-    "breadth": 45.0
+    "breadth": 45.2
   }
 }
