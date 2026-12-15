@@ -558,6 +558,66 @@ def check_data(result: dict) -> list[str]:
     return found
 
 
+# ── Welle mit Gedächtnis (15.12.2026) ────────────────────────
+# Die Welle vom Vortag bestimmt mit, welche Welle heute folgt. So werden alle 8 Wellen erreichbar.
+WAVE = {"hot": 76, "thinBreadth": 35, "thinFear": 35, "panicFear": 30, "panicVix": 28, "weak": 45,
+        "w2Drop": 5, "w5Exit": 60, "healthyFear": 55, "healthyBreadth": 50}
+WAVE_LOG_DAYS = 60
+
+
+def next_wave(prev, peak, fg, breadth, vix):
+    """Gibt (Welle, Hoch von Angst & Gier in Welle 1) zurück. prev = Welle vom Vortag oder None."""
+    w = WAVE
+    if fg is None:
+        return None, None
+    weak = fg < w["weak"] or (breadth is not None and breadth < w["weak"])
+    if fg >= w["hot"]:
+        return "W5", None
+    if breadth is not None and breadth < w["thinBreadth"] and fg >= w["thinFear"]:
+        return "B", None
+    if fg < w["panicFear"] and vix is not None and vix > w["panicVix"]:
+        return "C", None
+    if prev == "C":                                   # Panik vorbei: Aufbruch
+        return "W1", fg
+    if prev == "W1":
+        peak = max(peak if peak is not None else fg, fg)
+        if fg <= peak - w["w2Drop"]:
+            return "W2", None
+        return ("W1", peak) if weak else ("W3", None)
+    if prev == "W2":
+        return ("W2" if weak else "W3"), None
+    if prev in ("W3", "W4"):                          # Rücksetzer im gesunden Markt
+        if not weak:
+            return "W3", None
+        return ("A" if fg < w["panicFear"] else "W4"), None
+    if prev == "W5":                                  # Rückgang nach Euphorie
+        return ("A" if weak or fg < w["w5Exit"] else "W5"), None
+    if prev in ("A", "B"):                            # Erholung nach dem Warnschuss
+        if fg >= w["healthyFear"] and (breadth is None or breadth >= w["healthyBreadth"]):
+            return "W3", None
+        if prev == "A":
+            return ("A" if weak else "B"), None
+        return ("A" if weak else "B"), None
+    return ("A" if weak else "W3"), None              # ohne Vortag: wie bisher
+
+
+def load_wave(sentiment: dict, old: dict) -> dict | None:
+    day = max(sentiment["days"]["vix"])
+    fg = rnd(sentiment["fearGreed"]["value"], 0)
+    breadth = rnd(sentiment["parts"]["stock_price_breadth"]["score"], 0)
+    vix = rnd(sentiment["vix"]["value"], 1)
+    ow = old.get("wave") or {}
+    if ow.get("date") == day:                         # mehrere Läufe am selben Tag: immer vom Vortag aus rechnen
+        base = ow.get("base") or {}
+    else:
+        base = {"date": ow.get("date"), "code": ow.get("code"), "peak": ow.get("peak")}
+    code, peak = next_wave(base.get("code"), base.get("peak"), fg, breadth, vix)
+    log = dict(ow.get("log") or {})
+    log[day] = code
+    log = dict(sorted(log.items())[-WAVE_LOG_DAYS:])
+    return {"date": day, "code": code, "peak": peak, "base": base, "log": log}
+
+
 # ── Hauptprogramm ─────────────────────────────────────────────
 def main() -> int:
     errors: list[str] = []
@@ -582,6 +642,9 @@ def main() -> int:
         "news": safe(lambda: load_news(errors), "News", errors),
         "errors": errors,
     }
+    result["wave"] = safe(lambda: load_wave(sentiment, old), "Welle", errors) if sentiment else old.get("wave")
+    for h in result["history"] or []:               # Welle der Vortage für die Gesamtampel
+        h["wave"] = ((result["wave"] or {}).get("log") or {}).get(h.get("date"))
     if sentiment and (result["quotes"] or {}).get("sp500"):   # Marktbreite von heute, morgen ein Vortag
         result["today"] = {"date": result["quotes"]["sp500"]["date"], "breadth": sentiment["parts"]["stock_price_breadth"]["score"]}
     errors.extend(safe(lambda: check_data(result), "Datenprüfung", errors) or [])

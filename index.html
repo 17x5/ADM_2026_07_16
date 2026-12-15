@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 17:05";</script>
+<script>const APP_VERSION = "2026-12-15 | 19:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -451,22 +451,29 @@ const PHASES = {
   W4: { level: "yellow", x: 186, y: 46, name: "Welle 4: Die Konsolidierung", desc: "Gewinnmitnahmen, unruhige Seitwärtsphase. Letzte gesunde Kaufgelegenheit." },
   W5: { level: "yellow", x: 236, y: 18, name: "Welle 5: Die Euphorie", desc: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." },
   A:  { level: "yellow", x: 272, y: 56, name: "Welle A: Der Warnschuss", desc: "Die Anleger sind ängstlich, oder die Marktbreite ist schwach. Das kann sich beruhigen oder in einen grösseren Rückgang übergehen." },
-  B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Mögliche Bullenfalle", desc: "Die Stimmung hält sich, aber die Marktbreite ist sehr schwach. Eine Erholung kann schnell enden." },
+  B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Mögliche Bullenfalle", desc: "Der Markt erholt sich, aber nur wenige Aktien tragen ihn. Eine Erholung kann schnell enden." },
   C:  { level: "red",    x: 366, y: 80, name: "Welle C: Die Panik", desc: "Die Angst ist gross, und der Markt erwartet starke Schwankungen. Ein Boden ist nicht bestätigt." },
 };
 const PHASE_ORDER = ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"];
 // Woran das Cockpit die Welle erkennt (Regeln in detectPhase) und wie es weitergehen kann
+// Seit 15.12.2026 mit Gedächtnis: Die Welle vom Vortag bestimmt mit (scripts/update_market.py, next_wave).
 const PHASE_MORE = {
-  W3: { rule: "Angst & Gier zwischen 45 und 75, Marktbreite über 45.",
-        next: "Steigt Angst & Gier auf 76 oder mehr: Welle 5. Fällt Angst & Gier oder die Marktbreite unter 45: Welle A." },
+  W1: { rule: "Die Panik (Welle C) ist vorbei: VIX unter 28 oder Angst & Gier über 30.",
+        next: "Steigen Angst & Gier und Marktbreite auf 45 oder mehr: Welle 3. Fällt Angst & Gier um 5 Punkte vom Hoch: Welle 2. Neue Panik: Welle C." },
+  W2: { rule: "Nach dem Aufbruch fällt Angst & Gier wieder um 5 Punkte oder mehr, aber ohne neue Panik.",
+        next: "Steigen Angst & Gier und Marktbreite auf 45 oder mehr: Welle 3. VIX über 28 und Angst & Gier unter 30: Welle C." },
+  W3: { rule: "Angst & Gier zwischen 45 und 75, Marktbreite 45 oder mehr.",
+        next: "Steigt Angst & Gier auf 76 oder mehr: Welle 5. Fällt Angst & Gier oder die Marktbreite unter 45: Welle 4." },
+  W4: { rule: "Rücksetzer im gesunden Markt: Angst & Gier oder Marktbreite unter 45, ohne vorherige Euphorie.",
+        next: "Steigen beide wieder auf 45 oder mehr: zurück zu Welle 3. Fällt Angst & Gier unter 30: Welle A. Dazu VIX über 28: Welle C." },
   W5: { rule: "Angst & Gier bei 76 oder mehr: extreme Gier.",
-        next: "Kippt die Stimmung, folgt meist Welle A. Bleibt die Gier hoch, kann der Anstieg noch weiterlaufen." },
-  A:  { rule: "Angst & Gier unter 45 oder Marktbreite unter 45, aber noch keine Panik.",
-        next: "Beruhigt sich der Markt (Angst & Gier und Marktbreite wieder über 45): zurück zu Welle 3. Steigt der VIX über 28 und fällt Angst & Gier unter 30: Welle C." },
-  B:  { rule: "Angst & Gier bei 35 oder mehr, aber Marktbreite unter 35: nur wenige grosse Aktien tragen den Markt.",
-        next: "Steigt die Marktbreite wieder: Welle 3. Kippt die Stimmung: Welle A oder C." },
+        next: "Fällt Angst & Gier unter 60 oder die Marktbreite unter 45: Welle A." },
+  A:  { rule: "Rückgang nach der Euphorie (Welle 5) oder starke Angst nach einem Rücksetzer, aber noch keine Panik.",
+        next: "Erholt sich der Markt (Angst & Gier und Marktbreite 45 oder mehr): Welle B. VIX über 28 und Angst & Gier unter 30: Welle C." },
+  B:  { rule: "Erholung nach Welle A, oder Marktbreite unter 35 bei Angst & Gier ab 35.",
+        next: "Erst ab Angst & Gier 55 und Marktbreite 50: Welle 3. Fällt Angst & Gier oder die Marktbreite unter 45: zurück zu Welle A." },
   C:  { rule: "VIX über 28 und Angst & Gier unter 30.",
-        next: "Fällt der VIX unter 28 oder steigt Angst & Gier über 30: zurück zu Welle A. Ob ein Boden wahrscheinlich ist, zeigt der Erholungs-Radar." },
+        next: "Fällt der VIX unter 28 oder steigt Angst & Gier über 30: Welle 1 (Aufbruch). Ob ein Boden wahrscheinlich ist, zeigt der Erholungs-Radar." },
 };
 function phaseExplain(code, fg, breadth, vix) {
   if (!code) return "–";
@@ -613,7 +620,7 @@ const HOLD_DAYS = 3;                                               // Besserung 
 
 // Farben der Risiko-Smileys für einen Tag (heute und Vortage nach derselben Regel)
 function dayLevels(d) {
-  const fg = rd(d.fearGreed), vix = rd(d.vix, 1), phase = detectPhase(fg, rd(d.breadth), vix);
+  const fg = rd(d.fearGreed), vix = rd(d.vix, 1), phase = detectPhase(fg, rd(d.breadth), vix, d.wave);
   return { Puls: level(vix, T.vix), Schutz: level(rd(d.putCall, 2), T.putCall), Stimmung: fearGreedLevel(fg),
     Fruehwarner: fruehwarnerLevel(d.fruehwarner), Welle: phase.code ? PHASES[phase.code].level : "none" };
 }
@@ -699,10 +706,13 @@ function erLight(key, m) {
 }
 const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
 
-// Wellen-Modell: Phase aus Angst & Gier, Marktbreite und VIX
-function detectPhase(fg, breadth, vix) {
+// Wellen-Modell: Phase aus Angst & Gier, Marktbreite und VIX.
+// known = Welle aus market.json (mit Gedächtnis); fehlt sie, gilt die Regel ohne Vortag.
+const PHASE_STATUS = { W1: "Aufbruch", W2: "Rückstau", W3: "Gesund", W4: "Konsolidierung", W5: "Überhitzt", A: "Angespannt", B: "Dünne Basis", C: "Panik" };
+function detectPhase(fg, breadth, vix, known) {
   const p = T.phase;
   if (!isNum(fg)) return { code: null, status: "Keine Daten" };
+  if (known in PHASE_STATUS) return { code: known, status: PHASE_STATUS[known] };
   if (fg >= p.overheatScore) return { code: "W5", status: "Überhitzt" };
   if (isNum(breadth) && breadth < p.illusionBreadth && fg >= p.illusionScoreMin) return { code: "B", status: "Dünne Basis" };
   if (fg < p.knifeScore && isNum(vix) && vix > p.knifeVix) return { code: "C", status: "Panik" };
@@ -976,7 +986,7 @@ function buildModel(m) {
   const vix = rd(s.vix?.value, 1);
   const putCall = rd(s.putCall?.value, 2);
   const breadth = rd(score("stock_price_breadth"));
-  const phase = detectPhase(fg, breadth, vix);
+  const phase = detectPhase(fg, breadth, vix, m.wave?.code);
   const phaseLevel = phase.code ? PHASES[phase.code].level : "none";
   const fwLevel = fruehwarnerLevel(m.fruehwarner);
   const erLevel = erholungLevel(m.erholung);
