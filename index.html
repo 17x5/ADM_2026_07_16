@@ -150,7 +150,7 @@ button.etf { font: inherit; }
 .etf__chg[data-level="red"]    { color: var(--red-text); }
 
 /* Tabs */
-.tablist { display: grid; grid-template-columns: 0.9fr 1fr 1.25fr 1.1fr 0.9fr;   /* Lage, Action, Indikatoren, Bollinger, Frage */ border-bottom: 1px solid var(--line); }
+.tablist { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr;   /* Lage, Action, Indikatoren, Frage */ border-bottom: 1px solid var(--line); }
 .tab { background: none; border: none; min-height: 44px; padding: 0; font-size: clamp(10px, 2.7vw, 12px); min-width: 0; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .tab[aria-selected="true"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
 .panel { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
@@ -206,6 +206,7 @@ button.etf { font: inherit; }
 .lage > summary::after { content: "›"; color: var(--muted); font-size: 16px; transition: transform 0.15s; justify-self: end; }
 .lage[open] > summary::after { transform: rotate(90deg); }
 .lage[open] { padding-bottom: 8px; }
+.lage > summary > span:last-of-type { color: var(--muted); font-size: 14px; }
 .ind-row[data-chart]:active { background: var(--card-inset); }
 .ind-row__val { font-size: 13px; font-weight: 600; }
 .ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; white-space: pre-line; }
@@ -216,7 +217,7 @@ button.etf { font: inherit; }
 .boll { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
 .boll__bar { position: relative; height: 12px; border-radius: 999px; overflow: visible;
   background: linear-gradient(to right,
-    var(--red) 0 25%, var(--yellow) 25% 35%, var(--blue) 35% 65%, var(--yellow) 65% 100%); }
+    var(--green) 0 25%, var(--neutral) 25% 75%, var(--yellow) 75% 100%); }   /* unter dem Band günstig, darüber teuer (Sicht Zusatztranche) */
 .boll__marker { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: var(--text); box-shadow: 0 0 0 2px var(--bg); }
 .boll__labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .button-link { font-size: 14px; font-weight: 600; text-align: center; border: 1px solid #2E3640; border-radius: 10px; padding: 12px; text-decoration: none; display: block; }
@@ -471,7 +472,6 @@ const TABS = [
   { id: "lage",   label: "Lage" },        // Lagebild, Gemini und Details (ersetzt Fazit und Diagnose, 14.12.2026)
   { id: "action", label: "Action" },
   { id: "ind",    label: "Indikatoren" },
-  { id: "boll",   label: "Bollinger" },
   { id: "frage",  label: "Frage" },
 ];
 
@@ -892,18 +892,21 @@ const MARKET_PHASES = {
 };
 
 // a = market.json "action", ack = { month, extra } (quittiert), today = "JJJJ-MM-TT"
-function buyPlan(a, ack, today) {
+function buyPlan(a, ack, today, ctx = {}) {
   const month = today.slice(0, 7);
   const latest = buyDay(month) <= today ? month : shiftMonth(month, -1);           // letzter erreichter Kauftag
   const due = latest >= BUY.firstMonth && (ack?.month || "") < latest;
   const upcoming = shiftMonth(latest, 1) < BUY.firstMonth ? BUY.firstMonth : shiftMonth(latest, 1);
   const next = buyDay(upcoming), inDays = daysBetween(today, next);
   const valid = Boolean(a && a.phase in MARKET_PHASES && a.date && daysBetween(a.date, today) <= BUY.maxDataAgeDays);
-  const base = { due, dueMonth: latest, next, inDays, phase: valid ? a.phase : null };
+  const base = { due, dueMonth: latest, next, inDays, phase: valid ? a.phase : null, ctx };
   if (!valid) return { ...base, kind: "none", title: "KEINE DATEN", amount: "", words: null, pulse: false, button: "" };
 
-  const extra = ["CRASH", "ERHOLUNG"].includes(a.phase) && a.extra && a.extra !== ack?.extra && daysBetween(a.extra, today) <= BUY.extraValidDays ? a.extra : null;
-  const hold = a.phase === "ABSTIEG";
+  // Pyramide (15.12.2026): Fundament → Stimmung → Kurs. Monatstranche setzt nur aus, wenn das Fundament krank ist.
+  // Zusatztranche nur bei gesundem Fundament, nervöser oder panischer Börse und Rückkehr ins Bollinger-Band; höchstens eine pro Monat.
+  const extraOk = ctx.basis === "gesund" && ["nervös", "Panik"].includes(ctx.mood) && ctx.turn;
+  const extra = extraOk && ack?.extra !== month ? month : null;
+  const hold = ctx.basis === "krank";
   const count = (due && !hold ? 1 : 0) + (extra ? 1 : 0);
   const when = buyDay(latest) === today ? "HEUTE" : "JETZT";
   return {
@@ -917,6 +920,29 @@ function buyPlan(a, ack, today) {
     pulse: due || Boolean(extra),
     button: due || extra ? (hold ? "Verstanden" : "Gekauft") : "",
   };
+}
+
+// Grundlage für den Tab Action: Fundament (gesund · angeschlagen · krank), Stimmung (Lagebild Börse), Kurs (Bollinger VWRA)
+function actionContext(model) {
+  const d = model.diag, x = d.facts || {}, b = model.raw.bollinger;
+  const wirt = (d.parts || []).find((p) => p.q === LAGE_Q.wirtschaft)?.word;
+  const basis = d.level === "none" ? null : d.title === "Bärenmarkt-Gefahr" ? "krank"
+    : model.fwLevel === "red" || (isNum(x.stress) && x.stress > 0) || wirt === "schwächelt" ? "angeschlagen" : "gesund";
+  const mood = (d.parts || []).find((p) => p.q === LAGE_Q.boerse)?.word || null;
+  const pb = b?.ticker === "VWRA.SW" ? b.percentB : null;
+  return { basis, mood, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand) };
+}
+// Begründung in einem Satz, passend zur Entscheidung
+function actionReason(p, ctx) {
+  if (!p.phase) return "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten.";
+  if (ctx.basis === "krank") return "Das Fundament ist krank: Gefahr eines Bärenmarkts. Der Plan setzt aus. Nicht verkaufen.";
+  const plan = ctx.basis === "gesund" ? "Das Fundament hält, der Plan läuft." : "Das Fundament ist angeschlagen, aber nicht krank: Der Plan läuft weiter.";
+  const extra = p.extra ? `Zusatztranche: Die Börse ist ${ctx.mood}, und der Kurs kehrt ins Bollinger-Band zurück.`
+    : ctx.basis !== "gesund" ? "Keine Zusatztranche, solange das Fundament angeschlagen ist."
+    : !["nervös", "Panik"].includes(ctx.mood) ? `Keine Zusatztranche: Die Börse ist ${ctx.mood || "ohne Daten"}.`
+    : ctx.price === "günstig" ? "Zusatztranche erst, wenn der Kurs ins Bollinger-Band zurückkehrt."
+    : "Keine Zusatztranche: Der Kurs ist nicht günstig.";
+  return `${plan} ${extra}`;
 }
 
 function buyReason(a) {
@@ -1582,7 +1608,7 @@ const CHARTS = {
         .concat(isNum(crash) && low < a.high * 0.85 ? [[crash, "var(--red)", "dashed", "−20 %"]] : []),
       legend: [["Grenze Hoch −5 %", "var(--muted)", "dashed"]],
       level: { HOCH: "green", ERHOLUNG: "green", ABSTIEG: "yellow", CRASH: "red" }[a.phase] || "none",
-      text: a.phase ? `${buyReason(a)} Phase im Tab Action: ${MARKET_PHASES[a.phase].label}. Hoch bis −5 %, Crash ab −20 % ohne Aufwärtstrend.` : "Keine Daten." };
+      text: a.phase ? `${buyReason(a)} Phase S&P 500: ${MARKET_PHASES[a.phase].label}. Hoch bis −5 %, Crash ab −20 % ohne Aufwärtstrend.` : "Keine Daten." };
   },
 };
 
@@ -1783,7 +1809,7 @@ const PANELS = {
   },
 
   action(model) {
-    const a = model.raw.action, p = currentPlan(model);
+    const a = model.raw.action, p = currentPlan(model), ctx = p.ctx;
     const d = (iso) => dayDate(new Date(`${iso}T12:00:00Z`));
     const n0 = (v) => fmt(v, 0);
     const toHigh = a ? a.high * 0.95 : null, toTrend = a ? a.sma200 * 1.01 : null;
@@ -1791,14 +1817,17 @@ const PANELS = {
     return `${TEST_MODE ? `<p class="error-text">Testansicht, nichts wird gespeichert</p>` : ""}
       <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
       <div class="buy__bar" data-kind="${p.kind}"><b>${p.title}</b><span>${p.amount}</span></div>
-      <div class="phases">${Object.entries(MARKET_PHASES).map(([k, x]) => `<span style="--c:${x.color}"${k === p.phase ? ' aria-current="true"' : ""}>${x.label}</span>`).join("")}</div>
-      <p>${p.phase ? esc(buyReason(a)) : "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten."}</p>
-      ${["ABSTIEG", "CRASH"].includes(p.phase) && model.raw.macro?.sahm?.value >= T.sahm.red ? `<p class="error-text fs13">Rezessionssignal aktiv (Sahm-Regel): Grosse Rückgänge dauern dann meist länger.</p>` : ""}
+      <p>${esc(actionReason(p, ctx))}</p>
+      <div class="kv">${dot({ gesund: "green", angeschlagen: "yellow", krank: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
+      <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
+      <details class="lage"><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
+        ${bollDetail(model)}
+      </details>
       ${a?.chart ? `<button type="button" class="row-btn" data-action="chart" data-chart="sp500">${icon("trend", 14)}<span>S&amp;P 500 Chart · 1 Jahr</span>${icon("right", 14, "#6B7480")}</button>` : ""}
       ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
       ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}
       ${p.phase ? `<details class="buy__details"><summary>Details</summary>
-        ${kv("S&P 500", n0(a.price))}${kv(`Höchststand ${isoToDayMonth(a.highDate)}${a.highDate.slice(0, 4)}`, n0(a.high))}${kv("200-Tage-Schnitt", n0(a.sma200))}
+        ${kv("Phase S&P 500", MARKET_PHASES[a.phase].label)}${kv("S&P 500", n0(a.price))}${kv(`Höchststand ${isoToDayMonth(a.highDate)}${a.highDate.slice(0, 4)}`, n0(a.high))}${kv("200-Tage-Schnitt", n0(a.sma200))}
         ${kv("Hoch ab", n0(toHigh))}${toTrend < toHigh ? kv("Erholung ab", n0(toTrend)) : ""}${kv("Crash unter", n0(a.high * 0.8))}
       </details>` : ""}`;
   },
@@ -1809,37 +1838,40 @@ const PANELS = {
       `<button type="button" class="row-btn" data-group="${g.id}"${g.alert ? ' data-alert="true"' : ""}>${dot(g.level)}<span>${esc(g.name)}</span>${icon("right", 14, "#6B7480")}</button>`).join("")}</div>${dataWarnings(model)}`;
   },
 
-  boll(model) {
-    const b = model.raw.bollinger;
-    if (!b || b.ticker !== "VWRA.SW") return `<p class="muted">Keine Bollinger-Daten.</p>`;
-    const pb = b.percentB;
-    // Position auf der Skala: 0 % = deutlich unter dem Band, 100 % = deutlich darüber
-    const marker = Math.max(2, Math.min(98, ((pb + 0.5) / 2) * 100));
-    const zone = pb < 0 ? { lvl: "red", t: "Stark gefallen", d: "Der Kurs liegt unter seinem üblichen Bereich der letzten 20 Tage. Das ist selten und oft folgt eine Gegenbewegung. Ein Boden ist damit aber nicht bestätigt." }
-      : pb < 0.2 ? { lvl: "yellow", t: "Am unteren Rand", d: "Der Kurs liegt am unteren Rand seines üblichen Bereichs." }
-      : pb <= 0.8 ? { lvl: "blue", t: "Mittlerer Bereich", d: "Der Kurs liegt im mittleren Teil seiner Spanne der letzten 20 Tage. Das sagt nichts darüber, wie ruhig der Markt ist." }
-      : pb <= 1 ? { lvl: "yellow", t: "Am oberen Rand", d: "Der Kurs liegt am oberen Rand seines üblichen Bereichs." }
-      : { lvl: "yellow", t: "Stark gestiegen", d: "Der Kurs liegt über seinem üblichen Bereich. Oft folgt eine Verschnaufpause." };
-    const bw = rd(b.bandwidthPct, 1);
-    const swingLevel = !isNum(bw) ? "none" : bw > 8 ? "red" : bw > 6 ? "yellow" : "green";
-    const swing = { red: "hoch", yellow: "erhöht", green: "normal", none: "keine Daten" }[swingLevel];
-    return `
-      <div class="kv"><span></span><span><b>Vanguard All-World (VWRA)</b></span><span>letzte 20 Tage</span></div>
-      <div class="boll">
-        <div class="boll__bar"><span class="boll__marker" style="left:${marker}%"></span></div>
-        <div class="boll__labels"><span>stark gefallen</span><span>mittlerer Bereich</span><span>stark gestiegen</span></div>
-      </div>
-      <div class="kv">${dot(zone.lvl)}<span class="verdict" data-level="${zone.lvl}">${zone.t}</span><span></span></div>
-      <p>${zone.d}</p>
-      <div class="kv">${dot(swingLevel)}<span>Schwankung</span><span>${swing} (${fmt(bw, 1)} %${isNum(b.usualPct) ? `, üblich ${fmt(b.usualPct, 1)} %` : ""})</span></div>
-      ${b.returnedIntoBand
-        ? (isNum(b.price) && isNum(b.middle) && b.price > b.middle
-          ? `<div class="kv">${dot("green")}<span>Erholung bestätigt</span><span>über 20-Tage-Schnitt</span></div>`
-          : `<div class="kv">${dot("yellow")}<span>Erstes Erholungszeichen</span><span>zurück im Band</span></div>`)
-        : ""}
-      <a class="button-link" href="${CONFIG.tradingViewUrl}" target="_blank" rel="noopener">Chart in TradingView öffnen ↗</a>`;
-  },
+
 };
+
+// Bollinger-Bänder (früher eigener Tab): Detail im Tab Action, Zeile Kurs
+function bollDetail(model) {
+  const b = model.raw.bollinger;
+  if (!b || b.ticker !== "VWRA.SW") return `<p class="muted">Keine Bollinger-Daten.</p>`;
+  const pb = b.percentB;
+  // Position auf der Skala: 0 % = deutlich unter dem Band, 100 % = deutlich darüber
+  const marker = Math.max(2, Math.min(98, ((pb + 0.5) / 2) * 100));
+  const zone = pb < 0 ? { lvl: "green", t: "Stark gefallen: günstig", d: "Der Kurs liegt unter seinem üblichen Bereich der letzten 20 Tage. Das ist selten und oft folgt eine Gegenbewegung. Ein Boden ist damit aber nicht bestätigt." }
+    : pb < 0.2 ? { lvl: "none", t: "Am unteren Rand", d: "Der Kurs liegt am unteren Rand seines üblichen Bereichs." }
+    : pb <= 0.8 ? { lvl: "none", t: "Mittlerer Bereich", d: "Der Kurs liegt im mittleren Teil seiner Spanne der letzten 20 Tage. Das sagt nichts darüber, wie ruhig der Markt ist." }
+    : pb <= 1 ? { lvl: "none", t: "Am oberen Rand", d: "Der Kurs liegt am oberen Rand seines üblichen Bereichs." }
+    : { lvl: "yellow", t: "Stark gestiegen: teuer", d: "Der Kurs liegt über seinem üblichen Bereich. Oft folgt eine Verschnaufpause." };
+  const bw = rd(b.bandwidthPct, 1);
+  const swingLevel = !isNum(bw) ? "none" : bw > 8 ? "red" : bw > 6 ? "yellow" : "green";
+  const swing = { red: "hoch", yellow: "erhöht", green: "normal", none: "keine Daten" }[swingLevel];
+  return `
+    <p class="muted fs12">Vanguard All-World (VWRA, CHF), letzte 20 Tage. Bestimmt nur den Zeitpunkt einer Zusatztranche.</p>
+    <div class="boll">
+    <div class="boll__bar"><span class="boll__marker" style="left:${marker}%"></span></div>
+    <div class="boll__labels"><span>stark gefallen</span><span>mittlerer Bereich</span><span>stark gestiegen</span></div>
+    </div>
+    <div class="kv">${dot(zone.lvl)}<span class="verdict" data-level="${zone.lvl}">${zone.t}</span><span></span></div>
+    <p>${zone.d}</p>
+    <div class="kv">${dot(swingLevel)}<span>Schwankung</span><span>${swing} (${fmt(bw, 1)} %${isNum(b.usualPct) ? `, üblich ${fmt(b.usualPct, 1)} %` : ""})</span></div>
+    ${b.returnedIntoBand
+    ? (isNum(b.price) && isNum(b.middle) && b.price > b.middle
+      ? `<div class="kv">${dot("green")}<span>Erholung bestätigt</span><span>über 20-Tage-Schnitt</span></div>`
+      : `<div class="kv">${dot("yellow")}<span>Erstes Erholungszeichen</span><span>zurück im Band</span></div>`)
+    : ""}
+    <a class="button-link" href="${CONFIG.tradingViewUrl}" target="_blank" rel="noopener">Chart in TradingView öffnen ↗</a>`;
+}
 
 function renderGroupDetail(model, id) {
   const back = `<button type="button" class="back-btn" data-action="back">${icon("left", 14)}Alle Indikatoren</button>`;
@@ -1869,12 +1901,14 @@ const focusTarget = () => ui.focus ? $("tabPanel").querySelector(`[data-focus-id
 
 /* ── Kaufhinweis: Logo, Tab und ETF-Rahmen ─────────────────── */
 function currentPlan(model) {
-  if (!TEST_MODE) return buyPlan(model.raw.action, store.get(CONFIG.storage.buy), zurichToday());
+  if (!TEST_MODE) return buyPlan(model.raw.action, store.get(CONFIG.storage.buy), zurichToday(), actionContext(model));
   const today = TEST_MODE === "countdown" ? addDays(buyDay("2027-01"), -3) : TEST_MODE === "zukauf" ? "2027-01-20" : buyDay("2027-01");
   const phase = { kauf: "HOCH", zukauf: "ERHOLUNG", halten: "ABSTIEG", countdown: "HOCH" }[TEST_MODE];
   const a = model.raw.action;
   if (a) Object.assign(a, { phase, date: today, extra: TEST_MODE === "zukauf" ? "2027-01-19" : null });
-  return buyPlan(a, ui.testAck || (TEST_MODE === "zukauf" ? { month: "2027-01" } : null), today);
+  const ctx = { kauf: { basis: "gesund", mood: "ruhig", price: "normal" }, countdown: { basis: "gesund", mood: "ruhig", price: "normal" },
+    zukauf: { basis: "gesund", mood: "nervös", price: "normal", turn: true }, halten: { basis: "krank", mood: "Panik", price: "günstig" } }[TEST_MODE];
+  return buyPlan(a, ui.testAck || (TEST_MODE === "zukauf" ? { month: "2027-01" } : null), today, ctx);
 }
 
 function ackBuy(model) {
