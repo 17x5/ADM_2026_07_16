@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-15T15:30+00:00",
+  "updated": "2026-12-15T15:36+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 23.6,
+      "value": 22.8,
       "prev": 23.9,
       "week": 29.3,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 24.8,
+      "value": 25.22,
       "prev": 24.61
     },
     "putCall": {
-      "value": 0.885,
+      "value": 0.896,
       "prev": 0.865
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
-        "2026-12-15": 23.6
+        "2026-12-15": 22.8
       },
       "vix": {
         "2026-12-02": 18.38,
@@ -38,7 +38,7 @@
         "2026-12-10": 26.23,
         "2026-12-11": 23.25,
         "2026-12-14": 24.61,
-        "2026-12-15": 24.8
+        "2026-12-15": 25.22
       },
       "putCall": {
         "2026-12-02": 0.761,
@@ -50,16 +50,16 @@
         "2026-12-10": 0.862,
         "2026-12-11": 0.871,
         "2026-12-14": 0.865,
-        "2026-12-15": 0.885
+        "2026-12-15": 0.896
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 1.4,
+        "score": 1.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 36.0,
+        "score": 35.6,
         "rating": "fear"
       },
       "stock_price_breadth": {
@@ -67,7 +67,7 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 14.8,
+        "score": 10.4,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 6.0,
+        "score": 5.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 11.8,
+        "score": 11.0,
         "rating": "extreme fear"
       }
     },
@@ -98,7 +98,7 @@
       24.5,
       27.8,
       25.8,
-      23.6
+      22.8
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-15",
-          24.8
+          25.22
         ]
       ],
       "fearGreed": [
@@ -2114,28 +2114,28 @@
         ],
         [
           "2026-12-15",
-          23.6
+          22.8
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 6959.89,
+      "value": 6960.4,
       "prev": 6984.58,
       "changePct": -0.35,
       "date": "2026-12-15",
-      "sma200": 7374.97,
+      "sma200": 7374.98,
       "below200": true
     },
     "move": {
-      "value": 92.28,
+      "value": 92.16,
       "prev": 92.36,
-      "changePct": -0.09,
+      "changePct": -0.22,
       "date": "2026-12-15"
     },
     "gold": {
-      "value": 3714.7,
+      "value": 3714.6,
       "prev": 3689.6,
       "changePct": 0.68,
       "date": "2026-12-15",
@@ -2143,19 +2143,19 @@
       "diffPct": -5.28
     },
     "oil": {
-      "value": 76.45,
+      "value": 76.47,
       "prev": 77.52,
-      "changePct": -1.38,
+      "changePct": -1.35,
       "date": "2026-12-15",
       "avg1y": 83.79
     },
     "bitcoin": {
-      "value": 44817.19,
+      "value": 44943.17,
       "prev": 45696.64,
-      "changePct": -1.92,
+      "changePct": -1.65,
       "date": "2026-12-15",
-      "pct7d": -5.24,
-      "pct30d": -31.37
+      "pct7d": -4.98,
+      "pct30d": -31.18
     },
     "goldOil": {
       "avg1y": 54.79
@@ -3440,9 +3440,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 151.18,
+      "price": 151.0,
       "prevClose": 153.14,
-      "changePct": -1.28,
+      "changePct": -1.4,
       "date": "2026-12-15",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 258.71,
+      "price": 258.75,
       "sma50": 274.06,
-      "diffPct": -5.6,
+      "diffPct": -5.59,
       "red": true
     },
     "breadth": {
-      "price": 209.13,
+      "price": 209.18,
       "sma50": 216.23,
-      "diffPct": -3.28,
+      "diffPct": -3.26,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44812.37,
-      "sma20": 51491.93,
-      "diffPct": -12.97,
+      "price": 44943.17,
+      "sma20": 51498.47,
+      "diffPct": -12.73,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-15",
-          44812.0,
-          51492.0
+          44943.0,
+          51498.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 23.6,
+      "value": 22.8,
       "min10": 24.5,
       "green": false
     },
     "vixCurve": {
-      "vix": 25.57,
-      "vix3m": 25.84,
-      "limit": 24.55,
+      "vix": 24.97,
+      "vix3m": 25.47,
+      "limit": 24.2,
       "green": false,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-15",
-          0.99
+          0.98
         ]
       ]
     },
@@ -7670,11 +7670,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-15",
-    "price": 6960.86,
+    "price": 6960.38,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -10.97,
-    "sma200": 7374.98,
+    "drawdownPct": -10.98,
+    "sma200": 7374.97,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8934,7 +8934,7 @@
       ],
       [
         "2026-12-15",
-        6961.0,
+        6960.0,
         7375.0
       ]
     ]
@@ -9514,6 +9514,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "15.12. 16:22",
+      "source": "CNBC TV18",
+      "title": "US stock market today: Nasdaq, S&P 500 rise as Oracle jumps 7% after earnings",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOFRPWnp6NmVjTWhxNFZ0cTlWaVBSZF9iZnRyNmhqRjlBNmZmd1drMkNJNk9ZWUtBRXZpWEhkbzktNGp1OWowYjVxRlVuT0hhNzBxaERvZkJBMUs1WEphaVQ3YzJYMGpnNUR5ajMtVFQtblZrYVl3ZW42dmVRYXY2UkxfT3pZX25qQldCWkR3c3FmNHM1RzVJTjhVVE9Fc1UyS0RwdG05NExocjRzY2dKamF2MkxsZVh3emfSAb8BQVVfeXFMTVQ0T2NZUXVQT09ZN1JVOVR5QWhxQ1cxaDlqbWlHTl84TmRJc0U1bnBndkozRVh5WmZLOG5nUHMxSE5fODgzMjB2c2pGT2otMzhpTUtRZ0pteWZHOE9sdHJHWjR2UXFIVlpwZGdheGhxcXZWZnNweXFkY29JQ2ctMGxLTDFQOW5PZVd3VWxBa2RQU1dOTVJxdXJSVENzb0pjRHcwUjZITUV1SG1UWFlZdkViV0VQUVk3T1FmVWR2clE?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "15.12. 14:08",
       "source": "Yahoo Finance",
       "title": "US Stock Market Today: S&P 500 Futures Rebound On Key Inflation Data Watch",
@@ -9541,13 +9548,6 @@
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "14.12. 22:44",
-      "source": "AP News",
-      "title": "S&P 500 drops 1.2% after an early gain for US stocks quickly evaporates",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeGJfUGgwN2dWV0xCU1Fma2FPdWx4dGo3S1FKb3JtRThUZVBfUzhEbVVhR2U2dUQyYzdXM2lUZzk3RnJ0VjJnUG5hTXFCZ3R6ZGFEdWtnc0ItMXhfWFQ4c0FOS3JESTlCYWp2OWdWSnRhVVN5OWhKZ0g1bmdPNnlhX2VZUFFDR0daRmZ5bncxaTU?oc=5"
-    },
-    {
       "topic": "zinsen",
       "published": "15.12. 15:52",
       "source": "WSJ",
@@ -9570,17 +9570,17 @@
     },
     {
       "topic": "kredit",
+      "published": "11.12. 13:47",
+      "source": "Yahoo Finance",
+      "title": "The market is starting to separate the AI winners from the losers",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWVdfcHVZOXREVGZSWTJWbzFlS0dkbEpXOHNTZFVSMTdablpKVG5kWWJqdUdhT2xJRUdxR2xPYTlCWlkteGtYVHh1c0lhUm9RbHNkd0FnangxcU1NZ2NGRXhVd2xBOTJtU3MwSzNuT05yYzV2UkxvZnpKSEdOYTUwdFJ5OWJNaFVmaDM4V0VNcHBfUEVqY2NlcEpFa2NLTVJB?oc=5"
+    },
+    {
+      "topic": "kredit",
       "published": "11.12. 13:31",
       "source": "Reuters",
       "title": "AI debt binge is starting to rattle credit markets",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYnRwUExsamI2Y0Z4eXUtYUFwdzh3OEVrblhaellyUXZZWjlyQ295UThKSm5QdW1EQXlxM0lGOGRTMXBrNnhFRUxCUFFBY3lnSEdObGVBQUU4cmc3VzRLMmNLdnhJMllDdVk1cE9taFg1OERHMUZROUFzUFFZcG40azNDd3hFbzJHSFZxaXdxWHQyR2pORWVpNS1CRG9faUk1MWhMdWJn?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "11.12. 11:00",
-      "source": "CNN",
-      "title": "The market is starting to separate the AI winners from the losers",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSkF0TVNxVUUzdnNzY3p1UUFIRVpyV1RLMjhzTk96X0RzR2dKTlZvZ3B3SnZpejRYMWd5eUlnUlpxaFVVYWExeE0tVGszWHJuWGs1V1ZEUGdNLWo4dDdhMl9zSFllc2l6OFFGajY0WEo3NTE4WVpLZjh3VldKUnNiZFU3SG9fcEplakdpUER0eW5ESGVscGdPaWc3ZloyZ1BPYWxR?oc=5"
     }
   ],
   "errors": [],
