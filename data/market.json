@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-16T17:35+00:00",
+  "updated": "2026-12-16T17:53+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 21.7,
+      "value": 21.8,
       "prev": 22.1,
       "week": 27.9,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 24.37,
+      "value": 24.21,
       "prev": 25.4
     },
     "putCall": {
-      "value": 0.911,
+      "value": 0.915,
       "prev": 0.89
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
-        "2026-12-16": 21.7
+        "2026-12-16": 21.8
       },
       "vix": {
         "2026-12-03": 18.46,
@@ -38,7 +38,7 @@
         "2026-12-11": 23.25,
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
-        "2026-12-16": 24.37
+        "2026-12-16": 24.21
       },
       "putCall": {
         "2026-12-03": 0.745,
@@ -50,12 +50,12 @@
         "2026-12-11": 0.871,
         "2026-12-14": 0.865,
         "2026-12-15": 0.89,
-        "2026-12-16": 0.911
+        "2026-12-16": 0.915
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 1.8,
+        "score": 2.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -67,7 +67,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 8.4,
+        "score": 7.6,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 7.6,
+        "score": 8.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 12.6,
+        "score": 12.8,
         "rating": "extreme fear"
       }
     },
@@ -98,7 +98,7 @@
       27.8,
       25.8,
       24.0,
-      21.7
+      21.8
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-16",
-          24.37
+          24.21
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-16",
-          21.7
+          21.8
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 6930.13,
+      "value": 6944.93,
       "prev": 6893.46,
-      "changePct": 0.53,
+      "changePct": 0.75,
       "date": "2026-12-16",
-      "sma200": 7375.21,
+      "sma200": 7375.28,
       "below200": true
     },
     "move": {
-      "value": 88.11,
+      "value": 87.05,
       "prev": 92.6,
-      "changePct": -4.85,
+      "changePct": -6.0,
       "date": "2026-12-16"
     },
     "gold": {
-      "value": 3643.3,
+      "value": 3645.3,
       "prev": 3738.1,
-      "changePct": -2.54,
+      "changePct": -2.48,
       "date": "2026-12-16",
-      "sma50": 3911.3,
-      "diffPct": -6.85
+      "sma50": 3911.34,
+      "diffPct": -6.8
     },
     "oil": {
-      "value": 78.15,
+      "value": 78.38,
       "prev": 76.08,
-      "changePct": 2.72,
+      "changePct": 3.02,
       "date": "2026-12-16",
       "avg1y": 83.87
     },
     "bitcoin": {
-      "value": 42769.67,
+      "value": 42795.09,
       "prev": 44234.39,
-      "changePct": -3.31,
+      "changePct": -3.25,
       "date": "2026-12-16",
-      "pct7d": -15.17,
-      "pct30d": -34.05
+      "pct7d": -15.12,
+      "pct30d": -34.02
     },
     "goldOil": {
       "avg1y": 54.68
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 257.2,
-      "sma50": 273.53,
-      "diffPct": -5.97,
+      "price": 257.65,
+      "sma50": 273.54,
+      "diffPct": -5.81,
       "red": true
     },
     "breadth": {
-      "price": 208.63,
+      "price": 208.84,
       "sma50": 216.13,
-      "diffPct": -3.47,
+      "diffPct": -3.37,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 42769.67,
-      "sma20": 50576.78,
-      "diffPct": -15.44,
+      "price": 42795.09,
+      "sma20": 50578.05,
+      "diffPct": -15.39,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-16",
-          42770.0,
-          50577.0
+          42795.0,
+          50578.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 21.7,
+      "value": 21.8,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 24.39,
-      "vix3m": 25.07,
-      "limit": 23.82,
+      "vix": 24.15,
+      "vix3m": 24.91,
+      "limit": 23.66,
       "green": false,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-16",
-          0.973
+          0.969
         ]
       ]
     },
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-16",
-    "price": 6930.22,
+    "price": 6944.9,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -11.37,
-    "sma200": 7375.21,
+    "drawdownPct": -11.18,
+    "sma200": 7375.28,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-16",
-        6930.0,
+        6945.0,
         7375.0
       ]
     ]
@@ -9523,6 +9523,13 @@
     },
     {
       "topic": "aktien",
+      "published": "16.12. 16:09",
+      "source": "CNBC TV18",
+      "title": "US stock market today: S&P 500, Nasdaq rise as chip stocks rally; Dow Jones falls 175 points",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQSnlUeUdsOXRKZVQ0LTlRY1dzc2NfN2JITlk2SWFaazdsRlF0aUNNR1dHLUZ6SGRpaW1VWGZMY28xYThmSFRpMnlPdjVxbkZxankwMGlIUjVSVFVleDdKQ1g0cWJEbkRxUzhDS0pnMHVkTjlvLThERmZhZmFQRWhNOFptSUZLWXdCelV2YV9qNmZuZWt4QTdEeURTd9IBoAFBVV95cUxPMDlhTlo4Q2ZyWDVfdnZvR3k0Rmh6UW1ZcW1pbkgzZ1d1aS1KX3JlSFNoNzN0RlpzWkxfSVgyVlJDcWtSMGV6bjFRX2tWd0ZYd2pGTC1welBNWjdxRjVRSDBtTjBXQ084NzcwRk15R182SzFzeG5RRjJsLW9FU05LaE1IVVk2SUsyM1hCeEVMNDBlUlhMMmRzTm9uNXoyYTRi?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "16.12. 16:04",
       "source": "Barron's",
       "title": "Nvidia, Anthropic, S&P 500, STMicroelectronics | December 16 Barron’s Daily",
@@ -9541,13 +9548,6 @@
       "source": "Yahoo Finance",
       "title": "US Stock Market Today: S&P 500 Futures Rebound On Fed Tightening And Retail Test",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQREh2WDNEbkQ2U09qM0JwUlVfRm9YZ3ZVbk1MT3JiZnYtcHUxR3dkLW9iQ0tfVkNabi01MjJ5TzdtTWoyUmliMGE1bU5LTkR5ZzF4NWViVXNlTmVCbWVrYlQ0dEZtbU96d2dpOFo2c1VzUmFIVHFwUWd0ZG0wR0hiSVNwbWhaVnM2RzBjaERTdURjUQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "16.12. 09:42",
-      "source": "Reuters",
-      "title": "COMMENTARY: Trading Day: S&P 500 posts lowest close since April",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX09PUVhLMVZhUjgtdk1ldDdFSVQ4cU9BMU9PbVFtcjJaQjVIT1JWaHNPNUZuLWlSRlhSSUpJR0ZtSkdFSHVwMmltUEhKc250b0tOTFdmMmpmN05VdEpmNlpXZWFuSF9XLWUtU3hGanhRY2lHVWUwN21zbUVxTFlKMHdoYnJmMnpuUjh1Y08xY25jS3RJLU9EMUxxZmd4dnhRUV9fQUVn?oc=5"
     },
     {
       "topic": "breite",
