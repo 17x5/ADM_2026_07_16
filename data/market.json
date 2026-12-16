@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T21:35+00:00",
+  "updated": "2026-12-16T02:53+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 22.1,
@@ -102,10 +102,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-15",
-          16.5
-        ],
         [
           "2025-12-16",
           16.48
@@ -1108,10 +1104,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-15",
-          49.3
-        ],
         [
           "2025-12-16",
           46.4
@@ -2135,37 +2127,37 @@
       "date": "2026-12-15"
     },
     "gold": {
-      "value": 3730.8,
-      "prev": 3689.6,
-      "changePct": 1.12,
-      "date": "2026-12-15",
-      "sma50": 3922.03,
-      "diffPct": -4.88
+      "value": 3705.9,
+      "prev": 3738.1,
+      "changePct": -0.86,
+      "date": "2026-12-16",
+      "sma50": 3912.56,
+      "diffPct": -5.28
     },
     "oil": {
-      "value": 76.02,
-      "prev": 77.52,
-      "changePct": -1.93,
-      "date": "2026-12-15",
-      "avg1y": 83.79
+      "value": 76.42,
+      "prev": 76.08,
+      "changePct": 0.45,
+      "date": "2026-12-16",
+      "avg1y": 83.76
     },
     "bitcoin": {
-      "value": 45314.43,
-      "prev": 45696.64,
-      "changePct": -0.84,
-      "date": "2026-12-15",
-      "pct7d": -4.19,
-      "pct30d": -30.61
+      "value": 44824.4,
+      "prev": 44238.89,
+      "changePct": 1.32,
+      "date": "2026-12-16",
+      "pct7d": -11.1,
+      "pct30d": -30.89
     },
     "goldOil": {
-      "avg1y": 54.8
+      "avg1y": 54.77
     }
   },
   "rates": {
     "yieldCurve": {
-      "value": 0.14,
+      "value": 0.17,
       "prev": 0.14,
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "hySpread": {
       "value": 3.85,
@@ -4737,20 +4729,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45314.43,
-      "sma20": 51517.04,
-      "diffPct": -12.04,
+      "price": 44824.4,
+      "sma20": 50679.74,
+      "diffPct": -11.55,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
       "confirms": 2,
       "red": true,
       "chart": [
-        [
-          "2025-12-16",
-          87844.0,
-          90336.0
-        ],
         [
           "2025-12-17",
           86144.0,
@@ -6568,8 +6555,13 @@
         ],
         [
           "2026-12-15",
-          45314.0,
-          51517.0
+          44239.0,
+          51463.0
+        ],
+        [
+          "2026-12-16",
+          44824.0,
+          50680.0
         ]
       ]
     }
@@ -9516,44 +9508,51 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "15.12. 22:02",
+      "published": "16.12. 03:00",
+      "source": "Yahoo Finance",
+      "title": "Treasuries Outperforming Stocks as S&P 500 Ratio Hits Lowest Since June",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSFctTFJ4MzF5M3ZlWTRyNlk1bk9RMlpzU1p4S3REOE9mYVlhaVlMMnV4Vm5CZ0NZYXpzeHlYU1l1bFBzTmNKcDNDMWJET3NUcFROUWEtS1kyUFpfalRyZTlCb3QtQXJlMlpXZmxtWFVBeExMcXJLRW1QUFVpckl6ZW55UjE4b1pYMFZ3NmdfVlo0SGU3eDZaM3BEeUtjMWJnNkdvLQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "16.12. 01:55",
       "source": "Reuters",
       "title": "Oracle jumps but US stocks close down as energy shares weigh",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT3A3Tl9NbTNHdExmQUhVQ1pIOUdqbFJtZFpPcjQydnBYTlpVdkktaHFiZE5DOV9SRGE3RXhtZUN2OHNnMjlYeThDZVJieUEzTXBmWkFPUm81WFFBQ0QyUlhlODZFQ0x3QVVWZDJQNmVhRTI4Mzk1LUd3RlZwRmw0eFZ5NENHUjZhdlBWWV8xMS1VWm5LWWd5MWYtZl9fZzlJTUZxNFN3?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "15.12. 20:03",
-      "source": "Bloomberg.com",
-      "title": "JPMorgan Slashes S&P 500 Target to Street-Low 7,700 for 2027",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWmRsUURFemhwbmJpMmRxQnFrVEQwUEdEZENRYy1QZ0FIS25yZllNbXBiakhWb0g1WVItOWg0S0d3VU93OWpFRVhPZVhFaUtaQ2t6SDExemdnX255aEU0ZnUyb3ZpbzJuMEdDWXIwTTZjVnlweVhkYmFNOTU1b0xLVENxOVZSNnQ1b1VQQjB3OFdLOUJsNll0dlZMUnVGTXRXZ1JtUDVGTFJRQVUzR1lCTA?oc=5"
+      "published": "15.12. 23:15",
+      "source": "Yahoo Finance UK",
+      "title": "World stock indices: prices, charts, percent change, volume and news",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vWVNLakpyZmpPdldzZ1Z3N3l4MkpPeG9BQW4wbncxeldXRXFCbHNMa1RpcmxLWWRfS2JHRXdOZHdTN0ViZWg5UE95NGQ3ZnVoRm9abmswSHZHdUxwZDEzMA?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "15.12. 20:13",
+      "source": "Yahoo Finance",
+      "title": "JPMorgan Sets Wall Street’s Lowest 2027 S&P 500 Target, Adds Microsoft To Top Stock List",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOGZ4X1VYTDdYVUhmbGlHeDE3SkpmeER2X3BEYU5TTVk3WkJYWF8xYm13MlB3NVA2VHUtekUtWV9SbnNFZzN2QVc5WU9YYV9vUXliTDYxUU55Wl9LWUs2UmJpX2FyY01fSjFONlJmZzZLaENJRWFXand0cGN1TmxhbE9fVHZoM2Rnd2daQUxDNlYtM3dKczczSzJXR0lzZw?oc=5"
     },
     {
       "topic": "aktien",
       "published": "15.12. 16:22",
       "source": "CNBC TV18",
       "title": "US stock market today: Nasdaq, S&P 500 rise as Oracle jumps 7% after earnings",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOFRPWnp6NmVjTWhxNFZ0cTlWaVBSZF9iZnRyNmhqRjlBNmZmd1drMkNJNk9ZWUtBRXZpWEhkbzktNGp1OWowYjVxRlVuT0hhNzBxaERvZkJBMUs1WEphaVQ3YzJYMGpnNUR5ajMtVFQtblZrYVl3ZW42dmVRYXY2UkxfT3pZX25qQldCWkR3c3FmNHM1RzVJTjhVVE9Fc1UyS0RwdG05NExocjRzY2dKamF2MkxsZVh3emc?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOFRPWnp6NmVjTWhxNFZ0cTlWaVBSZF9iZnRyNmhqRjlBNmZmd1drMkNJNk9ZWUtBRXZpWEhkbzktNGp1OWowYjVxRlVuT0hhNzBxaERvZkJBMUs1WEphaVQ3YzJYMGpnNUR5ajMtVFQtblZrYVl3ZW42dmVRYXY2UkxfT3pZX25qQldCWkR3c3FmNHM1RzVJTjhVVE9Fc1UyS0RwdG05NExocjRzY2dKamF2MkxsZVh3emfSAb8BQVVfeXFMTVQ0T2NZUXVQT09ZN1JVOVR5QWhxQ1cxaDlqbWlHTl84TmRJc0U1bnBndkozRVh5WmZLOG5nUHMxSE5fODgzMjB2c2pGT2otMzhpTUtRZ0pteWZHOE9sdHJHWjR2UXFIVlpwZGdheGhxcXZWZnNweXFkY29JQ2ctMGxLTDFQOW5PZVd3VWxBa2RQU1dOTVJxdXJSVENzb0pjRHcwUjZITUV1SG1UWFlZdkViV0VQUVk3T1FmVWR2clE?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "15.12. 13:50",
-      "source": "Yahoo Finance",
-      "title": "The S&P 500 is having its fourth-worst start to December since 1950, but history says a Santa Claus rally could still be coming",
-      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPWDFTZkNRazB5VW5NMWNnX3hCR2ZSUlJHaXAwVWx4ZWdMZUNGNmpwN2pCTU02eVdQcC1KZ21TdmF6OGV4emZWYmxaZ1I2bXN2bVFWdnRRU1FaMzN3dzBHMzFMNUZYNHVFdFF1STBhZV83NVI0UHZ1aU8tUWNXbHVGYVNCbjJvSHkwYnJLc2M1LWJzQTBza0lHZGdVV1ltN2llVVNleHhYbUNYMHZ1QmpGeXluZnZXa08yZVlUeExyTzRLaWNYbVpoZUdHdFowcjRYSkZ3YUJrYS02MlBxSzVzb3BfSGVLRTdiU1VqUTlYVHZoMFR4ZVhQYkhMNXd6YlhaNU52ejU5VW5CNnJZUURN?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "15.12. 13:07",
-      "source": "Yahoo Finance",
-      "title": "Stock Futures Rise After the S&P 500 Slides Back Into a Correction",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY0FaZ0ZzT2lhcFgzc210aUFLRGx4b2Z1dXExcjJwbnVpQXo4ajhJZHhuSWs2bzVncjlPX0ZUbVRUTXZIVzNKOTFaX3hqMEF2WUdDTDZkYm92UklwQzU1R19venlmOUJIU3k2Q2QzelZvMExkMmhVU1VjM29IcUR5ekp4Nkx5WHJpS2VUeXNlN0tfRG8?oc=5"
+      "topic": "breite",
+      "published": "15.12. 21:23",
+      "source": "MarketWatch",
+      "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMkhKY2JlLXR4NjNBLW5kd2lscllGam9tXzVQTVZGc2w0eFlZLXYtTGlYQTZpOE5OMm9kWVlEYXB1VVl2X0ZOMUh1TnlpVkE2N2RSWlhnc0dNNWJ1OWR4a3RiaGJ6Q0RJaVdEc0NTMEVIb3hOcXFsMVlBbXJheUwzRnJuYTBLRE1DTjZQOU43WkpPb0pqZmpiYTZaLXRpOFc5dXc0R0xpQQ?oc=5"
     },
     {
       "topic": "zinsen",
-      "published": "15.12. 15:52",
+      "published": "15.12. 22:09",
       "source": "WSJ",
-      "title": "U.S. Treasury Yields Hold Steady After Mixed Wholesale Price Data",
+      "title": "U.S. Treasury Yields Decline Following Mixed Wholesale Price Data",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5"
     },
     {
@@ -9566,7 +9565,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     },
