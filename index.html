@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-15 | 23:05";</script>
+<script>const APP_VERSION = "2026-12-16 | 19:40";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -69,6 +69,7 @@ button:disabled { cursor: default; }
 .status-bar { color: var(--bg); background: var(--neutral); padding: 1px 12px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.3; position: relative; }
 .status-bar[data-level] { background: var(--lc); }
 .status-bar a { position: absolute; right: 12px; color: var(--bg); }
+.status-bar[data-level="red"], .status-bar[data-level="red"] a { color: #fff; }   /* Rot: weisse Schrift, besser lesbar */
 
 .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; background: var(--neutral); }
 .dot[data-level] { background: var(--lc); }
@@ -1083,7 +1084,7 @@ function buildModel(m) {
     ]},
     { id: "finanz", name: "Finanzsystem: Steckt es sich an?", rows: [
       row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
-      row("Finanzstress", fmt(macro.stress?.value, 2), level(rd(macro.stress?.value, 2), T.stress), "Index der St. Louis Fed aus 18 Werten (Zinsen, Kreditaufschläge, Volatilität). 0 = Durchschnitt, über 0 erhöht, über 1 deutlicher Stress. Wöchentlich.", trend(macro.stress?.value, macro.stress?.prev), "stress"),
+      row("Finanzstress", fmt(macro.stress?.value, 2), level(rd(macro.stress?.value, 2), T.stress), "Index der St. Louis Fed aus 18 Werten (Zinsen, Kreditaufschläge, Volatilität). 0 = Durchschnitt. Minuswert = weniger Stress als normal: Kredite fliessen, Risikoaufschläge sind tief, das Finanzsystem ist ruhig (je tiefer, desto entspannter). Über 0 erhöht, über 1 deutlicher Stress. Ein sehr tiefer Wert ist kein Kaufsignal. Wöchentlich.", trend(macro.stress?.value, macro.stress?.prev), "stress"),
       row("Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) : "–", fwSig(fw.smallCaps), "Russell 2000 (kleine US-Firmen) gegen den 50-Tage-Schnitt. Darunter: Frühwarner rot, die Risikobereitschaft sinkt."),
       row("Breiter Markt", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) : "–", fwSig(fw.breadth), "S&P 500 gleichgewichtet (RSP) gegen den 50-Tage-Schnitt. Darunter: Frühwarner rot, nur noch wenige grosse Aktien tragen den Markt."),
       row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true), "bitcoin"),
