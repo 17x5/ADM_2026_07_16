@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-16T19:35+00:00",
+  "updated": "2026-12-16T20:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 22.4,
+      "value": 22.5,
       "prev": 22.1,
       "week": 27.9,
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 23.5,
+      "value": 23.57,
       "prev": 25.4
     },
     "putCall": {
-      "value": 0.909,
+      "value": 0.908,
       "prev": 0.89
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
-        "2026-12-16": 22.4
+        "2026-12-16": 22.5
       },
       "vix": {
         "2026-12-03": 18.46,
@@ -38,7 +38,7 @@
         "2026-12-11": 23.25,
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
-        "2026-12-16": 23.5
+        "2026-12-16": 23.57
       },
       "putCall": {
         "2026-12-03": 0.745,
@@ -50,7 +50,7 @@
         "2026-12-11": 0.871,
         "2026-12-14": 0.865,
         "2026-12-15": 0.89,
-        "2026-12-16": 0.909
+        "2026-12-16": 0.908
       }
     },
     "parts": {
@@ -67,7 +67,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 8.4,
+        "score": 8.8,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -79,7 +79,7 @@
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 13.8,
+        "score": 14.4,
         "rating": "extreme fear"
       }
     },
@@ -98,7 +98,7 @@
       27.8,
       25.8,
       24.0,
-      22.4
+      22.5
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-16",
-          23.5
+          23.57
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-16",
-          22.4
+          22.5
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 6980.03,
+      "value": 6985.81,
       "prev": 6893.46,
-      "changePct": 1.26,
+      "changePct": 1.34,
       "date": "2026-12-16",
-      "sma200": 7375.46,
+      "sma200": 7375.48,
       "below200": true
     },
     "move": {
-      "value": 87.05,
+      "value": 87.04,
       "prev": 92.6,
-      "changePct": -5.99,
+      "changePct": -6.0,
       "date": "2026-12-16"
     },
     "gold": {
-      "value": 3660.1,
+      "value": 3663.1,
       "prev": 3738.1,
-      "changePct": -2.09,
+      "changePct": -2.01,
       "date": "2026-12-16",
-      "sma50": 3911.64,
-      "diffPct": -6.43
+      "sma50": 3911.7,
+      "diffPct": -6.36
     },
     "oil": {
-      "value": 78.52,
+      "value": 78.61,
       "prev": 76.08,
-      "changePct": 3.21,
+      "changePct": 3.33,
       "date": "2026-12-16",
       "avg1y": 83.87
     },
     "bitcoin": {
-      "value": 43489.0,
+      "value": 43731.83,
       "prev": 44234.39,
-      "changePct": -1.69,
+      "changePct": -1.14,
       "date": "2026-12-16",
-      "pct7d": -13.75,
-      "pct30d": -32.95
+      "pct7d": -13.27,
+      "pct30d": -32.57
     },
     "goldOil": {
       "avg1y": 54.68
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 258.79,
+      "price": 259.12,
       "sma50": 273.57,
-      "diffPct": -5.4,
+      "diffPct": -5.28,
       "red": true
     },
     "breadth": {
-      "price": 209.43,
+      "price": 209.29,
       "sma50": 216.14,
-      "diffPct": -3.11,
+      "diffPct": -3.17,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 43477.73,
-      "sma20": 50612.19,
-      "diffPct": -14.1,
+      "price": 43731.83,
+      "sma20": 50624.89,
+      "diffPct": -13.62,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-16",
-          43478.0,
-          50612.0
+          43732.0,
+          50625.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 22.4,
+      "value": 22.5,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 23.48,
-      "vix3m": 24.38,
-      "limit": 23.16,
+      "vix": 23.49,
+      "vix3m": 24.42,
+      "limit": 23.2,
       "green": false,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-16",
-          0.963
+          0.962
         ]
       ]
     },
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-16",
-    "price": 6980.16,
+    "price": 6986.42,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -10.73,
-    "sma200": 7375.46,
+    "drawdownPct": -10.65,
+    "sma200": 7375.49,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-16",
-        6980.0,
+        6986.0,
         7375.0
       ]
     ]
@@ -9516,6 +9516,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "16.12. 19:51",
+      "source": "Barron's",
+      "title": "Jabil Stock Is Today’s Best in S&P 500 as It Expects AI Revenue to Grow 92%",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE90bS1HYVJFb1RsSndITHhEZVpaQ1p0dUtvRGRvX2lKZE9wZmg4S1JuNGJ0bWVNTVoyc05xQjZiUkRzSGh3RGRPakZkVVAyTnN3V1FNVF9JTDJwam4wOUZZbDNhemh1eGlROEVsRVRlblBfcW9xVGNCRzFJQQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "16.12. 18:23",
       "source": "Reuters",
       "title": "Wall St inches up in choppy trade as AI rebound wobbles, Fed hike bets linger",
@@ -9534,13 +9541,6 @@
       "source": "Barron's",
       "title": "Nvidia, Anthropic, S&P 500, STMicroelectronics | December 16 Barron’s Daily",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeXI4bEpnWGFmUUIzUnBDUFNHNm5PYnJoYTl6UUE2UWdYVFNwOUFnNXVGZC1sYnc4bFFuQVRONDZfVFg4a0JNMTFnYm1MMG5BWGotUHdkR1ptSXZ0Ym1LRmluZTByRlppTkxwc0tKSkJlbWh6bVI2anIydWhSQ3U4dQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "16.12. 15:44",
-      "source": "Barron's",
-      "title": "Jabil Stock Is Today’s Best in S&P 500 as It Expects AI Revenue to Grow 92%",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE90bS1HYVJFb1RsSndITHhEZVpaQ1p0dUtvRGRvX2lKZE9wZmg4S1JuNGJ0bWVNTVoyc05xQjZiUkRzSGh3RGRPakZkVVAyTnN3V1FNVF9JTDJwam4wOUZZbDNhemh1eGlROEVsRVRlblBfcW9xVGNCRzFJQQ?oc=5"
     },
     {
       "topic": "aktien",
