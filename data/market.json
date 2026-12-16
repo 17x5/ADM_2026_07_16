@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T21:36+00:00",
+  "updated": "2026-12-16T23:56+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 22.6,
@@ -2135,27 +2135,27 @@
       "date": "2026-12-16"
     },
     "gold": {
-      "value": 3677.0,
+      "value": 3681.9,
       "prev": 3738.1,
-      "changePct": -1.63,
+      "changePct": -1.5,
       "date": "2026-12-16",
-      "sma50": 3911.98,
-      "diffPct": -6.01
+      "sma50": 3912.08,
+      "diffPct": -5.88
     },
     "oil": {
-      "value": 78.81,
+      "value": 78.82,
       "prev": 76.08,
-      "changePct": 3.59,
+      "changePct": 3.6,
       "date": "2026-12-16",
       "avg1y": 83.87
     },
     "bitcoin": {
-      "value": 43924.79,
+      "value": 43997.67,
       "prev": 44234.39,
-      "changePct": -0.7,
+      "changePct": -0.54,
       "date": "2026-12-16",
-      "pct7d": -12.88,
-      "pct30d": -32.27
+      "pct7d": -12.74,
+      "pct30d": -32.16
     },
     "goldOil": {
       "avg1y": 54.68
@@ -2163,9 +2163,9 @@
   },
   "rates": {
     "yieldCurve": {
-      "value": 0.17,
-      "prev": 0.14,
-      "date": "2026-12-15"
+      "value": 0.19,
+      "prev": 0.17,
+      "date": "2026-12-16"
     },
     "hySpread": {
       "value": 3.91,
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 43924.79,
-      "sma20": 50634.54,
-      "diffPct": -13.25,
+      "price": 43997.67,
+      "sma20": 50638.18,
+      "diffPct": -13.11,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-16",
-          43925.0,
-          50635.0
+          43998.0,
+          50638.0
         ]
       ]
     }
@@ -9516,17 +9516,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "16.12. 20:58",
+      "published": "16.12. 22:25",
       "source": "Reuters",
-      "title": "US stocks jump, powered by tech shares",
+      "title": "US stocks rally, powered by tech shares",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "16.12. 20:52",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Faces a Shocking Reality as 2026 Gains Shrink to Just 1%",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSHAyY0QzOVl6UGpid25NakxvTFlOMVFDNzByMDJVa0twczQ2WEs1amtJZmhUaFBBc2ZPUmNCMHZoU1lhdFpmeVlhR1ktcnB6NkN1bGtpT2hWMGNnSU95U0JPQ0NoZnd3LU5OazhQVzQ0TGlRNWxiS3pDVWw3eHBSNVQwY1VsTGJMamFaemxOdGh5RUU1RGlLbQ?oc=5"
+      "published": "16.12. 20:35",
+      "source": "Yahoo Finance Singapore",
+      "title": "Xtrackers S&P 500 UCITS ETF 4C - USD (XUS.SI) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1VVTlXdFFVLURZYnh4WG5WR1FtWTE2WXYtSGJ2VFFlWW1DTVV5a01jbkdYYUtGUTl4TDg5OHpFdVdhcTNsbGYzd1UwNnhoQVluSGwyUA?oc=5"
     },
     {
       "topic": "aktien",
@@ -9580,7 +9580,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
