@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-16T02:53+00:00",
+  "updated": "2026-12-16T07:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 22.1,
-      "prev": 23.9,
-      "week": 29.3,
+      "prev": 22.1,
+      "week": 27.9,
       "rating": "extreme fear"
     },
     "vix": {
@@ -17,7 +17,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-12-02": 43.2,
         "2026-12-03": 41.9,
         "2026-12-04": 33.7,
         "2026-12-07": 31.3,
@@ -26,7 +25,8 @@
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
-        "2026-12-15": 22.1
+        "2026-12-15": 22.1,
+        "2026-12-16": 22.1
       },
       "vix": {
         "2026-12-02": 18.38,
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 4.6,
+        "score": 4.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -84,7 +84,6 @@
       }
     },
     "fearGreedHistory": [
-      20.9,
       21.3,
       29.5,
       30.0,
@@ -98,6 +97,7 @@
       24.5,
       27.8,
       25.8,
+      22.1,
       22.1
     ],
     "chart": {
@@ -2107,6 +2107,10 @@
         [
           "2026-12-15",
           22.1
+        ],
+        [
+          "2026-12-16",
+          22.1
         ]
       ]
     }
@@ -2127,30 +2131,30 @@
       "date": "2026-12-15"
     },
     "gold": {
-      "value": 3705.9,
+      "value": 3701.1,
       "prev": 3738.1,
-      "changePct": -0.86,
+      "changePct": -0.99,
       "date": "2026-12-16",
-      "sma50": 3912.56,
-      "diffPct": -5.28
+      "sma50": 3912.46,
+      "diffPct": -5.4
     },
     "oil": {
-      "value": 76.42,
+      "value": 76.37,
       "prev": 76.08,
-      "changePct": 0.45,
+      "changePct": 0.38,
       "date": "2026-12-16",
-      "avg1y": 83.76
+      "avg1y": 83.86
     },
     "bitcoin": {
-      "value": 44824.4,
-      "prev": 44238.89,
-      "changePct": 1.32,
+      "value": 44109.31,
+      "prev": 44234.39,
+      "changePct": -0.28,
       "date": "2026-12-16",
-      "pct7d": -11.1,
-      "pct30d": -30.89
+      "pct7d": -12.52,
+      "pct30d": -31.99
     },
     "goldOil": {
-      "avg1y": 54.77
+      "avg1y": 54.69
     }
   },
   "rates": {
@@ -4729,9 +4733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44824.4,
-      "sma20": 50679.74,
-      "diffPct": -11.55,
+      "price": 44109.31,
+      "sma20": 50643.77,
+      "diffPct": -12.9,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -6555,13 +6559,13 @@
         ],
         [
           "2026-12-15",
-          44239.0,
+          44234.0,
           51463.0
         ],
         [
           "2026-12-16",
-          44824.0,
-          50680.0
+          44109.0,
+          50644.0
         ]
       ]
     }
@@ -6580,7 +6584,7 @@
   "erholung": {
     "fearTurn": {
       "value": 22.1,
-      "min10": 24.5,
+      "min10": 22.1,
       "green": false
     },
     "vixCurve": {
@@ -9522,6 +9526,13 @@
     },
     {
       "topic": "aktien",
+      "published": "15.12. 23:20",
+      "source": "Reuters",
+      "title": "COMMENTARY: Trading Day: S&P 500 posts lowest close since April",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX09PUVhLMVZhUjgtdk1ldDdFSVQ4cU9BMU9PbVFtcjJaQjVIT1JWaHNPNUZuLWlSRlhSSUpJR0ZtSkdFSHVwMmltUEhKc250b0tOTFdmMmpmN05VdEpmNlpXZWFuSF9XLWUtU3hGanhRY2lHVWUwN21zbUVxTFlKMHdoYnJmMnpuUjh1Y08xY25jS3RJLU9EMUxxZmd4dnhRUV9fQUVn?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "15.12. 23:15",
       "source": "Yahoo Finance UK",
       "title": "World stock indices: prices, charts, percent change, volume and news",
@@ -9529,17 +9540,10 @@
     },
     {
       "topic": "aktien",
-      "published": "15.12. 20:13",
+      "published": "15.12. 21:36",
       "source": "Yahoo Finance",
-      "title": "JPMorgan Sets Wall Street’s Lowest 2027 S&P 500 Target, Adds Microsoft To Top Stock List",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOGZ4X1VYTDdYVUhmbGlHeDE3SkpmeER2X3BEYU5TTVk3WkJYWF8xYm13MlB3NVA2VHUtekUtWV9SbnNFZzN2QVc5WU9YYV9vUXliTDYxUU55Wl9LWUs2UmJpX2FyY01fSjFONlJmZzZLaENJRWFXand0cGN1TmxhbE9fVHZoM2Rnd2daQUxDNlYtM3dKczczSzJXR0lzZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "15.12. 16:22",
-      "source": "CNBC TV18",
-      "title": "US stock market today: Nasdaq, S&P 500 rise as Oracle jumps 7% after earnings",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOFRPWnp6NmVjTWhxNFZ0cTlWaVBSZF9iZnRyNmhqRjlBNmZmd1drMkNJNk9ZWUtBRXZpWEhkbzktNGp1OWowYjVxRlVuT0hhNzBxaERvZkJBMUs1WEphaVQ3YzJYMGpnNUR5ajMtVFQtblZrYVl3ZW42dmVRYXY2UkxfT3pZX25qQldCWkR3c3FmNHM1RzVJTjhVVE9Fc1UyS0RwdG05NExocjRzY2dKamF2MkxsZVh3emfSAb8BQVVfeXFMTVQ0T2NZUXVQT09ZN1JVOVR5QWhxQ1cxaDlqbWlHTl84TmRJc0U1bnBndkozRVh5WmZLOG5nUHMxSE5fODgzMjB2c2pGT2otMzhpTUtRZ0pteWZHOE9sdHJHWjR2UXFIVlpwZGdheGhxcXZWZnNweXFkY29JQ2ctMGxLTDFQOW5PZVd3VWxBa2RQU1dOTVJxdXJSVENzb0pjRHcwUjZITUV1SG1UWFlZdkViV0VQUVk3T1FmVWR2clE?oc=5"
+      "title": "Can Stocks Bounce Back in 2027? Here's Where Wall Street Sees the S&P 500 in a Year.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVkN0cnBpZXlCMXF0MS1YNFVHbjdXSmNrd0V5aEJoWXp1UjZ6SDZIYklud2dIcW1TRHluRmYycWR6bzcwZVJqbkpodkQ4UUxuRm1VOUh2cXE3YUlac1hrYVFGeEd0Z0l0Ul9BbHhGMlV0MzkxTTREdGRvb2RyLXlVUWxETEN4RWQ0a0o1akRycnVsdFpLTlNLYXFB?oc=5"
     },
     {
       "topic": "breite",
@@ -9550,7 +9554,7 @@
     },
     {
       "topic": "zinsen",
-      "published": "15.12. 22:09",
+      "published": "16.12. 00:46",
       "source": "WSJ",
       "title": "U.S. Treasury Yields Decline Following Mixed Wholesale Price Data",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5"
@@ -9571,17 +9575,17 @@
     },
     {
       "topic": "kredit",
+      "published": "11.12. 13:47",
+      "source": "Yahoo Finance",
+      "title": "The market is starting to separate the AI winners from the losers",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWVdfcHVZOXREVGZSWTJWbzFlS0dkbEpXOHNTZFVSMTdablpKVG5kWWJqdUdhT2xJRUdxR2xPYTlCWlkteGtYVHh1c0lhUm9RbHNkd0FnangxcU1NZ2NGRXhVd2xBOTJtU3MwSzNuT05yYzV2UkxvZnpKSEdOYTUwdFJ5OWJNaFVmaDM4V0VNcHBfUEVqY2NlcEpFa2NLTVJB?oc=5"
+    },
+    {
+      "topic": "kredit",
       "published": "11.12. 13:31",
       "source": "Reuters",
       "title": "AI debt binge is starting to rattle credit markets",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYnRwUExsamI2Y0Z4eXUtYUFwdzh3OEVrblhaellyUXZZWjlyQ295UThKSm5QdW1EQXlxM0lGOGRTMXBrNnhFRUxCUFFBY3lnSEdObGVBQUU4cmc3VzRLMmNLdnhJMllDdVk1cE9taFg1OERHMUZROUFzUFFZcG40azNDd3hFbzJHSFZxaXdxWHQyR2pORWVpNS1CRG9faUk1MWhMdWJn?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "11.12. 11:00",
-      "source": "CNN",
-      "title": "The market is starting to separate the AI winners from the losers",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSkF0TVNxVUUzdnNzY3p1UUFIRVpyV1RLMjhzTk96X0RzR2dKTlZvZ3B3SnZpejRYMWd5eUlnUlpxaFVVYWExeE0tVGszWHJuWGs1V1ZEUGdNLWo4dDdhMl9zSFllc2l6OFFGajY0WEo3NTE4WVpLZjh3VldKUnNiZFU3SG9fcEplakdpUER0eW5ESGVscGdPaWc3ZloyZ1BPYWxR?oc=5"
     }
   ],
   "errors": [],
