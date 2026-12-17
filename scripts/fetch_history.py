@@ -15,7 +15,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from update_market import get, CNN_HEADERS
+from update_market import get, CNN_HEADERS, fred_series
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "history.json"
 START = int(datetime(1990, 1, 1, tzinfo=timezone.utc).timestamp())
@@ -77,7 +77,7 @@ def main() -> int:
         except Exception as e:
             errors.append(f"Yahoo {ticker}: {e}")
     try:
-        series["hySpread"] = fred_history("BAMLH0A0HYM2")   # Credit Spreads (US High Yield), wie im Frühwarner
+        series["hySpread"] = [list(x) for x in fred_series("BAMLH0A0HYM2", 10000)]   # API mit Key, sonst CSV   # Credit Spreads (US High Yield), wie im Frühwarner
     except Exception as e:
         errors.append(f"FRED BAMLH0A0HYM2: {e}")
     try:

@@ -19,6 +19,8 @@ jobs:
           python-version: "3.12"
 
       - name: Daten holen
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # optional, sonst CSV-Export
         run: python scripts/fetch_history.py
 
       - name: Commit
