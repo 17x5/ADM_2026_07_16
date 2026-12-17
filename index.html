@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-17 | 20:10";</script>
+<script>const APP_VERSION = "2026-12-17 | 23:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -130,9 +130,17 @@ button:disabled { cursor: default; }
 .signal__range { font-size: 11px; color: #AEB6C0; height: 14px; line-height: 14px; }
 .lights { display: flex; gap: 4px; align-items: center; height: 19px; }
 
-/* Wellen-Zyklus */
-.wave { padding: 4px 12px; }
-.wave svg { display: block; width: 100%; height: auto; }
+/* Marktphase (17.12.2026) */
+.pcard__bar { width: 100%; display: flex; gap: 8px; align-items: center; border: 0; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 10px;
+  background: var(--neutral); color: var(--bg); text-align: left; }
+.pcard__bar[data-level] { background: var(--lc); }
+.pcard__bar[data-level="red"] { color: #fff; }
+.pcard__since { margin-left: auto; font-weight: 500; opacity: 0.85; white-space: nowrap; }
+.pcard__ranges { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 10px 2px; font-size: 10px; color: var(--muted); }
+.pcard__ranges span { padding: 0 5px; border-radius: 4px; }
+.pcard__ranges span[aria-current] { background: var(--line); color: var(--text); font-weight: 700; }
+.pcard__line { display: block; width: 100%; background: none; border: 0; padding: 0 8px 4px; }
+.pcard__line svg { display: block; width: 100%; height: auto; }
 
 /* ETFs */
 .etfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -212,12 +220,6 @@ button.etf { font: inherit; }
 .ind-row[data-chart]:active { background: var(--card-inset); }
 .ind-row__val { font-size: 13px; font-weight: 600; }
 .ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; white-space: pre-line; }
-/* Alle 8 Wellen: grosszügige Abstände (17.12.2026) */
-.waves-all__w { display: grid; grid-template-columns: 10px 1fr; gap: 10px; align-items: start; margin-top: 18px; font-size: 13px; line-height: 1.5; }
-.waves-all__w > .dot, .waves-all__w > span:first-child { margin-top: 5px; }
-.waves-all__w.is-cur b { font-weight: 800; }
-.waves-all__w:not(.is-cur) b { font-weight: 600; }
-.waves-all .waves-all__cycle { margin: 26px 0 4px 20px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .ref { font-size: 12px; padding: 6px 3px; text-decoration: none; }
 .news-row { display: grid; grid-template-columns: 10px 1fr; gap: 2px 8px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line-soft); }
 .news-row span:last-child { grid-column: 2; color: var(--muted); }
@@ -371,9 +373,10 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
     <div class="signals" id="signals"></div>
   </section>
 
-  <section class="card" id="waveCard" aria-label="Wellen-Zyklus">
-    <div class="status-bar" id="waveBar" role="status">Welle –</div>
-    <div class="wave" id="waveChart" data-tab="ind" data-open="boerse" data-focus="Welle (Stimmungsphase)"></div>
+  <section class="card pcard" id="phaseCard" aria-label="Marktphase S&P 500">
+    <button type="button" class="pcard__bar" id="phaseBar" data-action="chart" data-chart="sp500" aria-label="Chart S&P 500 öffnen">Marktphase –</button>
+    <div class="pcard__ranges" id="phaseRanges"></div>
+    <button type="button" class="pcard__line" id="phaseLine" data-action="phase-range"></button>
   </section>
 
   <section class="etfs" id="etfs" aria-label="ETFs"></section>
@@ -410,7 +413,7 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
-  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
+  storage: { phaseRange: "cockpit.phase.range", style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
 // Kaufplan: Kauftag ist der 5., sonst der nächste Börsentag der SIX
@@ -450,7 +453,7 @@ const T = {
            knifeScore: 30, knifeVix: 28, correctionScore: 45, correctionBreadth: 45 },
 };
 
-// 8-Wellen-Zyklus: Ampel, Position in der Grafik, Erklärung
+// Stimmungsphase (intern, nur fürs Lagebild: Panik/Überhitzung). Seit 17.12.2026 nicht mehr als Elliott-Welle angezeigt.
 const PHASES = {
   W1: { level: "green",  x: 48,  y: 50, name: "Welle 1: Der Aufbruch", desc: "Erste zaghafte Erholung nach einem Bärenmarkt, meist von institutionellen Anlegern getragen." },
   W2: { level: "yellow", x: 82,  y: 62, name: "Welle 2: Der Rückstau", desc: "Scharfer Rücksetzer, weil die alte Angst nachwirkt. Welle 2 macht keine neuen Tiefs." },
@@ -461,135 +464,32 @@ const PHASES = {
   B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Die Scheinerholung", desc: "Der Markt erholt sich, aber nur wenige Aktien tragen ihn. Eine Erholung kann schnell enden." },
   C:  { level: "red",    x: 366, y: 80, name: "Welle C: Die Panik", desc: "Die Angst ist gross, und der Markt erwartet starke Schwankungen. Ein Boden ist nicht bestätigt." },
 };
-const PHASE_ORDER = ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"];
-// Woran das Cockpit die Welle erkennt (Regeln in detectPhase) und wie es weitergehen kann
-// Seit 15.12.2026 mit Gedächtnis: Die Welle vom Vortag bestimmt mit (scripts/update_market.py, next_wave).
-const PHASE_MORE = {
-  W1: { rule: "Die Panik (Welle C) ist vorbei: VIX unter 28 oder Angst & Gier über 30.",
-        next: "Steigen Angst & Gier und Marktbreite auf 45 oder mehr: Welle 3. Fällt Angst & Gier um 5 Punkte vom Hoch: Welle 2. Neue Panik: Welle C." },
-  W2: { rule: "Nach dem Aufbruch fällt Angst & Gier wieder um 5 Punkte oder mehr, aber ohne neue Panik.",
-        next: "Steigen Angst & Gier und Marktbreite auf 45 oder mehr: Welle 3. VIX über 28 und Angst & Gier unter 30: Welle C." },
-  W3: { rule: "Angst & Gier zwischen 45 und 75, Marktbreite 45 oder mehr.",
-        next: "Steigt Angst & Gier auf 76 oder mehr: Welle 5. Fällt Angst & Gier oder die Marktbreite unter 45: Welle 4." },
-  W4: { rule: "Rücksetzer im gesunden Markt: Angst & Gier oder Marktbreite unter 45, ohne vorherige Euphorie.",
-        next: "Steigen beide wieder auf 45 oder mehr: zurück zu Welle 3. Fällt Angst & Gier unter 30: Welle A. Dazu VIX über 28: Welle C." },
-  W5: { rule: "Angst & Gier bei 76 oder mehr: extreme Gier.",
-        next: "Fällt Angst & Gier unter 60 oder die Marktbreite unter 45: Welle A." },
-  A:  { rule: "Rückgang nach der Euphorie (Welle 5) oder starke Angst nach einem Rücksetzer, aber noch keine Panik.",
-        next: "Erholt sich der Markt (Angst & Gier und Marktbreite 45 oder mehr): Welle B. VIX über 28 und Angst & Gier unter 30: Welle C." },
-  B:  { rule: "Erholung nach Welle A, oder Marktbreite unter 35 bei Angst & Gier ab 35.",
-        next: "Erst ab Angst & Gier 55 und Marktbreite 50: Welle 3. Fällt Angst & Gier oder die Marktbreite unter 45: zurück zu Welle A." },
-  C:  { rule: "VIX über 28 und Angst & Gier unter 30.",
-        next: "Fällt der VIX unter 28 oder steigt Angst & Gier über 30: Welle 1 (Aufbruch). Ob ein Boden wahrscheinlich ist, zeigt der Erholungs-Radar." },
+// Marktphase des S&P 500 (17.12.2026): 4 Phasen nach Hochs und Tiefs mit 8 % Mindestbewegung (scripts/update_market.py, load_phase).
+// Ersetzt die Elliott-Wellen: Deren Zählung ist nicht eindeutig (Test 2021–2026: ~30 Wechsel pro Jahr, Ergebnis abhängig vom Startpunkt).
+const MPHASE = {
+  aufwaerts:   { label: "Aufwärtstrend", short: "Aufwärts", level: "green" },
+  ruecksetzer: { label: "Rücksetzer",    short: "Rücks.",   level: "yellow" },
+  abwaerts:    { label: "Abwärtstrend",  short: "Abwärts",  level: "red" },
+  erholung:    { label: "Erholung",      short: "Erhol.",   level: "yellow" },
 };
-// Wellen-Text nach Stufe (15.12.2026): Tendenz und nächste Welle für alle; Erfahren dazu Herkunft, Dauer und mögliche Wege;
-// Profi dazu Werte und Schwellen. Nur Fakten aus Regeln und Daten, keine Prognosen. Gibt [Einsteiger, Erfahren, Profi] zurück.
-// [Phase und Bedeutung für den ETF, Tendenz, anderer möglicher Weg]
-const WAVE_TEXT = {
-  W1: ["Welle 1, der Aufbruch. Die Panik ist vorbei, erste Anleger kaufen wieder. Für deinen ETF heisst das: Die Kurse erholen sich, bleiben aber unsicher. Rückschläge sind häufig.",
-       "Tendenz: Meist folgt noch ein Rücksetzer (Welle 2).", "Kehrt die Panik zurück, folgt wieder Welle C."],
-  W2: ["Welle 2, der Rückstau. Nach der ersten Erholung kehrt die Angst zurück. Für deinen ETF heisst das: Die Kurse geben wieder nach, meist aber nicht unter das letzte Tief.",
-       "Tendenz: Danach folgt meist der stärkste Anstieg (Welle 3).", "Kehrt die Panik zurück, folgt wieder Welle C."],
-  W3: ["Welle 3, gesunder Markt. Die Stimmung ist ausgeglichen, und viele Aktien steigen mit. Für deinen ETF heisst das: gute Bedingungen, die Kurse steigen meist stetig.",
-       "Tendenz: Der Anstieg läuft meist weiter. Irgendwann folgt eine Pause (Welle 4).", "Wird die Gier extrem, folgt Welle 5."],
-  W4: ["Welle 4, die Verschnaufpause. Nach dem Anstieg nehmen Anleger Gewinne mit. Für deinen ETF heisst das: Die Kurse treten an Ort oder geben etwas nach, der Aufwärtstrend ist aber nicht gebrochen.",
-       "Tendenz: Meist folgt noch ein letzter Anstieg (Welle 5).", "Wird die Angst gross, folgt Welle A, bei Panik Welle C."],
-  W5: ["Welle 5, die Euphorie. Die Anleger sind sehr gierig. Für deinen ETF heisst das: Die Kurse steigen noch, aber das Risiko eines Rückschlags ist hoch.",
-       "Tendenz: Das Hoch ist meist nahe, danach folgt der erste Rückgang (Welle A).", "Bleibt die Gier hoch, kann der Anstieg noch weiterlaufen."],
-  A:  ["Welle A, der Warnschuss. Die Anleger sind ängstlich geworden, und viele verkaufen. Für deinen ETF heisst das: Die Kurse schwanken stärker und können weiter fallen. Ein grösserer Rückgang ist möglich, aber nicht sicher.",
-       "Tendenz: Meist folgt eine Gegenbewegung nach oben (Welle B).", "Kippt die Angst in Panik, folgt direkt Welle C."],
-  B:  ["Welle B, die Scheinerholung. Der Markt erholt sich, aber nur wenige Aktien tragen die Erholung. Für deinen ETF heisst das: Die Kurse steigen wieder, die Erholung kann aber schnell enden.",
-       "Tendenz: Oft folgt noch ein Rückgang (Welle C).", "Steigen wieder viele Aktien mit, wird daraus ein gesunder Markt (Welle 3)."],
-  C:  ["Welle C, die Panik. Die Anleger haben grosse Angst und verkaufen. Für deinen ETF heisst das: Starke Verluste in kurzer Zeit sind möglich. Ein Boden ist noch nicht bestätigt.",
-       "Tendenz: Nach der Panik beginnt ein neuer Zyklus (Welle 1).", "Ob ein Boden naht, zeigt der Erholungs-Radar."],
-};
-// Wege aus jeder Welle, genau wie next_wave in scripts/update_market.py (17.12.2026 abgeglichen).
-// Reihenfolge der Prüfung dort: Welle 5 → Welle B (dünne Basis) → Welle C → Weg je nach Vortageswelle.
-// any: eine Bedingung genügt, sonst müssen alle erfüllt sein. label unterscheidet zwei Wege zur gleichen Welle.
-const PANIC = { to: "C", conds: [["vix", ">", 28], ["fg", "<", 30]] };
-const HOT = { to: "W5", conds: [["fg", ">=", 76]] };
-const THIN = { to: "B", label: "dünne Basis", conds: [["breadth", "<", 35], ["fg", ">=", 35]] };
-const HEALTHY = { to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] };
-const RECOVERY = { to: "W3", conds: [["fg", ">=", 55], ["breadth", ">=", 50]] };
-const WAVE_PATHS = {
-  W1: (pk) => [HEALTHY, isNum(pk) && { to: "W2", conds: [["fg", "<=", pk - 5]] }, PANIC, THIN, HOT],
-  W2: () => [HEALTHY, PANIC, THIN, HOT],
-  W3: () => [HOT, { to: "W4", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, { to: "A", conds: [["fg", "<", 30]] }, PANIC, THIN],
-  W4: () => [HEALTHY, { to: "A", conds: [["fg", "<", 30]] }, PANIC, THIN, HOT],
-  W5: () => [{ to: "A", any: true, conds: [["fg", "<", 60], ["breadth", "<", 45]] }, THIN, PANIC],
-  A:  () => [THIN, PANIC, { to: "B", label: "Erholung", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, RECOVERY, HOT],
-  B:  () => [RECOVERY, { to: "A", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, PANIC, HOT],
-  C:  () => [{ to: "W1", any: true, conds: [["vix", "<=", 28], ["fg", ">=", 30]] }, THIN, HOT],
-};
-const COND_NAME = { fg: "Angst & Gier", breadth: "Die Marktbreite", vix: "Der VIX" };
-const COND_WORD = { ">": "über", ">=": "ab", "<": "unter", "<=": "bis" };
-// Was eine Schwelle bedeutet (für den Profi-Text): Schlüssel "wert op schwelle"
-const COND_MEANING = {
-  "vix>28": "Über 28 rechnet der Markt mit Panik-Schwankungen", "vix<=28": "Bis 28 lässt die Panik nach",
-  "fg<30": "Unter 30 herrscht starke Angst", "fg>=30": "Ab 30 lässt die extreme Angst nach",
-  "fg>=45": "Ab 45 ist die Angst verflogen", "fg<45": "Unter 45 überwiegt die Angst",
-  "fg>=55": "Ab 55 ist die Stimmung klar positiv", "fg<60": "Unter 60 lässt die Gier deutlich nach", "fg>=76": "Ab 76 herrscht extreme Gier",
-  "breadth>=45": "Ab 45 steigen wieder genug Aktien mit", "breadth<45": "Unter 45 tragen zu wenige Aktien den Markt",
-  "breadth>=50": "Ab 50 ist der Anstieg breit abgestützt", "breadth<35": "Unter 35 tragen nur noch wenige Aktien den Markt",
-  "fg>=35": "Ab 35 ist die Angst nicht mehr extrem",
-};
-// Alle 8 Wellen kurz und einfach erklärt (17.12.2026), gleich für alle Stufen
-const WAVE_ALL = {
-  W1: "Das Schlimmste ist vorbei. Erste Anleger trauen sich wieder zu kaufen.",
-  W2: "Die Angst kommt kurz zurück, die Kurse fallen etwas. Meist aber nicht so tief wie vorher.",
-  W3: "Die beste Phase. Die meisten Aktien steigen, die Stimmung ist gut, aber nicht übertrieben.",
-  W4: "Anleger nehmen Gewinne mit. Die Kurse treten an Ort, der Aufwärtstrend hält aber.",
-  W5: "Alle wollen kaufen, die Stimmung ist überhitzt. Die Kurse steigen noch, ein Rückschlag wird wahrscheinlicher.",
-  A:  "Erste Angst. Viele verkaufen, die Kurse fallen. Ob mehr daraus wird, ist noch offen.",
-  B:  "Die Kurse steigen wieder, aber nur wenige Aktien ziehen mit. Darauf ist oft kein Verlass.",
-  C:  "Grosse Angst, viele verkaufen um jeden Preis. Starke Verluste in kurzer Zeit sind möglich.",
-};
-const wavesAll = (cur) => `<details class="lage waves-all" data-keep="waves"${keepOpen("waves")}><summary><span></span><span>Alle 8 Wellen</span><span></span></summary>
-  ${PHASE_ORDER.map((k) => { const [no, title] = PHASES[k].name.split(": ");
-    return `<div class="waves-all__w${k === cur ? " is-cur" : ""}">${dot(PHASES[k].level)}<div><b>${k === cur ? "▶ " : ""}${esc(no)} · ${esc(title)}</b>${k === cur ? " (aktuell)" : ""}<br>${esc(WAVE_ALL[k])}</div></div>`; }).join("")}
-  <p class="waves-all__cycle"><b>So läuft der Zyklus:</b><br>1 bis 5 = die Börse steigt (mit Pausen)<br>A bis C = die Börse fällt (mit Zwischenerholung)<br>Danach beginnt alles wieder bei Welle 1.</p>
-</details>`;
-const waveName = (c) => `Welle ${String(c).replace(/^W/, "")}`;   // W4 → Welle 4, A → Welle A
-const pathName = (p) => `${waveName(p.to)}${p.label ? ` (${p.label})` : ""}`;
-// Richtung in Worten: über 28 steigen, auf 45 steigen, unter 30 fallen, auf 28 fallen
-const COND_MOVE = { ">": ["über", "steigen"], ">=": ["auf", "steigen"], "<": ["unter", "fallen"], "<=": ["auf", "fallen"] };
-// Text je Stufe (15.12.2026): Einsteiger = Phase, Bedeutung für den ETF, Tendenz. Erfahren = dazu Dauer und der andere Weg.
-// Profi = dazu, welche Zahl jetzt entscheidet und warum. Nur Fakten aus Regeln und Daten. Gibt [Einsteiger, Erfahren, Profi] zurück.
-function waveTexts(code, vals, wave) {
-  if (!code || !WAVE_TEXT[code]) return ["–", "–", "–"];
-  const [meaning, trend, alt] = WAVE_TEXT[code];
-  const easy = `${meaning} ${trend}`;
-  const log = Object.entries(wave?.log || {}).sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => c);
-  let n = 0; while (n < log.length && log[log.length - 1 - n] === code) n++;
-  const since = log.at(-1) === code && n < log.length ? ` Seit ${n} ${n === 1 ? "Börsentag" : "Börsentagen"} in ${waveName(code)}, vorher ${waveName(log[log.length - 1 - n])}.` : "";
-  const mid = `${easy} ${alt}${since}`;
-  // Profi: Weg mit den meisten erfüllten Bedingungen, bei Gleichstand der mit der kleinsten fehlenden Lücke
-  const d = (k) => k === "vix" ? 1 : 0, f = (k, v) => fmt(v, d(k));
-  const ok = ([k, op, v]) => isNum(vals[k]) && ({ ">": vals[k] > v, ">=": vals[k] >= v, "<": vals[k] < v, "<=": vals[k] <= v })[op];
-  const gap = ([k, , v]) => Math.abs(v - vals[k]) / Math.max(Math.abs(v), 1);
-  // Vorrang wie im Skript: Welle 5 vor dünner Basis vor Panik vor allen anderen Wegen. Ein Weg zählt nicht, solange eine Regel mit Vorrang greift
-  const PRIO = [HOT, THIN, PANIC], rank = (p) => { const i = PRIO.indexOf(p); return i < 0 ? PRIO.length : i; };
-  const blocked = (p) => PRIO.slice(0, rank(p)).some((q) => q.conds.every(ok));
-  const paths = WAVE_PATHS[code](wave?.code === code ? wave?.peak : null).filter(Boolean).filter((p) => !blocked(p))
-    .filter((p) => p.conds.every(([k]) => isNum(vals[k])))
-    .map((p) => { const miss = p.conds.filter((c) => !ok(c)); return { ...p, miss, done: p.conds.filter(ok), share: p.any ? (miss.length < p.conds.length ? 1 : 0) : 1 - miss.length / p.conds.length, gap: !miss.length ? 0 : p.any ? Math.min(...miss.map(gap)) : Math.max(...miss.map(gap)) }; })
-    .sort((a, b) => b.share - a.share || a.gap - b.gap);
-  if (!paths.length) return [easy, mid, mid];
-  const thr = (k, v) => fmt(v, Number.isInteger(v) ? 0 : d(k));
-  const say = ([k, op, v]) => COND_MEANING[`${k}${op}${v}`] || `Die Schwelle liegt ${COND_WORD[op]} ${thr(k, v)}`;
-  const low = (k) => COND_NAME[k].replace(/^(Der|Die) /, (m) => m.toLowerCase());
-  const needs = (p) => `Für ${pathName(p)} müsste ${p.miss.map(([k, op, v]) => `${low(k)} ${COND_MOVE[op][0]} ${thr(k, v)} ${COND_MOVE[op][1]} (heute ${f(k, vals[k])}, ${fmt(Math.abs(v - vals[k]), d(k))} Punkte entfernt)`).join(p.any ? " oder " : " und ")}.`;
-  const [top, ...rest] = paths;
-  const key = (top.any || top.miss.length === 1) ? top.miss.slice().sort((a, b) => gap(a) - gap(b))[0] : null;
-  let pro;
-  if (!top.miss.length) pro = `Die Bedingungen für ${pathName(top)} sind erfüllt.`;
-  else if (key) {   // nur eine Zahl fehlt: sie entscheidet
-    pro = `Entscheidend ist jetzt ${low(key[0])}. ${COND_NAME[key[0]]} steht bei ${f(key[0], vals[key[0]])}. ${say(key)}. Ist diese Schwelle erreicht, folgt ${pathName(top)}.`;
-    if (top.done.length && !top.any) pro += ` ${top.done.map(([k, op, v]) => `${COND_NAME[k]} ist mit ${f(k, vals[k])} schon ${COND_WORD[op]} ${thr(k, v)}`).join(", ")}. Für ${pathName(top)} fehlt nur noch ${low(key[0])}.`;
-  } else pro = needs(top);
-  for (const p of rest.slice(0, 1)) if (p.miss.length) pro += ` ${needs(p)}`;
-  return [easy, mid, `${mid} ${pro}`];
+const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+const longDate = (iso) => iso ? `${Number(iso.slice(8, 10))}. ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : "–";
+const daysSince = (iso, today) => Math.round((new Date(`${today}T12:00:00Z`) - new Date(`${iso}T12:00:00Z`)) / 864e5);
+// Phase an einem Datum aus dem gespeicherten Verlauf [[Start, Phase], ...]
+function phaseAt(ph, date) {
+  const h = ph?.history;
+  if (!h?.length || !date || date < h[0][0]) return null;
+  let c = null;
+  for (const [d, code] of h) { if (d > date) break; c = code; }
+  return c;
 }
+const PHASE_DESC = "Marktphase des S&P 500 aus seinen Hochs und Tiefs. Eine neue Phase zählt erst ab 8 % Gegenbewegung (Zickzack-Regel wie in der Dow-Theorie).\n"
+  + "Aufwärtstrend: über dem letzten Hoch. Rücksetzer: mindestens 8 % gefallen, aber über dem letzten Tief. "
+  + "Abwärtstrend: unter das letzte Tief gefallen. Erholung: mindestens 8 % vom Tief gestiegen, aber unter dem letzten Hoch.\n"
+  + "Wolke = getrübt: 2 oder mehr Frühindikatoren schlagen an (VIX steigt, Durchschnittsaktie oder kleine Firmen schwächer, Credit Spreads steigen). "
+  + "Blitz = Warnzeichen: zusätzlich mindestens 5 % unter dem Hoch.\n"
+  + "Getestet 2000–2026: rund 4 Wechsel pro Jahr. Nach Beginn eines Abwärtstrends fiel der Markt in 18 von 20 Fällen weiter. Die Phase meldet einen Rückgang aber erst, wenn er stattgefunden hat (keine Frühwarnung).\n"
+  + "Elliott-Wellen zählt das Cockpit nicht mehr: Die Zählung ist nicht eindeutig, automatische Zählungen hingen im Test vom Startpunkt ab.";
 
 const TABS = [
   { id: "lage",   label: "Lage" },        // Lagebild, Gemini und Details (ersetzt Fazit und Diagnose, 14.12.2026)
@@ -699,8 +599,9 @@ function groupLevel(levels) {
 }
 
 // Gesamt-Score: Punkte (grün 2, gelb 1, rot 0) × Gewicht, in % vom Maximum. Die angezeigte Prozentzahl ist stufenlos (SCORE_CURVES).
-// Welle nur 0,5, weil sie aus Angst & Gier abgeleitet ist. Erholung zählt nicht (Rückrechnung: kein verlässliches Signal).
-const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Welle: 0.5 };
+// Marktphase nur 0,5: bestätigt nur, was der Kurs schon getan hat (17.12.2026, ersetzt die Welle mit gleichem Gewicht).
+// Erholung zählt nicht (Rückrechnung: kein verlässliches Signal).
+const SCORE_WEIGHTS = { Puls: 1, Schutz: 1.5, Stimmung: 1, Fruehwarner: 2, Phase: 0.5 };
 const VETO_KEYS = ["Puls", "Schutz", "Stimmung", "Fruehwarner"];   // unabhängige Risiko-Smileys
 const SCORE_POINTS = { green: 2, yellow: 1, red: 0 };
 const SCORE_CAP = { green: 100, yellow: 66, red: 33 };             // Prozent und Balken passen immer zur Farbe
@@ -730,9 +631,9 @@ const HOLD_DAYS = 3;                                               // Besserung 
 
 // Farben der Risiko-Smileys für einen Tag (heute und Vortage nach derselben Regel)
 function dayLevels(d) {
-  const fg = rd(d.fearGreed), vix = rd(d.vix, 1), phase = detectPhase(fg, rd(d.breadth), vix, d.wave);
+  const fg = rd(d.fearGreed), vix = rd(d.vix, 1);
   return { Puls: level(vix, T.vix), Schutz: level(rd(d.putCall, 2), T.putCall), Stimmung: fearGreedLevel(fg),
-    Fruehwarner: fruehwarnerLevel(d.fruehwarner), Welle: phase.code ? PHASES[phase.code].level : "none" };
+    Fruehwarner: fruehwarnerLevel(d.fruehwarner), Phase: MPHASE[d.mphase]?.level || "none" };
 }
 
 // Gesamtfarbe eines einzelnen Tages. below200 = S&P 500 unter seiner 200-Tage-Linie
@@ -878,15 +779,15 @@ function diagnose(x) {
   if (f.word === "bricht" || w.word === "Rezession")
     d = { level: "red", title: "Bärenmarkt-Gefahr", text: f.word === "bricht" ? "Der Stress hat das Finanzsystem erfasst. Rückgänge können tief gehen und lange dauern. Tab Action beachten." : "Die Wirtschaft kippt in eine Rezession. Grosse Rückgänge dauern dann meist länger. Tab Action beachten." };
   else if (x.erLevel === "green" && b.word !== "ruhig")
-    d = { level: "yellow", title: "Erholung", text: f.word === "stabil" ? "Die Panik lässt nach und das Fundament hält. Ein Boden ist wahrscheinlich, aber noch nicht bestätigt." : "Die Panik lässt nach, aber das Fundament wackelt noch. Nach solchen Phasen fielen die Kurse oft nochmals." };
+    d = { level: "yellow", title: "Beruhigung", text: f.word === "stabil" ? "Die Panik lässt nach und das Fundament hält. Ein Boden ist wahrscheinlich, aber noch nicht bestätigt." : "Die Panik lässt nach, aber das Fundament wackelt noch. Nach solchen Phasen fielen die Kurse oft nochmals." };
   else if (b.word === "überhitzt")
     d = { level: "yellow", title: "Überhitzt", text: "Die Stimmung ist zu gut. Das Risiko für einen Rückschlag ist erhöht. Plan beibehalten, nichts zusätzlich." };
   else if (b.word === "ruhig")
-    d = warn ? { level: "yellow", title: "Ruhe mit Warnzeichen", text: `An der Börse ist es ruhig, aber ${f.word === "wackelt" ? "das Finanzsystem zeigt erste Risse" : "die Wirtschaft schwächelt"}. Genau hinschauen.` }
+    d = warn ? { level: "yellow", title: "Ruhe mit Rissen", text: `An der Börse ist es ruhig, aber ${f.word === "wackelt" ? "das Finanzsystem zeigt erste Risse" : "die Wirtschaft schwächelt"}. Genau hinschauen.` }
       : { level: "green", title: "Normal", text: "Ruhige Börse, stabiles Finanzsystem, intakte Wirtschaft. Nichts zu tun, der Plan läuft." };
   else
-    d = warn ? { level: "yellow", title: "Rücksetzer mit Warnzeichen", text: `${b.word === "Panik" ? "Panik" : "Nervosität"} an der Börse, dazu ${f.word === "wackelt" ? "erste Risse im Finanzsystem" : "eine schwächelnde Wirtschaft"}. Halten, nichts zusätzlich.` }
-      : { level: "yellow", title: "Rücksetzer", text: `${b.word === "Panik" ? "Panik" : "Angst"} an der Börse, aber ohne Ansteckung: Finanzsystem und Wirtschaft halten. Aussitzen, Plan beibehalten.` };
+    d = warn ? { level: "yellow", title: "Nervosität mit Rissen", text: `${b.word === "Panik" ? "Panik" : "Nervosität"} an der Börse, dazu ${f.word === "wackelt" ? "erste Risse im Finanzsystem" : "eine schwächelnde Wirtschaft"}. Halten, nichts zusätzlich.` }
+      : { level: "yellow", title: "Nervosität", text: `${b.word === "Panik" ? "Panik" : "Angst"} an der Börse, aber ohne Ansteckung: Finanzsystem und Wirtschaft halten. Aussitzen, Plan beibehalten.` };
   // Nie freundlicher oder strenger als die Gesamtampel
   if (d.level === "green" && x.overall !== "green") d = { ...d, level: "yellow", text: `${d.text} Gesamt ist aber ${x.overall === "red" ? "rot" : "gelb"}.` };
   if (d.level === "red" && x.overall === "green") d = { ...d, level: "yellow" };
@@ -907,7 +808,15 @@ function lageItems(model, style) {
   const FW_NAME = { smallCaps: "kleine Firmen", breadth: "der breite Markt", credit: "die Kredite", bitcoin: "Bitcoin" };
   const fwPro = [fw.smallCaps && `Small Caps ${fmtPct(fw.smallCaps.diffPct, 1)}`, fw.breadth && `breiter Markt ${fmtPct(fw.breadth.diffPct, 1)}`,
     fw.credit && `Credit Spreads ${fmt(fw.credit.value, 2)} vs. ${fmt(fw.credit.sma50, 2)}`, fw.bitcoin && `Bitcoin ${fmtPct(fw.bitcoin.diffPct, 1)} vs. 20 Tage`].filter(Boolean).join(", ");
-  const code = model.phase.code, more = PHASE_MORE[code] || {};
+  const mp = model.mphase, mpDays = mp ? daysSince(mp.since, zurichToday()) : null;
+  const sym = mp?.symbol === "blitz" ? S(" Achtung: Es gibt Warnzeichen.", ` Warnzeichen: ${andList(mp.signals || [])}.`, ` Blitz: ${andList(mp.signals || [])}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch.`)
+    : mp?.symbol === "wolke" ? S(" Einige Frühindikatoren trüben das Bild.", ` Getrübt: ${andList(mp.signals || [])}.`, ` Wolke: ${andList(mp.signals || [])}.`) : "";
+  const PH = mp ? {
+    aufwaerts: S("Der S&P 500 ist im Aufwärtstrend.", `Aufwärtstrend seit ${longDate(mp.since)} (${mpDays} Tage): Der S&P 500 liegt über seinem letzten Hoch.`, `Aufwärtstrend seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}.`),
+    ruecksetzer: S("Der S&P 500 ist deutlich gefallen, liegt aber noch über seinem letzten Tief.", `Rücksetzer seit ${longDate(mp.since)} (${mpDays} Tage): mindestens 8 % unter dem Hoch, aber über dem letzten Tief.`, `Rücksetzer seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}, letztes Tief ${fmt(mp.low, 0)}.`),
+    abwaerts: S("Der S&P 500 ist unter sein letztes Tief gefallen.", `Abwärtstrend seit ${longDate(mp.since)} (${mpDays} Tage): Der S&P 500 hat das letzte Tief unterschritten.`, `Abwärtstrend seit ${longDate(mp.since)}, unter dem Tief ${fmt(mp.low, 0)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch.`),
+    erholung: S("Der S&P 500 erholt sich, liegt aber noch unter seinem letzten Hoch.", `Erholung seit ${longDate(mp.since)} (${mpDays} Tage): mindestens 8 % vom Tief gestiegen, aber unter dem Hoch.`, `Erholung seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}.`),
+  }[mp.code] + sym : "";
   const TEXT = {
     Puls: { red: S("Die Schwankungen sind stark, die Anleger erwarten unruhige Tage.", `Der VIX steht bei ${vix}: Die Anleger erwarten starke Schwankungen.`, `VIX ${vix} (über 25), VIX-Kurve ${ratio}${x.vixRatio > 1 ? ", über 1: akute Angst" : ""}.`),
       yellow: S("Die Börse ist unruhiger geworden.", `Der VIX steht bei ${vix}: erhöhte Nervosität, aber kein Stress.`, `VIX ${vix} (20 - 25), VIX-Kurve ${ratio}.`),
@@ -925,9 +834,9 @@ function lageItems(model, style) {
         `${reds.length} von ${n} rot: ${fwPro}.`),
       yellow: S("Einige Warnlampen leuchten.", `${reds.length} von ${n} sind rot: ${andList(reds.map((k) => FW_NAME[k]))}. Kippt ein weiterer, wird es ernst.`, `${reds.length} von ${n} rot: ${fwPro}.`),
       green: S("Die Warnlampen sind wieder aus.", "Die Frühwarner sind wieder grün: Der Markt ist breit abgestützt.", `${reds.length} von ${n} rot: ${fwPro}.`) },
-    Welle: code ? Object.fromEntries(["red", "yellow", "green"].map((l) => [l, waveTexts(code, { fg: rd(s.fearGreed?.value), breadth: rd(s.parts?.stock_price_breadth?.score), vix: rd(s.vix?.value, 1) }, model.raw.wave)[style] ])) : {},
+    Phase: { red: PH, yellow: PH, green: PH },
   };
-  const NAME = { Puls: "Puls", Schutz: "Schutz", Stimmung: "Stimmung", Fruehwarner: "Frühwarner", Welle: code ? `Welle ${code}` : "Welle" };
+  const NAME = { Puls: "Puls", Schutz: "Schutz", Stimmung: "Stimmung", Fruehwarner: "Frühwarner", Phase: "Marktphase" };
   const items = model.signals.filter((g) => g.key !== "Erholung" && g.level !== "none").flatMap((g) => {
     const prev = yesterday[g.key], changed = prev && prev !== "none" && prev !== g.level;
     if (g.level !== "red" && !changed) return [];
@@ -942,13 +851,13 @@ function lageItems(model, style) {
       : S("Erste Zeichen, dass die Angst nachlässt.", `Erste Erholungszeichen: ${andList(ok) || "auf dem Weg"}. Ein Boden ist noch nicht bestätigt.`, `Erholungs-Radar 2 von 3: ${andList(ok)}.`) });
   }
   if (!items.length) items.push({ head: "Smileys", text: S("Keine besonderen Signale.", "Keine besonderen Signale, alle Smileys im normalen Bereich.", "Kein Smiley rot, keiner hat seit gestern die Farbe gewechselt.") });
-  // Hintergrund: Wirtschaft und Finanzsystem (Finanzstress, Credit Spreads), entscheidet Rücksetzer oder Bärenmarkt
+  // Hintergrund: Wirtschaft und Finanzsystem (Finanzstress, Credit Spreads), entscheidet Nervosität oder Bärenmarkt
   const wirt = (d.parts || []).find((p) => p.q === LAGE_Q.wirtschaft)?.word;
   const fin = (isNum(x.stress) && x.stress > T.stress.red) || (isNum(x.hy) && x.hy >= T.hySpread.red) ? "bricht" : isNum(x.stress) && x.stress > 0 ? "angespannt" : isNum(x.stress) ? "ruhig" : null;
   const wirtE = { intakt: "Die Wirtschaft hält", schwächelt: "Die Wirtschaft schwächelt", Rezession: "Die Wirtschaft rutscht in eine Rezession" }[wirt];
   const finE = { ruhig: "das Finanzsystem ist ruhig", angespannt: "im Finanzsystem steigt der Stress", bricht: "der Stress hat das Finanzsystem erfasst" }[fin];
-  const sense = { "Rücksetzer": "Deshalb bleibt es vorerst ein Rücksetzer.", "Rücksetzer mit Warnzeichen": "Deshalb bleibt es vorerst ein Rücksetzer.",
-    "Bärenmarkt-Gefahr": "Damit droht ein längerer Rückgang.", "Erholung": "Gute Voraussetzungen, dass die Erholung hält." }[d.title] || "";
+  const sense = { "Nervosität": "Deshalb bleibt es vorerst bei Nervosität, ohne Ansteckung.", "Nervosität mit Rissen": "Deshalb bleibt es vorerst bei Nervosität.",
+    "Bärenmarkt-Gefahr": "Damit droht ein längerer Rückgang.", "Beruhigung": "Gute Voraussetzungen, dass die Beruhigung hält." }[d.title] || "";
   if (wirtE || finE) items.push({ head: "Hintergrund", text: S(
     `${[wirtE, finE].filter(Boolean).join(", ")}. ${sense}`,
     `${[wirtE && `${wirtE}${isNum(x.sahm) ? ` (Rezessionssignal ${fmt(x.sahm, 2)})` : ""}`, finE && `${finE}${isNum(x.stress) ? ` (Finanzstress ${fmt(x.stress, 2)})` : ""}`].filter(Boolean).join(", ")}. ${sense}`,
@@ -1094,8 +1003,10 @@ function buildModel(m) {
   const vix = rd(s.vix?.value, 1);
   const putCall = rd(s.putCall?.value, 2);
   const breadth = rd(score("stock_price_breadth"));
-  const phase = detectPhase(fg, breadth, vix, m.wave?.code);
+  const phase = detectPhase(fg, breadth, vix, m.wave?.code);        // intern fürs Lagebild (Panik/Überhitzung)
   const phaseLevel = phase.code ? PHASES[phase.code].level : "none";
+  const mp = m.phase?.code in MPHASE ? m.phase : null;              // Marktphase S&P 500 (Anzeige, Score)
+  (m.history || []).forEach((h) => { h.mphase = phaseAt(m.phase, h.date); });
   const fwLevel = fruehwarnerLevel(m.fruehwarner);
   const erLevel = erholungLevel(m.erholung);
   const ratio = isNum(q.gold?.value) && isNum(q.oil?.value) && q.oil.value > 0 ? q.gold.value / q.oil.value : null;
@@ -1115,7 +1026,7 @@ function buildModel(m) {
       row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
-      row("Welle (Stimmungsphase)", phase.code ? `${phase.code} · ${phase.status}` : phase.status, phaseLevel, waveTexts(phase.code, { fg, breadth, vix }, m.wave)),
+      row("Marktphase", mp ? MPHASE[mp.code].label : "–", mp ? MPHASE[mp.code].level : "none", PHASE_DESC, null, m.action?.chart ? "sp500" : null),
     ]},
     { id: "finanz", name: "Finanzsystem: Steckt es sich an?", rows: [
       row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
@@ -1153,7 +1064,8 @@ function buildModel(m) {
     { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "boerse", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 - 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
     { key: "Fruehwarner", name: "Früh&shy;warner", src: btcK(btcPrice) ? "Bitcoin" : `${fwCount(m.fruehwarner) || 3} Signale`,
       btcValue: btcK(btcPrice), btcLevel: btcK(btcPrice) ? btcLight(m.fruehwarner?.bitcoin) : null, tab: "ind", group: "finanz", focus: "", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
-    { key: "Welle", name: "Welle", src: "Elliott", tab: "ind", group: "boerse", focus: "Welle (Stimmungsphase)", value: phase.code || "–", level: phaseLevel, trend: null },
+    { key: "Phase", name: "Phase", src: "S&P 500", tab: "ind", group: "boerse", focus: "Marktphase", value: mp ? MPHASE[mp.code].short : "–",
+      range: mp ? `seit ${isoToDayMonth(mp.since)}` : "", level: mp ? MPHASE[mp.code].level : "none", trend: null },
     { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "ind", group: "erholung", focus: "", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
 
@@ -1191,7 +1103,7 @@ function buildModel(m) {
   });
 
   return {
-    raw: m, groups, signals, phase, phaseLevel, fwLevel, erLevel,
+    raw: m, groups, signals, phase, phaseLevel, mphase: mp, fwLevel, erLevel,
     score: total,
     get overall() { return this.score.level; },
     diag,
@@ -1621,33 +1533,59 @@ function renderSignals(model) {
   }).join("");
 }
 
-function renderWave(model) {
-  const code = model.phase.code;
-  const lvl = model.phaseLevel;
-  const curIdx = code ? PHASE_ORDER.indexOf(code) : -1;
-  const pts = [[10, 76], ...PHASE_ORDER.map((k) => [PHASES[k].x, PHASES[k].y])];
-  const poly = (from, to) => pts.slice(from, to + 1).map((p) => p.join(",")).join(" ");
-  const labels = PHASE_ORDER.map((k, i) => {
-    const p = PHASES[k];
-    const cur = i === curIdx;
-    const above = ["W1", "W3", "W5", "B"].includes(k);
-    const col = cur ? COLOR[lvl] : k === "W5" ? "var(--violet)" : "#AEB6C0";
-    const anchor = k === "C" ? "end" : "middle";
-    return `<circle cx="${p.x}" cy="${p.y}" r="${cur ? 6 : 3}" fill="${col}"/>`
-      + `<text x="${k === "C" ? p.x - 10 : p.x}" y="${above ? p.y - 9 : p.y + 17}" text-anchor="${anchor}" font-size="12" font-weight="${cur ? 700 : 500}" fill="${col}">${k}${cur ? " · IST" : ""}</text>`;
-  }).join("");
+// Marktphase (17.12.2026): Kopfzeile mit Phase und Dauer, Zeitleiste 6 M / 12 M / 3 J (Antippen wechselt), Symbol im aktuellen Block
+const PHASE_RANGES = [["6M", "6 M", 182], ["12M", "12 M", 365], ["3J", "3 J", 1095]];
+const PHASE_ICON = {   // gefüllt, schwarze Kontur; Farbe je nach Hintergrund (auf Gelb nie gelb)
+  wolke: () => `<path d="M6 15h12a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 1 8z" fill="#fff" stroke="#0B0E13" stroke-width="1.6" stroke-linejoin="round"/>`,
+  blitz: (onYellow) => `<path d="M14 1 4 13h7l-3 10 11-13h-7z" fill="${onYellow ? "#0B0E13" : "#F2C230"}" stroke="#0B0E13" stroke-width="1.3" stroke-linejoin="round"/>`,
+};
+function phaseTimeline(mp, rangeKey, today) {
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const W = 388, x0 = 4, x1 = W - 4, y = 2, bh = 30, t = (iso) => new Date(`${iso}T12:00:00Z`).getTime();
+  const end = t(today), start = end - span * 864e5, X = (ms) => x0 + (Math.max(ms, start) - start) / (end - start) * (x1 - x0);
+  const segs = mp.history.map(([d, code], i) => ({ code, a: t(d), b: i + 1 < mp.history.length ? t(mp.history[i + 1][0]) : end }))
+    .filter((g) => g.b > start);
+  if (segs.length && segs[0].a < t(mp.historyFrom || mp.history[0][0])) segs[0].a = t(mp.historyFrom);
+  const out = [];
+  segs.forEach((g, i) => {
+    const cur = i === segs.length - 1, xa = X(g.a), w = Math.max(X(g.b) - xa, 1.5), lvl = MPHASE[g.code].level;
+    out.push(`<rect x="${xa.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${bh}" fill="${COLOR[lvl]}" opacity="${cur ? 1 : 0.7}"/>`);
+    const name = g.code === "abwaerts" ? "Abwärts" : MPHASE[g.code].label, room = cur && mp.symbol ? 28 : 0;
+    if (w - room >= name.length * 5.6 + 8)
+      out.push(`<text x="${(xa + (w - room) / 2).toFixed(1)}" y="${y + 19.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${lvl === "red" && cur ? "#fff" : "#0B0E13"}">${name}</text>`);
+  });
+  if (mp.symbol && PHASE_ICON[mp.symbol] && segs.length) {
+    const lvl = MPHASE[segs.at(-1).code].level, sc = mp.symbol === "wolke" ? 0.95 : 0.85, oy = mp.symbol === "wolke" ? 8.5 * sc : 11;
+    out.push(`<rect x="${x1 - 28}" y="${y}" width="28" height="${bh}" fill="${COLOR[lvl]}"/>`,   // kurze Phase: Block so breit, dass das Symbol passt
+      `<g transform="translate(${x1 - 24},${(y + bh / 2 - oy).toFixed(1)}) scale(${sc})">${PHASE_ICON[mp.symbol](lvl === "yellow")}</g>`);
+  }
+  // Monatsstriche; Beschriftung: 6 M jeden Monat, 12 M jeden zweiten, 3 J nur Jahre
+  for (let d = new Date(start); d.getTime() <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    if (d.getUTCDate() !== 1) continue;
+    const xm = X(d.getTime()), m = d.getUTCMonth();
+    out.push(`<line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${y + bh}" y2="${y + bh + 3}" stroke="#5A636E"/>`);
+    const show = rangeKey === "6M" ? true : rangeKey === "3J" ? m === 0 : m % 2 === 0;
+    if (show && xm < x1 - 40 && xm > x0 + 8)
+      out.push(`<text x="${xm.toFixed(1)}" y="${y + bh + 13}" text-anchor="middle" font-size="9" fill="#9AA3AE">${rangeKey === "3J" ? d.getUTCFullYear() : MONTHS[m]}</text>`);
+  }
+  out.push(`<text x="${x1}" y="${y + bh + 13}" text-anchor="end" font-size="9" font-weight="700" fill="#E6E9EE">heute</text>`,
+    `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="${bh}" rx="5" fill="none" stroke="#0B0E13" stroke-width="1"/>`);
+  return `<svg viewBox="0 0 ${W} ${bh + 18}" role="img" aria-label="Marktphasen der letzten ${rangeKey.replace("M", " Monate").replace("3J", "3 Jahre")}">${out.join("")}</svg>`;
+}
 
-  $("waveCard").dataset.level = lvl;
-  $("waveBar").dataset.level = lvl;
-  $("waveBar").textContent = `Welle ${code || "–"} · ${model.phase.status}`;   // Details-Link entfernt: Antippen der Grafik führt dorthin
-  $("waveChart").innerHTML = `<svg viewBox="0 0 388 100" role="img" aria-label="Wellen-Zyklus, aktuell Welle ${esc(code || "unbekannt")}">
-    <rect x="236" y="14" width="68" height="50" fill="var(--red)" opacity="0.08"/>
-    <line x1="0" y1="18" x2="388" y2="18" stroke="var(--line)" stroke-dasharray="3 3"/>
-    <line x1="0" y1="76" x2="388" y2="76" stroke="var(--line)" stroke-dasharray="3 3"/>
-    <polyline points="${poly(0, pts.length - 1)}" fill="none" stroke="#3A424D" stroke-width="2" stroke-linejoin="round"/>
-    ${curIdx >= 0 ? `<polyline points="${poly(0, curIdx + 1)}" fill="none" stroke="#6B7480" stroke-width="2.5" stroke-linejoin="round"/>
-    <polyline points="${poly(curIdx, curIdx + 1)}" fill="none" stroke="${COLOR[lvl]}" stroke-width="3" stroke-linejoin="round"/>` : ""}
-    ${labels}</svg>`;
+function renderPhase(model) {
+  const mp = model.mphase, lvl = mp ? MPHASE[mp.code].level : "none", today = zurichToday();
+  $("phaseCard").dataset.level = lvl;
+  $("phaseBar").dataset.level = lvl;
+  if (!mp?.history?.length) {
+    $("phaseBar").innerHTML = "<span>Marktphase: keine Daten</span>";
+    $("phaseRanges").innerHTML = ""; $("phaseLine").innerHTML = "";
+    return;
+  }
+  $("phaseBar").innerHTML = `<span>Marktphase: ${MPHASE[mp.code].label.toUpperCase()}</span><span class="pcard__since">seit ${longDate(mp.since)} · ${daysSince(mp.since, today)} Tage</span>`;
+  $("phaseRanges").innerHTML = PHASE_RANGES.map(([k, t]) => `<span${k === ui.phaseRange ? ' aria-current="true"' : ""}>${t}</span>`).join("");
+  $("phaseLine").innerHTML = phaseTimeline(mp, ui.phaseRange, today);
+  $("phaseLine").setAttribute("aria-label", `Zeitraum wechseln, jetzt ${ui.phaseRange}`);
 }
 
 function renderEtfs(model) {
@@ -1701,7 +1639,7 @@ function renderEtfs(model) {
 /* ── Chart-Fenster: Verlauf 1 Jahr, ein Aufbau für alle Werte ── */
 // Linien-Arten für Legende und Chart
 const STROKE = { solid: "", dashed: "6 4", dotted: "2 3" };
-const ddPhase = (dd) => dd > -0.5 ? "am Hoch" : dd > -10 ? "Rücksetzer" : dd > -20 ? "Korrektur" : "Bärenmarkt";
+const ddPhase = (dd) => dd > -0.5 ? "am Hoch" : dd > -10 ? "Rückgang" : dd > -20 ? "Korrektur" : "Bärenmarkt";   // "Rücksetzer" gehört seit 17.12.2026 der Marktphase
 const ddmmyy = (iso) => iso ? `${isoToDayMonth(iso)}${iso.slice(2, 4)}` : "";
 const pctWord = (v) => fmtPct(v, 1).replace(/^[+−]/, "");   // "2,0 %" ohne Vorzeichen
 
@@ -1968,7 +1906,7 @@ const PANELS = {
 
   ind(model) {
     if (ui.group != null) return renderGroupDetail(model, ui.group);
-    return `<div>${[...model.groups, { id: "bottom", name: "S&P 500 Bottom Finder", level: model.phaseLevel }].map((g) =>
+    return `<div>${[...model.groups, { id: "bottom", name: "S&P 500 Bottom Finder", level: model.mphase ? MPHASE[model.mphase.code].level : "none" }].map((g) =>
       `<button type="button" class="row-btn" data-group="${g.id}"${g.alert ? ' data-alert="true"' : ""}>${dot(g.level)}<span>${esc(g.name)}</span>${icon("right", 14, "#6B7480")}</button>`).join("")}</div>${dataWarnings(model)}`;
   },
 
@@ -2011,7 +1949,7 @@ function renderGroupDetail(model, id) {
   const back = `<button type="button" class="back-btn" data-action="back">${icon("left", 14)}Alle Indikatoren</button>`;
   if (id === "bottom") {
     return `${back}
-      <div class="kv">${dot(model.phaseLevel)}<span><b>Status: ${esc(model.phase.status)}</b></span><span>Welle ${esc(model.phase.code || "–")}</span></div>
+      <div class="kv">${dot(model.mphase ? MPHASE[model.mphase.code].level : "none")}<span><b>Marktphase: ${esc(model.mphase ? MPHASE[model.mphase.code].label : "–")}</b></span><span>${model.mphase ? `seit ${longDate(model.mphase.since)}` : ""}</span></div>
       <p class="muted fs13">Angst & Gier ${fmt(model.raw.sentiment?.fearGreed?.value, 0)} / 100 · Marktbreite ${fmt(model.raw.sentiment?.parts?.stock_price_breadth?.score, 0)} / 100</p>
       <div class="block"><h3>Pre-Bottom-Signal (blau)</h3><p class="muted fs13">Weniger als 20 % der S&P-500-Aktien über ihrem 50-Tage-Schnitt (S5FI &lt; 20). Extrem schwache Breite, Gegenbewegung möglich.</p></div>
       <div class="block"><h3>Bottom-Signal (grün)</h3><p class="muted fs13">50-Tage-Schnitt der NYSE-Advance-Decline-Differenz steigt ggü. vor 10 Tagen, plus blaues Signal in den letzten 10 Bars.</p></div>
@@ -2023,7 +1961,7 @@ function renderGroupDetail(model, id) {
     <div>${g.rows.map((r) => `
       <div class="ind-row" data-focus-id="${esc(r.name)}"${r.alert ? ' data-alert="true"' : ""}${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
         <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
-        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>${r.name === "Welle (Stimmungsphase)" ? wavesAll(model.phase.code) : ""}`).join("")}</div>`;
+        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>`).join("")}</div>`;
 }
 
 function renderPanel(model) {
@@ -2095,7 +2033,7 @@ function renderAlert(model) {
 function renderAll(model) {
   renderHeader(model);
   renderSignals(model);
-  renderWave(model);
+  renderPhase(model);
   renderEtfs(model);
   renderTabs();
   renderPanel(model);
@@ -2113,6 +2051,13 @@ function bindEvents() {
   }, true);
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
+    if (ev.target.closest("[data-action='phase-range']") && model) {   // 6 M → 12 M → 3 J → 6 M
+      const keys = PHASE_RANGES.map((r) => r[0]);
+      ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
+      store.set(CONFIG.storage.phaseRange, ui.phaseRange);
+      renderPhase(model);
+      return;
+    }
     const chart = ev.target.closest("[data-action='chart']");
     if (chart && model) { openChart(model, chart.dataset.chart); return; }
     if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
@@ -2201,6 +2146,7 @@ const ui = {
   askJob: null,              // laufende Frage
   analysisJob: null,         // laufendes Fazit
   style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
+  phaseRange: ["6M", "12M", "3J"].includes(store.get(CONFIG.storage.phaseRange)) ? store.get(CONFIG.storage.phaseRange) : "12M",   // Zeitleiste Marktphase
   aiMode: AI_MODES.includes(store.get(CONFIG.storage.aiMode)) ? store.get(CONFIG.storage.aiMode) : "once",
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,

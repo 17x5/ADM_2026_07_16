@@ -11,7 +11,7 @@ const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_V
 try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase, lageItems, waveTexts })`, { console, Intl, Date });
+;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -124,24 +124,7 @@ const multi = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\
 test("14.12.2026: Abschnitte auf mehreren Zeilen, mit Titeln oder einfachem | werden gelesen", () => expect([multi, answer({ e: okText.replace(/ \|\| /g, " | ") })].map((x) => C.parseFazit(x, facts, 12).texts.map((t) => t.length).join()).join(" "), "4,4,4 4,4,4"));
 const lined = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => okText.split(" || ").map((x, i) => `${k} ${i + 1}: ${x}`).join("\n")).join("\n");
 test("15.12.2026: Welle aus market.json hat Vorrang, ohne sie gilt die alte Regel", () => expect([C.detectPhase(40, 50, 20, "W4").code, C.detectPhase(40, 50, 20).code, C.detectPhase(40, 50, 20, "x").code, C.detectPhase(null, 50, 20, "W1").code].join(), "W4,A,A,"));
-test("15.12.2026: Wellen-Text je Stufe – Bedeutung und Tendenz für alle, anderer Weg ab Erfahren, entscheidende Zahl nur Profi", () => {
-  const W = ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"], vs = [{ fg: 23, breadth: 45, vix: 25.1 }, { fg: 80, breadth: 30, vix: 12 }, { fg: 50, breadth: 50, vix: 18 }, { fg: null, breadth: null, vix: null }];
-  const bad = W.flatMap((k) => vs.map((v) => [k, C.waveTexts(k, v, { log: {} })])).filter(([, [e, m, p]]) =>
-    !e.includes("Für deinen ETF") || !e.includes("Tendenz") || m.length <= e.length || p.length < m.length || /undefined|NaN/.test(p)).map(([k]) => k);
-  const [e, m, p] = C.waveTexts("A", { fg: 23, breadth: 45, vix: 25.1 }, { log: { "2026-12-11": "W4", "2026-12-14": "A", "2026-12-15": "A" } });
-  return bad.join() || (e.includes("Entscheidend") ? "Einsteiger mit Zahlen" : "") || (!m.includes("Seit 2 Börsentagen in Welle A, vorher Welle 4") ? m : "")
-    || (!p.includes("Entscheidend ist jetzt der VIX. Der VIX steht bei 25,1.") ? p : "");
-});
-test("17.12.2026: Wellen-Text – 'über 28' statt 'auf 28', nächster Weg zuerst (dünne Basis), Panik als zweiter Weg", () => {
-  const p = C.waveTexts("A", { fg: 32, breadth: 39, vix: 20.5 }, { log: {} })[2];
-  return /VIX auf 28/.test(p) ? "VIX auf 28" : !p.includes("Für Welle B (dünne Basis) müsste die Marktbreite unter 35 fallen") ? p
-    : !p.includes("der VIX über 28 steigen") ? p : p.indexOf("Für Welle B (dünne Basis)") > p.indexOf("Für Welle C") ? "Reihenfolge" : "";
-});
-test("17.12.2026: Bei Welle 5 und extremer Gier kein Weg zu Welle A (Vorrang wie im Skript)", () => {
-  const p = C.waveTexts("W5", { fg: 80, breadth: 30, vix: 15 }, { log: {} })[2];
-  return /Bedingungen für Welle A sind erfüllt/.test(p) ? p : "";
-});
-test("15.12.2026: Alle 8 Wellen haben Erklärung und Status", () => ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"].filter((k) => !C.detectPhase(50, 50, 20, k).status || !C.PHASES[k]).join());
+test("15.12.2026: Alle 8 Stimmungsphasen (intern) haben Status", () => ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"].filter((k) => !C.detectPhase(50, 50, 20, k).status || !C.PHASES[k]).join());
 test("14.12.2026: Welle C erst ab VIX über 28", () => expect([[24.5, 50, 24.11], [24.5, 50, 28], [24.5, 50, 28.1], [31, 50, 35]].map((x) => C.detectPhase(...x).code).join(), "A,A,C,A"));
 test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[3]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));
 test("14.12.2026: 4 Sätze am Stück werden aufgeteilt, 5 nicht", () => expect([okText.replace(/ \|\| /g, " "), okText.replace(/ \|\| /g, " ") + " Noch ein Satz."].map((e) => parse({ e })).join(), "1,verworfen"));
@@ -168,8 +151,36 @@ test("10.12.2026: Ruhiger Markt nicht automatisch 100 %", () => pctOf({ vix: 19.
 if (fs.existsSync(dataPath)) {
   const m = C.buildModel(JSON.parse(fs.readFileSync(dataPath, "utf8")));
   test("Aktuelle Marktdaten ergeben eine Gesamtampel", () => m.overall === "none" ? "keine Farbe" : "");
-  console.log(`        Aktuell: Gesamt ${m.overall} ${m.score.pct} % · Welle ${m.phase.code} · ${m.diag.title} (${m.diag.level}) ${m.score.reason}`);
+  console.log(`        Aktuell: Gesamt ${m.overall} ${m.score.pct} % · Phase ${m.mphase?.code || "–"} · ${m.diag.title} (${m.diag.level}) ${m.score.reason}`);
 }
+
+// ── Marktphase (17.12.2026) ─────────────────────────────────
+const PH = { code: "ruecksetzer", since: "2026-11-19", peak: 7819, low: 6344, fromPeakPct: -8, symbol: null, signals: [],
+  history: [["2025-06-27", "aufwaerts"], ["2026-03-27", "ruecksetzer"], ["2026-04-13", "erholung"], ["2026-04-15", "aufwaerts"], ["2026-11-19", "ruecksetzer"]], historyFrom: "2023-10-10" };
+test("Marktphase: Phase an einem Datum aus dem Verlauf", () => expect([C.phaseAt(PH, "2026-04-14"), C.phaseAt(PH, "2026-11-18"), C.phaseAt(PH, "2026-12-01"), C.phaseAt(PH, "2020-01-01"), C.phaseAt(null, "2026-01-01")].join(), "erholung,aufwaerts,ruecksetzer,,"));
+test("Marktphase: Farben grün / gelb / rot / gelb, kein Blau", () => expect(["aufwaerts", "ruecksetzer", "abwaerts", "erholung"].map((k) => C.MPHASE[k].level).join(), "green,yellow,red,yellow"));
+test("Marktphase: Datum lang und Dauer in Kalendertagen", () => expect(`${C.longDate("2026-11-19")} · ${C.daysSince("2026-11-19", "2026-12-17")}`, "19. Nov 2026 · 28"));
+test("Marktphase: Smiley Phase ersetzt Welle, Score zählt Phase mit 0,5", () => {
+  const mm = C.buildModel({ ...market(), phase: PH }), sig = mm.signals.find((x) => x.key === "Phase");
+  return !sig ? "kein Smiley" : sig.level !== "yellow" ? sig.level : mm.signals.some((x) => x.key === "Welle") ? "Welle noch da"
+    : C.SCORE_WEIGHTS.Phase !== 0.5 || "Welle" in C.SCORE_WEIGHTS ? "Gewicht" : sig.range !== "seit 19.11." ? sig.range : "";
+});
+test("Marktphase: Abwärtstrend senkt den Score, Aufwärtstrend nicht", () => {
+  const up = C.buildModel({ ...market(), phase: { ...PH, code: "aufwaerts" } }).score.pct, down = C.buildModel({ ...market(), phase: { ...PH, code: "abwaerts" } }).score.pct;
+  return down < up ? "" : `${down} vs ${up}`;
+});
+test("Marktphase: Vortage bekommen ihre Phase aus dem Verlauf", () => {
+  const hist = [{ ...day(), date: "2026-11-18" }, { ...day(), date: "2026-11-19" }];
+  C.buildModel({ ...market({ history: hist }), phase: PH });
+  return hist.map((h) => h.mphase).join() === "aufwaerts,ruecksetzer" ? "" : hist.map((h) => h.mphase).join();
+});
+test("Marktphase: Lage-Text mit Datum, Dauer und Blitz-Signalen", () => {
+  const mm = C.buildModel({ ...market({ history: [{ ...day(), date: "2026-04-14" }] }), phase: { ...PH, code: "aufwaerts", symbol: "blitz", signals: ["VIX steigt", "Credit Spreads steigen"] } });
+  const it = C.lageItems(mm, 1).find((i) => i.head.startsWith("Marktphase"));
+  return !it ? "kein Eintrag (Phase wechselte gestern)" : !/seit \d+\. \w+ 2026/.test(it.text) || !it.text.includes("Warnzeichen: VIX steigt und Credit Spreads steigen") ? it.text : "";
+});
+test("Marktphase: fehlt in market.json → Smiley ohne Farbe, kein Absturz", () => expect(C.buildModel(market()).signals.find((x) => x.key === "Phase").level, "none"));
+
 // Erholungs-Radar: VIX-Sprung darf nicht gelb sein (Fall 10.12.2026: VIX 20,7 → 26,2)
 const erM = (vix, vixPrev, fg, fgPrev, cr, crPrev) => ({ sentiment: { vix: { prev: vixPrev }, fearGreed: { prev: fgPrev } }, rates: { hySpread: { prev: crPrev } },
   erholung: { vixCurve: { vix, green: false }, fearTurn: { value: fg, green: false }, credit: { value: cr, green: false } } });
@@ -214,11 +225,11 @@ test("Indikator-Wert blinkt nur bei Rot und Verschlechterung", () => {
 const lage = (o, extra = {}) => C.buildModel({ ...market(o), ...extra }).diag;
 const calm = { vix: 15, fearGreed: 50, putCall: 0.55 };
 test("Lagebild: alles ruhig → Normal", () => expect(lage(calm).title, "Normal"));
-test("Lagebild: nervös, Fundament stabil → Rücksetzer", () => expect(lage({ vix: 24, fearGreed: 35, putCall: 0.7 }).title, "Rücksetzer"));
-test("Lagebild: nervös, Frühwarner gelb → Rücksetzer mit Warnzeichen", () => expect(lage({ vix: 24, fearGreed: 35, fruehwarner: fw(2) }).title, "Rücksetzer mit Warnzeichen"));
+test("Lagebild: nervös, Fundament stabil → Nervosität", () => expect(lage({ vix: 24, fearGreed: 35, putCall: 0.7 }).title, "Nervosität"));
+test("Lagebild: nervös, Frühwarner gelb → Nervosität mit Rissen", () => expect(lage({ vix: 24, fearGreed: 35, fruehwarner: fw(2) }).title, "Nervosität mit Rissen"));
 test("Lagebild: Rezessionssignal → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { sahm: { value: 0.6 } } }).title, "Bärenmarkt-Gefahr"));
 test("Lagebild: Finanzstress über 1 → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { stress: { value: 1.2 } } }).title, "Bärenmarkt-Gefahr"));
-test("Lagebild: ruhige Börse, Zinskurve invertiert → Ruhe mit Warnzeichen", () => expect(lage(calm, { rates: { yieldCurve: { value: -0.3 }, hySpread: { value: 3, prev: 3 } } }).title, "Ruhe mit Warnzeichen"));
+test("Lagebild: ruhige Börse, Zinskurve invertiert → Ruhe mit Rissen", () => expect(lage(calm, { rates: { yieldCurve: { value: -0.3 }, hySpread: { value: 3, prev: 3 } } }).title, "Ruhe mit Rissen"));
 test("Lagebild hat immer drei Fragen, wenn Daten da sind", () => none((m) => m.diag.level !== "none" && m.diag.parts.length !== 3));
 
 // Tab Lage: nur auffällige Smileys (15.12.2026)

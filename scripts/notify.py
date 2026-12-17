@@ -1,7 +1,7 @@
 """Push-Meldungen fürs Markt-Cockpit über ntfy (17.12.2026).
 
 Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
-  1. Welle wechselt (8-Wellen-Zyklus)
+  1. Marktphase wechselt (S&P 500, 8 % Mindestbewegung); Blitz (Warnzeichen) erscheint / verschwindet
   2. Frühwarner wird rot / ist nicht mehr rot
   3. Erholungs-Radar wird grün / ist nicht mehr grün
   4. Schock: VWRA ±3 % zum Vortagesschluss (höchstens 1× pro Kurstag)
@@ -36,12 +36,8 @@ SERIE_DAYS = 5              # Regel 5: Handelstage
 DD_STAGES = (10, 15, 20)    # Regel 6: Prozent unter dem Hoch
 SIX_CLOSE = (17, 35)        # ab dann gilt der heutige Kurs als Schlusskurs (Regel 8)
 
-WAVE_NAMES = {
-    "W1": "Welle 1: Der Aufbruch", "W2": "Welle 2: Der Rückstau", "W3": "Welle 3: Gesunder Markt",
-    "W4": "Welle 4: Die Verschnaufpause", "W5": "Welle 5: Die Euphorie", "A": "Welle A: Der Warnschuss",
-    "B": "Welle B: Die Scheinerholung", "C": "Welle C: Die Panik",
-}
-WAVE_ICON = {"W1": "🟢", "W3": "🟢", "W2": "🟡", "W4": "🟡", "W5": "🟡", "A": "🟡", "B": "🟡", "C": "🔴"}
+PHASE_NAMES = {"aufwaerts": "Aufwärtstrend", "ruecksetzer": "Rücksetzer", "abwaerts": "Abwärtstrend", "erholung": "Erholung"}
+PHASE_ICON = {"aufwaerts": "🟢", "ruecksetzer": "🟡", "abwaerts": "🔴", "erholung": "🟡"}   # wie im Cockpit
 
 
 # ── Ampeln wie im Cockpit (index.html: fruehwarnerLevel, erholungLevel) ──
@@ -71,9 +67,11 @@ def pct(x: float) -> str:
 def observe(m: dict, now: datetime) -> dict:
     """Gibt die aktuellen Zustände zurück. Fehlt etwas, fehlt der Schlüssel (dann keine Meldung)."""
     obs = {}
-    wave = (m.get("wave") or {}).get("code")
-    if wave in WAVE_NAMES:
-        obs["wave"] = wave
+    ph = m.get("phase") or {}
+    if ph.get("code") in PHASE_NAMES:
+        obs["phase"] = ph["code"]
+        obs["blitz"] = "on" if ph.get("symbol") == "blitz" else "off"   # Wolke meldet bewusst nichts (zu häufig)
+        obs["phaseSignals"] = ph.get("signals") or []
     fw = fruehwarner_level(m.get("fruehwarner"))
     if fw != "none":
         obs["fw"] = "red" if fw == "red" else "ok"
@@ -142,11 +140,15 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
     """Gibt die Meldungszeilen zurück: (Text, Priorität 3–5). Ändert state."""
     obs, lines = observe(m, now), []
 
-    if "wave" in obs:
-        changed, old = confirm(state, "wave", obs["wave"])
+    if "phase" in obs:
+        changed, old = confirm(state, "phase", obs["phase"])
         if changed:
-            new = obs["wave"]
-            lines.append((f"🌊 {WAVE_ICON[new]} Welle {old[-1]} → {WAVE_NAMES[new]}", 5 if new == "C" else 4))
+            new = obs["phase"]
+            lines.append((f"{PHASE_ICON[new]} Marktphase: {PHASE_NAMES[old]} → {PHASE_NAMES[new].upper()}", 5 if new == "abwaerts" else 4))
+        changed, _ = confirm(state, "blitz", obs["blitz"])
+        if changed:
+            lines.append((f"⚡ Warnzeichen im Aufwärtstrend: {', '.join(obs['phaseSignals'])}", 4) if obs["blitz"] == "on"
+                         else ("Warnzeichen erloschen", 3))
 
     if "fw" in obs:
         changed, _ = confirm(state, "fw", obs["fw"])

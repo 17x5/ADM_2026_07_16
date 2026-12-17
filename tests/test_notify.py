@@ -18,11 +18,12 @@ def chart(closes, sma=100.0, last_day=17):
              c, sma] for i, c in enumerate(closes)]
 
 
-def market(wave="A", fw_reds=1, er_greens=1, price=101.0, prev=100.0, dd=-5.0, closes=None, sma=100.0):
+def market(phase="aufwaerts", symbol=None, fw_reds=1, er_greens=1, price=101.0, prev=100.0, dd=-5.0, closes=None, sma=100.0):
     fw = {k: {"red": i < fw_reds} for i, k in enumerate(["smallCaps", "breadth", "credit", "bitcoin"])}
     er = {k: {"green": i < er_greens} for i, k in enumerate(["fearTurn", "vixCurve", "credit"])}
     closes = closes or [100.0] * 8 + [prev, price]
-    return {"wave": {"code": wave}, "fruehwarner": fw, "erholung": er,
+    return {"phase": {"code": phase, "symbol": symbol, "signals": ["VIX steigt", "Credit Spreads steigen"] if symbol else []},
+            "fruehwarner": fw, "erholung": er,
             "etfs": {"world": {"price": price, "prevClose": prev, "changePct": round((price / prev - 1) * 100, 2),
                                "date": "2026-12-17", "stale": False, "sma200": sma, "drawdownPct": dd,
                                "chart": chart(closes, sma)}}}
@@ -45,7 +46,7 @@ assert erholung_level(market(er_greens=3)["erholung"]) == "green"
 
 # ── Erster Lauf: nur Ausgangslage merken, keine Meldung ───────
 s = {}
-assert run(market(fw_reds=4, er_greens=3, wave="C"), s) == []
+assert run(market(fw_reds=4, er_greens=3, phase="abwaerts"), s) == []
 
 # ── Frühwarner: braucht 2 Läufe, flattern meldet nichts ───────
 s = {}
@@ -67,12 +68,18 @@ run(market(er_greens=2), s)
 run(market(er_greens=3), s)
 assert "GRÜN" in run(market(er_greens=3), s)[0]
 
-# ── Welle ─────────────────────────────────────────────────────
+# ── Marktphase und Blitz (17.12.2026) ─────────────────────────
 s = {}
-run(market(wave="A"), s)
-assert run(market(wave="C"), s) == []
-out = run(market(wave="C"), s)
-assert out == ["🌊 🔴 Welle A → Welle C: Die Panik"], out
+run(market(phase="aufwaerts"), s)
+assert run(market(phase="ruecksetzer"), s) == []
+out = run(market(phase="ruecksetzer"), s)
+assert out == ["🟡 Marktphase: Aufwärtstrend → RÜCKSETZER"], out
+s = {}
+run(market(), s)
+assert run(market(symbol="wolke"), s) == [] and run(market(symbol="wolke"), s) == []   # Wolke meldet nie
+run(market(symbol="blitz"), s)
+out = run(market(symbol="blitz"), s)
+assert out == ["⚡ Warnzeichen im Aufwärtstrend: VIX steigt, Credit Spreads steigen"], out
 
 # ── Schock ±3 %: 2 Läufe, höchstens 1× pro Tag ────────────────
 s = {}
@@ -124,9 +131,9 @@ assert run(market(price=98.5, prev=99, closes=two_below), s, EVENING) == []  # g
 
 # ── Gebündelt: mehrere Ereignisse in einem Lauf ───────────────
 s = {}
-run(market(wave="A", fw_reds=2), s)
-run(market(wave="C", fw_reds=3, price=96, prev=100), s)
-out = run(market(wave="C", fw_reds=3, price=96, prev=100), s)
+run(market(phase="aufwaerts", fw_reds=2), s)
+run(market(phase="ruecksetzer", fw_reds=3, price=96, prev=100), s)
+out = run(market(phase="ruecksetzer", fw_reds=3, price=96, prev=100), s)
 assert len(out) == 3, out
 
 # ── Fehlende oder veraltete Daten: keine Meldung, kein Absturz ─

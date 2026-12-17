@@ -515,6 +515,86 @@ def load_action() -> dict:
             "chart": chart_rows(rows, TREND_DAYS, 0)}   # [Datum, Schluss, 200-Tage-Schnitt]
 
 
+# ── Marktphase (17.12.2026, ersetzt die Wellen-Anzeige) ───────
+# Vier Phasen des S&P 500 nach Hochs und Tiefs mit 8 % Mindestbewegung (Zickzack / Dow-Theorie; vgl. Lunde & Timmermann 2004,
+# Maheu/McCurdy/Song: bull market, bull correction, bear market, bear rally). Getestet 2000–2026: rund 4 Wechsel pro Jahr.
+#   aufwaerts:   steigt, über dem letzten bestätigten Hoch     ruecksetzer: fällt, aber über dem letzten Tief
+#   abwaerts:    fällt, unter dem letzten Tief                 erholung:    steigt, aber unter dem letzten Hoch
+# Einmal über dem Hoch (bzw. unter dem Tief) bleibt die Phase, bis eine Gegenbewegung von 8 % kommt.
+# Symbol im Aufwärtstrend: 2+ Frühindikatoren → Wolke (Kurs < 5 % unter Hoch) bzw. Blitz (ab 5 % darunter).
+PHASE_MOVE = 8.0
+PHASE_BLITZ = 5.0
+PHASE_HISTORY_DAYS = 800   # Verlauf für die 3-Jahres-Ansicht
+
+
+def phase_series(rows: list[tuple[str, float]], move: float = PHASE_MOVE) -> tuple[list[tuple[str, str]], dict]:
+    """Phase je Tag ohne Blick in die Zukunft. Gibt [(Datum, Phase)] und den Zustand am letzten Tag zurück."""
+    up, ext, hi, lo, sticky = True, rows[0][1], None, None, False
+    out = []
+    for d, s in rows:
+        if up:
+            if s > ext:
+                ext = s
+            elif s <= ext * (1 - move / 100):
+                hi, up, ext, sticky = ext, False, s, False
+        else:
+            if s < ext:
+                ext = s
+            elif s >= ext * (1 + move / 100):
+                lo, up, ext, sticky = ext, True, s, False
+        if up:
+            sticky = sticky or hi is None or s > hi
+            out.append((d, "aufwaerts" if sticky else "erholung"))
+        else:
+            sticky = sticky or (lo is not None and s < lo)
+            out.append((d, "abwaerts" if sticky else "ruecksetzer"))
+    return out, {"up": up, "extreme": ext, "high": hi, "low": lo}
+
+
+def phase_signals(rates: dict | None, sentiment: dict | None) -> list[str]:
+    """Frühindikatoren wie im Test 17.12.2026. Gibt die Namen der anschlagenden zurück."""
+    names = []
+    vix = (sentiment or {}).get("chart", {}).get("vix") or []
+    if len(vix) >= 20 and vix[-1][1] > 20 and vix[-1][1] > sum(v for _, v in vix[-20:]) / 20:
+        names.append("VIX steigt")
+    spy = dict(yahoo_closes("SPY"))
+    for ticker, name in (("RSP", "Durchschnittsaktie schwächer"), ("IWM", "kleine Firmen schwächer")):
+        ratio = [v / spy[d] for d, v in yahoo_closes(ticker) if d in spy]
+        if len(ratio) >= SMA_DAYS and ratio[-1] < sma(ratio, SMA_DAYS):
+            names.append(name)
+    hy = (rates or {}).get("hySpread") or {}
+    if hy.get("value") is not None and hy.get("sma50") is not None and hy["value"] > hy["sma50"]:
+        names.append("Credit Spreads steigen")
+    return names
+
+
+def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
+    rows = yahoo_closes(QUOTES["sp500"], "10y")
+    ny = datetime.now(ZoneInfo("America/New_York"))
+    if rows[-1][0] == ny.date().isoformat() and ny.hour < 17:   # nur fertige Schlusskurse: kein Phasenwechsel während des Handels
+        rows = rows[:-1]
+    series, st = phase_series(rows)
+    code, day, price = series[-1][1], rows[-1][0], rows[-1][1]
+    i = len(series) - 1
+    while i > 0 and series[i - 1][1] == code:
+        i -= 1
+    since = series[i][0]                        # erster Tag der aktuellen Phase
+    peak = st["extreme"] if st["up"] else st["high"]
+    signals = safe(lambda: phase_signals(rates, sentiment), "Phase-Signale", []) or []
+    symbol = None
+    if code == "aufwaerts" and len(signals) >= 2:
+        symbol = "blitz" if price <= peak * (1 - PHASE_BLITZ / 100) else "wolke"
+    hist, last = [], None
+    for d, c in series[-PHASE_HISTORY_DAYS:]:   # nur Wechsel speichern: [Startdatum, Phase]
+        if c != last:
+            hist.append([d, c])
+            last = c
+    return {"code": code, "since": since, "date": day, "price": rnd(price), "peak": rnd(peak),
+            "low": rnd(st["low"]), "fromPeakPct": rnd((price / peak - 1) * 100) if peak else None,
+            "symbol": symbol, "signals": signals, "history": hist,
+            "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0]}
+
+
 def load_news(errors: list) -> list[dict]:
     """Neuste Schlagzeilen bekannter Medien je Thema (Google News RSS), ohne Doppel."""
     out, seen = [], set()
@@ -638,6 +718,7 @@ def main() -> int:
         "erholung": safe(lambda: load_erholung(sentiment, rates), "Erholung", errors),
         "history": safe(lambda: load_history(sentiment, old), "Vortage", errors) if sentiment else None,
         "action": safe(load_action, "Action", errors),
+        "phase": safe(lambda: load_phase(rates, sentiment), "Marktphase", errors),
         "macro": safe(load_macro, "Konjunktur", errors),
         "news": safe(lambda: load_news(errors), "News", errors),
         "errors": errors,

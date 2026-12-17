@@ -91,3 +91,16 @@ w = um.load_wave(sen, base)
 assert w["code"] == "W1" and w["base"]["code"] == "C" and w["log"] == {"2026-12-14": "C", "2026-12-15": "W1"}
 assert um.load_wave(sen, {"wave": w})["code"] == "W1"                    # zweiter Lauf am selben Tag rechnet wieder vom Vortag
 print("Wellen-Gedächtnis ok")
+
+# ── Marktphase (17.12.2026): 8 % Mindestbewegung, Phase bleibt bis zur Gegenbewegung ──
+def ps(prices):
+    rows = [(f"d{i:03d}", p) for i, p in enumerate(prices)]
+    return [c for _, c in um.phase_series(rows)[0]]
+seq = ps([100, 110, 120, 113, 109, 104, 112, 118, 125, 113, 109, 98, 95, 104, 110, 130])
+# 120 → 109 (mehr als −8 %): Rücksetzer; 112 ist noch keine +8 % vom Tief 104, 118 schon → Erholung;
+# über altem Hoch 120 → Aufwärtstrend; −8 % von 125 → Rücksetzer; unter letztem Tief 104 → Abwärtstrend; +8 % → Erholung
+assert seq[:4] == ["aufwaerts"] * 4 and seq[4] == "ruecksetzer" and seq[6] == "ruecksetzer" and seq[7] == "erholung", seq
+assert seq[8] == "aufwaerts" and seq[9] == "ruecksetzer" and seq[11] == "abwaerts" and seq[13] == "erholung", seq
+assert seq[15] == "aufwaerts", seq
+assert ps([100, 101, 99, 102, 98, 103]) == ["aufwaerts"] * 6                 # Rauschen unter 8 %: kein Wechsel
+print("Marktphase ok")
