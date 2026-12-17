@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17T01:49+00:00",
+  "updated": "2026-12-17T07:06+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 22.6,
-      "prev": 22.1,
-      "week": 27.9,
+      "prev": 22.6,
+      "week": 24.5,
       "rating": "extreme fear"
     },
     "vix": {
@@ -17,7 +17,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-12-03": 41.9,
         "2026-12-04": 33.7,
         "2026-12-07": 31.3,
         "2026-12-08": 29.3,
@@ -26,7 +25,8 @@
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
-        "2026-12-16": 22.6
+        "2026-12-16": 22.6,
+        "2026-12-17": 22.6
       },
       "vix": {
         "2026-12-03": 18.46,
@@ -84,7 +84,6 @@
       }
     },
     "fearGreedHistory": [
-      21.3,
       29.5,
       30.0,
       32.5,
@@ -98,6 +97,7 @@
       27.8,
       25.8,
       24.0,
+      22.6,
       22.6
     ],
     "chart": {
@@ -2107,6 +2107,10 @@
         [
           "2026-12-16",
           22.6
+        ],
+        [
+          "2026-12-17",
+          22.6
         ]
       ]
     }
@@ -2127,30 +2131,30 @@
       "date": "2026-12-16"
     },
     "gold": {
-      "value": 3691.6,
+      "value": 3700.7,
       "prev": 3638.8,
-      "changePct": 1.45,
+      "changePct": 1.7,
       "date": "2026-12-17",
-      "sma50": 3902.23,
-      "diffPct": -5.4
+      "sma50": 3902.41,
+      "diffPct": -5.17
     },
     "oil": {
-      "value": 79.07,
+      "value": 79.77,
       "prev": 78.34,
-      "changePct": 0.93,
+      "changePct": 1.83,
       "date": "2026-12-17",
-      "avg1y": 83.85
+      "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 44853.47,
+      "value": 45091.26,
       "prev": 43981.74,
-      "changePct": 1.98,
+      "changePct": 2.52,
       "date": "2026-12-17",
-      "pct7d": -4.32,
-      "pct30d": -30.88
+      "pct7d": -3.81,
+      "pct30d": -30.52
     },
     "goldOil": {
-      "avg1y": 54.65
+      "avg1y": 54.55
     }
   },
   "rates": {
@@ -4729,9 +4733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44853.47,
-      "sma20": 49886.74,
-      "diffPct": -10.09,
+      "price": 45091.26,
+      "sma20": 49898.63,
+      "diffPct": -9.63,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6560,8 +6564,8 @@
         ],
         [
           "2026-12-17",
-          44853.0,
-          49887.0
+          45091.0,
+          49899.0
         ]
       ]
     }
@@ -6580,7 +6584,7 @@
   "erholung": {
     "fearTurn": {
       "value": 22.6,
-      "min10": 24.0,
+      "min10": 22.6,
       "green": false
     },
     "vixCurve": {
@@ -9508,13 +9512,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "17.12. 01:34",
-      "source": "Yahoo Finance",
-      "title": "S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPc201ajJHRjNXaHUzS2Q4LTJDUG5rRnhDc1IyNURReEFhbm8tTEQ2MW94OUZsT2xnbW1Ya0FtbmR3djZ5UjZpSG9idjBkRWJySFAybVpNWk9ra2JUdlVUMDRmWC1hRjA2bWlkekpZdS1MQ1o3MGlvbWhJVUxEbE0zSkdsU3BDQndGWk44ald5ZWJNWEhl?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "17.12. 01:14",
       "source": "Reuters",
       "title": "US stocks rally, powered by tech shares",
@@ -9536,10 +9533,17 @@
     },
     {
       "topic": "aktien",
-      "published": "16.12. 16:04",
-      "source": "Barron's",
-      "title": "Nvidia, Anthropic, S&P 500, STMicroelectronics | December 16 Barron’s Daily",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeXI4bEpnWGFmUUIzUnBDUFNHNm5PYnJoYTl6UUE2UWdYVFNwOUFnNXVGZC1sYnc4bFFuQVRONDZfVFg4a0JNMTFnYm1MMG5BWGotUHdkR1ptSXZ0Ym1LRmluZTByRlppTkxwc0tKSkJlbWh6bVI2anIydWhSQ3U4dQ?oc=5"
+      "published": "16.12. 15:47",
+      "source": "Yahoo Finance",
+      "title": "The S&P 500 Is Down Nearly 9% in a Month and Jim Cramer Has a Rule for Buying the Dip",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSHZrUmtZODlMZFlUcEh2TjJxR0VsOVI3MXZaa1htVUdtUkVKdTEtMVFPSVpjaUR6X2pKelpfdUFrLWxpV0RVdWFmalc2bEt6QnJBRHkxR2VvbFFJNmtmWUhhS1pvMkxISVk0S0F2QV9xSm5FcXk2QzdVQ0tYRXdOSHE3YkY4dGlBdWhyTA?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "16.12. 15:00",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaTV4aEpLSThqTmdhc0lyd2hqZzlIazNVZkZYOXdydkNKV3lLZTdhM3N4aU1EMkZiNzlQcFlmOFZxbXNOUW8yNmdNbWF3X0hyZUxQOC1pRE0ybGNrLXRDaDg5bDFlR2lPRUVnNjhvUDBCODRERm0xaEc4SS1JdmpyNFJTLWVRTi02WjhQMkR2c1FKODQ?oc=5"
     },
     {
       "topic": "breite",
@@ -9547,6 +9551,27 @@
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMkhKY2JlLXR4NjNBLW5kd2lscllGam9tXzVQTVZGc2w0eFlZLXYtTGlYQTZpOE5OMm9kWVlEYXB1VVl2X0ZOMUh1TnlpVkE2N2RSWlhnc0dNNWJ1OWR4a3RiaGJ6Q0RJaVdEc0NTMEVIb3hOcXFsMVlBbXJheUwzRnJuYTBLRE1DTjZQOU43WkpPb0pqZmpiYTZaLXRpOFc5dXc0R0xpQQ?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "17.12. 06:48",
+      "source": "Reuters",
+      "title": "Dollar steady near 21-month peak ahead of ECB, BoE decisions",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxON0dDYUZ2LVYtTWI5R2h3aFdKblR6a1UzMEVQakFSdkJZczJzdUM0ODlab2ptd1dKMnZjdThHV0dtYVBfTHBUTVFHZGNyQ0ZaV2dBTTVjY1ZYVVBrenNkZDJGQ0FYN3lmSU9XWnRiMDBTdkw5VF9hWXc3bjVrSUNGUkhaOVY3eHFack01UWp4OXhDYTBXVW9EWjBJbTc3N0pYOFkyQ19sV3BlTEc2cVE?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "17.12. 05:16",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Steady",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "17.12. 02:36",
+      "source": "Yahoo Finance",
+      "title": "Stocks rally ahead on cues from Wall Street, central banks loom",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaXNSYURvTllVdEREeDlSOXpEQm5tZFhoa0pLY2R2OXR3cjNmbV9ZN2c1b0swcGZZRnVIcWlHaGgtS2kyenVEUGNSR2ZYTlQ4bkNLbHBGalFoUnBMSzFtSkVrZ0hWSEw3T3Nidkw3cUdTdkJHQ1hOYkpFOXNNTE5YSm1GMzBGSXByVGZNUU12cXNGTlpXQ3hiNA?oc=5"
     },
     {
       "topic": "zinsen",
