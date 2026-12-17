@@ -521,7 +521,9 @@ def load_action() -> dict:
 #   aufwaerts:   steigt, über dem letzten bestätigten Hoch     ruecksetzer: fällt, aber über dem letzten Tief
 #   abwaerts:    fällt, unter dem letzten Tief                 erholung:    steigt, aber unter dem letzten Hoch
 # Einmal über dem Hoch (bzw. unter dem Tief) bleibt die Phase, bis eine Gegenbewegung von 8 % kommt.
-# Symbol im Aufwärtstrend: 2+ Frühindikatoren → Wolke (Kurs < 5 % unter Hoch) bzw. Blitz (ab 5 % darunter).
+# Wetter (17.12.2026, Phase + Frühindikatoren): Abwärtstrend immer Gewitter; Rücksetzer/Erholung Wolke, ab 3 Signalen Gewitter;
+# Aufwärtstrend Sonne (0 Signale), Wolke (1–2), Gewitter (3+ oder 2 und mindestens 5 % unter dem Hoch).
+# Test 2003–2026: Rückgang ≥ 10 % in 3 Monaten bei Sonne 3 %, Wolke 16 %, Gewitter 18 % der Tage.
 PHASE_MOVE = 8.0
 PHASE_BLITZ = 5.0
 PHASE_HISTORY_DAYS = 800   # Verlauf für die 3-Jahres-Ansicht
@@ -581,9 +583,13 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
     since = series[i][0]                        # erster Tag der aktuellen Phase
     peak = st["extreme"] if st["up"] else st["high"]
     signals = safe(lambda: phase_signals(rates, sentiment), "Phase-Signale", []) or []
-    symbol = None
-    if code == "aufwaerts" and len(signals) >= 2:
-        symbol = "blitz" if price <= peak * (1 - PHASE_BLITZ / 100) else "wolke"
+    k = len(signals)
+    if code == "abwaerts":
+        symbol = "gewitter"
+    elif code in ("ruecksetzer", "erholung"):
+        symbol = "gewitter" if k >= 3 else "wolke"
+    else:
+        symbol = "gewitter" if k >= 3 or (k >= 2 and price <= peak * (1 - PHASE_BLITZ / 100)) else "wolke" if k >= 1 else "sonne"
     hist, last = [], None
     for d, c in series[-PHASE_HISTORY_DAYS:]:   # nur Wechsel speichern: [Startdatum, Phase]
         if c != last:

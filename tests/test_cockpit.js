@@ -174,10 +174,10 @@ test("Marktphase: Vortage bekommen ihre Phase aus dem Verlauf", () => {
   C.buildModel({ ...market({ history: hist }), phase: PH });
   return hist.map((h) => h.mphase).join() === "aufwaerts,ruecksetzer" ? "" : hist.map((h) => h.mphase).join();
 });
-test("Marktphase: Lage-Text mit Datum, Dauer und Blitz-Signalen", () => {
-  const mm = C.buildModel({ ...market({ history: [{ ...day(), date: "2026-04-14" }] }), phase: { ...PH, code: "aufwaerts", symbol: "blitz", signals: ["VIX steigt", "Credit Spreads steigen"] } });
+test("Marktphase: Lage-Text mit Datum, Dauer und Wetter", () => {
+  const mm = C.buildModel({ ...market({ history: [{ ...day(), date: "2026-04-14" }] }), phase: { ...PH, code: "aufwaerts", symbol: "gewitter", signals: ["VIX steigt", "Credit Spreads steigen"] } });
   const it = C.lageItems(mm, 1).find((i) => i.head.startsWith("Marktphase"));
-  return !it ? "kein Eintrag (Phase wechselte gestern)" : !/seit \d+\. \w+ 2026/.test(it.text) || !it.text.includes("Warnzeichen: VIX steigt und Credit Spreads steigen") ? it.text : "";
+  return !it ? "kein Eintrag (Phase wechselte gestern)" : !/seit \d+\. \w+ 2026/.test(it.text) || !it.text.includes("Wetter: Gewitter (VIX steigt und Credit Spreads steigen)") ? it.text : "";
 });
 test("Marktphase: fehlt in market.json → Smiley ohne Farbe, kein Absturz", () => expect(C.buildModel(market()).signals.find((x) => x.key === "Phase").level, "none"));
 

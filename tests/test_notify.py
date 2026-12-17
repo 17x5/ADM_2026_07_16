@@ -76,10 +76,10 @@ out = run(market(phase="ruecksetzer"), s)
 assert out == ["🟡 Marktphase: Aufwärtstrend → RÜCKSETZER"], out
 s = {}
 run(market(), s)
-assert run(market(symbol="wolke"), s) == [] and run(market(symbol="wolke"), s) == []   # Wolke meldet nie
-run(market(symbol="blitz"), s)
-out = run(market(symbol="blitz"), s)
-assert out == ["⚡ Warnzeichen im Aufwärtstrend: VIX steigt, Credit Spreads steigen"], out
+assert run(market(symbol="wolke"), s) == [] and run(market(symbol="sonne"), s) == []   # Sonne und Wolke melden nie
+run(market(symbol="gewitter"), s)
+out = run(market(symbol="gewitter"), s)
+assert out == ["⛈ Gewitter: VIX steigt, Credit Spreads steigen"], out
 
 # ── Schock ±3 %: 2 Läufe, höchstens 1× pro Tag ────────────────
 s = {}

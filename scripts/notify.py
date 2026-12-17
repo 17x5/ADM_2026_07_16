@@ -1,7 +1,7 @@
 """Push-Meldungen fürs Markt-Cockpit über ntfy (17.12.2026).
 
 Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
-  1. Marktphase wechselt (S&P 500, 8 % Mindestbewegung); Blitz (Warnzeichen) erscheint / verschwindet
+  1. Marktphase wechselt (S&P 500, 8 % Mindestbewegung); Gewitter erscheint / verschwindet
   2. Frühwarner wird rot / ist nicht mehr rot
   3. Erholungs-Radar wird grün / ist nicht mehr grün
   4. Schock: VWRA ±3 % zum Vortagesschluss (höchstens 1× pro Kurstag)
@@ -70,7 +70,7 @@ def observe(m: dict, now: datetime) -> dict:
     ph = m.get("phase") or {}
     if ph.get("code") in PHASE_NAMES:
         obs["phase"] = ph["code"]
-        obs["blitz"] = "on" if ph.get("symbol") == "blitz" else "off"   # Wolke meldet bewusst nichts (zu häufig)
+        obs["gewitter"] = "on" if ph.get("symbol") == "gewitter" else "off"   # Sonne und Wolke melden bewusst nichts (zu häufig)
         obs["phaseSignals"] = ph.get("signals") or []
     fw = fruehwarner_level(m.get("fruehwarner"))
     if fw != "none":
@@ -145,10 +145,10 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
         if changed:
             new = obs["phase"]
             lines.append((f"{PHASE_ICON[new]} Marktphase: {PHASE_NAMES[old]} → {PHASE_NAMES[new].upper()}", 5 if new == "abwaerts" else 4))
-        changed, _ = confirm(state, "blitz", obs["blitz"])
+        changed, _ = confirm(state, "gewitter", obs["gewitter"])
         if changed:
-            lines.append((f"⚡ Warnzeichen im Aufwärtstrend: {', '.join(obs['phaseSignals'])}", 4) if obs["blitz"] == "on"
-                         else ("Warnzeichen erloschen", 3))
+            why = ", ".join(obs["phaseSignals"]) or "Abwärtstrend"
+            lines.append((f"⛈ Gewitter: {why}", 4) if obs["gewitter"] == "on" else ("🌥 Gewitter vorbei", 3))
 
     if "fw" in obs:
         changed, _ = confirm(state, "fw", obs["fw"])
