@@ -1,0 +1,140 @@
+"""Tests für die Push-Meldungen. Start: python3 tests/test_notify.py"""
+import copy
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from notify import TZ, erholung_level, evaluate, fruehwarner_level  # noqa: E402
+
+DAY = datetime(2026, 12, 17, 10, 7, tzinfo=TZ)
+EVENING = datetime(2026, 12, 17, 18, 7, tzinfo=TZ)
+
+
+def chart(closes, sma=100.0, last_day=17):
+    """Schlusskurse bis zum 17.12.; die letzte Zeile ist 'heute'."""
+    n = len(closes)
+    return [[f"2026-12-{last_day - n + 1 + i:02d}" if last_day - n + 1 + i > 0 else f"2026-11-{30 + last_day - n + 1 + i:02d}",
+             c, sma] for i, c in enumerate(closes)]
+
+
+def market(wave="A", fw_reds=1, er_greens=1, price=101.0, prev=100.0, dd=-5.0, closes=None, sma=100.0):
+    fw = {k: {"red": i < fw_reds} for i, k in enumerate(["smallCaps", "breadth", "credit", "bitcoin"])}
+    er = {k: {"green": i < er_greens} for i, k in enumerate(["fearTurn", "vixCurve", "credit"])}
+    closes = closes or [100.0] * 8 + [prev, price]
+    return {"wave": {"code": wave}, "fruehwarner": fw, "erholung": er,
+            "etfs": {"world": {"price": price, "prevClose": prev, "changePct": round((price / prev - 1) * 100, 2),
+                               "date": "2026-12-17", "stale": False, "sma200": sma, "drawdownPct": dd,
+                               "chart": chart(closes, sma)}}}
+
+
+def run(m, state, now=DAY):
+    return [t for t, _ in evaluate(copy.deepcopy(m), state, now)]
+
+
+# ── Ampeln exakt wie im Cockpit ───────────────────────────────
+assert fruehwarner_level(None) == "none"
+assert fruehwarner_level({"smallCaps": {"red": True}, "breadth": {"red": True}}) == "none"   # Kernsignal fehlt
+assert fruehwarner_level(market(fw_reds=1)["fruehwarner"]) == "green"
+assert fruehwarner_level(market(fw_reds=2)["fruehwarner"]) == "yellow"
+assert fruehwarner_level(market(fw_reds=3)["fruehwarner"]) == "red"
+assert fruehwarner_level(market(fw_reds=4)["fruehwarner"]) == "red"
+assert erholung_level(market(er_greens=1)["erholung"]) == "red"
+assert erholung_level(market(er_greens=2)["erholung"]) == "yellow"
+assert erholung_level(market(er_greens=3)["erholung"]) == "green"
+
+# ── Erster Lauf: nur Ausgangslage merken, keine Meldung ───────
+s = {}
+assert run(market(fw_reds=4, er_greens=3, wave="C"), s) == []
+
+# ── Frühwarner: braucht 2 Läufe, flattern meldet nichts ───────
+s = {}
+run(market(fw_reds=2), s)
+assert run(market(fw_reds=3), s) == []                   # 1. Lauf rot: noch nicht
+assert run(market(fw_reds=2), s) == []                   # zurück: nichts
+assert run(market(fw_reds=3), s) == []
+out = run(market(fw_reds=3), s)
+assert len(out) == 1 and "ROT" in out[0], out
+assert run(market(fw_reds=4), s) == []                   # bleibt rot: keine Wiederholung
+assert run(market(fw_reds=1), s) == []
+assert "nicht mehr rot" in run(market(fw_reds=1), s)[0]
+assert run(market(fw_reds=2), s) == []                   # grün ↔ gelb ist kein Ereignis
+assert run(market(fw_reds=2), s) == []
+
+# ── Erholungs-Radar ───────────────────────────────────────────
+s = {}
+run(market(er_greens=2), s)
+run(market(er_greens=3), s)
+assert "GRÜN" in run(market(er_greens=3), s)[0]
+
+# ── Welle ─────────────────────────────────────────────────────
+s = {}
+run(market(wave="A"), s)
+assert run(market(wave="C"), s) == []
+out = run(market(wave="C"), s)
+assert out == ["🌊 🔴 Welle A → Welle C: Die Panik"], out
+
+# ── Schock ±3 %: 2 Läufe, höchstens 1× pro Tag ────────────────
+s = {}
+run(market(), s)
+assert run(market(price=96.5, prev=100.0), s) == []
+out = run(market(price=96.5, prev=100.0), s)
+assert len(out) == 1 and "−3,5 %" in out[0], out
+assert run(market(price=96.0, prev=100.0), s) == []      # gleicher Tag: keine Wiederholung
+assert run(market(price=96.0, prev=100.0), s) == []
+assert run(market(price=97.5, prev=100.0), s) == []      # −2,5 %: kein Schock
+
+# ── Serie ±5 % in 5 Handelstagen ──────────────────────────────
+s = {}
+calm = [100.0] * 10
+slide = [100.0] * 5 + [99, 98, 97, 96, 94.5]            # −5,5 % ohne einen Schocktag
+run(market(price=100.0, prev=100.0, closes=calm), s)
+run(market(price=94.5, prev=96.0, closes=slide), s)
+out = run(market(price=94.5, prev=96.0, closes=slide), s)
+assert len(out) == 1 and "5 Handelstagen" in out[0], out
+assert run(market(price=94.5, prev=96.0, closes=slide), s) == []   # bleibt: keine Wiederholung
+
+# ── Verlust vom Hoch und neues Hoch ───────────────────────────
+s = {}
+run(market(dd=-5), s)
+assert run(market(dd=-10.5), s) == []
+assert "Stufe −10 %" in run(market(dd=-10.5), s)[0]
+assert run(market(dd=-12), s) == []                       # Stufe 10 schon gemeldet
+assert run(market(dd=-16), s) == []
+assert "Stufe −15 %" in run(market(dd=-16), s)[0]
+assert run(market(dd=-11), s) == []                       # Erholung innerhalb: nichts
+assert "neuem Hoch" in run(market(dd=0), s)[0]
+assert run(market(dd=-10.5), s) == []                     # nach neuem Hoch wieder scharf
+assert "Stufe −10 %" in run(market(dd=-10.5), s)[0]
+s = {}
+run(market(dd=-5), s)
+assert run(market(dd=0), s) == []                          # neues Hoch ohne Korrektur: keine Meldung
+
+# ── 200-Tage-Linie: 2 Schlusskurse, heute erst nach Börsenschluss ─
+s = {}
+above = [102.0] * 10
+run(market(price=102, prev=102, closes=above), s, EVENING)
+one_below = [102.0] * 8 + [102.0, 99.0]
+assert run(market(price=99, prev=102, closes=one_below), s, EVENING) == []   # erst 1 Schluss darunter
+two_below = [102.0] * 8 + [99.0, 98.5]
+assert run(market(price=98.5, prev=99, closes=two_below), s, DAY) == []      # heute zählt tagsüber noch nicht
+out = run(market(price=98.5, prev=99, closes=two_below), s, EVENING)
+assert len(out) == 1 and "UNTER die 200-Tage-Linie" in out[0], out
+assert run(market(price=98.5, prev=99, closes=two_below), s, EVENING) == []  # gleicher Schluss: nicht doppelt
+
+# ── Gebündelt: mehrere Ereignisse in einem Lauf ───────────────
+s = {}
+run(market(wave="A", fw_reds=2), s)
+run(market(wave="C", fw_reds=3, price=96, prev=100), s)
+out = run(market(wave="C", fw_reds=3, price=96, prev=100), s)
+assert len(out) == 3, out
+
+# ── Fehlende oder veraltete Daten: keine Meldung, kein Absturz ─
+s = {}
+run(market(), s)
+m = market(price=90, prev=100)
+m["etfs"]["world"]["stale"] = True
+assert run(m, s) == [] and run(m, s) == []
+assert run({}, s) == []
+
+print("test_notify: alle Tests bestanden")
