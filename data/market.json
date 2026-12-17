@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T11:36+00:00",
+  "updated": "2026-12-17T12:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 22.6,
@@ -8,7 +8,7 @@
       "rating": "extreme fear"
     },
     "vix": {
-      "value": 22.06,
+      "value": 22.14,
       "prev": 23.77
     },
     "putCall": {
@@ -38,7 +38,7 @@
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
-        "2026-12-17": 22.06
+        "2026-12-17": 22.14
       },
       "putCall": {
         "2026-12-03": 0.745,
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-17",
-          22.06
+          22.14
         ]
       ],
       "fearGreed": [
@@ -2135,27 +2135,27 @@
       "date": "2026-12-16"
     },
     "gold": {
-      "value": 3693.1,
+      "value": 3697.6,
       "prev": 3638.8,
-      "changePct": 1.49,
+      "changePct": 1.62,
       "date": "2026-12-17",
-      "sma50": 3902.26,
-      "diffPct": -5.36
+      "sma50": 3902.35,
+      "diffPct": -5.25
     },
     "oil": {
-      "value": 79.95,
+      "value": 79.99,
       "prev": 78.34,
-      "changePct": 2.06,
+      "changePct": 2.11,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 45707.1,
+      "value": 45682.06,
       "prev": 43988.54,
-      "changePct": 3.91,
+      "changePct": 3.85,
       "date": "2026-12-17",
-      "pct7d": -2.49,
-      "pct30d": -29.57
+      "pct7d": -2.55,
+      "pct30d": -29.61
     },
     "goldOil": {
       "avg1y": 54.55
@@ -3440,9 +3440,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 153.16,
+      "price": 153.1,
       "prevClose": 150.68,
-      "changePct": 1.65,
+      "changePct": 1.61,
       "date": "2026-12-17",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -3450,10 +3450,10 @@
       "expected": "2026-12-16",
       "stale": false,
       "sma200": 150.399,
-      "trendPct": 1.84,
+      "trendPct": 1.8,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -5.68,
+      "drawdownPct": -5.71,
       "chart": [
         [
           "2025-12-15",
@@ -4712,7 +4712,7 @@
         ],
         [
           "2026-12-17",
-          153.16,
+          153.1,
           150.4
         ]
       ]
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45707.1,
-      "sma20": 49929.76,
-      "diffPct": -8.46,
+      "price": 45682.06,
+      "sma20": 49928.51,
+      "diffPct": -8.51,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,20 +6568,20 @@
         ],
         [
           "2026-12-17",
-          45707.0,
-          49930.0
+          45682.0,
+          49929.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 153.16,
+    "price": 153.1,
     "upper": 158.98,
-    "middle": 152.53,
+    "middle": 152.52,
     "lower": 146.07,
-    "percentB": 0.549,
-    "bandwidthPct": 8.47,
+    "percentB": 0.545,
+    "bandwidthPct": 8.46,
     "usualPct": 4.58,
     "returnedIntoBand": false
   },
@@ -6592,7 +6592,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 22.04,
+      "vix": 22.08,
       "vix3m": 24.51,
       "limit": 23.28,
       "green": true,
@@ -9554,7 +9554,7 @@
       "published": "15.12. 21:23",
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYXZpakdLUS16dU1KU0tWZFVaQkFEanA5NmU3OEJJVENQZFNzM05YUjA2eVJ0U0ZtU2ZiS1ZTdkFVaVBmcFA3WUtUQ2dwWmNKRG5udkc5RWNJMXNGZDNPbGFsd0FOU005a1VGT3A1WktjTFVBVkU4eTNiYVpSRUpPdVNJV2NQUXhSX1ZleHhfemJTTXdmcGFwZ0kzc0dueEh1Q3M3dURsTEVvc2Z6cnAyLUZwLUtlTG15dElVNF8ycklFZw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
     },
     {
       "topic": "zinsen",
