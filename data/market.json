@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-17T21:06+00:00",
+  "updated": "2026-12-17T21:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 31.8,
+      "value": 32.0,
       "prev": 22.6,
       "week": 24.5,
       "rating": "fear"
     },
     "vix": {
-      "value": 20.33,
+      "value": 20.38,
       "prev": 23.77
     },
     "putCall": {
-      "value": 0.885,
+      "value": 0.883,
       "prev": 0.906
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
-        "2026-12-17": 31.8
+        "2026-12-17": 32.0
       },
       "vix": {
         "2026-12-04": 21.67,
@@ -38,7 +38,7 @@
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
-        "2026-12-17": 20.33
+        "2026-12-17": 20.38
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -50,12 +50,12 @@
         "2026-12-14": 0.865,
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
-        "2026-12-17": 0.885
+        "2026-12-17": 0.883
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 9.4,
+        "score": 10.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -63,11 +63,11 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 38.4,
+        "score": 38.6,
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 16.2,
+        "score": 16.8,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,7 +75,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 15.2,
+        "score": 15.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -98,7 +98,7 @@
       25.8,
       24.0,
       28.2,
-      31.8
+      32.0
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-17",
-          20.33
+          20.38
         ]
       ],
       "fearGreed": [
@@ -2114,7 +2114,7 @@
         ],
         [
           "2026-12-17",
-          31.8
+          32.0
         ]
       ]
     }
@@ -2129,33 +2129,33 @@
       "below200": true
     },
     "move": {
-      "value": 86.61,
+      "value": 87.84,
       "prev": 86.56,
-      "changePct": 0.06,
+      "changePct": 1.48,
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3726.1,
+      "value": 3720.2,
       "prev": 3638.8,
-      "changePct": 2.4,
+      "changePct": 2.24,
       "date": "2026-12-17",
-      "sma50": 3902.92,
-      "diffPct": -4.53
+      "sma50": 3902.8,
+      "diffPct": -4.68
     },
     "oil": {
-      "value": 80.64,
+      "value": 80.59,
       "prev": 78.34,
-      "changePct": 2.94,
+      "changePct": 2.87,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 46157.27,
+      "value": 45903.2,
       "prev": 43988.54,
-      "changePct": 4.93,
+      "changePct": 4.35,
       "date": "2026-12-17",
-      "pct7d": -1.52,
-      "pct30d": -28.86
+      "pct7d": -2.08,
+      "pct30d": -29.26
     },
     "goldOil": {
       "avg1y": 54.55
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 264.86,
-      "sma50": 273.3,
-      "diffPct": -3.09,
+      "price": 264.92,
+      "sma50": 273.31,
+      "diffPct": -3.07,
       "red": true
     },
     "breadth": {
-      "price": 212.63,
+      "price": 212.57,
       "sma50": 216.17,
-      "diffPct": -1.64,
+      "diffPct": -1.67,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46162.65,
-      "sma20": 49952.54,
-      "diffPct": -7.59,
+      "price": 45902.85,
+      "sma20": 49939.55,
+      "diffPct": -8.08,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-17",
-          46163.0,
-          49953.0
+          45903.0,
+          49940.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 31.8,
+      "value": 32.0,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
       "vix": 20.38,
-      "vix3m": 22.09,
-      "limit": 20.99,
+      "vix3m": 22.01,
+      "limit": 20.91,
       "green": true,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-17",
-          0.923
+          0.926
         ]
       ]
     },
@@ -9558,13 +9558,6 @@
     },
     {
       "topic": "zinsen",
-      "published": "17.12. 13:47",
-      "source": "Yahoo Finance",
-      "title": "Fed's Hammack says 'a few more' rate hikes needed",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40VkdqcnFsTHowbXBNMWQ4dWNjMDVkYjNEa2IxRFNmcU1uQ1ZfeFhiVGltRUJrMHZRWWZRTXlRZ1F6ZENFSEUtX05WN2JHcjQ4UVRKWjdGaS1uZTNScXoxcnZWUGpKQkxJc0taMXFOVktUWlJpd05zZkRYSlE?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "17.12. 03:37",
       "source": "CNBC",
       "title": "Dollar retreats, pound falls after Bank of England meeting",
@@ -9610,6 +9603,6 @@
   },
   "today": {
     "date": "2026-12-17",
-    "breadth": 38.4
+    "breadth": 38.6
   }
 }
