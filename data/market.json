@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-17T20:36+00:00",
+  "updated": "2026-12-17T21:06+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 31.7,
+      "value": 31.8,
       "prev": 22.6,
       "week": 24.5,
       "rating": "fear"
     },
     "vix": {
-      "value": 20.18,
+      "value": 20.33,
       "prev": 23.77
     },
     "putCall": {
-      "value": 0.884,
+      "value": 0.885,
       "prev": 0.906
     },
     "days": {
@@ -26,7 +26,7 @@
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
-        "2026-12-17": 31.7
+        "2026-12-17": 31.8
       },
       "vix": {
         "2026-12-04": 21.67,
@@ -38,7 +38,7 @@
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
-        "2026-12-17": 20.18
+        "2026-12-17": 20.33
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -50,12 +50,12 @@
         "2026-12-14": 0.865,
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
-        "2026-12-17": 0.884
+        "2026-12-17": 0.885
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 9.6,
+        "score": 9.4,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -63,11 +63,11 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 38.6,
+        "score": 38.4,
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 16.4,
+        "score": 16.2,
         "rating": "extreme fear"
       },
       "market_volatility_vix": {
@@ -75,12 +75,12 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 16.2,
+        "score": 15.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 54.2,
-        "rating": "neutral"
+        "score": 56.4,
+        "rating": "greed"
       }
     },
     "fearGreedHistory": [
@@ -98,7 +98,7 @@
       25.8,
       24.0,
       28.2,
-      31.7
+      31.8
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-17",
-          20.18
+          20.33
         ]
       ],
       "fearGreed": [
@@ -2114,33 +2114,33 @@
         ],
         [
           "2026-12-17",
-          31.7
+          31.8
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7186.05,
+      "value": 7196.6,
       "prev": 6974.08,
-      "changePct": 3.04,
+      "changePct": 3.19,
       "date": "2026-12-17",
-      "sma200": 7377.01,
+      "sma200": 7377.06,
       "below200": true
     },
     "move": {
-      "value": 86.6,
+      "value": 86.61,
       "prev": 86.56,
-      "changePct": 0.05,
+      "changePct": 0.06,
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3729.3,
+      "value": 3726.1,
       "prev": 3638.8,
-      "changePct": 2.49,
+      "changePct": 2.4,
       "date": "2026-12-17",
-      "sma50": 3902.99,
-      "diffPct": -4.45
+      "sma50": 3902.92,
+      "diffPct": -4.53
     },
     "oil": {
       "value": 80.64,
@@ -2150,12 +2150,12 @@
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 46062.76,
+      "value": 46157.27,
       "prev": 43988.54,
-      "changePct": 4.72,
+      "changePct": 4.93,
       "date": "2026-12-17",
-      "pct7d": -1.74,
-      "pct30d": -29.02
+      "pct7d": -1.52,
+      "pct30d": -28.86
     },
     "goldOil": {
       "avg1y": 54.55
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 264.64,
+      "price": 264.86,
       "sma50": 273.3,
-      "diffPct": -3.17,
+      "diffPct": -3.09,
       "red": true
     },
     "breadth": {
-      "price": 212.37,
+      "price": 212.63,
       "sma50": 216.17,
-      "diffPct": -1.76,
+      "diffPct": -1.64,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46062.76,
-      "sma20": 49947.55,
-      "diffPct": -7.78,
+      "price": 46162.65,
+      "sma20": 49952.54,
+      "diffPct": -7.59,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-17",
-          46063.0,
-          49948.0
+          46163.0,
+          49953.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 31.7,
+      "value": 31.8,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 20.17,
-      "vix3m": 22.01,
-      "limit": 20.91,
+      "vix": 20.38,
+      "vix3m": 22.09,
+      "limit": 20.99,
       "green": true,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-17",
-          0.916
+          0.923
         ]
       ]
     },
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-17",
-    "price": 7186.44,
+    "price": 7196.6,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -8.09,
-    "sma200": 7377.01,
+    "drawdownPct": -7.96,
+    "sma200": 7377.06,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-17",
-        7186.0,
+        7197.0,
         7377.0
       ]
     ]
@@ -9516,7 +9516,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "17.12. 20:58",
+      "published": "17.12. 21:24",
       "source": "Reuters",
       "title": "Stocks surge, Nasdaq jumps nearly 4% as tech rally heats up",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
@@ -9567,7 +9567,7 @@
       "topic": "zinsen",
       "published": "17.12. 03:37",
       "source": "CNBC",
-      "title": "Dollar scales new heights on hawkish Fed projections, latest U.S. data",
+      "title": "Dollar retreats, pound falls after Bank of England meeting",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUWhLNHJQMFpiTnJkS1ZScWFZSW9yeU1YNmYtZ3dZQk1Sb01SN1UtLWdma1ZCbTBKR3oyTC11RlZqbjlUQm9Ic1BGTFR6N1ZyUmtDNm85NWQtVEc3dk1XdjJPMEdqUmx5YWVNY1lXcXY2c1hJdEpiQUNVMkx6SDk2T2J30gGHAUFVX3lxTE80OWgzX3pJd2FTOG93bXNobDh1VFlEZU4yZjl2Q1M5UkxEc2djeGJnZDQxdmMyamRWYzBMbHhXNHpoeWN5SnZqVWZVdVptbnFTdDYxMkV5NTMxdE1xak5ZTDk3WnJYb3lqX0xXaThtNUwyeVhyVkYxQWdOUG5tb013M0JkMXhZVQ?oc=5"
     },
     {
@@ -9610,6 +9610,6 @@
   },
   "today": {
     "date": "2026-12-17",
-    "breadth": 38.6
+    "breadth": 38.4
   }
 }
