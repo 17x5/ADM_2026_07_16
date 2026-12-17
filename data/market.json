@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-17T18:05+00:00",
+  "updated": "2026-12-17T18:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 32.0,
+      "value": 32.3,
       "prev": 22.6,
       "week": 24.5,
       "rating": "fear"
     },
     "vix": {
-      "value": 20.6,
+      "value": 20.51,
       "prev": 23.77
     },
     "putCall": {
@@ -26,7 +26,7 @@
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
-        "2026-12-17": 32.0
+        "2026-12-17": 32.3
       },
       "vix": {
         "2026-12-04": 21.67,
@@ -38,7 +38,7 @@
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
-        "2026-12-17": 20.6
+        "2026-12-17": 20.51
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -55,7 +55,7 @@
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 9.0,
+        "score": 9.4,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -75,11 +75,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 15.2,
+        "score": 15.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 52.2,
+        "score": 53.4,
         "rating": "neutral"
       }
     },
@@ -98,7 +98,7 @@
       25.8,
       24.0,
       28.2,
-      32.0
+      32.3
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-17",
-          20.6
+          20.51
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-17",
-          32.0
+          32.3
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7181.42,
+      "value": 7183.06,
       "prev": 6974.08,
-      "changePct": 2.97,
+      "changePct": 3.0,
       "date": "2026-12-17",
       "sma200": 7376.99,
       "below200": true
     },
     "move": {
-      "value": 86.65,
+      "value": 86.62,
       "prev": 86.56,
-      "changePct": 0.1,
+      "changePct": 0.07,
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3729.6,
+      "value": 3737.7,
       "prev": 3638.8,
-      "changePct": 2.5,
+      "changePct": 2.72,
       "date": "2026-12-17",
-      "sma50": 3902.99,
-      "diffPct": -4.45
+      "sma50": 3903.15,
+      "diffPct": -4.24
     },
     "oil": {
-      "value": 80.65,
+      "value": 80.73,
       "prev": 78.34,
-      "changePct": 2.95,
+      "changePct": 3.05,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 46197.64,
+      "value": 46251.14,
       "prev": 43988.54,
-      "changePct": 5.02,
+      "changePct": 5.14,
       "date": "2026-12-17",
-      "pct7d": -1.45,
-      "pct30d": -28.81
+      "pct7d": -1.33,
+      "pct30d": -28.73
     },
     "goldOil": {
       "avg1y": 54.55
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 264.45,
+      "price": 264.6,
       "sma50": 273.3,
-      "diffPct": -3.24,
+      "diffPct": -3.18,
       "red": true
     },
     "breadth": {
-      "price": 212.3,
+      "price": 212.24,
       "sma50": 216.17,
-      "diffPct": -1.79,
+      "diffPct": -1.81,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46197.64,
-      "sma20": 49954.29,
-      "diffPct": -7.52,
+      "price": 46251.14,
+      "sma20": 49956.97,
+      "diffPct": -7.42,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-17",
-          46198.0,
-          49954.0
+          46251.0,
+          49957.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 32.0,
+      "value": 32.3,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 20.57,
-      "vix3m": 22.31,
-      "limit": 21.19,
+      "vix": 20.51,
+      "vix3m": 22.29,
+      "limit": 21.18,
       "green": true,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-17",
-          0.922
+          0.92
         ]
       ]
     },
@@ -7672,10 +7672,10 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-17",
-    "price": 7181.42,
+    "price": 7182.91,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -8.15,
+    "drawdownPct": -8.13,
     "sma200": 7376.99,
     "extra": "2024-08-08",
     "chart": [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-17",
-        7181.0,
+        7183.0,
         7377.0
       ]
     ]
@@ -9555,13 +9555,6 @@
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "17.12. 12:00",
-      "source": "Yahoo Finance",
-      "title": "Tech bounce lifts stocks ahead of ECB, BoE rate decisions",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNT2t5SGdid2I0Uk5tUkFmbzdnY0haZnZzUWJZWDAzQTNvS2xiQmRITldCVnVKd3J0SEgyb2w1VWpfbkxseFhKMzdabElsWk9JeHB4Tl9tbFJqYXhLSHU4bFBhVnZzeXY2U1lxbFRXa3B3WXJvRDNuNDdMVGtuT01vbUZLSkotRnB6OVAtTWJPWHhRQQ?oc=5"
     },
     {
       "topic": "zinsen",
