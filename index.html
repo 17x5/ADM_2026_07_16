@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-16 | 19:40";</script>
+<script>const APP_VERSION = "2026-12-17 | 15:25";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1867,6 +1867,10 @@ const fazitText = (t, sources) => Array.isArray(t)
   ? t.map((part, i) => `<p class="sec"><b>${SECTIONS[i]}</b><br>${withRefs(part, sources)}</p>`).join("")
   : `<p>${withRefs(t, sources)}</p>`;
 
+// Offene Klappen merken, damit sie beim automatischen Neuladen (alle 5 Min.) offen bleiben
+const openKeeps = new Set();
+const keepOpen = (id) => openKeeps.has(id) ? " open" : "";
+
 const PANELS = {
   // Lage = Sprachstufe, Lagebild (Regeln), Gemini "Was auffällt" und "Worauf achten", Abgleich Cockpit und News
   lage(model) {
@@ -1886,18 +1890,19 @@ const PANELS = {
     return `
       <div class="seg" role="group" aria-label="Sprachniveau">${STYLE_LEVELS.map((st, i) =>
         `<button type="button" data-style="${i}" aria-pressed="${i === ui.style}">${st.label}</button>`).join("")}</div>
-      ${x ? `<p class="muted fs12">Stand ${shortDate(new Date(ui.analysisAt))} ${hhmm(new Date(ui.analysisAt))}</p>` : ""}
+      ${x ? `<p class="muted fs12">Stand ${shortDate(new Date(ui.analysisAt))} ${hhmm(new Date(ui.analysisAt))}</p>
+        <details class="lage" data-keep="news"${keepOpen("news")}><summary>${mark(sumKind)}<span>${esc(title)}</span><span></span></summary>
+          ${x.topics.map((t) => `<div class="news-row">${mark(t.result)}<span><b>${esc(t.name)}:</b> ${COMPARE_TEXT[t.result]}${both(t)}</span><span>News: ${tone[t.tone]}. Cockpit: ${esc(t.text)}.</span></div>`).join("")}
+          ${x.tip ? `<p class="tip">${esc(x.tip)}.</p>` : ""}
+          ${sourceList(x.sources)}
+        </details>` : ""}
       ${analysisNote()}
       <div data-focus-id="lage">
         <div class="verdict" data-level="${d.level}">${esc(d.title)}</div>
         ${lageItems(model, ui.style).map((it) => `<p class="sec"><b>${esc(it.head)}</b><br>${esc(it.text).replace(/\n/g, "<br>")}</p>`).join("")}
       </div>${dataWarnings(model)}
       ${x ? `${parts ? parts.slice(2).map((t, i) => `<p class="sec"><b>${SECTIONS[i + 2]}</b><br>${withRefs(t, x.sources)}</p>`).join("") : fazitText(x.texts[ui.style], x.sources)}
-        <details class="lage"><summary>${mark(sumKind)}<span>${esc(title)}</span><span></span></summary>
-          ${x.topics.map((t) => `<div class="news-row">${mark(t.result)}<span><b>${esc(t.name)}:</b> ${COMPARE_TEXT[t.result]}${both(t)}</span><span>News: ${tone[t.tone]}. Cockpit: ${esc(t.text)}.</span></div>`).join("")}
-          ${x.tip ? `<p class="tip">${esc(x.tip)}.</p>` : ""}
-          ${sourceList(x.sources)}
-        </details>` : ""}`;
+` : ""}`;
   },
 
   frage() {
@@ -1919,7 +1924,7 @@ const PANELS = {
       <p>${esc(actionReason(p, ctx))}</p>
       <div class="kv">${dot({ gesund: "green", angeschlagen: "yellow", krank: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
       <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
-      <details class="lage"><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
+      <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
       ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
@@ -2066,6 +2071,11 @@ function renderAll(model) {
    7. EREIGNISSE
    ════════════════════════════════════════════════════════════ */
 function bindEvents() {
+  // "toggle" steigt nicht auf: deshalb in der Capture-Phase abhören
+  document.addEventListener("toggle", (ev) => {
+    const id = ev.target.dataset?.keep;
+    if (id) ev.target.open ? openKeeps.add(id) : openKeeps.delete(id);
+  }, true);
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     const chart = ev.target.closest("[data-action='chart']");
