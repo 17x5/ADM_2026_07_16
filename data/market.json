@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:35+00:00",
+  "updated": "2026-12-17T21:48+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
@@ -2135,26 +2135,26 @@
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3720.2,
+      "value": 3713.9,
       "prev": 3638.8,
-      "changePct": 2.24,
+      "changePct": 2.06,
       "date": "2026-12-17",
-      "sma50": 3902.8,
-      "diffPct": -4.68
+      "sma50": 3902.68,
+      "diffPct": -4.84
     },
     "oil": {
-      "value": 80.59,
+      "value": 80.58,
       "prev": 78.34,
-      "changePct": 2.87,
+      "changePct": 2.86,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 45903.2,
+      "value": 45904.53,
       "prev": 43988.54,
-      "changePct": 4.35,
+      "changePct": 4.36,
       "date": "2026-12-17",
-      "pct7d": -2.08,
+      "pct7d": -2.07,
       "pct30d": -29.26
     },
     "goldOil": {
@@ -4737,8 +4737,8 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45902.85,
-      "sma20": 49939.55,
+      "price": 45904.53,
+      "sma20": 49939.64,
       "diffPct": -8.08,
       "below": true,
       "vixConfirm": false,
@@ -6568,7 +6568,7 @@
         ],
         [
           "2026-12-17",
-          45903.0,
+          45905.0,
           49940.0
         ]
       ]
@@ -8940,6 +8940,82 @@
         7377.0
       ]
     ]
+  },
+  "phase": {
+    "code": "ruecksetzer",
+    "since": "2026-11-19",
+    "date": "2026-12-16",
+    "price": 6974.08,
+    "peak": 7818.93,
+    "low": 6343.72,
+    "fromPeakPct": -10.81,
+    "symbol": null,
+    "signals": [
+      "Credit Spreads steigen"
+    ],
+    "history": [
+      [
+        "2023-10-10",
+        "aufwaerts"
+      ],
+      [
+        "2023-10-23",
+        "ruecksetzer"
+      ],
+      [
+        "2023-11-14",
+        "erholung"
+      ],
+      [
+        "2023-12-01",
+        "aufwaerts"
+      ],
+      [
+        "2024-08-05",
+        "ruecksetzer"
+      ],
+      [
+        "2024-08-19",
+        "erholung"
+      ],
+      [
+        "2024-09-19",
+        "aufwaerts"
+      ],
+      [
+        "2025-03-10",
+        "ruecksetzer"
+      ],
+      [
+        "2025-04-04",
+        "abwaerts"
+      ],
+      [
+        "2025-04-09",
+        "erholung"
+      ],
+      [
+        "2025-06-27",
+        "aufwaerts"
+      ],
+      [
+        "2026-03-27",
+        "ruecksetzer"
+      ],
+      [
+        "2026-04-13",
+        "erholung"
+      ],
+      [
+        "2026-04-15",
+        "aufwaerts"
+      ],
+      [
+        "2026-11-19",
+        "ruecksetzer"
+      ]
+    ],
+    "historyFrom": "2023-10-10"
   },
   "macro": {
     "sahm": {

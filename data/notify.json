@@ -1,7 +1,9 @@
 {
   "confirmed": {
+    "blitz": "off",
     "er": "no",
     "fw": "red",
+    "phase": "ruecksetzer",
     "serie": "no",
     "trend": "above",
     "wave": "A"
