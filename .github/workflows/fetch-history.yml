@@ -1,0 +1,31 @@
+name: Historische Daten holen (Wellen-Test)
+
+# Einmalig von Hand starten: Actions → "Historische Daten holen (Wellen-Test)" → Run workflow.
+# Schreibt data/history.json für den Test des neuen Wellen-Modells (17.12.2026).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Daten holen
+        run: python scripts/fetch_history.py
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet || git commit -m "Historische Daten für Wellen-Test"
+          git pull --rebase --autostash
+          git push
