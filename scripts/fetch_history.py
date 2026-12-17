@@ -6,7 +6,8 @@ Schreibt data/history.json:
   errors: [Meldungen]
 
 Quellen: Yahoo (S&P 500, VIX, SPY, RSP, IWM ab 1990 bzw. Börsengang),
-CNN (Angst & Gier und Marktbreite, so weit CNN zurück liefert).
+CNN (Angst & Gier und Marktbreite, so weit CNN zurück liefert),
+FRED (Credit Spreads BAMLH0A0HYM2, ergänzt 17.12.2026).
 Wird nur von Hand gestartet (.github/workflows/fetch-history.yml).
 """
 import json
@@ -55,6 +56,19 @@ def cnn_history() -> tuple[dict, str]:
             "breadth": [list(x) for x in pick("stock_price_breadth")]}, used
 
 
+def fred_history(series_id: str) -> list[list]:
+    """Ganzer Verlauf als CSV-Export (fehlende Tage stehen als '.' und werden übersprungen)."""
+    rows = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}").decode().splitlines()[1:]
+    out = []
+    for line in rows:
+        d, _, v = line.partition(",")
+        try:
+            out.append([d, float(v)])
+        except ValueError:
+            pass
+    return out
+
+
 def main() -> int:
     series, errors = {}, []
     for name, ticker in YAHOO.items():
@@ -62,6 +76,10 @@ def main() -> int:
             series[name] = yahoo_history(ticker)
         except Exception as e:
             errors.append(f"Yahoo {ticker}: {e}")
+    try:
+        series["hySpread"] = fred_history("BAMLH0A0HYM2")   # Credit Spreads (US High Yield), wie im Frühwarner
+    except Exception as e:
+        errors.append(f"FRED BAMLH0A0HYM2: {e}")
     try:
         cnn, used = cnn_history()
         series.update(cnn)
