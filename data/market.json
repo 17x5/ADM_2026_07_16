@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T15:35+00:00",
+  "updated": "2026-12-17T16:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 30.5,
@@ -8,11 +8,11 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 21.22,
+      "value": 21.16,
       "prev": 23.77
     },
     "putCall": {
-      "value": 0.842,
+      "value": 0.851,
       "prev": 0.906
     },
     "days": {
@@ -38,7 +38,7 @@
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
-        "2026-12-17": 21.22
+        "2026-12-17": 21.16
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -50,12 +50,12 @@
         "2026-12-14": 0.865,
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
-        "2026-12-17": 0.842
+        "2026-12-17": 0.851
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 6.8,
+        "score": 7.2,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -67,19 +67,19 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 26.6,
-        "rating": "fear"
+        "score": 24.8,
+        "rating": "extreme fear"
       },
       "market_volatility_vix": {
         "score": 50.0,
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 13.4,
+        "score": 13.0,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 42.4,
+        "score": 44.2,
         "rating": "fear"
       }
     },
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-17",
-          21.22
+          21.16
         ]
       ],
       "fearGreed": [
@@ -2121,41 +2121,41 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7126.94,
+      "value": 7135.95,
       "prev": 6974.08,
-      "changePct": 2.19,
+      "changePct": 2.32,
       "date": "2026-12-17",
-      "sma200": 7376.71,
+      "sma200": 7376.76,
       "below200": true
     },
     "move": {
-      "value": 86.58,
+      "value": 86.57,
       "prev": 86.56,
       "changePct": 0.02,
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3687.7,
+      "value": 3692.6,
       "prev": 3638.8,
-      "changePct": 1.34,
+      "changePct": 1.48,
       "date": "2026-12-17",
-      "sma50": 3902.15,
-      "diffPct": -5.5
+      "sma50": 3902.25,
+      "diffPct": -5.37
     },
     "oil": {
-      "value": 80.37,
+      "value": 80.58,
       "prev": 78.34,
-      "changePct": 2.59,
+      "changePct": 2.86,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 45275.12,
+      "value": 45448.63,
       "prev": 43988.54,
-      "changePct": 2.92,
+      "changePct": 3.32,
       "date": "2026-12-17",
-      "pct7d": -3.41,
-      "pct30d": -30.23
+      "pct7d": -3.03,
+      "pct30d": -29.95
     },
     "goldOil": {
       "avg1y": 54.55
@@ -3440,9 +3440,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.72,
+      "price": 154.58,
       "prevClose": 150.68,
-      "changePct": 2.68,
+      "changePct": 2.59,
       "date": "2026-12-17",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -3450,10 +3450,10 @@
       "expected": "2026-12-16",
       "stale": false,
       "sma200": 150.406,
-      "trendPct": 2.78,
+      "trendPct": 2.79,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.8,
+      "drawdownPct": -4.79,
       "chart": [
         [
           "2025-12-15",
@@ -4712,7 +4712,7 @@
         ],
         [
           "2026-12-17",
-          154.58,
+          154.6,
           150.41
         ]
       ]
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 263.05,
+      "price": 263.26,
       "sma50": 273.27,
-      "diffPct": -3.74,
+      "diffPct": -3.66,
       "red": true
     },
     "breadth": {
-      "price": 211.43,
+      "price": 211.5,
       "sma50": 216.15,
-      "diffPct": -2.18,
+      "diffPct": -2.15,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45277.71,
-      "sma20": 49908.29,
-      "diffPct": -9.28,
+      "price": 45455.83,
+      "sma20": 49917.2,
+      "diffPct": -8.94,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,19 +6568,19 @@
         ],
         [
           "2026-12-17",
-          45278.0,
-          49908.0
+          45456.0,
+          49917.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 154.58,
-    "upper": 159.11,
+    "price": 154.6,
+    "upper": 159.12,
     "middle": 152.6,
-    "lower": 146.09,
-    "percentB": 0.652,
+    "lower": 146.08,
+    "percentB": 0.653,
     "bandwidthPct": 8.54,
     "usualPct": 4.58,
     "returnedIntoBand": false
@@ -6592,9 +6592,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 21.27,
-      "vix3m": 22.79,
-      "limit": 21.65,
+      "vix": 21.12,
+      "vix3m": 22.66,
+      "limit": 21.53,
       "green": true,
       "chart": [
         [
@@ -7603,7 +7603,7 @@
         ],
         [
           "2026-12-17",
-          0.933
+          0.932
         ]
       ]
     },
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-17",
-    "price": 7125.59,
+    "price": 7135.86,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -8.87,
-    "sma200": 7376.71,
+    "drawdownPct": -8.74,
+    "sma200": 7376.76,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-17",
-        7126.0,
+        7136.0,
         7377.0
       ]
     ]
@@ -9516,8 +9516,15 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "17.12. 16:28",
+      "source": "Reuters",
+      "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "17.12. 15:37",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5"
     },
@@ -9527,13 +9534,6 @@
       "source": "Yahoo Finance",
       "title": "Morning Bid: Europe tightens",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVmRUdHBSaGhuSFp2aTNoYWYwdGN5Rm9LNWk5MjdoNDlxRHI1SUd5eWZkRUVRcGstU2QyX0pwY3JuNi01SGtJb0VibDdJcGhsSTROOGphX2MxZ3locW1vazFIckNFWk5NVGVqa2dqcFhuRFdsT2FidDdkQjBoMFZkV1ZMaHpMZXRPRVZQSGh3?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 05:26",
-      "source": "Yahoo Finance Australia",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Nb3Qya2dEajFPaUk5dEVveFlBb0lMSjVhTXBHYldhYUI1TlAwUXYxZjFoZHhmRURWd3BRTjRZVDk1REF1NXNOUzRXWFhkT2d4b1E?oc=5"
     },
     {
       "topic": "aktien",
@@ -9587,7 +9587,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
