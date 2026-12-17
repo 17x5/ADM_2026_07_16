@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:48+00:00",
+  "updated": "2026-12-17T22:38+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
@@ -2135,27 +2135,27 @@
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3713.9,
+      "value": 3714.2,
       "prev": 3638.8,
-      "changePct": 2.06,
+      "changePct": 2.07,
       "date": "2026-12-17",
       "sma50": 3902.68,
-      "diffPct": -4.84
+      "diffPct": -4.83
     },
     "oil": {
-      "value": 80.58,
+      "value": 80.64,
       "prev": 78.34,
-      "changePct": 2.86,
+      "changePct": 2.94,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 45904.53,
+      "value": 45703.21,
       "prev": 43988.54,
-      "changePct": 4.36,
+      "changePct": 3.9,
       "date": "2026-12-17",
-      "pct7d": -2.07,
-      "pct30d": -29.26
+      "pct7d": -2.5,
+      "pct30d": -29.57
     },
     "goldOil": {
       "avg1y": 54.55
@@ -2163,9 +2163,9 @@
   },
   "rates": {
     "yieldCurve": {
-      "value": 0.19,
-      "prev": 0.17,
-      "date": "2026-12-16"
+      "value": 0.18,
+      "prev": 0.19,
+      "date": "2026-12-17"
     },
     "hySpread": {
       "value": 3.89,
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45904.53,
-      "sma20": 49939.64,
-      "diffPct": -8.08,
+      "price": 45697.46,
+      "sma20": 49929.28,
+      "diffPct": -8.48,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-17",
-          45905.0,
-          49940.0
+          45697.0,
+          49929.0
         ]
       ]
     }
@@ -8944,18 +8944,18 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-16",
-    "price": 6974.08,
+    "date": "2026-12-17",
+    "price": 7196.6,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -10.81,
-    "symbol": null,
+    "fromPeakPct": -7.96,
+    "symbol": "wolke",
     "signals": [
       "Credit Spreads steigen"
     ],
     "history": [
       [
-        "2023-10-10",
+        "2023-10-11",
         "aufwaerts"
       ],
       [
@@ -9015,7 +9015,7 @@
         "ruecksetzer"
       ]
     ],
-    "historyFrom": "2023-10-10"
+    "historyFrom": "2023-10-11"
   },
   "macro": {
     "sahm": {
@@ -9592,14 +9592,14 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "17.12. 21:24",
+      "published": "17.12. 22:44",
       "source": "Reuters",
-      "title": "Stocks surge, Nasdaq jumps nearly 4% as tech rally heats up",
+      "title": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "17.12. 20:51",
+      "published": "17.12. 22:35",
       "source": "Bloomberg.com",
       "title": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5"
