@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-17T17:05+00:00",
+  "updated": "2026-12-17T17:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 31.7,
+      "value": 31.6,
       "prev": 22.6,
       "week": 24.5,
       "rating": "fear"
     },
     "vix": {
-      "value": 20.83,
+      "value": 20.88,
       "prev": 23.77
     },
     "putCall": {
@@ -26,7 +26,7 @@
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
-        "2026-12-17": 31.7
+        "2026-12-17": 31.6
       },
       "vix": {
         "2026-12-04": 21.67,
@@ -38,7 +38,7 @@
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
-        "2026-12-17": 20.83
+        "2026-12-17": 20.88
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -55,7 +55,7 @@
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 8.8,
+        "score": 8.2,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -98,7 +98,7 @@
       25.8,
       24.0,
       28.2,
-      31.7
+      31.6
     ],
     "chart": {
       "vix": [
@@ -1104,7 +1104,7 @@
         ],
         [
           "2026-12-17",
-          20.83
+          20.88
         ]
       ],
       "fearGreed": [
@@ -2114,48 +2114,48 @@
         ],
         [
           "2026-12-17",
-          31.7
+          31.6
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7173.04,
+      "value": 7170.28,
       "prev": 6974.08,
-      "changePct": 2.85,
+      "changePct": 2.81,
       "date": "2026-12-17",
-      "sma200": 7376.94,
+      "sma200": 7376.93,
       "below200": true
     },
     "move": {
-      "value": 86.62,
+      "value": 86.64,
       "prev": 86.56,
-      "changePct": 0.06,
+      "changePct": 0.09,
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3698.8,
+      "value": 3711.0,
       "prev": 3638.8,
-      "changePct": 1.65,
+      "changePct": 1.98,
       "date": "2026-12-17",
-      "sma50": 3902.38,
-      "diffPct": -5.22
+      "sma50": 3902.62,
+      "diffPct": -4.91
     },
     "oil": {
-      "value": 81.09,
+      "value": 80.99,
       "prev": 78.34,
-      "changePct": 3.51,
+      "changePct": 3.38,
       "date": "2026-12-17",
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 46110.51,
+      "value": 46197.01,
       "prev": 43988.54,
-      "changePct": 4.82,
+      "changePct": 5.02,
       "date": "2026-12-17",
-      "pct7d": -1.63,
-      "pct30d": -28.94
+      "pct7d": -1.45,
+      "pct30d": -28.81
     },
     "goldOil": {
       "avg1y": 54.55
@@ -4720,15 +4720,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 264.12,
+      "price": 264.36,
       "sma50": 273.29,
-      "diffPct": -3.36,
+      "diffPct": -3.27,
       "red": true
     },
     "breadth": {
-      "price": 212.16,
+      "price": 212.14,
       "sma50": 216.16,
-      "diffPct": -1.85,
+      "diffPct": -1.86,
       "red": true
     },
     "credit": {
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46110.51,
-      "sma20": 49949.93,
-      "diffPct": -7.69,
+      "price": 46197.01,
+      "sma20": 49954.26,
+      "diffPct": -7.52,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-17",
-          46111.0,
-          49950.0
+          46197.0,
+          49954.0
         ]
       ]
     }
@@ -6587,14 +6587,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 31.7,
+      "value": 31.6,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 20.84,
-      "vix3m": 22.5,
-      "limit": 21.38,
+      "vix": 20.89,
+      "vix3m": 22.55,
+      "limit": 21.42,
       "green": true,
       "chart": [
         [
@@ -7672,11 +7672,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-17",
-    "price": 7173.59,
+    "price": 7170.09,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -8.25,
-    "sma200": 7376.95,
+    "drawdownPct": -8.3,
+    "sma200": 7376.93,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8936,7 +8936,7 @@
       ],
       [
         "2026-12-17",
-        7174.0,
+        7170.0,
         7377.0
       ]
     ]
@@ -9516,6 +9516,20 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "17.12. 17:51",
+      "source": "Bloomberg",
+      "title": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "17.12. 17:40",
+      "source": "Reuters",
+      "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "17.12. 16:51",
       "source": "BNN Bloomberg",
       "title": "S&P 500 rallies 2% as Nvidia and other AI stocks lead Wall Street higher again",
@@ -9523,24 +9537,10 @@
     },
     {
       "topic": "aktien",
-      "published": "17.12. 16:28",
-      "source": "Reuters",
-      "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 16:25",
-      "source": "Bloomberg",
-      "title": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 16:10",
-      "source": "CNBC TV18",
-      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq rise for second day; Nvidia jumps 8%",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWWNzSERuVkVob0dYRk5ZeUxWM09EVmt2VTk1eExidlF6RW5USDZZbEU5TW95WWJhdS1TcUlEeXNrRFFwNGdTRXV3eWtwV0NuaFl6WmUzU3Y3VFotMzBPOFBLZGNrdnJReXMya3lLNlJWdVZHdEhBRkljOWJEQmo2RVQ1eGhRZXhjc3Zhd0lnd24wLVVOQlBtc9IBngFBVV95cUxOVEZibl9BOWE0RkcwM1FodUh5Z1A5VkYxR3M3c1pGVHlEQzdNV25NT1A5bnlSNkJnNk91ZjJFbXZQLW82a2R5ZVdIUjg2bEp1RTVudFRwLUxCa3BDc0l3bXVFcHh4UVVKaEswaEhNNXFSSXZlTy00OFBJbzhpNVlsMzVrNWV5dEZXSllMcng1eGdwT19FMktxMWZOWmE0UQ?oc=5"
+      "published": "17.12. 14:23",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Nasdaq, S&P 500 Soar as Nvidia Paces AI Rally; Dow Jumps More Than 700 Points",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN1ZEaWZKa203U3JLYXpLaW5sUkZ4NkFXYzdjVjFBTG1UbnpzLVJaSVNqVVBUTWF1c2xNcC0zeFZ0akF4TDBnamdVMThFaUZKT0V3TXdkbVk3R3ZPaWJQS2xDSFk1ZHZtODZBS2xZVlI0eWdlakJtZlpzM0U1emd5MDJZZ0dvTWRxN05mTXpfWUgyZ0RkdEU4?oc=5"
     },
     {
       "topic": "aktien",
@@ -9555,13 +9555,6 @@
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "17.12. 12:00",
-      "source": "Yahoo Finance",
-      "title": "Tech bounce lifts stocks ahead of ECB, BoE rate decisions",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNT2t5SGdid2I0Uk5tUkFmbzdnY0haZnZzUWJZWDAzQTNvS2xiQmRITldCVnVKd3J0SEgyb2w1VWpfbkxseFhKMzdabElsWk9JeHB4Tl9tbFJqYXhLSHU4bFBhVnZzeXY2U1lxbFRXa3B3WXJvRDNuNDdMVGtuT01vbUZLSkotRnB6OVAtTWJPWHhRQQ?oc=5"
     },
     {
       "topic": "zinsen",
