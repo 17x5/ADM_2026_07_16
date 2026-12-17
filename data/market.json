@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T22:38+00:00",
+  "updated": "2026-12-17T23:00+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
@@ -2150,12 +2150,12 @@
       "avg1y": 83.97
     },
     "bitcoin": {
-      "value": 45703.21,
+      "value": 45653.76,
       "prev": 43988.54,
-      "changePct": 3.9,
+      "changePct": 3.79,
       "date": "2026-12-17",
-      "pct7d": -2.5,
-      "pct30d": -29.57
+      "pct7d": -2.61,
+      "pct30d": -29.65
     },
     "goldOil": {
       "avg1y": 54.55
@@ -4737,9 +4737,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45697.46,
-      "sma20": 49929.28,
-      "diffPct": -8.48,
+      "price": 45653.76,
+      "sma20": 49927.1,
+      "diffPct": -8.56,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6568,8 +6568,8 @@
         ],
         [
           "2026-12-17",
-          45697.0,
-          49929.0
+          45654.0,
+          49927.0
         ]
       ]
     }
@@ -9634,10 +9634,10 @@
     },
     {
       "topic": "zinsen",
-      "published": "17.12. 03:37",
-      "source": "CNBC",
-      "title": "Dollar retreats, pound falls after Bank of England meeting",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUWhLNHJQMFpiTnJkS1ZScWFZSW9yeU1YNmYtZ3dZQk1Sb01SN1UtLWdma1ZCbTBKR3oyTC11RlZqbjlUQm9Ic1BGTFR6N1ZyUmtDNm85NWQtVEc3dk1XdjJPMEdqUmx5YWVNY1lXcXY2c1hJdEpiQUNVMkx6SDk2T2J30gGHAUFVX3lxTE80OWgzX3pJd2FTOG93bXNobDh1VFlEZU4yZjl2Q1M5UkxEc2djeGJnZDQxdmMyamRWYzBMbHhXNHpoeWN5SnZqVWZVdVptbnFTdDYxMkV5NTMxdE1xak5ZTDk3WnJYb3lqX0xXaThtNUwyeVhyVkYxQWdOUG5tb013M0JkMXhZVQ?oc=5"
+      "published": "17.12. 19:03",
+      "source": "Reuters",
+      "title": "Stocks rally with AI-linked shares, euro up after ECB hike",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5"
     },
     {
       "topic": "kredit",
