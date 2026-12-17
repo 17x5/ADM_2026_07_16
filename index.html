@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-17 | 15:25";</script>
+<script>const APP_VERSION = "2026-12-17 | 20:10";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -212,6 +212,12 @@ button.etf { font: inherit; }
 .ind-row[data-chart]:active { background: var(--card-inset); }
 .ind-row__val { font-size: 13px; font-weight: 600; }
 .ind-row__desc { grid-column: 2 / 5; font-size: 12px; color: var(--muted); line-height: 1.4; white-space: pre-line; }
+/* Alle 8 Wellen: grosszügige Abstände (17.12.2026) */
+.waves-all__w { display: grid; grid-template-columns: 10px 1fr; gap: 10px; align-items: start; margin-top: 18px; font-size: 13px; line-height: 1.5; }
+.waves-all__w > .dot, .waves-all__w > span:first-child { margin-top: 5px; }
+.waves-all__w.is-cur b { font-weight: 800; }
+.waves-all__w:not(.is-cur) b { font-weight: 600; }
+.waves-all .waves-all__cycle { margin: 26px 0 4px 20px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .ref { font-size: 12px; padding: 6px 3px; text-decoration: none; }
 .news-row { display: grid; grid-template-columns: 10px 1fr; gap: 2px 8px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line-soft); }
 .news-row span:last-child { grid-column: 2; color: var(--muted); }
@@ -449,10 +455,10 @@ const PHASES = {
   W1: { level: "green",  x: 48,  y: 50, name: "Welle 1: Der Aufbruch", desc: "Erste zaghafte Erholung nach einem Bärenmarkt, meist von institutionellen Anlegern getragen." },
   W2: { level: "yellow", x: 82,  y: 62, name: "Welle 2: Der Rückstau", desc: "Scharfer Rücksetzer, weil die alte Angst nachwirkt. Welle 2 macht keine neuen Tiefs." },
   W3: { level: "green",  x: 150, y: 28, name: "Welle 3: Gesunder Markt", desc: "Die Stimmung ist neutral bis gierig, und die Marktbreite stützt." },
-  W4: { level: "yellow", x: 186, y: 46, name: "Welle 4: Die Konsolidierung", desc: "Gewinnmitnahmen, unruhige Seitwärtsphase. Letzte gesunde Kaufgelegenheit." },
+  W4: { level: "yellow", x: 186, y: 46, name: "Welle 4: Die Verschnaufpause", desc: "Gewinnmitnahmen, unruhige Seitwärtsphase. Letzte gesunde Kaufgelegenheit." },
   W5: { level: "yellow", x: 236, y: 18, name: "Welle 5: Die Euphorie", desc: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." },
   A:  { level: "yellow", x: 272, y: 56, name: "Welle A: Der Warnschuss", desc: "Die Anleger sind ängstlich, oder die Marktbreite ist schwach. Das kann sich beruhigen oder in einen grösseren Rückgang übergehen." },
-  B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Mögliche Bullenfalle", desc: "Der Markt erholt sich, aber nur wenige Aktien tragen ihn. Eine Erholung kann schnell enden." },
+  B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Die Scheinerholung", desc: "Der Markt erholt sich, aber nur wenige Aktien tragen ihn. Eine Erholung kann schnell enden." },
   C:  { level: "red",    x: 366, y: 80, name: "Welle C: Die Panik", desc: "Die Angst ist gross, und der Markt erwartet starke Schwankungen. Ein Boden ist nicht bestätigt." },
 };
 const PHASE_ORDER = ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"];
@@ -486,41 +492,67 @@ const WAVE_TEXT = {
        "Tendenz: Danach folgt meist der stärkste Anstieg (Welle 3).", "Kehrt die Panik zurück, folgt wieder Welle C."],
   W3: ["Welle 3, gesunder Markt. Die Stimmung ist ausgeglichen, und viele Aktien steigen mit. Für deinen ETF heisst das: gute Bedingungen, die Kurse steigen meist stetig.",
        "Tendenz: Der Anstieg läuft meist weiter. Irgendwann folgt eine Pause (Welle 4).", "Wird die Gier extrem, folgt Welle 5."],
-  W4: ["Welle 4, die Konsolidierung. Nach dem Anstieg nehmen Anleger Gewinne mit. Für deinen ETF heisst das: Die Kurse treten an Ort oder geben etwas nach, der Aufwärtstrend ist aber nicht gebrochen.",
+  W4: ["Welle 4, die Verschnaufpause. Nach dem Anstieg nehmen Anleger Gewinne mit. Für deinen ETF heisst das: Die Kurse treten an Ort oder geben etwas nach, der Aufwärtstrend ist aber nicht gebrochen.",
        "Tendenz: Meist folgt noch ein letzter Anstieg (Welle 5).", "Wird die Angst gross, folgt Welle A, bei Panik Welle C."],
   W5: ["Welle 5, die Euphorie. Die Anleger sind sehr gierig. Für deinen ETF heisst das: Die Kurse steigen noch, aber das Risiko eines Rückschlags ist hoch.",
        "Tendenz: Das Hoch ist meist nahe, danach folgt der erste Rückgang (Welle A).", "Bleibt die Gier hoch, kann der Anstieg noch weiterlaufen."],
   A:  ["Welle A, der Warnschuss. Die Anleger sind ängstlich geworden, und viele verkaufen. Für deinen ETF heisst das: Die Kurse schwanken stärker und können weiter fallen. Ein grösserer Rückgang ist möglich, aber nicht sicher.",
        "Tendenz: Meist folgt eine Gegenbewegung nach oben (Welle B).", "Kippt die Angst in Panik, folgt direkt Welle C."],
-  B:  ["Welle B, mögliche Bullenfalle. Der Markt erholt sich, aber nur wenige Aktien tragen die Erholung. Für deinen ETF heisst das: Die Kurse steigen wieder, die Erholung kann aber schnell enden.",
+  B:  ["Welle B, die Scheinerholung. Der Markt erholt sich, aber nur wenige Aktien tragen die Erholung. Für deinen ETF heisst das: Die Kurse steigen wieder, die Erholung kann aber schnell enden.",
        "Tendenz: Oft folgt noch ein Rückgang (Welle C).", "Steigen wieder viele Aktien mit, wird daraus ein gesunder Markt (Welle 3)."],
   C:  ["Welle C, die Panik. Die Anleger haben grosse Angst und verkaufen. Für deinen ETF heisst das: Starke Verluste in kurzer Zeit sind möglich. Ein Boden ist noch nicht bestätigt.",
        "Tendenz: Nach der Panik beginnt ein neuer Zyklus (Welle 1).", "Ob ein Boden naht, zeigt der Erholungs-Radar."],
 };
-// Wege aus jeder Welle (wie next_wave in scripts/update_market.py). any: eine Bedingung genügt.
+// Wege aus jeder Welle, genau wie next_wave in scripts/update_market.py (17.12.2026 abgeglichen).
+// Reihenfolge der Prüfung dort: Welle 5 → Welle B (dünne Basis) → Welle C → Weg je nach Vortageswelle.
+// any: eine Bedingung genügt, sonst müssen alle erfüllt sein. label unterscheidet zwei Wege zur gleichen Welle.
 const PANIC = { to: "C", conds: [["vix", ">", 28], ["fg", "<", 30]] };
+const HOT = { to: "W5", conds: [["fg", ">=", 76]] };
+const THIN = { to: "B", label: "dünne Basis", conds: [["breadth", "<", 35], ["fg", ">=", 35]] };
+const HEALTHY = { to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] };
+const RECOVERY = { to: "W3", conds: [["fg", ">=", 55], ["breadth", ">=", 50]] };
 const WAVE_PATHS = {
-  W1: (pk) => [{ to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, isNum(pk) && { to: "W2", conds: [["fg", "<=", pk - 5]] }, PANIC],
-  W2: () => [{ to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, PANIC],
-  W3: () => [{ to: "W5", conds: [["fg", ">=", 76]] }, { to: "W4", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }],
-  W4: () => [{ to: "W3", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, { to: "A", conds: [["fg", "<", 30]] }, PANIC],
-  W5: () => [{ to: "A", any: true, conds: [["fg", "<", 60], ["breadth", "<", 45]] }],
-  A:  () => [{ to: "B", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, PANIC],
-  B:  () => [{ to: "W3", conds: [["fg", ">=", 55], ["breadth", ">=", 50]] }, { to: "A", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, PANIC],
-  C:  () => [{ to: "W1", any: true, conds: [["vix", "<=", 28], ["fg", ">=", 30]] }],
+  W1: (pk) => [HEALTHY, isNum(pk) && { to: "W2", conds: [["fg", "<=", pk - 5]] }, PANIC, THIN, HOT],
+  W2: () => [HEALTHY, PANIC, THIN, HOT],
+  W3: () => [HOT, { to: "W4", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, { to: "A", conds: [["fg", "<", 30]] }, PANIC, THIN],
+  W4: () => [HEALTHY, { to: "A", conds: [["fg", "<", 30]] }, PANIC, THIN, HOT],
+  W5: () => [{ to: "A", any: true, conds: [["fg", "<", 60], ["breadth", "<", 45]] }, THIN, PANIC],
+  A:  () => [THIN, PANIC, { to: "B", label: "Erholung", conds: [["fg", ">=", 45], ["breadth", ">=", 45]] }, RECOVERY, HOT],
+  B:  () => [RECOVERY, { to: "A", any: true, conds: [["fg", "<", 45], ["breadth", "<", 45]] }, PANIC, HOT],
+  C:  () => [{ to: "W1", any: true, conds: [["vix", "<=", 28], ["fg", ">=", 30]] }, THIN, HOT],
 };
 const COND_NAME = { fg: "Angst & Gier", breadth: "Die Marktbreite", vix: "Der VIX" };
 const COND_WORD = { ">": "über", ">=": "ab", "<": "unter", "<=": "bis" };
 // Was eine Schwelle bedeutet (für den Profi-Text): Schlüssel "wert op schwelle"
 const COND_MEANING = {
-  "vix>28": "Ab 28 rechnet der Markt mit Panik-Schwankungen", "vix<=28": "Bis 28 lässt die Panik nach",
+  "vix>28": "Über 28 rechnet der Markt mit Panik-Schwankungen", "vix<=28": "Bis 28 lässt die Panik nach",
   "fg<30": "Unter 30 herrscht starke Angst", "fg>=30": "Ab 30 lässt die extreme Angst nach",
   "fg>=45": "Ab 45 ist die Angst verflogen", "fg<45": "Unter 45 überwiegt die Angst",
   "fg>=55": "Ab 55 ist die Stimmung klar positiv", "fg<60": "Unter 60 lässt die Gier deutlich nach", "fg>=76": "Ab 76 herrscht extreme Gier",
   "breadth>=45": "Ab 45 steigen wieder genug Aktien mit", "breadth<45": "Unter 45 tragen zu wenige Aktien den Markt",
-  "breadth>=50": "Ab 50 ist der Anstieg breit abgestützt",
+  "breadth>=50": "Ab 50 ist der Anstieg breit abgestützt", "breadth<35": "Unter 35 tragen nur noch wenige Aktien den Markt",
+  "fg>=35": "Ab 35 ist die Angst nicht mehr extrem",
 };
+// Alle 8 Wellen kurz und einfach erklärt (17.12.2026), gleich für alle Stufen
+const WAVE_ALL = {
+  W1: "Das Schlimmste ist vorbei. Erste Anleger trauen sich wieder zu kaufen.",
+  W2: "Die Angst kommt kurz zurück, die Kurse fallen etwas. Meist aber nicht so tief wie vorher.",
+  W3: "Die beste Phase. Die meisten Aktien steigen, die Stimmung ist gut, aber nicht übertrieben.",
+  W4: "Anleger nehmen Gewinne mit. Die Kurse treten an Ort, der Aufwärtstrend hält aber.",
+  W5: "Alle wollen kaufen, die Stimmung ist überhitzt. Die Kurse steigen noch, ein Rückschlag wird wahrscheinlicher.",
+  A:  "Erste Angst. Viele verkaufen, die Kurse fallen. Ob mehr daraus wird, ist noch offen.",
+  B:  "Die Kurse steigen wieder, aber nur wenige Aktien ziehen mit. Darauf ist oft kein Verlass.",
+  C:  "Grosse Angst, viele verkaufen um jeden Preis. Starke Verluste in kurzer Zeit sind möglich.",
+};
+const wavesAll = (cur) => `<details class="lage waves-all" data-keep="waves"${keepOpen("waves")}><summary><span></span><span>Alle 8 Wellen</span><span></span></summary>
+  ${PHASE_ORDER.map((k) => { const [no, title] = PHASES[k].name.split(": ");
+    return `<div class="waves-all__w${k === cur ? " is-cur" : ""}">${dot(PHASES[k].level)}<div><b>${k === cur ? "▶ " : ""}${esc(no)} · ${esc(title)}</b>${k === cur ? " (aktuell)" : ""}<br>${esc(WAVE_ALL[k])}</div></div>`; }).join("")}
+  <p class="waves-all__cycle"><b>So läuft der Zyklus:</b><br>1 bis 5 = die Börse steigt (mit Pausen)<br>A bis C = die Börse fällt (mit Zwischenerholung)<br>Danach beginnt alles wieder bei Welle 1.</p>
+</details>`;
 const waveName = (c) => `Welle ${String(c).replace(/^W/, "")}`;   // W4 → Welle 4, A → Welle A
+const pathName = (p) => `${waveName(p.to)}${p.label ? ` (${p.label})` : ""}`;
+// Richtung in Worten: über 28 steigen, auf 45 steigen, unter 30 fallen, auf 28 fallen
+const COND_MOVE = { ">": ["über", "steigen"], ">=": ["auf", "steigen"], "<": ["unter", "fallen"], "<=": ["auf", "fallen"] };
 // Text je Stufe (15.12.2026): Einsteiger = Phase, Bedeutung für den ETF, Tendenz. Erfahren = dazu Dauer und der andere Weg.
 // Profi = dazu, welche Zahl jetzt entscheidet und warum. Nur Fakten aus Regeln und Daten. Gibt [Einsteiger, Erfahren, Profi] zurück.
 function waveTexts(code, vals, wave) {
@@ -535,22 +567,25 @@ function waveTexts(code, vals, wave) {
   const d = (k) => k === "vix" ? 1 : 0, f = (k, v) => fmt(v, d(k));
   const ok = ([k, op, v]) => isNum(vals[k]) && ({ ">": vals[k] > v, ">=": vals[k] >= v, "<": vals[k] < v, "<=": vals[k] <= v })[op];
   const gap = ([k, , v]) => Math.abs(v - vals[k]) / Math.max(Math.abs(v), 1);
-  const paths = WAVE_PATHS[code](wave?.code === code ? wave?.peak : null).filter(Boolean)
+  // Vorrang wie im Skript: Welle 5 vor dünner Basis vor Panik vor allen anderen Wegen. Ein Weg zählt nicht, solange eine Regel mit Vorrang greift
+  const PRIO = [HOT, THIN, PANIC], rank = (p) => { const i = PRIO.indexOf(p); return i < 0 ? PRIO.length : i; };
+  const blocked = (p) => PRIO.slice(0, rank(p)).some((q) => q.conds.every(ok));
+  const paths = WAVE_PATHS[code](wave?.code === code ? wave?.peak : null).filter(Boolean).filter((p) => !blocked(p))
     .filter((p) => p.conds.every(([k]) => isNum(vals[k])))
-    .map((p) => { const miss = p.conds.filter((c) => !ok(c)); return { ...p, miss, done: p.conds.filter(ok), share: p.any ? (miss.length < p.conds.length ? 1 : 0) : 1 - miss.length / p.conds.length, gap: miss.length ? Math.min(...miss.map(gap)) : 0 }; })
+    .map((p) => { const miss = p.conds.filter((c) => !ok(c)); return { ...p, miss, done: p.conds.filter(ok), share: p.any ? (miss.length < p.conds.length ? 1 : 0) : 1 - miss.length / p.conds.length, gap: !miss.length ? 0 : p.any ? Math.min(...miss.map(gap)) : Math.max(...miss.map(gap)) }; })
     .sort((a, b) => b.share - a.share || a.gap - b.gap);
   if (!paths.length) return [easy, mid, mid];
   const thr = (k, v) => fmt(v, Number.isInteger(v) ? 0 : d(k));
   const say = ([k, op, v]) => COND_MEANING[`${k}${op}${v}`] || `Die Schwelle liegt ${COND_WORD[op]} ${thr(k, v)}`;
   const low = (k) => COND_NAME[k].replace(/^(Der|Die) /, (m) => m.toLowerCase());
-  const needs = (p) => `Für ${waveName(p.to)} müsste ${p.miss.map(([k, op, v]) => `${low(k)} ${op.startsWith(">") ? "auf" : "unter"} ${thr(k, v)} ${op.startsWith(">") ? "steigen" : "fallen"} (heute ${f(k, vals[k])}, ${fmt(Math.abs(v - vals[k]), d(k))} Punkte entfernt)`).join(p.any ? " oder " : " und ")}.`;
+  const needs = (p) => `Für ${pathName(p)} müsste ${p.miss.map(([k, op, v]) => `${low(k)} ${COND_MOVE[op][0]} ${thr(k, v)} ${COND_MOVE[op][1]} (heute ${f(k, vals[k])}, ${fmt(Math.abs(v - vals[k]), d(k))} Punkte entfernt)`).join(p.any ? " oder " : " und ")}.`;
   const [top, ...rest] = paths;
   const key = (top.any || top.miss.length === 1) ? top.miss.slice().sort((a, b) => gap(a) - gap(b))[0] : null;
   let pro;
-  if (!top.miss.length) pro = `Die Bedingungen für ${waveName(top.to)} sind erfüllt.`;
+  if (!top.miss.length) pro = `Die Bedingungen für ${pathName(top)} sind erfüllt.`;
   else if (key) {   // nur eine Zahl fehlt: sie entscheidet
-    pro = `Entscheidend ist jetzt ${low(key[0])}. ${COND_NAME[key[0]]} steht bei ${f(key[0], vals[key[0]])}. ${say(key)}. Ist diese Schwelle erreicht, folgt ${waveName(top.to)}.`;
-    if (top.done.length && !top.any) pro += ` ${top.done.map(([k, op, v]) => `${COND_NAME[k]} ist mit ${f(k, vals[k])} schon ${COND_WORD[op]} ${thr(k, v)}`).join(", ")}. Für ${waveName(top.to)} fehlt nur noch ${low(key[0])}.`;
+    pro = `Entscheidend ist jetzt ${low(key[0])}. ${COND_NAME[key[0]]} steht bei ${f(key[0], vals[key[0]])}. ${say(key)}. Ist diese Schwelle erreicht, folgt ${pathName(top)}.`;
+    if (top.done.length && !top.any) pro += ` ${top.done.map(([k, op, v]) => `${COND_NAME[k]} ist mit ${f(k, vals[k])} schon ${COND_WORD[op]} ${thr(k, v)}`).join(", ")}. Für ${pathName(top)} fehlt nur noch ${low(key[0])}.`;
   } else pro = needs(top);
   for (const p of rest.slice(0, 1)) if (p.miss.length) pro += ` ${needs(p)}`;
   return [easy, mid, `${mid} ${pro}`];
@@ -783,7 +818,7 @@ const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red
 
 // Wellen-Modell: Phase aus Angst & Gier, Marktbreite und VIX.
 // known = Welle aus market.json (mit Gedächtnis); fehlt sie, gilt die Regel ohne Vortag.
-const PHASE_STATUS = { W1: "Aufbruch", W2: "Rückstau", W3: "Gesund", W4: "Konsolidierung", W5: "Überhitzt", A: "Angespannt", B: "Dünne Basis", C: "Panik" };
+const PHASE_STATUS = { W1: "Aufbruch", W2: "Rückstau", W3: "Gesund", W4: "Verschnaufpause", W5: "Überhitzt", A: "Angespannt", B: "Dünne Basis", C: "Panik" };
 function detectPhase(fg, breadth, vix, known) {
   const p = T.phase;
   if (!isNum(fg)) return { code: null, status: "Keine Daten" };
@@ -1988,7 +2023,7 @@ function renderGroupDetail(model, id) {
     <div>${g.rows.map((r) => `
       <div class="ind-row" data-focus-id="${esc(r.name)}"${r.alert ? ' data-alert="true"' : ""}${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
         <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
-        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>`).join("")}</div>`;
+        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>${r.name === "Welle (Stimmungsphase)" ? wavesAll(model.phase.code) : ""}`).join("")}</div>`;
 }
 
 function renderPanel(model) {

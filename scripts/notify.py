@@ -38,8 +38,8 @@ SIX_CLOSE = (17, 35)        # ab dann gilt der heutige Kurs als Schlusskurs (Reg
 
 WAVE_NAMES = {
     "W1": "Welle 1: Der Aufbruch", "W2": "Welle 2: Der Rückstau", "W3": "Welle 3: Gesunder Markt",
-    "W4": "Welle 4: Die Konsolidierung", "W5": "Welle 5: Die Euphorie", "A": "Welle A: Der Warnschuss",
-    "B": "Welle B: Mögliche Bullenfalle", "C": "Welle C: Die Panik",
+    "W4": "Welle 4: Die Verschnaufpause", "W5": "Welle 5: Die Euphorie", "A": "Welle A: Der Warnschuss",
+    "B": "Welle B: Die Scheinerholung", "C": "Welle C: Die Panik",
 }
 WAVE_ICON = {"W1": "🟢", "W3": "🟢", "W2": "🟡", "W4": "🟡", "W5": "🟡", "A": "🟡", "B": "🟡", "C": "🔴"}
 

@@ -132,6 +132,15 @@ test("15.12.2026: Wellen-Text je Stufe – Bedeutung und Tendenz für alle, ande
   return bad.join() || (e.includes("Entscheidend") ? "Einsteiger mit Zahlen" : "") || (!m.includes("Seit 2 Börsentagen in Welle A, vorher Welle 4") ? m : "")
     || (!p.includes("Entscheidend ist jetzt der VIX. Der VIX steht bei 25,1.") ? p : "");
 });
+test("17.12.2026: Wellen-Text – 'über 28' statt 'auf 28', nächster Weg zuerst (dünne Basis), Panik als zweiter Weg", () => {
+  const p = C.waveTexts("A", { fg: 32, breadth: 39, vix: 20.5 }, { log: {} })[2];
+  return /VIX auf 28/.test(p) ? "VIX auf 28" : !p.includes("Für Welle B (dünne Basis) müsste die Marktbreite unter 35 fallen") ? p
+    : !p.includes("der VIX über 28 steigen") ? p : p.indexOf("Für Welle B (dünne Basis)") > p.indexOf("Für Welle C") ? "Reihenfolge" : "";
+});
+test("17.12.2026: Bei Welle 5 und extremer Gier kein Weg zu Welle A (Vorrang wie im Skript)", () => {
+  const p = C.waveTexts("W5", { fg: 80, breadth: 30, vix: 15 }, { log: {} })[2];
+  return /Bedingungen für Welle A sind erfüllt/.test(p) ? p : "";
+});
 test("15.12.2026: Alle 8 Wellen haben Erklärung und Status", () => ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"].filter((k) => !C.detectPhase(50, 50, 20, k).status || !C.PHASES[k]).join());
 test("14.12.2026: Welle C erst ab VIX über 28", () => expect([[24.5, 50, 24.11], [24.5, 50, 28], [24.5, 50, 28.1], [31, 50, 35]].map((x) => C.detectPhase(...x).code).join(), "A,A,C,A"));
 test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[3]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));
