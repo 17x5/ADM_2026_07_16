@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 08:37";</script>
+<script>const APP_VERSION = "2026-12-18 | 08:58";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -132,12 +132,12 @@ button:disabled { cursor: default; }
 .lights { display: flex; gap: 4px; align-items: center; height: 19px; }
 
 /* Marktphase (17.12.2026) */
-.pcard__bar { width: 100%; display: flex; gap: 8px; align-items: center; border: 0; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 3px 10px;
+.pcard__bar { width: 100%; display: flex; gap: 4px; align-items: center; border: 0; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 3px 5px 3px 8px; white-space: nowrap;
   background: var(--neutral); color: var(--bg); text-align: left; }
 .pcard__bar[data-level] { background: var(--lc); }
 .pcard__bar[data-level="red"], .pcard__bar[data-level="green"] { color: #fff; }
 .pcard__since { font-weight: 500; white-space: nowrap; }
-.pcard__rng { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; color: #0B0E13; background: #fff; border: 0; border-radius: 6px; padding: 1px 8px; min-width: 40px; cursor: pointer; }   /* Titel: «Rücksetzer: 29 Tage seit 19. Nov 2026» (18.12.2026) */
+.pcard__rng { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; color: #0B0E13; background: #fff; border: 0; border-radius: 6px; padding: 1px 5px; min-width: 32px; flex-shrink: 0; cursor: pointer; }
 /* Zeitraum als Knöpfe (18.12.2026), auf der Kachel und im Phasen-Fenster */
 .pranges { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 0; }
 .pranges button { font-size: 12px; min-width: 44px; min-height: 28px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: none; color: var(--muted); }
@@ -344,6 +344,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
 @media (prefers-reduced-motion: reduce) { .sheet__box { animation: none; } }
 .sheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
 .sheet__close { background: none; border: none; color: var(--muted); font-size: 22px; min-width: 44px; min-height: 44px; margin-right: -10px; }
+.sheet__box > * { flex-shrink: 0; }   /* sonst staucht die Maximalhöhe die Kurve (18.12.2026) */
 .sheet svg { display: block; width: 100%; height: auto; }
 .sheet p { margin: 0; font-size: 14px; line-height: 1.45; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); }
@@ -1606,12 +1607,12 @@ function phaseTimeline(mp, rangeKey, today) {
 }
 
 // Kachel als kleine Kurskurve (18.12.2026): Kurve und Fläche in der Phasenfarbe, Wetter-Symbol rechts
-function phaseMiniSvg(mp, rangeKey, today) {
+function phaseMiniSvg(mp, rangeKey, today, H = 92) {
   const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
   if (rows.length < 20) return phaseTimeline(mp, rangeKey, today);
-  const W = 388, H = 92, PL = 4, PR = mp.symbol ? 34 : 4, PT = 6, PB = 16, yb = H - PB;
+  const W = 388, PL = 4, PR = mp.symbol ? 34 : 4, PT = 6, PB = 16, yb = H - PB;
   const vals = rows.map((r) => r[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
   const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR), y = (v) => PT + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (yb - PT);
   const segs = [];
@@ -1655,10 +1656,39 @@ function renderPhase(model) {
   const P = MPHASE[mp.code];   // Kopfzeile und Rahmen in der Phasenfarbe (Rücksetzer orange)
   for (const el of [$("phaseCard"), $("phaseBar")]) el.style.setProperty("--lc", P.color);
   $("phaseBar").style.color = P.ink;
-  $("phaseBar").innerHTML = `<span>${MPHASE[mp.code].label}:</span><span class="pcard__since">${daysSince(mp.since, today)} Tage lang, seit ${longDate(mp.since)}</span>`
+  $("phaseBar").innerHTML = `<span>${MPHASE[mp.code].label}:</span><span class="pcard__since"></span>`
     + `<button type="button" class="pcard__rng" data-action="phase-cycle" aria-label="Zeitraum wechseln">${PHASE_RANGES.find((r) => r[0] === ui.phaseRange)?.[1] || "1 J"}</button>`;
   $("phaseRanges").innerHTML = "";   // Zeitraum-Knopf rechts im Kopf (18.12.2026)
-  $("phaseLine").innerHTML = phaseMiniSvg(mp, ui.phaseRange, today);   // Kurve (18.12.2026); ohne Kursdaten Strich als Ersatz
+  fitPhaseTitle(mp, today);
+  $("phaseLine").innerHTML = phaseMiniSvg(mp, ui.phaseRange, today, phaseH);   // Kurve (18.12.2026); ohne Kursdaten Strich als Ersatz
+}
+// Titel: längste Fassung, die neben dem Zeitraum-Knopf Platz hat; die Schrift bleibt gleich gross (18.12.2026)
+const phaseTitles = (n, iso) => {
+  const t = n === 1 ? "Tag" : "Tage", d = longDate(iso), kurz = d.replace(/ 20(\d\d)$/, " $1");
+  return [`${n} ${t} lang, seit ${d}`, `${n} ${t}, seit ${d}`, `${n} ${t}, seit ${kurz}`, `${n} ${t}, ${kurz}`, `${n} ${t}`];
+};
+function fitPhaseTitle(mp, today) {
+  const bar = $("phaseBar"), el = bar.querySelector(".pcard__since");
+  for (const t of phaseTitles(daysSince(mp.since, today), mp.since)) {
+    el.textContent = t;
+    if (bar.lastElementChild.getBoundingClientRect().right <= bar.getBoundingClientRect().right - 4.5) return;   // Knopf ganz sichtbar
+  }
+}
+// Höhe der Kurve: Die Tab-Leiste endet genau am unteren Bildschirmrand (18.12.2026). 100svh = Bildschirm mit sichtbarer Adresszeile.
+let phaseH = 92;
+function fitPhaseHeight(model) {
+  const svg = $("phaseLine").querySelector("svg");
+  if (!svg || !model.mphase) return;
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;visibility:hidden;width:0;height:100svh";
+  document.body.append(probe);
+  const screen = probe.offsetHeight || innerHeight;
+  probe.remove();
+  const box = svg.getBoundingClientRect(), free = screen - ($("tablist").getBoundingClientRect().bottom + scrollY);
+  const h = Math.round(Math.min(Math.max(box.height + free, 66), 300) * 388 / box.width);
+  if (Math.abs(h - phaseH) < 2) return;
+  phaseH = h;
+  renderPhase(model);
 }
 
 function renderEtfs(model) {
@@ -1933,7 +1963,7 @@ function openPhaseChart(model) {
 </div>
     <p><b style="color:${P.color}">${P.label}:</b> ${daysSince(mp.since, today)} Tage, seit ${longDate(mp.since)}${mp.confirmed !== mp.since ? ` (bestätigt ${longDate(mp.confirmed)})` : ""}${isNum(mp.fromPeakPct) ? ` · ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch` : ""}${wetter ? ` · Wetter: ${wetter}${sig}` : ""}</p>
     ${phaseLevels(mp).length ? `<div class="block"><h3>Worauf achten</h3>${phaseLevels(mp).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-    <div class="block"><h3>Ausblick für die nächsten 3 Monate (Erfahrung seit 1991)</h3>${oddsBar(mp.code)}</div>
+    <div class="block"><h3>Ausblick für die nächsten 3 Monate</h3>${oddsBar(mp.code)}</div>
     <div class="block"><h3>Was bisher folgte (seit 1991)</h3><p>${esc(PHASE_FACTS[mp.code])}</p></div>
   </div>`;
   sheet.hidden = false;
@@ -2198,12 +2228,18 @@ function renderAll(model) {
   renderTabs();
   renderPanel(model);
   renderAlert(model);
+  fitPhaseHeight(model);
 }
 
 /* ════════════════════════════════════════════════════════════
    7. EREIGNISSE
    ════════════════════════════════════════════════════════════ */
 function bindEvents() {
+  let lastW = innerWidth;
+  addEventListener("resize", () => {   // nur bei neuer Breite (Drehen); Ein-/Ausblenden der Adresszeile ändert nur die Höhe
+    if (innerWidth === lastW || !model) return;
+    lastW = innerWidth; renderPhase(model); fitPhaseHeight(model);
+  });
   // "toggle" steigt nicht auf: deshalb in der Capture-Phase abhören
   document.addEventListener("toggle", (ev) => {
     const id = ev.target.dataset?.keep;
