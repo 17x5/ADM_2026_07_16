@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 10:00";</script>
+<script>const APP_VERSION = "2026-12-18 | 11:34";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -750,6 +750,10 @@ function erholungLevel(er) {
 // Ampel je Erholungs-Signal: grün = erfüllt, gelb = noch nicht, aber auf dem Weg, rot = läuft vom Ziel weg
 const ER_VIX_JUMP = 1.10, ER_VIX_PANIC = 30;   // VIX rot: > 10 % Anstieg zum Vortag oder über 30
 function erLight(key, m) {
+  if (key === "thrust") {   // Kursschub: nur Anzeige und Push, zählt nicht für den Smiley (18.12.2026)
+    const t = m?.phase?.thrust;
+    return !isNum(t?.pct) ? "none" : t.active ? "green" : rd(t.pct, 1) > 0 ? "yellow" : "red";
+  }
   const x = m?.erholung?.[key];
   if (!x) return "none";
   if (x.green) return "green";
@@ -1089,6 +1093,8 @@ function buildModel(m) {
       row("Angst dreht", m.erholung?.fearTurn ? `${fmt(m.erholung.fearTurn.value, 0)} (Tief ${fmt(m.erholung.fearTurn.min10, 0)})` : "–", erLight("fearTurn", m), "Angst & Gier war in den letzten 10 Tagen unter 25 und steigt wieder über 25."),
       row("VIX entspannt", m.erholung?.vixCurve ? `${fmt(m.erholung.vixCurve.vix, 1)} (Ziel unter ${fmt(m.erholung.vixCurve.limit, 1)})` : "–", erLight("vixCurve", m), "Der VIX liegt mindestens 5 % unter dem 3-Monats-VIX: die akute Angst ist vorbei."),
       row("Kredit beruhigt", m.erholung?.credit ? `${fmt(m.erholung.credit.value, 2)} vs. ${fmt(m.erholung.credit.sma10, 2)}` : "–", erLight("credit", m), "Die Credit Spreads liegen unter ihrem 10-Tage-Schnitt: der Kreditmarkt entspannt sich."),
+      row("Kursschub", isNum(m.phase?.thrust?.pct) ? `${fmtPct(m.phase.thrust.pct, 1)} (Ziel +6 %)` : "–", erLight("thrust", m),
+        `S&P 500 in 10 Handelstagen. Grün ab +6 % nach einem Rücksetzer: Es geht kräftig vorwärts.${isNum(m.phase?.thrust?.target) ? ` Nötig am nächsten Handelstag: Schluss ab ${fmt(m.phase.thrust.target, 0)}.` : ""} Bestätigt eine Wende, sagt sie nicht voraus. Zählt nicht für den Smiley, löst aber eine Push-Meldung aus.`),
     ]},
     { id: "weitere", name: "Weitere (zählen nicht fürs Lagebild)", rows: [
       row("Markt-Schwung", isNum(score("market_momentum_sp500")) ? `${Math.round(score("market_momentum_sp500"))} / 100` : "–", level(score("market_momentum_sp500"), T.momentum), "S&P 500 im Vergleich zu seinem 125-Tage-Schnitt (CNN)."),
@@ -1112,7 +1118,7 @@ function buildModel(m) {
       btcValue: btcK(btcPrice), btcLevel: btcK(btcPrice) ? btcLight(m.fruehwarner?.bitcoin) : null, tab: "ind", group: "finanz", focus: "", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Phase", name: "Phase", src: "S&P 500", tab: "ind", group: "boerse", focus: "Marktphase", value: mp ? MPHASE[mp.code].short : "–",
       range: mp ? `seit ${isoToDayMonth(phaseView(mp).since)}` : "", level: mp ? MPHASE[mp.code].level : "none", trend: null },
-    { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "ind", group: "erholung", focus: "", recovery: m.erholung || {}, level: erLevel, trend: null },
+    { key: "Erholung", name: "Erholung", src: isNum(m.phase?.thrust?.pct) ? "10 Tage" : "3 Signale", tab: "ind", group: "erholung", focus: "", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
 
   // Blinken = jetzt beachten: rot UND (heute neu rot ODER heute weiter verschlechtert).
@@ -1571,7 +1577,7 @@ function renderSignals(model) {
       : s.lights
       ? fwDots
       : s.recovery
-      ? `<span class="signal__value num"></span>`   // Erholungs-Punkte stehen eine Zeile tiefer, auf Höhe der Frühwarner-Punkte
+      ? `<span class="signal__value num" style="color:${COLOR[pos("thrust")] || COLOR.none}">${isNum(model.raw.phase?.thrust?.pct) ? fmtPct(model.raw.phase.thrust.pct, 1).replace(/\s%$/, "%") : ""}</span>`   // Kursschub; Erholungs-Punkte stehen eine Zeile tiefer, auf Höhe der Frühwarner-Punkte
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>

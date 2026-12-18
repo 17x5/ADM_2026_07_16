@@ -9,6 +9,7 @@ Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
   6. Verlust vom Hoch: −10 / −15 / −20 % (jede Stufe 1×, bis zum neuen Hoch)
   7. Neues Hoch nach einer Korrektur von mindestens 10 %
   8. 200-Tage-Linie: Seitenwechsel, bestätigt durch 2 Schlusskurse
+  9. Kursschub: S&P 500 +6 % in 10 Handelstagen nach einem Rücksetzer (1× pro Signal, nur Schlusskurse)
 
 Gegen Flattern: Ein neuer Zustand zählt erst, wenn er 2 Läufe hintereinander hält (Regel 8: 2 Schlusskurse).
 Alle Ereignisse eines Laufs kommen gebündelt in EINER Meldung.
@@ -72,6 +73,9 @@ def observe(m: dict, now: datetime) -> dict:
         obs["phase"] = ph["code"]
         obs["gewitter"] = "on" if ph.get("symbol") == "gewitter" else "off"   # Sonne und Wolke melden bewusst nichts (zu häufig)
         obs["phaseSignals"] = ph.get("signals") or []
+    th = ph.get("thrust") or {}
+    if th.get("pct") is not None:
+        obs["thrust"], obs["thrustPct"] = th.get("signalDate") if th.get("active") else None, th["pct"]
     fw = fruehwarner_level(m.get("fruehwarner"))
     if fw != "none":
         obs["fw"] = "red" if fw == "red" else "ok"
@@ -161,6 +165,12 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
         if changed:
             lines.append(("🟢 Erholungs-Radar: jetzt GRÜN – Panik lässt nach", 4) if obs["er"] == "green"
                          else ("🟡 Erholungs-Radar: nicht mehr grün", 3))
+
+    if obs.get("thrust"):                                 # Schlusskurse stehen fest: keine Bestätigung über 2 Läufe nötig
+        sent = state.setdefault("sent", {})
+        if sent.get("thrust") != obs["thrust"]:
+            sent["thrust"] = obs["thrust"]
+            lines.append((f"🚀 Kursschub: S&P 500 {pct(obs['thrustPct'])} in 10 Handelstagen – es geht vorwärts (Wende noch nicht sicher)", 4))
 
     if "shock" in obs:
         # höchstens 1× pro Kurstag; zählt erst, wenn er 2 Läufe hält

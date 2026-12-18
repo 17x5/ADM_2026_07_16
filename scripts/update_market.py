@@ -559,6 +559,34 @@ def phase_series(rows: list[tuple[str, float]], move: float = PHASE_MOVE) -> tup
     return out, {"up": up, "extreme": ext, "high": hi, "low": lo}
 
 
+# Kursschub (18.12.2026): S&P 500 steigt im Rücksetzer um 6 % in 10 Handelstagen (nur Schlusskurse).
+# Test ab 1991, 41 Fälle: Tief hielt 3 Monate in 80 %, danach im Schnitt +4,0 % (2008 und 2022 Fehlalarme).
+# Bestätigt eine Wende, kündigt sie nicht an. Zählt nicht für den Erholungs-Radar.
+THRUST_DAYS, THRUST_PCT = 10, 6.0
+THRUST_DIP = 8.0           # Rücksetzer: mindestens 8 % unter dem Hoch, bis das Hoch wieder erreicht ist
+THRUST_PAUSE = 40          # neues Signal erst nach 40 Handelstagen oder nach einem neuen Tief
+
+
+def thrust_signal(rows: list[tuple[str, float]]) -> dict | None:
+    if len(rows) <= THRUST_DAYS:
+        return None
+    high, low, low_i, dip, was, last, signal = rows[0][1], None, 0, False, False, None, None
+    for i, (day, price) in enumerate(rows):
+        if price >= high:
+            high, low, dip = price, None, False
+        else:
+            if low is None or price < low:
+                low, low_i = price, i
+            dip = dip or price <= high * (1 - THRUST_DIP / 100)
+        now = dip and i >= THRUST_DAYS and price >= rows[i - THRUST_DAYS][1] * (1 + THRUST_PCT / 100)
+        if now and not was and (last is None or i - last > THRUST_PAUSE or low_i > last):
+            last, signal = i, day
+        was = now
+    base = rows[-1 - THRUST_DAYS][1]
+    return {"date": rows[-1][0], "pct": rnd((rows[-1][1] / base - 1) * 100), "target": rnd(rows[-THRUST_DAYS][1] * (1 + THRUST_PCT / 100), 0),
+            "active": now, "signalDate": signal}
+
+
 def phase_signals(rates: dict | None, sentiment: dict | None) -> list[str]:
     """Frühindikatoren wie im Test 17.12.2026. Gibt die Namen der anschlagenden zurück."""
     names = []
@@ -603,7 +631,7 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
             last = c
     return {"code": code, "since": since, "date": day, "price": rnd(price), "peak": rnd(peak),
             "low": rnd(st["low"]), "fromPeakPct": rnd((price / peak - 1) * 100) if peak else None,
-            "symbol": symbol, "signals": signals, "history": hist,
+            "symbol": symbol, "signals": signals, "history": hist, "thrust": thrust_signal(rows),
             "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0],
             "chart": [[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]]}   # Kurs für das Phasen-Fenster (bis 3 J), 18.12.2026
 

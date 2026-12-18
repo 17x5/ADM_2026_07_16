@@ -104,3 +104,12 @@ assert seq[8] == "aufwaerts" and seq[9] == "ruecksetzer" and seq[11] == "abwaert
 assert seq[15] == "aufwaerts", seq
 assert ps([100, 101, 99, 102, 98, 103]) == ["aufwaerts"] * 6                 # Rauschen unter 8 %: kein Wechsel
 print("Marktphase ok")
+
+# Kursschub (18.12.2026): +6 % in 10 Tagen, nur im Rücksetzer ab 8 %
+T = lambda *p: um.thrust_signal([(f"t{i}", float(v)) for i, v in enumerate(p)])
+assert T(*[100] * 5) is None
+assert T(*[100] * 12, 90, *[90] * 10, 95, 96)["active"] is True
+assert T(*[100] * 12, 90, *[90] * 10, 95, 96)["signalDate"] == "t24"
+assert T(*[100] * 12, 90, *[90] * 10, 95)["active"] is False      # erst +5,6 %
+assert T(*[100] * 12, 110)["active"] is False                     # neues Hoch statt Rücksetzer
+print("Kursschub ok")

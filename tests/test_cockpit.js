@@ -133,6 +133,10 @@ test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit
 const answerOf = (x) => { try { const r = C.parseAnswer(x, facts, 5, "Was heisst ein VIX über 30?"); return `${r.general}:${r.refs.join()}`; } catch (e) { return e.invalid ? "verworfen" : e.message; } };
 test("Frage: Marktantwort nur mit bekannten Zahlen und Quellen", () => expect(["ART: MARKT\nANTWORT: Der VIX ist bei 23,5 [2].", "ART: MARKT\nANTWORT: Unter 30.", "ART: MARKT\nANTWORT: Der VIX ist bei 41,2.", "ART: MARKT\nANTWORT: Krise [9].", "ART: ALLGEMEIN\nANTWORT: Ein ETF ist ein Fonds.", "irgendwas"].map(answerOf).join("|"), "false:2|false:|verworfen|verworfen|true:|verworfen"));
 test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLECHT", "red"], ["GUT", "red"], ["KEINE", "red"], ["GUT", "green"], ["GUT", "none"]].map((x) => C.compareTopic(...x)).join(), "news,match,numbers,numbers,match,none"));
+// 18.12.2026: Kursschub wird im Erholungs-Radar angezeigt, zählt aber nicht
+const th = (pct, active, n = 1) => { const m = market({ erholung: er(n) }); m.phase = { code: "ruecksetzer", since: "2026-11-19", history: [["2026-11-19", "ruecksetzer"]], chart: [], thrust: { pct, active, target: 7735, signalDate: null } }; return C.buildModel(m); };
+test("Kursschub: aktiv grün, Anstieg gelb, sonst rot", () => expect([[6.4, true], [2, false], [-2.8, false]].map(([p, a]) => row(th(p, a), "Kursschub").level).join(), "green,yellow,red"));
+test("Kursschub ändert den Smiley Erholung nicht", () => expect([1, 2, 3].map((n) => th(6.4, true, n).erLevel).join(), "red,yellow,green"));
 // 18.12.2026: Schutz misst Put/Call am eigenen 1-Jahres-Schnitt (grün darunter, rot ab 10 % darüber)
 const pcDay = (value, avg1y) => { const m = market({ putCall: value }); m.sentiment.putCall.avg1y = avg1y; m.history = [day({ putCall: value }), day({ putCall: value })]; return C.buildModel(m); };
 const schutz = (value, avg1y) => { const x = pcDay(value, avg1y).signals.find((z) => z.key === "Schutz"); return `${x.level} ${x.range}`; };

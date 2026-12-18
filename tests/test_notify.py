@@ -81,6 +81,21 @@ run(market(symbol="gewitter"), s)
 out = run(market(symbol="gewitter"), s)
 assert out == ["⛈ Gewitter: VIX steigt, Credit Spreads steigen"], out
 
+# ── Kursschub (18.12.2026): 1× pro Signal ─────────────────────
+def thrust(active, date, pct=6.4):
+    m = market(phase="ruecksetzer")
+    m["phase"]["thrust"] = {"pct": pct, "active": active, "signalDate": date}
+    return m
+
+
+s = {}
+assert run(thrust(False, "2026-04-13", -2.8), s) == []   # altes Signal, nicht aktiv: nichts
+out = run(thrust(True, "2026-12-21"), s)
+assert len(out) == 1 and "Kursschub: S&P 500 +6,4 %" in out[0], out
+assert run(thrust(True, "2026-12-21"), s) == [] and run(thrust(False, "2026-12-21"), s) == []   # keine Wiederholung
+assert run(thrust(True, "2026-12-21"), s) == []
+assert len(run(thrust(True, "2027-03-01"), s)) == 1      # neues Signal
+
 # ── Schock ±3 %: 2 Läufe, höchstens 1× pro Tag ────────────────
 s = {}
 run(market(), s)
