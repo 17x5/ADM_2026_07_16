@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 12:21";</script>
+<script>const APP_VERSION = "2026-12-18 | 21:50";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1882,7 +1882,7 @@ function worldChart(m, kind) {
 function chartSvg(c) {
   const rows = (c.rows || []).filter((r) => isNum(r[1]));
   if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  const W = 360, H = 200, PL = 4, PR = 44, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
+  const W = 360, H = 200, PL = 4, PR = 48, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
   const lines = (c.lines || []).filter((l) => isNum(l[0]));
   const vals = rows.flatMap((r) => [r[1], r[2]]).concat(lines.map((l) => l[0])).filter(isNum);
   const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
@@ -1896,7 +1896,7 @@ function chartSvg(c) {
   // Beschriftung einer Schwelle weglassen, wenn sie den aktuellen Wert überdecken würde
   const hlines = lines.map(([v, col, kind, label, bold]) => `
     <line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="${bold ? 2 : 1.2}" stroke-dasharray="${STROKE[kind]}"/>
-    ${Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 4}" y="${y(v) + 4}" font-size="10.5" fill="${col}">${label}</text>`}`).join("");
+    ${Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 9}" y="${y(v) + 4}" font-size="10.5" fill="${col}">${label}</text>`}`).join("");
   // Monatsbeschriftung: Jan, Apr, Jul, Okt
   const long = (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5 > 500;   // über 1,5 Jahre: nur Januar beschriften
   const MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
@@ -1909,7 +1909,7 @@ function chartSvg(c) {
     ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
     <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>
     <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
-    <text x="${W - PR + 4}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
+    <text x="${W - PR + 9}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;
 }
 
@@ -1952,7 +1952,7 @@ function phaseChartSvg(mp, rangeKey, today) {
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
   if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  const W = 360, PL = 4, PR = 44, PB = 22;
+  const W = 360, PL = 4, PR = 48, PB = 22;
   const vals = rows.map((r) => r[1]), lines = [[mp.peak, "Hoch", "dotted"], [mp.low, "Tief", "dashed"]].filter(([v]) => isNum(v));
   const lo0 = Math.min(...vals), hi0 = Math.max(...vals);
   const show = lines.filter(([v]) => v >= lo0 - (hi0 - lo0) * 0.25 && v <= hi0 + (hi0 - lo0) * 0.25);   // Tief nur, wenn es nicht zu weit weg liegt
@@ -1977,8 +1977,8 @@ function phaseChartSvg(mp, rangeKey, today) {
   const lastY = y(rows.at(-1)[1]);
   const hb = isNum(peak) ? Math.min(y(peak) + 9.5, lastY - 10) : null;   // Grundlinie des Hoch-Werts, immer über dem Kurswert
   const hl = show.map(([v, label, kind]) => `<line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="${STROKE[kind]}"/>`
-    + (label === "Hoch" ? [["Hoch", hb - 11.5], [fmt(v, 0), hb]].map(([t, ty]) => `<text x="${W - PR + 4}" y="${ty}" font-size="10.5" fill="var(--muted)">${t}</text>`).join("")
-      : Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 4}" y="${y(v) + 4}" font-size="10.5" fill="var(--muted)">${label}</text>`)).join("");
+    + (label === "Hoch" ? [["Hoch", hb - 11.5], [fmt(v, 0), hb]].map(([t, ty]) => `<text x="${W - PR + 9}" y="${ty}" font-size="10.5" fill="var(--muted)">${t}</text>`).join("")
+      : Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 9}" y="${y(v) + 4}" font-size="10.5" fill="var(--muted)">${label}</text>`)).join("");
   const long = span > 500, MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
   const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)])
     .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${yb}" stroke="var(--line-soft)"/>
@@ -1989,10 +1989,10 @@ function phaseChartSvg(mp, rangeKey, today) {
   const spots = []; for (let c = PT + sz / 2; c <= yb - sz / 2; c++) spots.push(c);
   const gap = (c) => Math.min(...taken.map((t) => Math.abs(t - c)));
   const free = spots.filter((c) => gap(c) >= sz / 2 + 9).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0];
-  const icon = PHASE_ICON[mp.symbol] && isNum(free) ? `<svg class="wx" x="${W - PR + 8}" y="${free - sz / 2}" width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>` : "";
+  const icon = PHASE_ICON[mp.symbol] && isNum(free) ? `<svg class="wx" x="${W - PR + 12}" y="${free - sz / 2}" width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>` : "";
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart)}
     <circle cx="${x(rows.length - 1)}" cy="${lastY}" r="4.5" fill="${cur}" stroke="var(--card)" stroke-width="1.5"/>
-    <text x="${W - PR + 4}" y="${lastY + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(rows.at(-1)[1], 0)}</text></svg>`;
+    <text x="${W - PR + 9}" y="${lastY + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(rows.at(-1)[1], 0)}</text></svg>`;
 }
 // Was bisher folgte (S&P 500 1991–2026, ab Bestätigung gezählt; 18.12.2026)
 const PHASE_FACTS = {
