@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 11:34";</script>
+<script>const APP_VERSION = "2026-12-18 | 12:21";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1130,7 +1130,7 @@ function buildModel(m) {
     g.rows.forEach((r) => { r.alert = r.level === "red" && r.trend === "worse"; });
     g.alert = g.rows.some((r) => r.alert);
   });
-  // S&P 500 als erste Zeile der Gruppe Börse (15.12.2026, aus Tab Action verschoben).
+  // S&P 500 in der Gruppe Börse (15.12.2026, aus Tab Action verschoben; steht zuoberst).
   // Nur Anzeige: erst nach Gruppenampel und Blinken eingefügt, zählt nicht fürs Lagebild.
   const sp = m.action;
   if (sp && sp.phase in MARKET_PHASES) {
@@ -1140,6 +1140,10 @@ function buildModel(m) {
       `US-Leitindex. Phase: ${MARKET_PHASES[sp.phase].label}, ${pct ? `${pct} % unter dem Höchststand vom ${isoToDayMonth(sp.highDate)}${sp.highDate.slice(0, 4)}` : "am Höchststand"}. Hoch bis −5 %, Crash ab −20 % ohne Aufwärtstrend.`,
       trend(q.sp500?.value, q.sp500?.prev, true), sp.chart ? "sp500" : null));
   }
+
+  // Zeilen in jeder Gruppe alphabetisch, S&P 500 und Bitcoin immer zuoberst (18.12.2026)
+  const onTop = (r) => /^(S&P 500|Bitcoin)/.test(r.name) ? 0 : 1;
+  groups.forEach((g) => g.rows.sort((a, b) => onTop(a) - onTop(b) || a.name.localeCompare(b.name, "de")));
 
   // Gesamtampel: gewichteter Score, Veto-Regeln, 200-Tage-Linie und 3-Tage-Regel
   const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history,
@@ -1581,7 +1585,7 @@ function renderSignals(model) {
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
-      ${value}${s.lights && s.btcValue ? fwDots : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>` : `<span class="signal__range num"${/\d - \d/.test(s.range || "") ? ' data-nowrap' : ""}>${s.range || ""}</span>`}${arrowFor(s)}</button>`;
+      ${value}${s.lights && s.btcValue ? fwDots : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("credit"), "Kredit beruhigt")}${dot(pos("vixCurve"), "VIX entspannt")}</span>` : `<span class="signal__range num"${/\d - \d/.test(s.range || "") ? ' data-nowrap' : ""}>${s.range || ""}</span>`}${arrowFor(s)}</button>`;
   }).join("");
 }
 

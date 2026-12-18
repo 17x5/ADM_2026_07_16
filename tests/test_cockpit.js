@@ -137,6 +137,12 @@ test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLE
 const th = (pct, active, n = 1) => { const m = market({ erholung: er(n) }); m.phase = { code: "ruecksetzer", since: "2026-11-19", history: [["2026-11-19", "ruecksetzer"]], chart: [], thrust: { pct, active, target: 7735, signalDate: null } }; return C.buildModel(m); };
 test("Kursschub: aktiv grün, Anstieg gelb, sonst rot", () => expect([[6.4, true], [2, false], [-2.8, false]].map(([p, a]) => row(th(p, a), "Kursschub").level).join(), "green,yellow,red"));
 test("Kursschub ändert den Smiley Erholung nicht", () => expect([1, 2, 3].map((n) => th(6.4, true, n).erLevel).join(), "red,yellow,green"));
+test("Indikatoren alphabetisch, S&P 500 und Bitcoin zuoberst", () => {
+  const m = market(); m.action = { phase: "ABSTIEG", price: 7197, high: 7819, drawdownPct: -8, highDate: "2026-10-06" };
+  const names = C.buildModel(m).groups.map((g) => g.rows.map((r) => r.name)), top = (n) => /^(S&P 500|Bitcoin)/.test(n);
+  if (names[0][0] !== "S&P 500" || !names[1][0].startsWith("Bitcoin")) return `${names[0][0]}, ${names[1][0]}`;
+  return names.map((n) => n.filter((x) => !top(x))).filter((n) => n.join() !== [...n].sort((x, y) => x.localeCompare(y, "de")).join()).join(" | ");
+});
 // 18.12.2026: Schutz misst Put/Call am eigenen 1-Jahres-Schnitt (grün darunter, rot ab 10 % darüber)
 const pcDay = (value, avg1y) => { const m = market({ putCall: value }); m.sentiment.putCall.avg1y = avg1y; m.history = [day({ putCall: value }), day({ putCall: value })]; return C.buildModel(m); };
 const schutz = (value, avg1y) => { const x = pcDay(value, avg1y).signals.find((z) => z.key === "Schutz"); return `${x.level} ${x.range}`; };
