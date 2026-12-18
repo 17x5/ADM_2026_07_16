@@ -598,7 +598,8 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
     return {"code": code, "since": since, "date": day, "price": rnd(price), "peak": rnd(peak),
             "low": rnd(st["low"]), "fromPeakPct": rnd((price / peak - 1) * 100) if peak else None,
             "symbol": symbol, "signals": signals, "history": hist,
-            "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0]}
+            "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0],
+            "chart": [[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]]}   # Kurs für das Phasen-Fenster (bis 3 J), 18.12.2026
 
 
 def load_news(errors: list) -> list[dict]:
