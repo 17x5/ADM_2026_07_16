@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:35+00:00",
+  "updated": "2026-12-18T17:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 18.25,
+      "value": 18.03,
       "prev": 20.38
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 18.25
+        "2026-12-18": 18.03
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -56,7 +56,7 @@
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 13.6,
+        "score": 14.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -76,7 +76,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 13.4,
+        "score": 13.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          18.25
+          18.03
         ]
       ],
       "fearGreed": [
@@ -2122,41 +2122,41 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7299.89,
+      "value": 7310.48,
       "prev": 7196.6,
-      "changePct": 1.44,
+      "changePct": 1.58,
       "date": "2026-12-18",
-      "sma200": 7379.41,
+      "sma200": 7379.46,
       "below200": true
     },
     "move": {
-      "value": 88.18,
+      "value": 88.17,
       "prev": 87.84,
-      "changePct": 0.39,
+      "changePct": 0.38,
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3666.4,
+      "value": 3668.2,
       "prev": 3734.6,
-      "changePct": -1.83,
+      "changePct": -1.78,
       "date": "2026-12-18",
-      "sma50": 3893.28,
-      "diffPct": -5.83
+      "sma50": 3893.32,
+      "diffPct": -5.78
     },
     "oil": {
-      "value": 80.95,
+      "value": 80.69,
       "prev": 81.51,
-      "changePct": -0.69,
+      "changePct": -1.01,
       "date": "2026-12-18",
-      "avg1y": 84.08
+      "avg1y": 84.07
     },
     "bitcoin": {
-      "value": 45494.48,
+      "value": 45400.03,
       "prev": 44772.54,
-      "changePct": 1.61,
+      "changePct": 1.4,
       "date": "2026-12-18",
-      "pct7d": -3.05,
-      "pct30d": -27.77
+      "pct7d": -3.26,
+      "pct30d": -27.92
     },
     "goldOil": {
       "avg1y": 54.42
@@ -3441,20 +3441,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.12,
+      "price": 157.1,
       "prevClose": 154.78,
-      "changePct": 1.51,
+      "changePct": 1.5,
       "date": "2026-12-18",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
-      "expected": "2026-12-17",
+      "expected": "2026-12-18",
       "stale": false,
       "sma200": 150.521,
-      "trendPct": 4.38,
+      "trendPct": 4.37,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.24,
+      "drawdownPct": -3.25,
       "chart": [
         [
           "2025-12-16",
@@ -4713,7 +4713,7 @@
         ],
         [
           "2026-12-18",
-          157.12,
+          157.1,
           150.52
         ]
       ]
@@ -4721,16 +4721,16 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 267.67,
-      "sma50": 273.11,
-      "diffPct": -1.99,
+      "price": 268.14,
+      "sma50": 273.12,
+      "diffPct": -1.82,
       "red": true
     },
     "breadth": {
-      "price": 216.12,
+      "price": 216.32,
       "sma50": 216.26,
-      "diffPct": -0.06,
-      "red": true
+      "diffPct": 0.03,
+      "red": false
     },
     "credit": {
       "value": 3.71,
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45498.32,
-      "sma20": 49191.88,
-      "diffPct": -7.51,
+      "price": 45400.03,
+      "sma20": 49186.97,
+      "diffPct": -7.7,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6569,19 +6569,19 @@
         ],
         [
           "2026-12-18",
-          45498.0,
-          49192.0
+          45400.0,
+          49187.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 157.12,
+    "price": 157.1,
     "upper": 159.37,
     "middle": 153.12,
     "lower": 146.87,
-    "percentB": 0.82,
+    "percentB": 0.819,
     "bandwidthPct": 8.16,
     "usualPct": 4.59,
     "returnedIntoBand": false
@@ -6593,9 +6593,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 18.25,
-      "vix3m": 20.98,
-      "limit": 19.93,
+      "vix": 18.06,
+      "vix3m": 20.82,
+      "limit": 19.78,
       "green": true,
       "chart": [
         [
@@ -7604,7 +7604,7 @@
         ],
         [
           "2026-12-18",
-          0.87
+          0.867
         ]
       ]
     },
@@ -7673,11 +7673,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-18",
-    "price": 7299.08,
+    "price": 7310.82,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.65,
-    "sma200": 7379.4,
+    "drawdownPct": -6.5,
+    "sma200": 7379.46,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8937,7 +8937,7 @@
       ],
       [
         "2026-12-18",
-        7299.0,
+        7311.0,
         7379.0
       ]
     ]
@@ -12802,13 +12802,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "18.12. 16:15",
-      "source": "CNBC TV18",
-      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZXJMaEN6ZWgyMEZ2UXZBcllyWnlLRjF0Tkk1UzFWSmROYW15Q3BQUTdFSjVRUGtWZ0tJVjhMaXZWRmx6ZG93T0dGLVJSSUpmWEtEQ2ZnVzFGS1JLS3Q2a09UM1RmNGk5RzJrdFpwVUhPSGJ4QV9xNmJpT1hwU28zN0lhSUVTa3dqcU9jZ3Z1ZTBRbHotdW12bVlFcGpjczh5VllxMzIyOUFoQWpaOGpmcVM4cmo1bG1GX2lOTXlHbGdqMU1uTlNN0gHMAUFVX3lxTE53ZElvbzM0a1dPdHZ2bnBIYzItbXZfOTktaVRMei1mdjRQZk45b1RVVkdWVm9VWnF4R2FESlNGY3gxeUdpVW1YcHVlb2dvUENfOTk2VG5LUGNaNzRIT3NiN2x1V2ROVEpwZTNCOVA2ZW43MlR5Wnc5SHd5YW9CZ1pvRFh5aW82VkJheWNhcV9LUF9lekNKcjdUZjdWWjV3R2dENEppcDd3aTJwVy1pVDVHRVNNbjBHa0VrQUFCNG92VVFBcWZrM0stM3hEZw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "18.12. 16:09",
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
@@ -12836,11 +12829,25 @@
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
     },
     {
+      "topic": "aktien",
+      "published": "17.12. 23:37",
+      "source": "Yahoo Finance",
+      "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5"
+    },
+    {
       "topic": "breite",
       "published": "15.12. 21:23",
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYXZpakdLUS16dU1KU0tWZFVaQkFEanA5NmU3OEJJVENQZFNzM05YUjA2eVJ0U0ZtU2ZiS1ZTdkFVaVBmcFA3WUtUQ2dwWmNKRG5udkc5RWNJMXNGZDNPbGFsd0FOU005a1VGT3A1WktjTFVBVkU4eTNiYVpSRUpPdVNJV2NQUXhSX1ZleHhfemJTTXdmcGFwZ0kzc0dueEh1Q3M3dURsTEVvc2Z6cnAyLUZwLUtlTG15dElVNF8ycklFZw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "18.12. 15:40",
+      "source": "WSJ",
+      "title": "Treasury Yield Curve Flattens as Markets React to Inflation, Fed Hike",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQN0w2Zmg5RlE0Q2lzZlZVaFJ0XzNmVFFZWnM2aFA3dE5nU1pSanpLS1hURGExMGNtbEVRT1oweGlzN3NZVWN3bUlYMFBvZFVpSzZncDRnWW5JZk1SU2RSc3laVTZ6QTZTVHREMnJ5Rl9zU3NiYjhNdXRnaE9aQ0tQYzVMOTVlLVBCZ3U1a19TS1V1Y3pJa2tvelJOVERVMGhpdC1FVkgwZkpLM0FNQlhTWXE4c1VZUVVtYmp3UFYwVmQ?oc=5"
     },
     {
       "topic": "zinsen",
