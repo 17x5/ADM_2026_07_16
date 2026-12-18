@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T21:35+00:00",
+  "updated": "2026-12-18T22:41+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2136,27 +2136,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3668.7,
+      "value": 3675.1,
       "prev": 3734.6,
-      "changePct": -1.76,
+      "changePct": -1.59,
       "date": "2026-12-18",
-      "sma50": 3893.33,
-      "diffPct": -5.77
+      "sma50": 3893.45,
+      "diffPct": -5.61
     },
     "oil": {
-      "value": 80.93,
+      "value": 81.05,
       "prev": 81.51,
-      "changePct": -0.71,
+      "changePct": -0.56,
       "date": "2026-12-18",
       "avg1y": 84.08
     },
     "bitcoin": {
-      "value": 45575.73,
+      "value": 45781.24,
       "prev": 44772.54,
-      "changePct": 1.79,
+      "changePct": 2.25,
       "date": "2026-12-18",
-      "pct7d": -2.89,
-      "pct30d": -27.64
+      "pct7d": -2.45,
+      "pct30d": -27.32
     },
     "goldOil": {
       "avg1y": 54.42
@@ -2164,9 +2164,9 @@
   },
   "rates": {
     "yieldCurve": {
-      "value": 0.18,
-      "prev": 0.19,
-      "date": "2026-12-17"
+      "value": 0.17,
+      "prev": 0.18,
+      "date": "2026-12-18"
     },
     "hySpread": {
       "value": 3.71,
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45575.73,
-      "sma20": 49195.75,
-      "diffPct": -7.36,
+      "price": 45796.56,
+      "sma20": 49206.79,
+      "diffPct": -6.93,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6569,8 +6569,8 @@
         ],
         [
           "2026-12-18",
-          45576.0,
-          49196.0
+          45797.0,
+          49207.0
         ]
       ]
     }
@@ -8945,11 +8945,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-17",
-    "price": 7196.6,
+    "date": "2026-12-18",
+    "price": 7301.33,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -7.96,
+    "fromPeakPct": -6.62,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer",
@@ -8957,7 +8957,7 @@
     ],
     "history": [
       [
-        "2023-10-11",
+        "2023-10-12",
         "aufwaerts"
       ],
       [
@@ -9018,18 +9018,14 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-17",
-      "pct": -2.83,
-      "target": 7735.0,
+      "date": "2026-12-18",
+      "pct": 0.06,
+      "target": 7656.0,
       "active": false,
       "signalDate": "2026-04-13"
     },
-    "historyFrom": "2023-10-11",
+    "historyFrom": "2023-10-12",
     "chart": [
-      [
-        "2023-10-11",
-        4377
-      ],
       [
         "2023-10-12",
         4350
@@ -12225,6 +12221,10 @@
       [
         "2026-12-17",
         7197
+      ],
+      [
+        "2026-12-18",
+        7301
       ]
     ]
   },
@@ -12874,7 +12874,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
