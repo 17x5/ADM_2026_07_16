@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T18:44+00:00",
+  "updated": "2026-12-18T19:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.5,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 18.12,
+      "value": 17.98,
       "prev": 20.38
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 18.12
+        "2026-12-18": 17.98
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -60,15 +60,15 @@
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 42.0,
+        "score": 41.8,
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 42.2,
+        "score": 42.0,
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 29.0,
+        "score": 28.8,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -76,7 +76,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 13.0,
+        "score": 13.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          18.12
+          17.98
         ]
       ],
       "fearGreed": [
@@ -2122,11 +2122,11 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7294.77,
+      "value": 7298.61,
       "prev": 7196.6,
-      "changePct": 1.36,
+      "changePct": 1.42,
       "date": "2026-12-18",
-      "sma200": 7379.38,
+      "sma200": 7379.4,
       "below200": true
     },
     "move": {
@@ -2136,27 +2136,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3673.4,
+      "value": 3672.2,
       "prev": 3734.6,
-      "changePct": -1.64,
+      "changePct": -1.67,
       "date": "2026-12-18",
-      "sma50": 3893.42,
-      "diffPct": -5.65
+      "sma50": 3893.41,
+      "diffPct": -5.66
     },
     "oil": {
-      "value": 81.29,
+      "value": 81.04,
       "prev": 81.51,
-      "changePct": -0.27,
+      "changePct": -0.58,
       "date": "2026-12-18",
       "avg1y": 84.08
     },
     "bitcoin": {
-      "value": 45888.14,
+      "value": 45821.86,
       "prev": 44772.54,
-      "changePct": 2.49,
+      "changePct": 2.34,
       "date": "2026-12-18",
-      "pct7d": -2.22,
-      "pct30d": -27.15
+      "pct7d": -2.36,
+      "pct30d": -27.25
     },
     "goldOil": {
       "avg1y": 54.42
@@ -4721,15 +4721,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 266.8,
+      "price": 266.99,
       "sma50": 273.09,
-      "diffPct": -2.3,
+      "diffPct": -2.24,
       "red": true
     },
     "breadth": {
-      "price": 215.38,
+      "price": 215.41,
       "sma50": 216.24,
-      "diffPct": -0.4,
+      "diffPct": -0.38,
       "red": true
     },
     "credit": {
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45883.92,
-      "sma20": 49211.16,
-      "diffPct": -6.76,
+      "price": 45799.23,
+      "sma20": 49206.93,
+      "diffPct": -6.93,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6569,8 +6569,8 @@
         ],
         [
           "2026-12-18",
-          45884.0,
-          49211.0
+          45799.0,
+          49207.0
         ]
       ]
     }
@@ -6593,9 +6593,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 18.1,
-      "vix3m": 20.74,
-      "limit": 19.7,
+      "vix": 17.93,
+      "vix3m": 20.63,
+      "limit": 19.6,
       "green": true,
       "chart": [
         [
@@ -7604,7 +7604,7 @@
         ],
         [
           "2026-12-18",
-          0.873
+          0.869
         ]
       ]
     },
@@ -7673,11 +7673,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-18",
-    "price": 7295.37,
+    "price": 7298.96,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.7,
-    "sma200": 7379.38,
+    "drawdownPct": -6.65,
+    "sma200": 7379.4,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8937,7 +8937,7 @@
       ],
       [
         "2026-12-18",
-        7295.0,
+        7299.0,
         7379.0
       ]
     ]
@@ -12881,7 +12881,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
@@ -12905,6 +12905,6 @@
   },
   "today": {
     "date": "2026-12-18",
-    "breadth": 42.2
+    "breadth": 42.0
   }
 }
