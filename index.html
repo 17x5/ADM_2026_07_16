@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 09:34";</script>
+<script>const APP_VERSION = "2026-12-18 | 10:00";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -129,6 +129,7 @@ button:disabled { cursor: default; }
 .signal__src { font-size: clamp(10px, 2.6vw, 11px); color: var(--muted); white-space: nowrap; }
 .signal__value { font-size: 15px; font-weight: 700; height: 19px; line-height: 19px; }
 .signal__range { font-size: 11px; color: #AEB6C0; height: 14px; line-height: 14px; }
+.signal__range[data-nowrap] { white-space: nowrap; }   /* Von-bis-Werte nie umbrechen, "seit 07.10." darf */
 .lights { display: flex; gap: 4px; align-items: center; height: 19px; }
 
 /* Marktphase (17.12.2026) */
@@ -445,7 +446,7 @@ const AI_MODE_ICON = {
 // Ampel-Schwellen. level() liest: ab "yellow" gelb, ab "red" rot; lowerIsWorse kehrt die Richtung um.
 const T = {
   vix:          { yellow: 20,  red: 25 },
-  putCall:      { yellow: 0.6, red: 0.8 },
+  putCall:      { yellow: 0.6, red: 0.8 },                // nur Ersatz, falls der 1-Jahres-Schnitt fehlt (siehe putCallLimits)
   fearGreed:    { greenLow: 45, greenHigh: 55, redLow: 25 },   // unter 25 rot, 45–55 grün, sonst gelb (auch extreme Gier)
   momentum:     { yellow: 75, red: 35, lowerIsWorse: true },
   breadth:      { yellow: 50, red: 35, lowerIsWorse: true },
@@ -642,7 +643,7 @@ const SCORE_FLOOR = { green: 67, yellow: 34, red: 0 };
 // Angst & Gier: bei 50 am besten, extreme Gier fällt wieder ab (Euphorie = Risiko).
 const SCORE_CURVES = {
   Puls:     [[15, 2], [20, 1.5], [25, 0.5], [40, 0]],
-  Schutz:   [[0.4, 2], [0.6, 1.5], [0.8, 0.5], [1.2, 0]],
+  Schutz:   [[0.75, 2], [1, 1.5], [1.1, 0.5], [1.4, 0]],
   Stimmung: [[0, 0], [25, 0.5], [45, 1.5], [50, 2], [55, 1.5], [100, 0.5]],
 };
 const POINT_BAND = { red: [0, 0.5], yellow: [0.5, 1.5], green: [1.5, 2] };
@@ -660,10 +661,21 @@ function finePoints(key, lvl, value) {
 const SEVERITY = ["green", "yellow", "red"];
 const HOLD_DAYS = 3;                                               // Besserung zählt erst, wenn sie so viele Börsentage hält
 
+// Schutz: Put/Call gegen den eigenen 1-Jahres-Schnitt (18.12.2026). Grün darunter, rot ab 10 % darüber.
+// Feste Grenzen 0,6/0,8 passten seit 2022 nicht mehr: Test ab 2022 Schutz allein 0,574 → 0,699, ganzer Score 0,659 → 0,693.
+function putCallLimits(avg) {
+  return isNum(avg) && avg > 0 ? { yellow: rd(avg, 2), red: rd(avg * 1.1, 2) } : T.putCall;
+}
+// Put/Call auf die Skala von SCORE_CURVES.Schutz: 1 = Grenze gelb, 1,1 = Grenze rot
+function putCallScale(v, lim) {
+  if (!isNum(v)) return null;
+  return v <= lim.yellow ? v / lim.yellow : v <= lim.red ? 1 + 0.1 * (v - lim.yellow) / (lim.red - lim.yellow) : 1.1 * v / lim.red;
+}
+
 // Farben der Risiko-Smileys für einen Tag (heute und Vortage nach derselben Regel)
 function dayLevels(d) {
   const fg = rd(d.fearGreed), vix = rd(d.vix, 1);
-  return { Puls: level(vix, T.vix), Schutz: level(rd(d.putCall, 2), T.putCall), Stimmung: fearGreedLevel(fg),
+  return { Puls: level(vix, T.vix), Schutz: level(rd(d.putCall, 2), putCallLimits(d.putCallAvg)), Stimmung: fearGreedLevel(fg),
     Fruehwarner: fruehwarnerLevel(d.fruehwarner), Phase: MPHASE[d.mphase]?.level || "none" };
 }
 
@@ -767,7 +779,7 @@ function detectPhase(fg, breadth, vix, known) {
 // Ersetzt die frühere Diagnose Welle × Frühwarner × Erholung. Nie Kauf-Wörter: das entscheidet der Tab Action.
 const LAGE_Q = { boerse: "Wie nervös ist die Börse?", fundament: "Steckt der Stress das Finanzsystem an?", wirtschaft: "Hält die Wirtschaft?" };
 
-function lageBoerse({ phase, vix, vixRatio, fg, putCall }) {
+function lageBoerse({ phase, vix, vixRatio, fg, putCall, pcLim = T.putCall }) {
   if (!phase) return null;
   const curve = isNum(vixRatio) ? ` VIX-Kurve ${fmt(vixRatio, 2)}${vixRatio > 1 ? " (über 1)" : " (unter 1: keine Panik)"}.` : "";
   if (phase === "C" || (isNum(vixRatio) && vixRatio > 1 && vix >= T.vix.red))
@@ -775,7 +787,7 @@ function lageBoerse({ phase, vix, vixRatio, fg, putCall }) {
   if (phase === "W5") return { word: "überhitzt", level: "yellow", why: `Angst & Gier ${Math.round(fg)}: extreme Gier.` };
   if (phase === "B") return { word: "überhitzt", level: "yellow", why: "Die Stimmung ist gut, aber nur wenige Aktien steigen mit." };
   const hits = [vix >= T.vix.yellow && `VIX ${fmt(vix, 1)}`, fg < 30 && `Angst & Gier ${Math.round(fg)}`,
-    isNum(putCall) && putCall >= T.putCall.red && `Put/Call ${fmt(putCall, 2)}`].filter(Boolean);
+    isNum(putCall) && putCall >= pcLim.red && `Put/Call ${fmt(putCall, 2)}`].filter(Boolean);
   return hits.length ? { word: "nervös", level: "yellow", why: `${hits.join(", ")}.${curve}` }
     : { word: "ruhig", level: "green", why: "VIX unter 20, keine extreme Angst, wenig Absicherung." };
 }
@@ -833,7 +845,7 @@ const andList = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")}
 function lageItems(model, style) {
   const m = model.raw, s = m.sentiment || {}, fw = m.fruehwarner || {}, er = m.erholung || {}, d = model.diag, x = d.facts || {};
   const S = (e, mid, pr) => [e, mid, pr][style] ?? mid;
-  const vix = fmt(x.vix, 1), fg = Math.round(x.fg), pc = fmt(x.putCall, 2), ratio = fmt(x.vixRatio, 2);
+  const vix = fmt(x.vix, 1), fg = Math.round(x.fg), pc = fmt(x.putCall, 2), pl = x.pcLim || T.putCall, pcY = fmt(pl.yellow, 2), pcR = fmt(pl.red, 2), ratio = fmt(x.vixRatio, 2);
   const yesterday = m.history?.length ? dayLevels(m.history.at(-1)) : {};
   const reds = FW_KEYS.filter((k) => fw[k]?.red), n = fwCount(fw);
   const FW_NAME = { smallCaps: "kleine Firmen", breadth: "der breite Markt", credit: "die Kredite", bitcoin: "Bitcoin" };
@@ -854,9 +866,9 @@ function lageItems(model, style) {
     Puls: { red: S("Die Schwankungen sind stark, die Anleger erwarten unruhige Tage.", `Der VIX steht bei ${vix}: Die Anleger erwarten starke Schwankungen.`, `VIX ${vix} (über 25), VIX-Kurve ${ratio}${x.vixRatio > 1 ? ", über 1: akute Angst" : ""}.`),
       yellow: S("Die Börse ist unruhiger geworden.", `Der VIX steht bei ${vix}: erhöhte Nervosität, aber kein Stress.`, `VIX ${vix} (20 - 25), VIX-Kurve ${ratio}.`),
       green: S("Die Börse hat sich beruhigt.", `Der VIX ist auf ${vix} gesunken: Die Börse ist ruhig.`, `VIX ${vix} (unter 20).`) },
-    Schutz: { red: S("Viele Anleger sichern sich gegen Verluste ab. Sie verkaufen nicht, sondern warten ab.", `Viele Anleger sichern sich gegen Verluste ab (Put/Call ${pc}). Sie verkaufen nicht, sondern warten ab.`, `Put/Call ${pc} (ab 0,8 nervös): viel Absicherung statt Verkäufe.`),
-      yellow: S("Die Anleger sichern sich etwas mehr ab.", `Put/Call ${pc}: Die Anleger sind vorsichtig.`, `Put/Call ${pc} (0,6 - 0,8).`),
-      green: S("Kaum jemand sichert sich noch ab.", `Put/Call ${pc}: wenig Absicherung, die Anleger sind entspannt.`, `Put/Call ${pc} (unter 0,6).`) },
+    Schutz: { red: S("Viele Anleger sichern sich gegen Verluste ab. Sie verkaufen nicht, sondern warten ab.", `Viele Anleger sichern sich gegen Verluste ab (Put/Call ${pc}). Sie verkaufen nicht, sondern warten ab.`, `Put/Call ${pc} (ab ${pcR} nervös): viel Absicherung statt Verkäufe.`),
+      yellow: S("Die Anleger sichern sich etwas mehr ab.", `Put/Call ${pc}: Die Anleger sind vorsichtig.`, `Put/Call ${pc} (${pcY} - ${pcR}).`),
+      green: S("Kaum jemand sichert sich noch ab.", `Put/Call ${pc}: wenig Absicherung, die Anleger sind entspannt.`, `Put/Call ${pc} (unter ${pcY}).`) },
     Stimmung: { red: S("Die Anleger haben grosse Angst. Das kommt oft in der Nähe von Tiefs vor, ist aber noch kein Zeichen für einen Boden.",
         `Angst & Gier ist auf ${fg} gefallen, das ist extreme Angst. Solche Werte kommen oft in der Nähe von Tiefs vor, bestätigen aber noch keinen Boden.`,
         `Angst & Gier ${fg} (unter 25: extreme Angst), Vortag ${fmt(s.fearGreed?.prev, 0)}.`),
@@ -1034,7 +1046,8 @@ function buildModel(m) {
 
   const fg = rd(s.fearGreed?.value);
   const vix = rd(s.vix?.value, 1);
-  const putCall = rd(s.putCall?.value, 2);
+  const putCall = rd(s.putCall?.value, 2), pcAvg = s.putCall?.avg1y, pcLim = putCallLimits(pcAvg);
+  (m.history || []).forEach((h) => { h.putCallAvg ??= pcAvg; });    // Vortage mit demselben Schnitt messen
   const breadth = rd(score("stock_price_breadth"));
   const phase = detectPhase(fg, breadth, vix, m.wave?.code);        // intern fürs Lagebild (Panik/Überhitzung)
   const phaseLevel = phase.code ? PHASES[phase.code].level : "none";
@@ -1058,7 +1071,7 @@ function buildModel(m) {
       row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev), "vix"),
       row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
-      row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, T.putCall), "Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). Unter 0,6 ruhig, 0,6–0,8 vorsichtig, ab 0,8 nervös: Die Anleger rechnen mit Verlusten.", trend(s.putCall?.value, s.putCall?.prev)),
+      row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, pcLim), `Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). ${isNum(pcAvg) ? `Verglichen mit dem Schnitt des letzten Jahres (${fmt(pcLim.yellow, 2)}): darunter` : `Unter ${fmt(pcLim.yellow, 2)}`} ruhig, ${fmt(pcLim.yellow, 2)} - ${fmt(pcLim.red, 2)} vorsichtig, ab ${fmt(pcLim.red, 2)}${isNum(pcAvg) ? " (10 % darüber)" : ""} nervös: Die Anleger rechnen mit Verlusten.`, trend(s.putCall?.value, s.putCall?.prev)),
       row("Marktphase", mp ? MPHASE[mp.code].label : "–", mp ? MPHASE[mp.code].level : "none", PHASE_DESC, null, m.action?.chart ? "sp500" : null),
     ]},
     { id: "finanz", name: "Finanzsystem: Steckt es sich an?", rows: [
@@ -1093,7 +1106,7 @@ function buildModel(m) {
   const btcPrice = q.bitcoin?.value ?? m.fruehwarner?.bitcoin?.price;
   const signals = [
     { key: "Puls", name: "Puls", src: "VIX", tab: "ind", group: "boerse", focus: "VIX", value: fmt(vix, 1), range: "20 - 25", level: level(vix, T.vix), trend: trend(vix, s.vix?.prev) },
-    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "boerse", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: "0,6 - 0,8", level: level(putCall, T.putCall), trend: trend(s.putCall?.value, s.putCall?.prev) },
+    { key: "Schutz", name: "Schutz", src: "Put/Call", tab: "ind", group: "boerse", focus: "Put/Call", value: fmt(s.putCall?.value, 2), range: `${fmt(pcLim.yellow, 2)} - ${fmt(pcLim.red, 2)}`, level: level(putCall, pcLim), trend: trend(s.putCall?.value, s.putCall?.prev) },
     { key: "Stimmung", name: "Stimmung", src: "Angst&Gier", tab: "ind", group: "boerse", focus: "Angst & Gier", value: isNum(fg) ? Math.round(fg) : "–", range: "45 - 25", level: fearGreedLevel(fg), trend: trend(fg, s.fearGreed?.prev, true) },
     { key: "Fruehwarner", name: "Früh&shy;warner", src: btcK(btcPrice) ? "Bitcoin" : `${fwCount(m.fruehwarner) || 3} Signale`,
       btcValue: btcK(btcPrice), btcLevel: btcK(btcPrice) ? btcLight(m.fruehwarner?.bitcoin) : null, tab: "ind", group: "finanz", focus: "", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
@@ -1124,9 +1137,9 @@ function buildModel(m) {
 
   // Gesamtampel: gewichteter Score, Veto-Regeln, 200-Tage-Linie und 3-Tage-Regel
   const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history,
-    { Puls: vix, Schutz: putCall, Stimmung: fg });
+    { Puls: vix, Schutz: putCallScale(putCall, pcLim), Stimmung: fg });
 
-  const diag = diagnose({ phase: phase.code, vix, vixRatio, fg, putCall, fwLevel, fw: m.fruehwarner, stress: macro.stress?.value, hy: r.hySpread?.value,
+  const diag = diagnose({ phase: phase.code, vix, vixRatio, fg, putCall, pcLim, fwLevel, fw: m.fruehwarner, stress: macro.stress?.value, hy: r.hySpread?.value,
     sahm: macro.sahm?.value, yc: r.yieldCurve?.value, erLevel, overall: total.level });
   // Punkt der drei Lagebild-Gruppen = Antwort des Lagebilds (nicht der schlechteste Einzelwert)
   const lageLevel = Object.fromEntries((diag.parts || []).map((p) => [p.q, p.level]));
@@ -1191,9 +1204,9 @@ function newsVerdict(tones, topics) {
 function tippingPoint(model) {
   const now = model.overall, s = model.raw.sentiment || {}, lv = Object.fromEntries(model.signals.map((x) => [x.key, x.level]));
   if (!["green", "yellow"].includes(now)) return "";
-  const worse = { green: "yellow", yellow: "red" };
+  const worse = { green: "yellow", yellow: "red" }, pl = putCallLimits(s.putCall?.avg1y);
   const tries = [["Puls", { yellow: "der VIX auf 20 steigt", red: "der VIX auf 25 steigt" }], ["Stimmung", { red: "Angst & Gier unter 25 fällt" }],
-    ["Schutz", { yellow: "Put/Call auf 0,6 steigt", red: "Put/Call auf 0,8 steigt" }], ["Fruehwarner", { yellow: "ein weiterer Frühwarner rot wird", red: "ein dritter Frühwarner rot wird" }]];
+    ["Schutz", { yellow: `Put/Call auf ${fmt(pl.yellow, 2)} steigt`, red: `Put/Call auf ${fmt(pl.red, 2)} steigt` }], ["Fruehwarner", { yellow: "ein weiterer Frühwarner rot wird", red: "ein dritter Frühwarner rot wird" }]];
   for (const [k, text] of tries) {
     const next = worse[lv[k]];
     if (!next || !text[next]) continue;
@@ -1562,7 +1575,7 @@ function renderSignals(model) {
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
-      ${value}${s.lights && s.btcValue ? fwDots : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>` : `<span class="signal__range num">${s.range || ""}</span>`}${arrowFor(s)}</button>`;
+      ${value}${s.lights && s.btcValue ? fwDots : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("vixCurve"), "VIX entspannt")}${dot(pos("credit"), "Kredit beruhigt")}</span>` : `<span class="signal__range num"${/\d - \d/.test(s.range || "") ? ' data-nowrap' : ""}>${s.range || ""}</span>`}${arrowFor(s)}</button>`;
   }).join("");
 }
 

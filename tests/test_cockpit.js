@@ -133,6 +133,16 @@ test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit
 const answerOf = (x) => { try { const r = C.parseAnswer(x, facts, 5, "Was heisst ein VIX über 30?"); return `${r.general}:${r.refs.join()}`; } catch (e) { return e.invalid ? "verworfen" : e.message; } };
 test("Frage: Marktantwort nur mit bekannten Zahlen und Quellen", () => expect(["ART: MARKT\nANTWORT: Der VIX ist bei 23,5 [2].", "ART: MARKT\nANTWORT: Unter 30.", "ART: MARKT\nANTWORT: Der VIX ist bei 41,2.", "ART: MARKT\nANTWORT: Krise [9].", "ART: ALLGEMEIN\nANTWORT: Ein ETF ist ein Fonds.", "irgendwas"].map(answerOf).join("|"), "false:2|false:|verworfen|verworfen|true:|verworfen"));
 test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLECHT", "red"], ["GUT", "red"], ["KEINE", "red"], ["GUT", "green"], ["GUT", "none"]].map((x) => C.compareTopic(...x)).join(), "news,match,numbers,numbers,match,none"));
+// 18.12.2026: Schutz misst Put/Call am eigenen 1-Jahres-Schnitt (grün darunter, rot ab 10 % darüber)
+const pcDay = (value, avg1y) => { const m = market({ putCall: value }); m.sentiment.putCall.avg1y = avg1y; m.history = [day({ putCall: value }), day({ putCall: value })]; return C.buildModel(m); };
+const schutz = (value, avg1y) => { const x = pcDay(value, avg1y).signals.find((z) => z.key === "Schutz"); return `${x.level} ${x.range}`; };
+test("Schutz: unter dem Jahresschnitt grün", () => expect(schutz(0.75, 0.764), "green 0,76 - 0,84"));
+test("Schutz: am Jahresschnitt gelb", () => expect(schutz(0.76, 0.764), "yellow 0,76 - 0,84"));
+test("Schutz: 10 % darüber rot", () => expect(schutz(0.84, 0.764), "red 0,76 - 0,84"));
+test("Schutz: ohne Jahresschnitt gelten die alten Grenzen", () => expect(schutz(0.7, null), "yellow 0,60 - 0,80"));
+test("Schutz: Vortage mit demselben Schnitt, keine falsche Haltefrist", () => expect(pcDay(0.75, 0.764).overall, "green"));
+test("Schutz: Prozent fällt, wenn Put/Call steigt", () => { const p = [0.6, 0.7, 0.8, 0.9, 1.1].map((v) => pcDay(v, 0.764).score.pct); return p.every((v, i) => !i || v <= p[i - 1]) && p[0] > p[4] ? "" : p.join(" "); });
+test("Schutz: Erklärtext nennt die aktuellen Grenzen", () => { const t = row(pcDay(0.75, 0.764), "Put/Call").desc; return t.includes("0,76 - 0,84") && !/0,6\b|0,8\b/.test(t) ? "" : t; });
 test("Kippt wenn: VIX 25 bei rotem Put/Call", () => expect(C.tippingPoint(C.buildModel(market({ vix: 23.5, putCall: 0.8, fearGreed: 32, fruehwarner: fw(2), below200: true }))), "Gesamt wird rot, wenn der VIX auf 25 steigt"));
 test("Fazit-Anfrage auch ohne Daten möglich", () => C.fazitPrompt(C.buildModel({}), "heute").includes("undefined") ? "undefined im Text" : "");
 

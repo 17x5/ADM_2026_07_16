@@ -369,6 +369,12 @@ def load_cnn() -> dict:
         days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date().isoformat(): rnd(p["y"], 3) for p in data[key]["data"]}
         return dict(sorted(days.items())[-10:])
 
+    def year_avg(key):
+        """Schnitt des letzten Jahres ohne den aktuellen Tag; None bei zu wenig Werten (18.12.2026)."""
+        days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date(): p["y"] for p in data[key]["data"] if p.get("y") is not None}
+        vals = [days[d] for d in sorted(days)][:-1][-252:]
+        return rnd(statistics.fmean(vals), 4) if len(vals) >= 200 else None
+
     fg = data["fear_and_greed"]
     per_day = {}   # ein Wert pro Tag (Intraday-Duplikate zusammenfassen)
     for p in data["fear_and_greed_historical"]["data"]:
@@ -380,7 +386,7 @@ def load_cnn() -> dict:
         "fearGreed": {"value": rnd(fg["score"], 1), "prev": rnd(fg["previous_close"], 1),
                       "week": rnd(fg["previous_1_week"], 1), "rating": fg["rating"]},
         "vix": {"value": rnd(vix), "prev": rnd(vix_prev)},
-        "putCall": {"value": rnd(pc, 3), "prev": rnd(pc_prev, 3)},
+        "putCall": {"value": rnd(pc, 3), "prev": rnd(pc_prev, 3), "avg1y": year_avg("put_call_options")},   # avg1y: Grenze für Smiley Schutz
         "days": {"fearGreed": {d.isoformat(): rnd(v, 1) for d, v in sorted(per_day.items())[-10:]},
                  "vix": by_day("market_volatility_vix"), "putCall": by_day("put_call_options")},   # für load_history
         "parts": {k: {"score": rnd(data[k]["score"], 1), "rating": data[k]["rating"]} for k in CNN_PARTS},
