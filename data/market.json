@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T23:00+00:00",
+  "updated": "2026-12-18T00:48+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 32.0,
@@ -102,10 +102,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-17",
-          17.62
-        ],
         [
           "2025-12-18",
           16.87
@@ -1108,10 +1104,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-17",
-          37.7
-        ],
         [
           "2025-12-18",
           42.4
@@ -2135,30 +2127,30 @@
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3714.2,
-      "prev": 3638.8,
-      "changePct": 2.07,
-      "date": "2026-12-17",
-      "sma50": 3902.68,
-      "diffPct": -4.83
+      "value": 3707.8,
+      "prev": 3734.6,
+      "changePct": -0.72,
+      "date": "2026-12-18",
+      "sma50": 3894.11,
+      "diffPct": -4.78
     },
     "oil": {
-      "value": 80.64,
-      "prev": 78.34,
-      "changePct": 2.94,
-      "date": "2026-12-17",
-      "avg1y": 83.97
+      "value": 80.59,
+      "prev": 80.91,
+      "changePct": -0.4,
+      "date": "2026-12-18",
+      "avg1y": 83.96
     },
     "bitcoin": {
-      "value": 45653.76,
-      "prev": 43988.54,
-      "changePct": 3.79,
-      "date": "2026-12-17",
-      "pct7d": -2.61,
-      "pct30d": -29.65
+      "value": 45140.77,
+      "prev": 44769.47,
+      "changePct": 0.83,
+      "date": "2026-12-18",
+      "pct7d": -3.81,
+      "pct30d": -28.33
     },
     "goldOil": {
-      "avg1y": 54.55
+      "avg1y": 54.52
     }
   },
   "rates": {
@@ -4737,20 +4729,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45653.76,
-      "sma20": 49927.1,
-      "diffPct": -8.56,
+      "price": 45156.43,
+      "sma20": 49174.63,
+      "diffPct": -8.17,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
       "confirms": 1,
       "red": true,
       "chart": [
-        [
-          "2025-12-18",
-          85463.0,
-          89807.0
-        ],
         [
           "2025-12-19",
           88103.0,
@@ -6568,8 +6555,13 @@
         ],
         [
           "2026-12-17",
-          45654.0,
-          49927.0
+          44769.0,
+          49883.0
+        ],
+        [
+          "2026-12-18",
+          45156.0,
+          49175.0
         ]
       ]
     }
@@ -9606,24 +9598,24 @@
     },
     {
       "topic": "aktien",
+      "published": "17.12. 22:05",
+      "source": "Yahoo! Finance Canada",
+      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaGJUelctd2dTbWJJMzVtME9wUVZQSmwwVkptV2UyQlJueGdCMUhSREpjaTlvdVpSVGIxVFM2c1RleFpoNTFtWkE2a0JpRllPNngxRDM5WEFPeUhVOXJwYV9iS3dmVUM2QlRpNkhOeE0yMW9aRENMd3FNX3BSMDVQV1I4NmQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "17.12. 19:25",
+      "source": "CNN",
+      "title": "Wall Street rallies as Nvidia fears ease and confidence returns to AI trade",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8xT0psVjV0ZjZsc04wR3k3LUlQOXl4UkZEWEZnWVdpYU1UTzJISE0tcVhMU05xMFBDNFRJVHlMQlBQQ2g4T1N0cTlsRWt1TS1nVmp3ZV9UVlFvUDhBVFBZRmV2S0JVV1ZPeFBNd1BmRzkzOThE?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "17.12. 16:10",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq rise for second day; Nvidia jumps 8%",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWWNzSERuVkVob0dYRk5ZeUxWM09EVmt2VTk1eExidlF6RW5USDZZbEU5TW95WWJhdS1TcUlEeXNrRFFwNGdTRXV3eWtwV0NuaFl6WmUzU3Y3VFotMzBPOFBLZGNrdnJReXMya3lLNlJWdVZHdEhBRkljOWJEQmo2RVQ1eGhRZXhjc3Zhd0lnd24wLVVOQlBtc9IBngFBVV95cUxOVEZibl9BOWE0RkcwM1FodUh5Z1A5VkYxR3M3c1pGVHlEQzdNV25NT1A5bnlSNkJnNk91ZjJFbXZQLW82a2R5ZVdIUjg2bEp1RTVudFRwLUxCa3BDc0l3bXVFcHh4UVVKaEswaEhNNXFSSXZlTy00OFBJbzhpNVlsMzVrNWV5dEZXSllMcng1eGdwT19FMktxMWZOWmE0UQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 14:23",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Nasdaq, S&P 500 Soar as Nvidia Paces AI Rally; Dow Jumps More Than 700 Points",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN1ZEaWZKa203U3JLYXpLaW5sUkZ4NkFXYzdjVjFBTG1UbnpzLVJaSVNqVVBUTWF1c2xNcC0zeFZ0akF4TDBnamdVMThFaUZKT0V3TXdkbVk3R3ZPaWJQS2xDSFk1ZHZtODZBS2xZVlI0eWdlakJtZlpzM0U1emd5MDJZZ0dvTWRxN05mTXpfWUgyZ0RkdEU4?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 12:46",
-      "source": "Yahoo Finance",
-      "title": "Morning Bid: Europe tightens",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVmRUdHBSaGhuSFp2aTNoYWYwdGN5Rm9LNWk5MjdoNDlxRHI1SUd5eWZkRUVRcGstU2QyX0pwY3JuNi01SGtJb0VibDdJcGhsSTROOGphX2MxZ3locW1vazFIckNFWk5NVGVqa2dqcFhuRFdsT2FidDdkQjBoMFZkV1ZMaHpMZXRPRVZQSGh3?oc=5"
     },
     {
       "topic": "breite",
@@ -9634,10 +9626,17 @@
     },
     {
       "topic": "zinsen",
-      "published": "17.12. 19:03",
+      "published": "17.12. 23:29",
       "source": "Reuters",
-      "title": "Stocks rally with AI-linked shares, euro up after ECB hike",
+      "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "17.12. 22:19",
+      "source": "WSJ",
+      "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5"
     },
     {
       "topic": "kredit",
