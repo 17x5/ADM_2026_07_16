@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-18T09:04+00:00",
+  "updated": "2026-12-18T10:46+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 32.0,
+      "value": 31.2,
       "prev": 32.0,
       "week": 27.8,
       "rating": "fear"
     },
     "vix": {
-      "value": 21.03,
+      "value": 20.85,
       "prev": 20.38
     },
     "putCall": {
@@ -26,8 +26,8 @@
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
-        "2026-12-17": 32.0,
-        "2026-12-18": 32.0
+        "2026-12-17": 31.2,
+        "2026-12-18": 31.2
       },
       "vix": {
         "2026-12-07": 23.26,
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 21.03
+        "2026-12-18": 20.85
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -98,8 +98,8 @@
       25.8,
       24.0,
       28.2,
-      32.0,
-      32.0
+      31.2,
+      31.2
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          21.03
+          20.85
         ]
       ],
       "fearGreed": [
@@ -2111,11 +2111,11 @@
         ],
         [
           "2026-12-17",
-          32.0
+          31.2
         ],
         [
           "2026-12-18",
-          32.0
+          31.2
         ]
       ]
     }
@@ -2136,27 +2136,27 @@
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3685.7,
+      "value": 3664.4,
       "prev": 3734.6,
-      "changePct": -1.31,
+      "changePct": -1.88,
       "date": "2026-12-18",
-      "sma50": 3893.67,
-      "diffPct": -5.34
+      "sma50": 3893.24,
+      "diffPct": -5.88
     },
     "oil": {
-      "value": 80.12,
+      "value": 80.19,
       "prev": 81.51,
-      "changePct": -1.71,
+      "changePct": -1.62,
       "date": "2026-12-18",
       "avg1y": 84.07
     },
     "bitcoin": {
-      "value": 44609.62,
+      "value": 44625.68,
       "prev": 44772.54,
-      "changePct": -0.36,
+      "changePct": -0.33,
       "date": "2026-12-18",
-      "pct7d": -4.95,
-      "pct30d": -29.18
+      "pct7d": -4.91,
+      "pct30d": -29.15
     },
     "goldOil": {
       "avg1y": 54.42
@@ -3441,20 +3441,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.78,
+      "price": 154.9,
       "prevClose": 154.78,
-      "changePct": 0.0,
+      "changePct": 0.08,
       "date": "2026-12-18",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-17",
       "stale": false,
-      "sma200": 150.509,
-      "trendPct": 2.82,
+      "sma200": 150.51,
+      "trendPct": 2.92,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.69,
+      "drawdownPct": -4.61,
       "chart": [
         [
           "2025-12-16",
@@ -4713,7 +4713,7 @@
         ],
         [
           "2026-12-18",
-          154.76,
+          154.9,
           150.51
         ]
       ]
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44609.62,
-      "sma20": 49147.45,
-      "diffPct": -9.23,
+      "price": 44625.68,
+      "sma20": 49148.25,
+      "diffPct": -9.2,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -6569,34 +6569,34 @@
         ],
         [
           "2026-12-18",
-          44610.0,
-          49147.0
+          44626.0,
+          49148.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 154.76,
-    "upper": 159.03,
-    "middle": 153.0,
-    "lower": 146.98,
-    "percentB": 0.646,
-    "bandwidthPct": 7.88,
+    "price": 154.9,
+    "upper": 159.05,
+    "middle": 153.01,
+    "lower": 146.97,
+    "percentB": 0.657,
+    "bandwidthPct": 7.89,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 32.0,
+      "value": 31.2,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 20.95,
+      "vix": 20.83,
       "vix3m": 22.01,
       "limit": 20.91,
-      "green": false,
+      "green": true,
       "chart": [
         [
           "2025-12-17",
@@ -9016,6 +9016,13 @@
         "ruecksetzer"
       ]
     ],
+    "thrust": {
+      "date": "2026-12-17",
+      "pct": -2.83,
+      "target": 7735.0,
+      "active": false,
+      "signalDate": "2026-04-13"
+    },
     "historyFrom": "2023-10-11",
     "chart": [
       [
@@ -12795,7 +12802,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "18.12. 07:55",
+      "published": "18.12. 09:36",
       "source": "Bloomberg",
       "title": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5"
@@ -12809,17 +12816,10 @@
     },
     {
       "topic": "aktien",
-      "published": "17.12. 22:35",
-      "source": "Bloomberg",
-      "title": "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZklXeUI0OXFyNHNsTGVEWUV6MThNbFR0QUIyTHZmaDdtZWJvUUFUaTl0U1BSVUViMUJoWGZCZkg4RW1yZGZCSXpvVDNEbF9iUjBGR3NZdnVnR2RrZURDTThiUzg1VHUta1lmTzFHUDgwZmJLcEdyQ2VMbW9fQ2J3cnl5eFJxUHUxNkN5SEp6ZlJvQUJzNDZPTVFiMHpPSUMwcmhsdnhsdzd1bVM3U2pRWUJnbw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 22:05",
-      "source": "Yahoo! Finance Canada",
+      "published": "17.12. 22:46",
+      "source": "AP News",
       "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaGJUelctd2dTbWJJMzVtME9wUVZQSmwwVkptV2UyQlJueGdCMUhSREpjaTlvdVpSVGIxVFM2c1RleFpoNTFtWkE2a0JpRllPNngxRDM5WEFPeUhVOXJwYV9iS3dmVUM2QlRpNkhOeE0yMW9aRENMd3FNX3BSMDVQV1I4NmQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5"
     },
     {
       "topic": "aktien",
@@ -12829,11 +12829,18 @@
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWWNzSERuVkVob0dYRk5ZeUxWM09EVmt2VTk1eExidlF6RW5USDZZbEU5TW95WWJhdS1TcUlEeXNrRFFwNGdTRXV3eWtwV0NuaFl6WmUzU3Y3VFotMzBPOFBLZGNrdnJReXMya3lLNlJWdVZHdEhBRkljOWJEQmo2RVQ1eGhRZXhjc3Zhd0lnd24wLVVOQlBtc9IBngFBVV95cUxOVEZibl9BOWE0RkcwM1FodUh5Z1A5VkYxR3M3c1pGVHlEQzdNV25NT1A5bnlSNkJnNk91ZjJFbXZQLW82a2R5ZVdIUjg2bEp1RTVudFRwLUxCa3BDc0l3bXVFcHh4UVVKaEswaEhNNXFSSXZlTy00OFBJbzhpNVlsMzVrNWV5dEZXSllMcng1eGdwT19FMktxMWZOWmE0UQ?oc=5"
     },
     {
+      "topic": "aktien",
+      "published": "17.12. 14:23",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Nasdaq, S&P 500 Soar as Nvidia Paces AI Rally; Dow Jumps More Than 700 Points",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN1ZEaWZKa203U3JLYXpLaW5sUkZ4NkFXYzdjVjFBTG1UbnpzLVJaSVNqVVBUTWF1c2xNcC0zeFZ0akF4TDBnamdVMThFaUZKT0V3TXdkbVk3R3ZPaWJQS2xDSFk1ZHZtODZBS2xZVlI0eWdlakJtZlpzM0U1emd5MDJZZ0dvTWRxN05mTXpfWUgyZ0RkdEU4?oc=5"
+    },
+    {
       "topic": "breite",
       "published": "15.12. 21:23",
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYXZpakdLUS16dU1KU0tWZFVaQkFEanA5NmU3OEJJVENQZFNzM05YUjA2eVJ0U0ZtU2ZiS1ZTdkFVaVBmcFA3WUtUQ2dwWmNKRG5udkc5RWNJMXNGZDNPbGFsd0FOU005a1VGT3A1WktjTFVBVkU4eTNiYVpSRUpPdVNJV2NQUXhSX1ZleHhfemJTTXdmcGFwZ0kzc0dueEh1Q3M3dURsTEVvc2Z6cnAyLUZwLUtlTG15dElVNF8ycklFZw?oc=5"
     },
     {
       "topic": "zinsen",
