@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-18T11:23+00:00",
+  "updated": "2026-12-18T13:44+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 31.2,
+      "value": 33.9,
       "prev": 32.0,
       "week": 27.8,
       "rating": "fear"
     },
     "vix": {
-      "value": 20.88,
+      "value": 20.76,
       "prev": 20.38
     },
     "putCall": {
-      "value": 0.883,
-      "prev": 0.906,
-      "avg1y": 0.7661
+      "value": 0.833,
+      "prev": 0.883,
+      "avg1y": 0.7666
     },
     "days": {
       "fearGreed": {
@@ -26,8 +26,8 @@
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
-        "2026-12-17": 31.2,
-        "2026-12-18": 31.2
+        "2026-12-17": 33.9,
+        "2026-12-18": 33.9
       },
       "vix": {
         "2026-12-07": 23.26,
@@ -39,10 +39,9 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 20.88
+        "2026-12-18": 20.76
       },
       "putCall": {
-        "2026-12-04": 0.771,
         "2026-12-07": 0.8,
         "2026-12-08": 0.824,
         "2026-12-09": 0.838,
@@ -51,7 +50,8 @@
         "2026-12-14": 0.865,
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
-        "2026-12-17": 0.883
+        "2026-12-17": 0.883,
+        "2026-12-18": 0.833
       }
     },
     "parts": {
@@ -68,8 +68,8 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 16.8,
-        "rating": "extreme fear"
+        "score": 29.4,
+        "rating": "fear"
       },
       "market_volatility_vix": {
         "score": 50.0,
@@ -98,8 +98,8 @@
       25.8,
       24.0,
       28.2,
-      31.2,
-      31.2
+      33.9,
+      33.9
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          20.88
+          20.76
         ]
       ],
       "fearGreed": [
@@ -2111,11 +2111,11 @@
         ],
         [
           "2026-12-17",
-          31.2
+          33.9
         ],
         [
           "2026-12-18",
-          31.2
+          33.9
         ]
       ]
     }
@@ -2136,27 +2136,27 @@
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3666.9,
+      "value": 3656.6,
       "prev": 3734.6,
-      "changePct": -1.81,
+      "changePct": -2.09,
       "date": "2026-12-18",
-      "sma50": 3893.29,
-      "diffPct": -5.81
+      "sma50": 3893.08,
+      "diffPct": -6.07
     },
     "oil": {
-      "value": 79.91,
+      "value": 80.62,
       "prev": 81.51,
-      "changePct": -1.96,
+      "changePct": -1.09,
       "date": "2026-12-18",
       "avg1y": 84.07
     },
     "bitcoin": {
-      "value": 44522.2,
+      "value": 43937.51,
       "prev": 44772.54,
-      "changePct": -0.56,
+      "changePct": -1.87,
       "date": "2026-12-18",
-      "pct7d": -5.14,
-      "pct30d": -29.32
+      "pct7d": -6.38,
+      "pct30d": -30.24
     },
     "goldOil": {
       "avg1y": 54.42
@@ -3441,20 +3441,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.86,
+      "price": 154.94,
       "prevClose": 154.78,
-      "changePct": 0.05,
+      "changePct": 0.1,
       "date": "2026-12-18",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-17",
       "stale": false,
-      "sma200": 150.509,
-      "trendPct": 2.89,
+      "sma200": 150.51,
+      "trendPct": 2.94,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.63,
+      "drawdownPct": -4.58,
       "chart": [
         [
           "2025-12-16",
@@ -4713,7 +4713,7 @@
         ],
         [
           "2026-12-18",
-          154.86,
+          154.94,
           150.51
         ]
       ]
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44519.7,
-      "sma20": 49142.95,
-      "diffPct": -9.41,
+      "price": 43932.68,
+      "sma20": 49113.6,
+      "diffPct": -10.55,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -6569,31 +6569,31 @@
         ],
         [
           "2026-12-18",
-          44520.0,
-          49143.0
+          43933.0,
+          49114.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 154.86,
-    "upper": 159.04,
+    "price": 154.94,
+    "upper": 159.05,
     "middle": 153.01,
     "lower": 146.97,
-    "percentB": 0.653,
+    "percentB": 0.66,
     "bandwidthPct": 7.89,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 31.2,
+      "value": 33.9,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 20.86,
+      "vix": 20.77,
       "vix3m": 22.01,
       "limit": 20.91,
       "green": true,
@@ -12802,9 +12802,16 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "18.12. 11:53",
-      "source": "Bloomberg",
-      "title": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
+      "published": "18.12. 14:10",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMXpMMVpaRlIxLXJpUDJjTjZNa2JFSXdBYy0zUzJ3U21HT2dCazJhX0V6SktUQUZQUnFUWkFqNGs3eUpnRVVvX0xZX011dkd3WmRWbktYaEVWVllMUzZxR1pOV0laSFAxUGRreC1vd0wtVmo5aEVEYlZVay1rYUpHMDdiZ3lsNV9kV1V4NkYtYzI1Zw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "18.12. 13:59",
+      "source": "Bloomberg.com",
+      "title": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5"
     },
     {
@@ -12816,24 +12823,17 @@
     },
     {
       "topic": "aktien",
-      "published": "17.12. 22:46",
-      "source": "AP News",
-      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 19:39",
+      "published": "17.12. 23:37",
       "source": "Yahoo Finance",
       "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "17.12. 16:10",
-      "source": "CNBC TV18",
-      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq rise for second day; Nvidia jumps 8%",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWWNzSERuVkVob0dYRk5ZeUxWM09EVmt2VTk1eExidlF6RW5USDZZbEU5TW95WWJhdS1TcUlEeXNrRFFwNGdTRXV3eWtwV0NuaFl6WmUzU3Y3VFotMzBPOFBLZGNrdnJReXMya3lLNlJWdVZHdEhBRkljOWJEQmo2RVQ1eGhRZXhjc3Zhd0lnd24wLVVOQlBtc9IBngFBVV95cUxOVEZibl9BOWE0RkcwM1FodUh5Z1A5VkYxR3M3c1pGVHlEQzdNV25NT1A5bnlSNkJnNk91ZjJFbXZQLW82a2R5ZVdIUjg2bEp1RTVudFRwLUxCa3BDc0l3bXVFcHh4UVVKaEswaEhNNXFSSXZlTy00OFBJbzhpNVlsMzVrNWV5dEZXSllMcng1eGdwT19FMktxMWZOWmE0UQ?oc=5"
+      "published": "17.12. 22:46",
+      "source": "AP News",
+      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5"
     },
     {
       "topic": "breite",
@@ -12841,13 +12841,6 @@
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "17.12. 22:19",
-      "source": "WSJ",
-      "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5"
     },
     {
       "topic": "zinsen",
