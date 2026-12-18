@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-18T18:05+00:00",
+  "updated": "2026-12-18T18:36+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 40.6,
+      "value": 40.5,
       "prev": 32.0,
       "week": 27.8,
       "rating": "fear"
     },
     "vix": {
-      "value": 18.15,
+      "value": 18.12,
       "prev": 20.38
     },
     "putCall": {
-      "value": 0.833,
+      "value": 0.834,
       "prev": 0.883,
       "avg1y": 0.7666
     },
@@ -27,7 +27,7 @@
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
         "2026-12-17": 37.4,
-        "2026-12-18": 40.6
+        "2026-12-18": 40.5
       },
       "vix": {
         "2026-12-07": 23.26,
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 18.15
+        "2026-12-18": 18.12
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -51,12 +51,12 @@
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
-        "2026-12-18": 0.833
+        "2026-12-18": 0.834
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 13.6,
+        "score": 13.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -68,7 +68,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 29.4,
+        "score": 29.0,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -99,7 +99,7 @@
       24.0,
       28.2,
       37.4,
-      40.6
+      40.5
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          18.15
+          18.12
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-18",
-          40.6
+          40.5
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7292.75,
+      "value": 7295.62,
       "prev": 7196.6,
-      "changePct": 1.34,
+      "changePct": 1.38,
       "date": "2026-12-18",
-      "sma200": 7379.37,
+      "sma200": 7379.39,
       "below200": true
     },
     "move": {
-      "value": 88.02,
+      "value": 88.03,
       "prev": 87.84,
-      "changePct": 0.2,
+      "changePct": 0.21,
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3670.6,
+      "value": 3675.6,
       "prev": 3734.6,
-      "changePct": -1.71,
+      "changePct": -1.58,
       "date": "2026-12-18",
-      "sma50": 3893.37,
-      "diffPct": -5.71
+      "sma50": 3893.46,
+      "diffPct": -5.6
     },
     "oil": {
-      "value": 81.04,
+      "value": 81.17,
       "prev": 81.51,
-      "changePct": -0.58,
+      "changePct": -0.42,
       "date": "2026-12-18",
       "avg1y": 84.08
     },
     "bitcoin": {
-      "value": 45775.34,
+      "value": 45872.33,
       "prev": 44772.54,
-      "changePct": 2.24,
+      "changePct": 2.46,
       "date": "2026-12-18",
-      "pct7d": -2.45,
-      "pct30d": -27.31
+      "pct7d": -2.25,
+      "pct30d": -27.17
     },
     "goldOil": {
       "avg1y": 54.42
@@ -4721,15 +4721,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 266.86,
+      "price": 266.83,
       "sma50": 273.09,
-      "diffPct": -2.28,
+      "diffPct": -2.29,
       "red": true
     },
     "breadth": {
-      "price": 215.48,
+      "price": 215.44,
       "sma50": 216.24,
-      "diffPct": -0.36,
+      "diffPct": -0.37,
       "red": true
     },
     "credit": {
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45782.71,
-      "sma20": 49206.1,
-      "diffPct": -6.96,
+      "price": 45872.33,
+      "sma20": 49210.58,
+      "diffPct": -6.78,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6569,8 +6569,8 @@
         ],
         [
           "2026-12-18",
-          45783.0,
-          49206.0
+          45872.0,
+          49211.0
         ]
       ]
     }
@@ -6588,14 +6588,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 40.6,
+      "value": 40.5,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 18.21,
-      "vix3m": 20.83,
-      "limit": 19.79,
+      "vix": 18.11,
+      "vix3m": 20.78,
+      "limit": 19.74,
       "green": true,
       "chart": [
         [
@@ -7604,7 +7604,7 @@
         ],
         [
           "2026-12-18",
-          0.874
+          0.872
         ]
       ]
     },
@@ -7673,11 +7673,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-18",
-    "price": 7292.51,
+    "price": 7295.45,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.73,
-    "sma200": 7379.37,
+    "drawdownPct": -6.7,
+    "sma200": 7379.39,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8937,7 +8937,7 @@
       ],
       [
         "2026-12-18",
-        7293.0,
+        7295.0,
         7379.0
       ]
     ]
@@ -12803,13 +12803,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "18.12. 18:19",
-      "source": "Bloomberg",
-      "title": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "18.12. 16:15",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
@@ -12835,6 +12828,13 @@
       "source": "Yahoo Finance",
       "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "18.12. 14:10",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMXpMMVpaRlIxLXJpUDJjTjZNa2JFSXdBYy0zUzJ3U21HT2dCazJhX0V6SktUQUZQUnFUWkFqNGs3eUpnRVVvX0xZX011dkd3WmRWbktYaEVWVllMUzZxR1pOV0laSFAxUGRreC1vd0wtVmo5aEVEYlZVay1rYUpHMDdiZ3lsNV9kV1V4NkYtYzI1Zw?oc=5"
     },
     {
       "topic": "breite",
@@ -12881,7 +12881,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
