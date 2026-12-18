@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 09:20";</script>
+<script>const APP_VERSION = "2026-12-18 | 09:28";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -137,11 +137,14 @@ button:disabled { cursor: default; }
 .pcard__bar[data-level] { background: var(--lc); }
 .pcard__bar[data-level="red"], .pcard__bar[data-level="green"] { color: #fff; }
 .pcard__since { font-weight: 500; white-space: nowrap; }
-.pcard__rng { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; color: #0B0E13; background: #fff; border: 0; border-radius: 6px; padding: 1px 5px; min-width: 32px; flex-shrink: 0; cursor: pointer; }
+.pcard__rng { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; line-height: 18px; height: 18px; color: var(--text); background: #46505C; border: 0; border-radius: 5px; padding: 0 5px; min-width: 32px; flex-shrink: 0; cursor: pointer;
+  box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s; }   /* wie die Gemini-Tasten (18.12.2026) */
+.pcard__rng:active { transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
 /* Zeitraum als Knöpfe (18.12.2026), auf der Kachel und im Phasen-Fenster */
 .pranges { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 0; }
-.pranges button { font-size: 12px; min-width: 44px; min-height: 28px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: none; color: var(--muted); }
-.pranges button[aria-pressed="true"] { background: var(--line); color: var(--text); font-weight: 700; }
+.pranges button { font-size: 12px; font-weight: 700; min-width: 44px; min-height: 28px; padding: 2px 10px; border-radius: 5px; border: 0; background: #46505C; color: var(--text);
+  box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
+.pranges button[aria-pressed="true"] { background: var(--card); color: var(--green-text); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
 .sheet .pranges { padding: 0; margin-left: auto; margin-right: 4px; }
 .sheet .block h3 { font-size: 13px; margin: 0; color: var(--muted); }
 .odds { display: flex; height: 22px; border-radius: 5px; overflow: hidden; gap: 2px; }
