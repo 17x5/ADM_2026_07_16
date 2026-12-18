@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T17:05+00:00",
+  "updated": "2026-12-18T17:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -8,11 +8,11 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 18.03,
+      "value": 17.89,
       "prev": 20.38
     },
     "putCall": {
-      "value": 0.831,
+      "value": 0.83,
       "prev": 0.883,
       "avg1y": 0.7666
     },
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 18.03
+        "2026-12-18": 17.89
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -51,7 +51,7 @@
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
-        "2026-12-18": 0.831
+        "2026-12-18": 0.83
       }
     },
     "parts": {
@@ -60,7 +60,7 @@
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 42.2,
+        "score": 42.0,
         "rating": "fear"
       },
       "stock_price_breadth": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          18.03
+          17.89
         ]
       ],
       "fearGreed": [
@@ -2122,41 +2122,41 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7310.48,
+      "value": 7307.13,
       "prev": 7196.6,
-      "changePct": 1.58,
+      "changePct": 1.54,
       "date": "2026-12-18",
-      "sma200": 7379.46,
+      "sma200": 7379.44,
       "below200": true
     },
     "move": {
-      "value": 88.17,
+      "value": 88.1,
       "prev": 87.84,
-      "changePct": 0.38,
+      "changePct": 0.3,
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3668.2,
+      "value": 3663.2,
       "prev": 3734.6,
-      "changePct": -1.78,
+      "changePct": -1.91,
       "date": "2026-12-18",
-      "sma50": 3893.32,
-      "diffPct": -5.78
+      "sma50": 3893.22,
+      "diffPct": -5.91
     },
     "oil": {
-      "value": 80.69,
+      "value": 80.95,
       "prev": 81.51,
-      "changePct": -1.01,
+      "changePct": -0.69,
       "date": "2026-12-18",
-      "avg1y": 84.07
+      "avg1y": 84.08
     },
     "bitcoin": {
-      "value": 45400.03,
+      "value": 45566.97,
       "prev": 44772.54,
-      "changePct": 1.4,
+      "changePct": 1.77,
       "date": "2026-12-18",
-      "pct7d": -3.26,
-      "pct30d": -27.92
+      "pct7d": -2.91,
+      "pct30d": -27.66
     },
     "goldOil": {
       "avg1y": 54.42
@@ -4721,16 +4721,16 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 268.14,
-      "sma50": 273.12,
-      "diffPct": -1.82,
+      "price": 267.72,
+      "sma50": 273.11,
+      "diffPct": -1.97,
       "red": true
     },
     "breadth": {
-      "price": 216.32,
-      "sma50": 216.26,
-      "diffPct": 0.03,
-      "red": false
+      "price": 215.99,
+      "sma50": 216.25,
+      "diffPct": -0.12,
+      "red": true
     },
     "credit": {
       "value": 3.71,
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45400.03,
-      "sma20": 49186.97,
-      "diffPct": -7.7,
+      "price": 45566.97,
+      "sma20": 49195.31,
+      "diffPct": -7.38,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6569,8 +6569,8 @@
         ],
         [
           "2026-12-18",
-          45400.0,
-          49187.0
+          45567.0,
+          49195.0
         ]
       ]
     }
@@ -6593,9 +6593,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 18.06,
-      "vix3m": 20.82,
-      "limit": 19.78,
+      "vix": 17.89,
+      "vix3m": 20.66,
+      "limit": 19.63,
       "green": true,
       "chart": [
         [
@@ -7604,7 +7604,7 @@
         ],
         [
           "2026-12-18",
-          0.867
+          0.866
         ]
       ]
     },
@@ -7673,11 +7673,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-18",
-    "price": 7310.82,
+    "price": 7306.04,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.5,
-    "sma200": 7379.46,
+    "drawdownPct": -6.56,
+    "sma200": 7379.44,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8937,7 +8937,7 @@
       ],
       [
         "2026-12-18",
-        7311.0,
+        7306.0,
         7379.0
       ]
     ]
@@ -8952,6 +8952,7 @@
     "fromPeakPct": -7.96,
     "symbol": "wolke",
     "signals": [
+      "kleine Firmen schwächer",
       "Credit Spreads steigen"
     ],
     "history": [
@@ -12802,6 +12803,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "18.12. 16:15",
+      "source": "CNBC TV18",
+      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZXJMaEN6ZWgyMEZ2UXZBcllyWnlLRjF0Tkk1UzFWSmROYW15Q3BQUTdFSjVRUGtWZ0tJVjhMaXZWRmx6ZG93T0dGLVJSSUpmWEtEQ2ZnVzFGS1JLS3Q2a09UM1RmNGk5RzJrdFpwVUhPSGJ4QV9xNmJpT1hwU28zN0lhSUVTa3dqcU9jZ3Z1ZTBRbHotdW12bVlFcGpjczh5VllxMzIyOUFoQWpaOGpmcVM4cmo1bG1GX2lOTXlHbGdqMU1uTlNN0gHMAUFVX3lxTE53ZElvbzM0a1dPdHZ2bnBIYzItbXZfOTktaVRMei1mdjRQZk45b1RVVkdWVm9VWnF4R2FESlNGY3gxeUdpVW1YcHVlb2dvUENfOTk2VG5LUGNaNzRIT3NiN2x1V2ROVEpwZTNCOVA2ZW43MlR5Wnc5SHd5YW9CZ1pvRFh5aW82VkJheWNhcV9LUF9lekNKcjdUZjdWWjV3R2dENEppcDd3aTJwVy1pVDVHRVNNbjBHa0VrQUFCNG92VVFBcWZrM0stM3hEZw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "18.12. 16:09",
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
@@ -12827,13 +12835,6 @@
       "source": "Reuters",
       "title": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "17.12. 23:37",
-      "source": "Yahoo Finance",
-      "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5"
     },
     {
       "topic": "breite",
