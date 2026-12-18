@@ -6,7 +6,7 @@ Schreibt data/history.json:
   errors: [Meldungen]
 
 Quellen: Yahoo (S&P 500, VIX, SPY, RSP, IWM ab 1990 bzw. Börsengang),
-CNN (Angst & Gier und Marktbreite, so weit CNN zurück liefert),
+CNN (Angst & Gier, Marktbreite und Put/Call, so weit CNN zurück liefert),
 FRED (Credit Spreads BAMLH0A0HYM2, ergänzt 17.12.2026).
 Wird nur von Hand gestartet (.github/workflows/fetch-history.yml).
 """
@@ -53,7 +53,8 @@ def cnn_history() -> tuple[dict, str]:
     pick = lambda key: sorted({day(p["x"] / 1000): round(float(p["y"]), 2)
                                for p in best.get(key, {}).get("data", []) if p.get("y") is not None}.items())
     return {"fearGreed": [list(x) for x in pick("fear_and_greed_historical")],
-            "breadth": [list(x) for x in pick("stock_price_breadth")]}, used
+            "breadth": [list(x) for x in pick("stock_price_breadth")],
+            "putCall": [list(x) for x in pick("put_call_options")]}, used   # Smiley Schutz (18.12.2026)
 
 
 def fred_history(series_id: str) -> list[list]:
