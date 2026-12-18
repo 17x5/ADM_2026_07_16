@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 08:17";</script>
+<script>const APP_VERSION = "2026-12-18 | 08:37";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -136,12 +136,13 @@ button:disabled { cursor: default; }
   background: var(--neutral); color: var(--bg); text-align: left; }
 .pcard__bar[data-level] { background: var(--lc); }
 .pcard__bar[data-level="red"], .pcard__bar[data-level="green"] { color: #fff; }
-.pcard__since { font-weight: 500; white-space: nowrap; }   /* Titel: «Rücksetzer: 29 Tage seit 19. Nov 2026» (18.12.2026) */
+.pcard__since { font-weight: 500; white-space: nowrap; }
+.pcard__rng { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; color: #0B0E13; background: #fff; border: 0; border-radius: 6px; padding: 1px 8px; min-width: 40px; cursor: pointer; }   /* Titel: «Rücksetzer: 29 Tage seit 19. Nov 2026» (18.12.2026) */
 /* Zeitraum als Knöpfe (18.12.2026), auf der Kachel und im Phasen-Fenster */
 .pranges { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 0; }
 .pranges button { font-size: 12px; min-width: 44px; min-height: 28px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: none; color: var(--muted); }
 .pranges button[aria-pressed="true"] { background: var(--line); color: var(--text); font-weight: 700; }
-.sheet .pranges { padding: 0; }
+.sheet .pranges { padding: 0; margin-left: auto; margin-right: 4px; }
 .sheet .block h3 { font-size: 13px; margin: 0; color: var(--muted); }
 .odds { display: flex; height: 22px; border-radius: 5px; overflow: hidden; gap: 2px; }
 .odds span { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; min-width: 34px; }
@@ -337,7 +338,8 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
 .sheet { position: fixed; inset: 0; z-index: 10; background: rgb(0 0 0 / 0.55); display: flex; align-items: flex-end; justify-content: center; }
 .sheet[hidden] { display: none; }
 .sheet__box { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--frame); border-bottom: none; border-radius: 16px 16px 0 0;
-  padding: 8px 14px 20px; display: flex; flex-direction: column; gap: 8px; animation: sheetUp 0.2s ease-out; }
+  padding: 8px 14px 20px; display: flex; flex-direction: column; gap: 8px; animation: sheetUp 0.2s ease-out;
+  max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; }   /* hohes Fenster scrollt (18.12.2026) */
 @keyframes sheetUp { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .sheet__box { animation: none; } }
 .sheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
@@ -381,7 +383,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out
   </section>
 
   <section class="card pcard" id="phaseCard" aria-label="Marktphase S&P 500">
-    <button type="button" class="pcard__bar" id="phaseBar" data-action="chart" data-chart="phase" aria-label="Kursverlauf nach Marktphase öffnen">Marktphase –</button>
+    <div class="pcard__bar" id="phaseBar" data-action="chart" data-chart="phase" role="button" tabindex="0" aria-label="Kursverlauf nach Marktphase öffnen">Marktphase –</div>
     <div id="phaseRanges"></div>
     <button type="button" class="pcard__line" id="phaseLine" data-action="chart" data-chart="phase" aria-label="Kursverlauf nach Marktphase öffnen"></button>
   </section>
@@ -490,6 +492,25 @@ function phaseAt(ph, date) {
   let c = null;
   for (const [d, code] of h) { if (d > date) break; c = code; }
   return c;
+}
+// Anzeige im Nachhinein (18.12.2026): Eine neue Richtung beginnt am Wendepunkt (Hoch bzw. Tief), nicht erst bei der 8-%-Bestätigung.
+// Nur für Kachel und Fenster; Score, Lagebild und Push bleiben bei der Bestätigung.
+const PHASE_UP = { aufwaerts: true, erholung: true };
+function phaseView(mp) {
+  const h = (mp.history || []).map((x) => [...x]), c = mp.chart || [];
+  let legStart = c[0]?.[0];
+  for (let i = 1; i < h.length && c.length; i++) {
+    const [d, code] = h[i], prev = h[i - 1][1];
+    if (!!PHASE_UP[code] === !!PHASE_UP[prev]) continue;          // gleiche Richtung: Wechsel bei der Schwelle, keine Verschiebung
+    const span = c.filter((r) => r[0] >= legStart && r[0] < d);
+    if (span.length) {
+      const ext = span.reduce((a, r) => (PHASE_UP[prev] ? r[1] > a[1] : r[1] < a[1]) ? r : a);
+      const start = c[c.indexOf(ext) + 1]?.[0];                   // neue Phase ab dem Tag nach dem Wendepunkt
+      if (start && start < d && start > h[i - 1][0]) h[i][0] = start;
+    }
+    legStart = h[i][0];
+  }
+  return { ...mp, history: h, since: h.at(-1)?.[0] || mp.since, confirmed: mp.since };
 }
 const PHASE_DESC = "Zeigt, in welcher Phase der S&P 500 steckt: Aufwärtstrend (über dem letzten Hoch), Rücksetzer (mindestens 8 % gefallen), "
   + "Abwärtstrend (unter das letzte Tief gefallen) oder Erholung (mindestens 8 % vom Tief gestiegen). "
@@ -1072,7 +1093,7 @@ function buildModel(m) {
     { key: "Fruehwarner", name: "Früh&shy;warner", src: btcK(btcPrice) ? "Bitcoin" : `${fwCount(m.fruehwarner) || 3} Signale`,
       btcValue: btcK(btcPrice), btcLevel: btcK(btcPrice) ? btcLight(m.fruehwarner?.bitcoin) : null, tab: "ind", group: "finanz", focus: "", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Phase", name: "Phase", src: "S&P 500", tab: "ind", group: "boerse", focus: "Marktphase", value: mp ? MPHASE[mp.code].short : "–",
-      range: mp ? `seit ${isoToDayMonth(mp.since)}` : "", level: mp ? MPHASE[mp.code].level : "none", trend: null },
+      range: mp ? `seit ${isoToDayMonth(phaseView(mp).since)}` : "", level: mp ? MPHASE[mp.code].level : "none", trend: null },
     { key: "Erholung", name: "Erholung", src: "3 Signale", tab: "ind", group: "erholung", focus: "", recovery: m.erholung || {}, level: erLevel, trend: null },
   ];
 
@@ -1554,7 +1575,7 @@ const PHASE_SYMBOL_NAME = { sonne: "Sonne: ruhig, keine Warnsignale", wolke: "Wo
 // Zeitleiste als Strich (18.12.2026): Name über dem Strich, aktuelle Phase volle Farbe, vergangene blass, Wetter-Symbol rechts am Ende
 function phaseTimeline(mp, rangeKey, today) {
   const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
-  const W = 388, x0 = 4, x1 = W - 4, xe = mp.symbol ? x1 - 30 : x1, ly = 21, lw = 6, t = (iso) => new Date(`${iso}T12:00:00Z`).getTime();
+  const W = 388, x0 = 4, x1 = W - 4, xe = mp.symbol ? x1 - 30 : x1, ly = 24, lw = 8, t = (iso) => new Date(`${iso}T12:00:00Z`).getTime();
   const end = t(today), start = end - span * 864e5, X = (ms) => x0 + (Math.max(ms, start) - start) / (end - start) * (xe - x0);
   const segs = mp.history.map(([d, code], i) => ({ code, a: t(d), b: i + 1 < mp.history.length ? t(mp.history[i + 1][0]) : end }))
     .filter((g) => g.b > start);
@@ -1563,8 +1584,8 @@ function phaseTimeline(mp, rangeKey, today) {
   segs.forEach((g, i) => {
     const cur = i === segs.length - 1, P = MPHASE[g.code], xa = X(g.a) + (i ? 1 : 0), w = Math.max(X(g.b) - xa - (cur ? 0 : 1), 1.5);
     out.push(`<rect x="${xa.toFixed(1)}" y="${ly - lw / 2}" width="${w.toFixed(1)}" height="${lw}" rx="1.5" fill="${cur ? P.color : P.past}"/>`);
-    const name = [P.label, P.short].find((n) => w >= n.length * 6.4 + 4);   // 11 px fett: ca. 6,4 px pro Zeichen
-    if (name) out.push(`<text x="${xa.toFixed(1)}" y="${ly - 7}" font-size="11" font-weight="700" fill="${cur ? P.color : P.past}">${name}</text>`);
+    const name = [P.label, P.short].find((n) => w >= n.length * 7.2 + 4);   // 12,5 px: ca. 7,2 px pro Zeichen
+    if (name) out.push(`<text x="${xa.toFixed(1)}" y="${ly - 9}" font-size="12.5" font-weight="${cur ? 700 : 600}" fill="${cur ? P.color : "#C9CFD6"}">${name}</text>`);
   });
   if (mp.symbol && PHASE_ICON[mp.symbol] && segs.length) {
     const c = MPHASE[segs.at(-1).code].color, sz = 24;
@@ -1584,6 +1605,42 @@ function phaseTimeline(mp, rangeKey, today) {
   return `<svg viewBox="0 0 ${W} ${ty + 16}" role="img" aria-label="Marktphasen der letzten ${rangeKey.replace("M", " Monate").replace("3J", "3 Jahre")}">${out.join("")}</svg>`;
 }
 
+// Kachel als kleine Kurskurve (18.12.2026): Kurve und Fläche in der Phasenfarbe, Wetter-Symbol rechts
+function phaseMiniSvg(mp, rangeKey, today) {
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
+  const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
+  if (rows.length < 20) return phaseTimeline(mp, rangeKey, today);
+  const W = 388, H = 92, PL = 4, PR = mp.symbol ? 34 : 4, PT = 6, PB = 16, yb = H - PB;
+  const vals = rows.map((r) => r[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
+  const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR), y = (v) => PT + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (yb - PT);
+  const segs = [];
+  rows.forEach((r, i) => {
+    const code = phaseAt(mp, r[0]) || segs.at(-1)?.code || mp.code;
+    if (segs.at(-1)?.code === code) segs.at(-1).b = i;
+    else segs.push({ code, a: Math.max(i - 1, 0), b: i });
+  });
+  const out = segs.map(({ code, a, b }) => {
+    const c = MPHASE[code].color, pts = [];
+    for (let i = a; i <= b; i++) pts.push(`${x(i).toFixed(1)},${y(rows[i][1]).toFixed(1)}`);
+    return `<polygon points="${x(a).toFixed(1)},${yb} ${pts.join(" ")} ${x(b).toFixed(1)},${yb}" fill="${c}" fill-opacity="0.25"/>`
+      + `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  });
+  const cur = MPHASE[segs.at(-1).code].color;
+  out.push(`<circle cx="${x(rows.length - 1)}" cy="${y(rows.at(-1)[1])}" r="3.5" fill="${cur}" stroke="var(--card)" stroke-width="1.2"/>`);
+  if (mp.symbol && PHASE_ICON[mp.symbol]) out.push(`<svg x="${W - 26}" y="${(yb - 24) / 2}" width="24" height="24" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>`);
+  for (let i = 1; i < rows.length; i++) {          // Monate: 6 M jeden, 1 J jeden zweiten, 3 J nur Januar
+    const d = rows[i][0], m = Number(d.slice(5, 7)) - 1;
+    if (d.slice(5, 7) === rows[i - 1][0].slice(5, 7)) continue;
+    const show = rangeKey === "6M" ? true : rangeKey === "3J" ? m === 0 : m % 2 === 0, xm = x(i);
+    out.push(`<line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${yb}" y2="${yb + 3}" stroke="#5A636E"/>`);
+    if (show && xm < W - PR - 30 && xm > PL + 8)
+      out.push(`<text x="${xm.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="9.5" fill="#9AA3AE">${rangeKey === "3J" ? d.slice(0, 4) : MONTHS[m]}</text>`);
+  }
+  out.push(`<text x="${W - PR}" y="${H - 3}" text-anchor="end" font-size="9.5" font-weight="700" fill="#E6E9EE">heute</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${out.join("")}</svg>`;
+}
+
 function renderPhase(model) {
   const mp = model.mphase && phaseView(model.mphase), lvl = mp ? MPHASE[mp.code].level : "none", today = zurichToday();
   $("phaseCard").dataset.level = lvl;
@@ -1598,9 +1655,10 @@ function renderPhase(model) {
   const P = MPHASE[mp.code];   // Kopfzeile und Rahmen in der Phasenfarbe (Rücksetzer orange)
   for (const el of [$("phaseCard"), $("phaseBar")]) el.style.setProperty("--lc", P.color);
   $("phaseBar").style.color = P.ink;
-  $("phaseBar").innerHTML = `<span>${MPHASE[mp.code].label}:</span><span class="pcard__since">${daysSince(mp.since, today)} Tage lang, seit ${longDate(mp.since)}</span>`;
-  $("phaseRanges").innerHTML = rangeButtons();
-  $("phaseLine").innerHTML = phaseTimeline(mp, ui.phaseRange, today);
+  $("phaseBar").innerHTML = `<span>${MPHASE[mp.code].label}:</span><span class="pcard__since">${daysSince(mp.since, today)} Tage lang, seit ${longDate(mp.since)}</span>`
+    + `<button type="button" class="pcard__rng" data-action="phase-cycle" aria-label="Zeitraum wechseln">${PHASE_RANGES.find((r) => r[0] === ui.phaseRange)?.[1] || "1 J"}</button>`;
+  $("phaseRanges").innerHTML = "";   // Zeitraum-Knopf rechts im Kopf (18.12.2026)
+  $("phaseLine").innerHTML = phaseMiniSvg(mp, ui.phaseRange, today);   // Kurve (18.12.2026); ohne Kursdaten Strich als Ersatz
 }
 
 function renderEtfs(model) {
@@ -1799,31 +1857,12 @@ function chartSvg(c) {
 // Phasen-Fenster (18.12.2026): Kurskurve S&P 500 in der Phasenfarbe, Fläche darunter 25 % Deckkraft, Hoch und Tief als Linien
 const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
-// Anzeige im Nachhinein (18.12.2026): Eine neue Richtung beginnt am Wendepunkt (Hoch bzw. Tief), nicht erst bei der 8-%-Bestätigung.
-// Nur für Kachel und Fenster; Score, Lagebild und Push bleiben bei der Bestätigung.
-const PHASE_UP = { aufwaerts: true, erholung: true };
-function phaseView(mp) {
-  const h = (mp.history || []).map((x) => [...x]), c = mp.chart || [];
-  let legStart = c[0]?.[0];
-  for (let i = 1; i < h.length && c.length; i++) {
-    const [d, code] = h[i], prev = h[i - 1][1];
-    if (!!PHASE_UP[code] === !!PHASE_UP[prev]) continue;          // gleiche Richtung: Wechsel bei der Schwelle, keine Verschiebung
-    const span = c.filter((r) => r[0] >= legStart && r[0] < d);
-    if (span.length) {
-      const ext = span.reduce((a, r) => (PHASE_UP[prev] ? r[1] > a[1] : r[1] < a[1]) ? r : a);
-      const start = c[c.indexOf(ext) + 1]?.[0];                   // neue Phase ab dem Tag nach dem Wendepunkt
-      if (start && start < d && start > h[i - 1][0]) h[i][0] = start;
-    }
-    legStart = h[i][0];
-  }
-  return { ...mp, history: h, since: h.at(-1)?.[0] || mp.since, confirmed: mp.since };
-}
 function phaseChartSvg(mp, rangeKey, today) {
   const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
   if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  const W = 360, H = 210, PL = 4, PR = 44, PT = 14, PB = 22;
+  const W = 360, H = 175, PL = 4, PR = 44, PT = 12, PB = 22;
   const vals = rows.map((r) => r[1]), lines = [[mp.peak, "Hoch", "dotted"], [mp.low, "Tief", "dashed"]].filter(([v]) => isNum(v));
   const lo0 = Math.min(...vals), hi0 = Math.max(...vals);
   const show = lines.filter(([v]) => v >= lo0 - (hi0 - lo0) * 0.25 && v <= hi0 + (hi0 - lo0) * 0.25);   // Tief nur, wenn es nicht zu weit weg liegt
@@ -1857,10 +1896,10 @@ function phaseChartSvg(mp, rangeKey, today) {
 }
 // Was bisher folgte (S&P 500 1991–2026, ab Bestätigung gezählt; 18.12.2026)
 const PHASE_FACTS = {
-  aufwaerts: "Ein Aufwärtstrend dauerte typisch rund 7 Monate. 12 Monate später lag der S&P 500 in 87 % der Fälle höher (Median +12 %).",
-  ruecksetzer: "Von 40 Rücksetzern endeten 26 ohne neues Tief, 14 gingen in einen Abwärtstrend über. Typische Dauer 3–4 Wochen. 12 Monate später lag der S&P 500 in 77 % der Fälle höher (Median +13 %).",
-  abwaerts: "Ein Abwärtstrend dauerte typisch 3 Wochen bis zur nächsten Erholung, kann sich aber wiederholen. 12 Monate später lag der S&P 500 nur in 48 % der Fälle höher (Median −2 %).",
-  erholung: "Von 44 Erholungen führten 26 zu einem neuen Hoch, 12 zurück in einen Rücksetzer, 6 in einen Abwärtstrend. 12 Monate später lag der S&P 500 in 69 % der Fälle höher (Median +15 %).",
+  aufwaerts: "Typisch rund 7 Monate. Nach 12 Monaten in 87 % der Fälle höher.",
+  ruecksetzer: "26 von 40 endeten ohne neues Tief, 14 wurden zum Abwärtstrend. Typisch 3–4 Wochen. Nach 12 Monaten in 77 % der Fälle höher.",
+  abwaerts: "Typisch 3 Wochen bis zur Erholung, kann sich wiederholen. Nach 12 Monaten nur in 48 % der Fälle höher.",
+  erholung: "26 von 44 führten zu einem neuen Hoch, 12 zurück in einen Rücksetzer, 6 in einen Abwärtstrend. Nach 12 Monaten in 69 % der Fälle höher.",
 };
 // Kurs 3 Monate später (63 Börsentage), S&P 500 1991–2026: steigt > +5 %, seitwärts ±5 %, fällt < −5 % (18.12.2026)
 const PHASE_ODDS = { aufwaerts: [33, 58, 8], ruecksetzer: [44, 40, 16], abwaerts: [36, 32, 32], erholung: [40, 38, 22] };
@@ -1888,14 +1927,13 @@ function openPhaseChart(model) {
   const sheet = $("chartSheet");
   sheet.dataset.kind = "phase";
   sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="Marktphase S&P 500">
-    <div class="sheet__head"><span>Marktphase S&P 500</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
-    ${rangeButtons()}
+    <div class="sheet__head"><span>Marktphase S&P 500</span>${rangeButtons()}<button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
     ${phaseChartSvg(mp, ui.phaseRange, today)}
     <div class="legend">${["aufwaerts", "ruecksetzer", "abwaerts", "erholung"].map((k) => `<span style="--c:${MPHASE[k].color};--s:solid">${MPHASE[k].label}</span>`).join("")}
-      <span style="--c:var(--muted);--s:dotted">letztes Hoch</span><span style="--c:var(--muted);--s:dashed">letztes Tief</span></div>
-    <p><b style="color:${P.color}">${P.label}:</b> ${daysSince(mp.since, today)} Tage lang, seit ${longDate(mp.since)}${mp.confirmed !== mp.since ? ` (bestätigt am ${longDate(mp.confirmed)}, als 8 % erreicht waren)` : ""}.${isNum(mp.fromPeakPct) ? ` ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch.` : ""}${wetter ? ` Wetter: ${wetter}${sig}.` : ""}</p>
+</div>
+    <p><b style="color:${P.color}">${P.label}:</b> ${daysSince(mp.since, today)} Tage, seit ${longDate(mp.since)}${mp.confirmed !== mp.since ? ` (bestätigt ${longDate(mp.confirmed)})` : ""}${isNum(mp.fromPeakPct) ? ` · ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch` : ""}${wetter ? ` · Wetter: ${wetter}${sig}` : ""}</p>
     ${phaseLevels(mp).length ? `<div class="block"><h3>Worauf achten</h3>${phaseLevels(mp).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-    <div class="block"><h3>Kurs in 3 Monaten (seit 1991)</h3>${oddsBar(mp.code)}</div>
+    <div class="block"><h3>Ausblick für die nächsten 3 Monate (Erfahrung seit 1991)</h3>${oddsBar(mp.code)}</div>
     <div class="block"><h3>Was bisher folgte (seit 1991)</h3><p>${esc(PHASE_FACTS[mp.code])}</p></div>
   </div>`;
   sheet.hidden = false;
@@ -2173,6 +2211,13 @@ function bindEvents() {
   }, true);
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
+    if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J
+      const keys = PHASE_RANGES.map((r) => r[0]);
+      ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
+      store.set(CONFIG.storage.phaseRange, ui.phaseRange);
+      renderPhase(model);
+      return;
+    }
     const rng = ev.target.closest("[data-action='phase-range']");
     if (rng && model) {   // Knopf 6 M / 1 J / 3 J: gilt für Kachel und Fenster
       ui.phaseRange = rng.dataset.range;
