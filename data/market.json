@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T21:05+00:00",
+  "updated": "2026-12-18T21:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -8,11 +8,11 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 17.49,
+      "value": 17.39,
       "prev": 20.38
     },
     "putCall": {
-      "value": 0.836,
+      "value": 0.837,
       "prev": 0.883,
       "avg1y": 0.7666
     },
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 17.49
+        "2026-12-18": 17.39
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -51,12 +51,12 @@
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
-        "2026-12-18": 0.836
+        "2026-12-18": 0.837
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 13.8,
+        "score": 14.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -64,11 +64,11 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 42.0,
+        "score": 41.8,
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 28.6,
+        "score": 28.4,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -76,7 +76,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 13.2,
+        "score": 13.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          17.49
+          17.39
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3667.0,
+      "value": 3668.7,
       "prev": 3734.6,
-      "changePct": -1.81,
+      "changePct": -1.76,
       "date": "2026-12-18",
-      "sma50": 3893.29,
-      "diffPct": -5.81
+      "sma50": 3893.33,
+      "diffPct": -5.77
     },
     "oil": {
-      "value": 80.97,
+      "value": 80.93,
       "prev": 81.51,
-      "changePct": -0.66,
+      "changePct": -0.71,
       "date": "2026-12-18",
       "avg1y": 84.08
     },
     "bitcoin": {
-      "value": 45550.0,
+      "value": 45575.73,
       "prev": 44772.54,
-      "changePct": 1.74,
+      "changePct": 1.79,
       "date": "2026-12-18",
-      "pct7d": -2.94,
-      "pct30d": -27.68
+      "pct7d": -2.89,
+      "pct30d": -27.64
     },
     "goldOil": {
       "avg1y": 54.42
@@ -4721,15 +4721,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 266.8,
+      "price": 266.81,
       "sma50": 273.09,
       "diffPct": -2.3,
       "red": true
     },
     "breadth": {
-      "price": 215.07,
-      "sma50": 216.24,
-      "diffPct": -0.54,
+      "price": 215.04,
+      "sma50": 216.23,
+      "diffPct": -0.55,
       "red": true
     },
     "credit": {
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45550.0,
-      "sma20": 49194.46,
-      "diffPct": -7.41,
+      "price": 45575.73,
+      "sma20": 49195.75,
+      "diffPct": -7.36,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6569,8 +6569,8 @@
         ],
         [
           "2026-12-18",
-          45550.0,
-          49194.0
+          45576.0,
+          49196.0
         ]
       ]
     }
@@ -6593,9 +6593,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 17.55,
-      "vix3m": 20.39,
-      "limit": 19.37,
+      "vix": 17.39,
+      "vix3m": 20.29,
+      "limit": 19.28,
       "green": true,
       "chart": [
         [
@@ -7604,7 +7604,7 @@
         ],
         [
           "2026-12-18",
-          0.861
+          0.857
         ]
       ]
     },
@@ -12803,13 +12803,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "18.12. 16:41",
-      "source": "Yahoo Finance",
-      "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "18.12. 16:15",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
@@ -12835,6 +12828,13 @@
       "source": "Reuters",
       "title": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "18.12. 06:05",
+      "source": "Yahoo Finance",
+      "title": "Nasdaq, S&P 500, Dow Futures Decline Overnight After Market Rally On Tech-Led Rebound — BB, MU, NKE, MRNA In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMnVSMU4yRFJoZzgxSFdBU1R6RjFHc1psV0pwN2N2M0FjeWxQZjMtZEZoT3BucGxvZ0M4Mi1UNkNxQmItTV9XeThZZWFibDFiWWhMNC11Q25YNFpId2RKcElVSUlzcERsMHpiejF1U1BudmpuREI5N3ltcGhMb1I0V1otUXppWUJrY2l0cll1aHA5ck0?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12898,6 +12898,6 @@
   },
   "today": {
     "date": "2026-12-18",
-    "breadth": 42.0
+    "breadth": 41.8
   }
 }
