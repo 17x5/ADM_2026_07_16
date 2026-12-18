@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T10:46+00:00",
+  "updated": "2026-12-18T11:23+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 31.2,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 20.85,
+      "value": 20.88,
       "prev": 20.38
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
-        "2026-12-18": 20.85
+        "2026-12-18": 20.88
       },
       "putCall": {
         "2026-12-04": 0.771,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-18",
-          20.85
+          20.88
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-17"
     },
     "gold": {
-      "value": 3664.4,
+      "value": 3666.9,
       "prev": 3734.6,
-      "changePct": -1.88,
+      "changePct": -1.81,
       "date": "2026-12-18",
-      "sma50": 3893.24,
-      "diffPct": -5.88
+      "sma50": 3893.29,
+      "diffPct": -5.81
     },
     "oil": {
-      "value": 80.19,
+      "value": 79.91,
       "prev": 81.51,
-      "changePct": -1.62,
+      "changePct": -1.96,
       "date": "2026-12-18",
       "avg1y": 84.07
     },
     "bitcoin": {
-      "value": 44625.68,
+      "value": 44522.2,
       "prev": 44772.54,
-      "changePct": -0.33,
+      "changePct": -0.56,
       "date": "2026-12-18",
-      "pct7d": -4.91,
-      "pct30d": -29.15
+      "pct7d": -5.14,
+      "pct30d": -29.32
     },
     "goldOil": {
       "avg1y": 54.42
@@ -3441,20 +3441,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 154.9,
+      "price": 154.86,
       "prevClose": 154.78,
-      "changePct": 0.08,
+      "changePct": 0.05,
       "date": "2026-12-18",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-17",
       "stale": false,
-      "sma200": 150.51,
-      "trendPct": 2.92,
+      "sma200": 150.509,
+      "trendPct": 2.89,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -4.61,
+      "drawdownPct": -4.63,
       "chart": [
         [
           "2025-12-16",
@@ -4713,7 +4713,7 @@
         ],
         [
           "2026-12-18",
-          154.9,
+          154.86,
           150.51
         ]
       ]
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44625.68,
-      "sma20": 49148.25,
-      "diffPct": -9.2,
+      "price": 44519.7,
+      "sma20": 49142.95,
+      "diffPct": -9.41,
       "below": true,
       "vixConfirm": true,
       "fearConfirm": true,
@@ -6569,19 +6569,19 @@
         ],
         [
           "2026-12-18",
-          44626.0,
-          49148.0
+          44520.0,
+          49143.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 154.9,
-    "upper": 159.05,
+    "price": 154.86,
+    "upper": 159.04,
     "middle": 153.01,
     "lower": 146.97,
-    "percentB": 0.657,
+    "percentB": 0.653,
     "bandwidthPct": 7.89,
     "usualPct": 4.59,
     "returnedIntoBand": false
@@ -6593,7 +6593,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 20.83,
+      "vix": 20.86,
       "vix3m": 22.01,
       "limit": 20.91,
       "green": true,
@@ -12802,7 +12802,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "18.12. 09:36",
+      "published": "18.12. 11:53",
       "source": "Bloomberg",
       "title": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5"
@@ -12823,24 +12823,24 @@
     },
     {
       "topic": "aktien",
+      "published": "17.12. 19:39",
+      "source": "Yahoo Finance",
+      "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "17.12. 16:10",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq rise for second day; Nvidia jumps 8%",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWWNzSERuVkVob0dYRk5ZeUxWM09EVmt2VTk1eExidlF6RW5USDZZbEU5TW95WWJhdS1TcUlEeXNrRFFwNGdTRXV3eWtwV0NuaFl6WmUzU3Y3VFotMzBPOFBLZGNrdnJReXMya3lLNlJWdVZHdEhBRkljOWJEQmo2RVQ1eGhRZXhjc3Zhd0lnd24wLVVOQlBtc9IBngFBVV95cUxOVEZibl9BOWE0RkcwM1FodUh5Z1A5VkYxR3M3c1pGVHlEQzdNV25NT1A5bnlSNkJnNk91ZjJFbXZQLW82a2R5ZVdIUjg2bEp1RTVudFRwLUxCa3BDc0l3bXVFcHh4UVVKaEswaEhNNXFSSXZlTy00OFBJbzhpNVlsMzVrNWV5dEZXSllMcng1eGdwT19FMktxMWZOWmE0UQ?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "17.12. 14:23",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Nasdaq, S&P 500 Soar as Nvidia Paces AI Rally; Dow Jumps More Than 700 Points",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN1ZEaWZKa203U3JLYXpLaW5sUkZ4NkFXYzdjVjFBTG1UbnpzLVJaSVNqVVBUTWF1c2xNcC0zeFZ0akF4TDBnamdVMThFaUZKT0V3TXdkbVk3R3ZPaWJQS2xDSFk1ZHZtODZBS2xZVlI0eWdlakJtZlpzM0U1emd5MDJZZ0dvTWRxN05mTXpfWUgyZ0RkdEU4?oc=5"
-    },
-    {
       "topic": "breite",
       "published": "15.12. 21:23",
       "source": "MarketWatch",
       "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYXZpakdLUS16dU1KU0tWZFVaQkFEanA5NmU3OEJJVENQZFNzM05YUjA2eVJ0U0ZtU2ZiS1ZTdkFVaVBmcFA3WUtUQ2dwWmNKRG5udkc5RWNJMXNGZDNPbGFsd0FOU005a1VGT3A1WktjTFVBVkU4eTNiYVpSRUpPdVNJV2NQUXhSX1ZleHhfemJTTXdmcGFwZ0kzc0dueEh1Q3M3dURsTEVvc2Z6cnAyLUZwLUtlTG15dElVNF8ycklFZw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWGVNLXAtMExaaVlYN01ad2dtb1dYLXFld0N0aWhsT3psaU4wSjRjY25fbjFBTmJsWkJOblE0OU9saHhpWG9pcjB2R1RzWkV6clNNQ25ZSGY2MVlSbWJ6YTZYWEhqUGVlYnJFdEFIa2lUMDVVWk5tZGVZRV9wTXBLMjhoa1VxbnVVcXVsWVEyX1BNaVNwU05xdmhTam51LTBTa0NuZ3BNVl92REdhaUJGVzRRcmdQOU5tVGxQSGZFaFU5UGJ1akdR?oc=5"
     },
     {
       "topic": "zinsen",
