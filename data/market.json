@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T09:05+00:00",
+  "updated": "2026-12-19T09:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47007.12,
+      "value": 46960.77,
       "prev": 45702.83,
-      "changePct": 2.85,
+      "changePct": 2.75,
       "date": "2026-12-19",
-      "pct7d": -1.25,
-      "pct30d": -24.06
+      "pct7d": -1.35,
+      "pct30d": -24.14
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47007.12,
-      "sma20": 48554.49,
-      "diffPct": -3.19,
+      "price": 46960.77,
+      "sma20": 48552.17,
+      "diffPct": -3.28,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47007.0,
-          48554.0
+          46961.0,
+          48552.0
         ]
       ]
     }
@@ -12795,6 +12795,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "19.12. 04:28",
+      "source": "Yahoo! Finance Canada",
+      "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1KSGVnVXZ1cjVQOUFlaEowNDQ2TFBGVFJxY3hmY1l3dmFqT29zTnk0NHNSZVI0dDk3clRKcEtTTi1uRktPN1JwMmMzUnI1VkU?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "18.12. 23:33",
       "source": "Yahoo Finance",
       "title": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
@@ -12820,13 +12827,6 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYm5FOEM1NWMyeGdET1hxNFVVSUY4RUxfVTB4eGtxdzdhMTdieWtGSHNYMm5SYmdhLXNWaDFzTFQ2aGlRLWRlSXBvVVlHM0haTS1PMjFYWWtsMWY3RnBfU2NERzhkbWZtNHctZkJ2RWUzNVY5SDIzRC1Id083VjhKVHVOaXZNa0FtZ0tSd0JpOHZpWWE2NEE?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "18.12. 14:10",
-      "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMXpMMVpaRlIxLXJpUDJjTjZNa2JFSXdBYy0zUzJ3U21HT2dCazJhX0V6SktUQUZQUnFUWkFqNGs3eUpnRVVvX0xZX011dkd3WmRWbktYaEVWVllMUzZxR1pOV0laSFAxUGRreC1vd0wtVmo5aEVEYlZVay1rYUpHMDdiZ3lsNV9kV1V4NkYtYzI1Zw?oc=5"
     },
     {
       "topic": "zinsen",
