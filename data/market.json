@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T15:35+00:00",
+  "updated": "2026-12-19T16:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47384.26,
+      "value": 47159.99,
       "prev": 45702.83,
-      "changePct": 3.68,
+      "changePct": 3.19,
       "date": "2026-12-19",
-      "pct7d": -0.46,
-      "pct30d": -23.45
+      "pct7d": -0.93,
+      "pct30d": -23.81
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47384.26,
-      "sma20": 48573.34,
-      "diffPct": -2.45,
+      "price": 47159.99,
+      "sma20": 48562.13,
+      "diffPct": -2.89,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47384.0,
-          48573.0
+          47160.0,
+          48562.0
         ]
       ]
     }
