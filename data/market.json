@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T22:41+00:00",
+  "updated": "2026-12-19T00:43+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -14,7 +14,7 @@
     "putCall": {
       "value": 0.837,
       "prev": 0.883,
-      "avg1y": 0.7666
+      "avg1y": 0.767
     },
     "days": {
       "fearGreed": {
@@ -103,10 +103,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-18",
-          16.87
-        ],
         [
           "2025-12-19",
           14.91
@@ -1109,10 +1105,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-18",
-          42.4
-        ],
         [
           "2025-12-19",
           44.2
@@ -2151,12 +2143,12 @@
       "avg1y": 84.08
     },
     "bitcoin": {
-      "value": 45781.24,
-      "prev": 44772.54,
-      "changePct": 2.25,
-      "date": "2026-12-18",
-      "pct7d": -2.45,
-      "pct30d": -27.32
+      "value": 46186.94,
+      "prev": 45702.73,
+      "changePct": 1.06,
+      "date": "2026-12-19",
+      "pct7d": -2.97,
+      "pct30d": -25.39
     },
     "goldOil": {
       "avg1y": 54.42
@@ -4738,20 +4730,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45796.56,
-      "sma20": 49206.79,
-      "diffPct": -6.93,
+      "price": 46186.94,
+      "sma20": 48513.47,
+      "diffPct": -4.8,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
       "confirms": 1,
       "red": true,
       "chart": [
-        [
-          "2025-12-19",
-          88103.0,
-          89669.0
-        ],
         [
           "2025-12-20",
           88344.0,
@@ -6569,8 +6556,13 @@
         ],
         [
           "2026-12-18",
-          45797.0,
-          49207.0
+          45703.0,
+          49202.0
+        ],
+        [
+          "2026-12-19",
+          46187.0,
+          48513.0
         ]
       ]
     }
@@ -12835,13 +12827,6 @@
       "source": "Yahoo Finance",
       "title": "Nasdaq, S&P 500, Dow Futures Decline Overnight After Market Rally On Tech-Led Rebound — BB, MU, NKE, MRNA In Focus",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMnVSMU4yRFJoZzgxSFdBU1R6RjFHc1psV0pwN2N2M0FjeWxQZjMtZEZoT3BucGxvZ0M4Mi1UNkNxQmItTV9XeThZZWFibDFiWWhMNC11Q25YNFpId2RKcElVSUlzcERsMHpiejF1U1BudmpuREI5N3ltcGhMb1I0V1otUXppWUJrY2l0cll1aHA5ck0?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "18.12. 15:40",
-      "source": "WSJ",
-      "title": "Treasury Yield Curve Flattens as Markets React to Inflation, Fed Hike",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQN0w2Zmg5RlE0Q2lzZlZVaFJ0XzNmVFFZWnM2aFA3dE5nU1pSanpLS1hURGExMGNtbEVRT1oweGlzN3NZVWN3bUlYMFBvZFVpSzZncDRnWW5JZk1SU2RSc3laVTZ6QTZTVHREMnJ5Rl9zU3NiYjhNdXRnaE9aQ0tQYzVMOTVlLVBCZ3U1a19TS1V1Y3pJa2tvelJOVERVMGhpdC1FVkgwZkpLM0FNQlhTWXE4c1VZUVVtYmp3UFYwVmQ?oc=5"
     },
     {
       "topic": "zinsen",
