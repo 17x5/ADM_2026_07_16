@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T15:05+00:00",
+  "updated": "2026-12-19T15:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47335.38,
+      "value": 47384.26,
       "prev": 45702.83,
-      "changePct": 3.57,
+      "changePct": 3.68,
       "date": "2026-12-19",
-      "pct7d": -0.56,
-      "pct30d": -23.53
+      "pct7d": -0.46,
+      "pct30d": -23.45
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47335.38,
-      "sma20": 48570.9,
-      "diffPct": -2.54,
+      "price": 47384.26,
+      "sma20": 48573.34,
+      "diffPct": -2.45,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47335.0,
-          48571.0
+          47384.0,
+          48573.0
         ]
       ]
     }
@@ -12813,20 +12813,6 @@
       "source": "Yahoo Finance",
       "title": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVHdjc3ZqOTVwSDBIR3JadHRjdVR5RXBUcWFhNHFPT2VHb3dObWprT2ZnM2t4bm14dGU3Z244LTRXMzc0ZVJzR1BxS3k0azU0X3M1b2dkaE5Cajkyb2xkTTlVRlNtWXV1Tmh6dW1zT1FDajVFTjRiaVJZcVlvdFpyajNpMTNESVA3OS1fWVd1cndVd0ZX?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "18.12. 16:15",
-      "source": "CNBC TV18",
-      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZXJMaEN6ZWgyMEZ2UXZBcllyWnlLRjF0Tkk1UzFWSmROYW15Q3BQUTdFSjVRUGtWZ0tJVjhMaXZWRmx6ZG93T0dGLVJSSUpmWEtEQ2ZnVzFGS1JLS3Q2a09UM1RmNGk5RzJrdFpwVUhPSGJ4QV9xNmJpT1hwU28zN0lhSUVTa3dqcU9jZ3Z1ZTBRbHotdW12bVlFcGpjczh5VllxMzIyOUFoQWpaOGpmcVM4cmo1bG1GX2lOTXlHbGdqMU1uTlNN0gHMAUFVX3lxTE53ZElvbzM0a1dPdHZ2bnBIYzItbXZfOTktaVRMei1mdjRQZk45b1RVVkdWVm9VWnF4R2FESlNGY3gxeUdpVW1YcHVlb2dvUENfOTk2VG5LUGNaNzRIT3NiN2x1V2ROVEpwZTNCOVA2ZW43MlR5Wnc5SHd5YW9CZ1pvRFh5aW82VkJheWNhcV9LUF9lekNKcjdUZjdWWjV3R2dENEppcDd3aTJwVy1pVDVHRVNNbjBHa0VrQUFCNG92VVFBcWZrM0stM3hEZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "18.12. 16:09",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYm5FOEM1NWMyeGdET1hxNFVVSUY4RUxfVTB4eGtxdzdhMTdieWtGSHNYMm5SYmdhLXNWaDFzTFQ2aGlRLWRlSXBvVVlHM0haTS1PMjFYWWtsMWY3RnBfU2NERzhkbWZtNHctZkJ2RWUzNVY5SDIzRC1Id083VjhKVHVOaXZNa0FtZ0tSd0JpOHZpWWE2NEE?oc=5"
     },
     {
       "topic": "zinsen",
