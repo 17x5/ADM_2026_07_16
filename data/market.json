@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T08:35+00:00",
+  "updated": "2026-12-19T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47127.03,
+      "value": 47007.12,
       "prev": 45702.83,
-      "changePct": 3.12,
+      "changePct": 2.85,
       "date": "2026-12-19",
-      "pct7d": -0.99,
-      "pct30d": -23.86
+      "pct7d": -1.25,
+      "pct30d": -24.06
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47132.18,
-      "sma20": 48560.74,
-      "diffPct": -2.94,
+      "price": 47007.12,
+      "sma20": 48554.49,
+      "diffPct": -3.19,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47132.0,
-          48561.0
+          47007.0,
+          48554.0
         ]
       ]
     }
@@ -12802,6 +12802,13 @@
     },
     {
       "topic": "aktien",
+      "published": "18.12. 22:56",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "18.12. 16:15",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
@@ -12820,13 +12827,6 @@
       "source": "Yahoo Finance",
       "title": "US Stock Market Today: S&P 500 Futures Ease As Rising Yields Test Risk Appetite",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMXpMMVpaRlIxLXJpUDJjTjZNa2JFSXdBYy0zUzJ3U21HT2dCazJhX0V6SktUQUZQUnFUWkFqNGs3eUpnRVVvX0xZX011dkd3WmRWbktYaEVWVllMUzZxR1pOV0laSFAxUGRreC1vd0wtVmo5aEVEYlZVay1rYUpHMDdiZ3lsNV9kV1V4NkYtYzI1Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "18.12. 12:11",
-      "source": "Reuters",
-      "title": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12848,6 +12848,13 @@
       "source": "Yahoo Finance",
       "title": "Fed officials united on inflation fight, but keeping rate view cards close",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40VkdqcnFsTHowbXBNMWQ4dWNjMDVkYjNEa2IxRFNmcU1uQ1ZfeFhiVGltRUJrMHZRWWZRTXlRZ1F6ZENFSEUtX05WN2JHcjQ4UVRKWjdGaS1uZTNScXoxcnZWUGpKQkxJc0taMXFOVktUWlJpd05zZkRYSlE?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "17.12. 10:42",
+      "source": "Yahoo Finance",
+      "title": "U.S. yields hit 1-week highs as Fed hawks, ECB hike fuel prolonged inflation fear",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZFRTS3RVdzJ1dXF5SWx0dmVMM2tnd3MyUkxNYkx1LW9BZHdqZUdYY0Rfc2ptbWtab2lPRmNxMmxjekhNN2FTRWQ4R3N5OXg5VmpxbThyMURvUXFlZlFoT3VFcXNKdjNMY3Nxa2pyb3RsZGtwbVhYZ1FxaHc5TUc4OS1FUmgzZ0xwTzZ5WW91d0daUzhGSExQY2t3?oc=5"
     },
     {
       "topic": "kredit",
