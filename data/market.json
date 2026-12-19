@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T12:35+00:00",
+  "updated": "2026-12-19T13:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47126.34,
+      "value": 47224.06,
       "prev": 45702.83,
-      "changePct": 3.11,
+      "changePct": 3.33,
       "date": "2026-12-19",
-      "pct7d": -1.0,
-      "pct30d": -23.87
+      "pct7d": -0.79,
+      "pct30d": -23.71
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47126.34,
-      "sma20": 48560.45,
-      "diffPct": -2.95,
+      "price": 47224.06,
+      "sma20": 48565.33,
+      "diffPct": -2.76,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47126.0,
-          48560.0
+          47224.0,
+          48565.0
         ]
       ]
     }
@@ -12795,13 +12795,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "19.12. 09:54",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "19.12. 04:28",
       "source": "Yahoo! Finance Canada",
       "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
@@ -12827,6 +12820,13 @@
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZXJMaEN6ZWgyMEZ2UXZBcllyWnlLRjF0Tkk1UzFWSmROYW15Q3BQUTdFSjVRUGtWZ0tJVjhMaXZWRmx6ZG93T0dGLVJSSUpmWEtEQ2ZnVzFGS1JLS3Q2a09UM1RmNGk5RzJrdFpwVUhPSGJ4QV9xNmJpT1hwU28zN0lhSUVTa3dqcU9jZ3Z1ZTBRbHotdW12bVlFcGpjczh5VllxMzIyOUFoQWpaOGpmcVM4cmo1bG1GX2lOTXlHbGdqMU1uTlNN0gHMAUFVX3lxTE53ZElvbzM0a1dPdHZ2bnBIYzItbXZfOTktaVRMei1mdjRQZk45b1RVVkdWVm9VWnF4R2FESlNGY3gxeUdpVW1YcHVlb2dvUENfOTk2VG5LUGNaNzRIT3NiN2x1V2ROVEpwZTNCOVA2ZW43MlR5Wnc5SHd5YW9CZ1pvRFh5aW82VkJheWNhcV9LUF9lekNKcjdUZjdWWjV3R2dENEppcDd3aTJwVy1pVDVHRVNNbjBHa0VrQUFCNG92VVFBcWZrM0stM3hEZw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "18.12. 16:09",
+      "source": "Yahoo Finance",
+      "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYm5FOEM1NWMyeGdET1hxNFVVSUY4RUxfVTB4eGtxdzdhMTdieWtGSHNYMm5SYmdhLXNWaDFzTFQ2aGlRLWRlSXBvVVlHM0haTS1PMjFYWWtsMWY3RnBfU2NERzhkbWZtNHctZkJ2RWUzNVY5SDIzRC1Id083VjhKVHVOaXZNa0FtZ0tSd0JpOHZpWWE2NEE?oc=5"
     },
     {
       "topic": "zinsen",
