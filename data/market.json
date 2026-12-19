@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T21:05+00:00",
+  "updated": "2026-12-19T21:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47000.91,
+      "value": 47158.81,
       "prev": 45702.83,
-      "changePct": 2.84,
+      "changePct": 3.19,
       "date": "2026-12-19",
-      "pct7d": -1.25,
-      "pct30d": -24.06
+      "pct7d": -0.93,
+      "pct30d": -23.82
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47006.08,
-      "sma20": 48554.44,
-      "diffPct": -3.19,
+      "price": 47159.23,
+      "sma20": 48562.09,
+      "diffPct": -2.89,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47006.0,
-          48554.0
+          47159.0,
+          48562.0
         ]
       ]
     }
@@ -12795,17 +12795,10 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "19.12. 12:44",
-      "source": "Yahoo Finance Australia",
-      "title": "Micron Technology, Inc. (MU) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBrZThoZWYzRElaZGd1VVROc19kRjh4UmxTMXp5X0lPdW5OOXI4NmpmdlNyYzVWLWNpVmZ3NmgySzNyUXdDTzcyYXpLaEhFWGc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "19.12. 02:31",
+      "published": "19.12. 09:50",
       "source": "Yahoo Finance",
       "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nSERQQVRveU9INHo3SS1sSXV6MEFLSnRtb2c5TDJMbGQ2V05RUHZRUGEwU3dPSVN4RkUyanJwWTBMU01CNW11NWtkcjNDbDAyN0dibVVCYWZRUQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hN2Yzb21HQm9hUndUdmt6elg0aGpLMXRNYjhwbDhtWnU4OWxNZmx3MXlzQWpia25GcENPa3lRcC1nVGhDdmxIamhuUHhrWUVoTFU2Q1prajgwYUQ4WkNzX2F2alZZeG81?oc=5"
     },
     {
       "topic": "aktien",
@@ -12834,13 +12827,6 @@
       "source": "Reuters",
       "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "17.12. 22:19",
-      "source": "WSJ",
-      "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5"
     },
     {
       "topic": "kredit",
