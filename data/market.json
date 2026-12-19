@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T20:05+00:00",
+  "updated": "2026-12-19T20:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 46852.88,
+      "value": 47007.78,
       "prev": 45702.83,
-      "changePct": 2.52,
+      "changePct": 2.86,
       "date": "2026-12-19",
-      "pct7d": -1.57,
-      "pct30d": -24.31
+      "pct7d": -1.25,
+      "pct30d": -24.06
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46852.88,
-      "sma20": 48546.78,
-      "diffPct": -3.49,
+      "price": 47007.78,
+      "sma20": 48554.52,
+      "diffPct": -3.19,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          46853.0,
-          48547.0
+          47008.0,
+          48555.0
         ]
       ]
     }
@@ -12795,17 +12795,10 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "19.12. 15:03",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "19.12. 02:31",
+      "published": "19.12. 09:50",
       "source": "Yahoo Finance",
       "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nSERQQVRveU9INHo3SS1sSXV6MEFLSnRtb2c5TDJMbGQ2V05RUHZRUGEwU3dPSVN4RkUyanJwWTBMU01CNW11NWtkcjNDbDAyN0dibVVCYWZRUQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hN2Yzb21HQm9hUndUdmt6elg0aGpLMXRNYjhwbDhtWnU4OWxNZmx3MXlzQWpia25GcENPa3lRcC1nVGhDdmxIamhuUHhrWUVoTFU2Q1prajgwYUQ4WkNzX2F2alZZeG81?oc=5"
     },
     {
       "topic": "aktien",
@@ -12841,6 +12834,13 @@
       "source": "WSJ",
       "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions",
       "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "19.12. 21:00",
+      "source": "Bloomberg.com",
+      "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5"
     },
     {
       "topic": "kredit",
