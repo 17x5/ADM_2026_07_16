@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T18:35+00:00",
+  "updated": "2026-12-19T19:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 46754.04,
+      "value": 46904.12,
       "prev": 45702.83,
-      "changePct": 2.3,
+      "changePct": 2.63,
       "date": "2026-12-19",
-      "pct7d": -1.78,
-      "pct30d": -24.47
+      "pct7d": -1.45,
+      "pct30d": -24.22
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46754.04,
-      "sma20": 48541.83,
-      "diffPct": -3.68,
+      "price": 46904.12,
+      "sma20": 48549.34,
+      "diffPct": -3.39,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          46754.0,
-          48542.0
+          46904.0,
+          48549.0
         ]
       ]
     }
@@ -12802,10 +12802,10 @@
     },
     {
       "topic": "aktien",
-      "published": "19.12. 05:43",
+      "published": "19.12. 02:31",
       "source": "Yahoo Finance",
       "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hN2Yzb21HQm9hUndUdmt6elg0aGpLMXRNYjhwbDhtWnU4OWxNZmx3MXlzQWpia25GcENPa3lRcC1nVGhDdmxIamhuUHhrWUVoTFU2Q1prajgwYUQ4WkNzX2F2alZZeG81?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nSERQQVRveU9INHo3SS1sSXV6MEFLSnRtb2c5TDJMbGQ2V05RUHZRUGEwU3dPSVN4RkUyanJwWTBMU01CNW11NWtkcjNDbDAyN0dibVVCYWZRUQ?oc=5"
     },
     {
       "topic": "aktien",
