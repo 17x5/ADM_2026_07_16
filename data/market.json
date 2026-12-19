@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T13:05+00:00",
+  "updated": "2026-12-19T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 47224.06,
+      "value": 47141.12,
       "prev": 45702.83,
-      "changePct": 3.33,
+      "changePct": 3.15,
       "date": "2026-12-19",
-      "pct7d": -0.79,
-      "pct30d": -23.71
+      "pct7d": -0.97,
+      "pct30d": -23.85
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47224.06,
-      "sma20": 48565.33,
-      "diffPct": -2.76,
+      "price": 47141.12,
+      "sma20": 48561.19,
+      "diffPct": -2.92,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          47224.0,
-          48565.0
+          47141.0,
+          48561.0
         ]
       ]
     }
@@ -12855,6 +12855,13 @@
       "source": "Yahoo Finance",
       "title": "Fed officials united on inflation fight, but keeping rate view cards close",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40VkdqcnFsTHowbXBNMWQ4dWNjMDVkYjNEa2IxRFNmcU1uQ1ZfeFhiVGltRUJrMHZRWWZRTXlRZ1F6ZENFSEUtX05WN2JHcjQ4UVRKWjdGaS1uZTNScXoxcnZWUGpKQkxJc0taMXFOVktUWlJpd05zZkRYSlE?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "19.12. 14:31",
+      "source": "MarketWatch",
+      "title": "Opinion: Why this bond-market indicator suggests the stock market’s selloff has further to go",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVjYxanJUb25GRnk5U0pxRHprNk5CNm1keXRwWnlPcXgyeEpSdjlnWFpSZ2xKTjBKbUVoZU1laG9nUEItekFKRlZRWldpUzJQeldYRmFJS0FDcWJqTjFSSzJhWldDNUs1eVNaVGdPbk12ZzcwOGVGN0h5SW83S2JwNUFGTWpKVUlPSFdEcDdsVHVnMHRsM3RlYnd6RHlWT3BDSWVCTXhORWkwMFQwRkdjM2dJbHE1eVFmZmRxbnlpQlpIRFJr?oc=5"
     },
     {
       "topic": "kredit",
