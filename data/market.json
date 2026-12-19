@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T00:43+00:00",
+  "updated": "2026-12-19T07:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2128,30 +2128,30 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3675.1,
+      "value": 3677.9,
       "prev": 3734.6,
-      "changePct": -1.59,
+      "changePct": -1.52,
       "date": "2026-12-18",
-      "sma50": 3893.45,
-      "diffPct": -5.61
+      "sma50": 3893.51,
+      "diffPct": -5.54
     },
     "oil": {
-      "value": 81.05,
+      "value": 81.25,
       "prev": 81.51,
-      "changePct": -0.56,
+      "changePct": -0.32,
       "date": "2026-12-18",
-      "avg1y": 84.08
+      "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 46186.94,
+      "value": 47035.66,
       "prev": 45702.73,
-      "changePct": 1.06,
+      "changePct": 2.92,
       "date": "2026-12-19",
-      "pct7d": -2.97,
-      "pct30d": -25.39
+      "pct7d": -1.19,
+      "pct30d": -24.02
     },
     "goldOil": {
-      "avg1y": 54.42
+      "avg1y": 54.33
     }
   },
   "rates": {
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46186.94,
-      "sma20": 48513.47,
-      "diffPct": -4.8,
+      "price": 47035.59,
+      "sma20": 48555.91,
+      "diffPct": -3.13,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          46187.0,
-          48513.0
+          47036.0,
+          48556.0
         ]
       ]
     }
@@ -12795,6 +12795,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "18.12. 23:33",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVHdjc3ZqOTVwSDBIR3JadHRjdVR5RXBUcWFhNHFPT2VHb3dObWprT2ZnM2t4bm14dGU3Z244LTRXMzc0ZVJzR1BxS3k0azU0X3M1b2dkaE5Cajkyb2xkTTlVRlNtWXV1Tmh6dW1zT1FDajVFTjRiaVJZcVlvdFpyajNpMTNESVA3OS1fWVd1cndVd0ZX?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "18.12. 16:15",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
@@ -12822,18 +12829,18 @@
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "18.12. 06:05",
-      "source": "Yahoo Finance",
-      "title": "Nasdaq, S&P 500, Dow Futures Decline Overnight After Market Rally On Tech-Led Rebound — BB, MU, NKE, MRNA In Focus",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMnVSMU4yRFJoZzgxSFdBU1R6RjFHc1psV0pwN2N2M0FjeWxQZjMtZEZoT3BucGxvZ0M4Mi1UNkNxQmItTV9XeThZZWFibDFiWWhMNC11Q25YNFpId2RKcElVSUlzcERsMHpiejF1U1BudmpuREI5N3ltcGhMb1I0V1otUXppWUJrY2l0cll1aHA5ck0?oc=5"
-    },
-    {
       "topic": "zinsen",
-      "published": "17.12. 23:29",
+      "published": "18.12. 00:22",
       "source": "Reuters",
       "title": "Nasdaq rises 4% as AI-linked shares rally, euro up after ECB hike",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "17.12. 22:19",
+      "source": "WSJ",
+      "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12859,7 +12866,7 @@
     {
       "topic": "kredit",
       "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
