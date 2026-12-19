@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T09:35+00:00",
+  "updated": "2026-12-19T10:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.19
     },
     "bitcoin": {
-      "value": 46960.77,
+      "value": 46984.95,
       "prev": 45702.83,
-      "changePct": 2.75,
+      "changePct": 2.81,
       "date": "2026-12-19",
-      "pct7d": -1.35,
-      "pct30d": -24.14
+      "pct7d": -1.3,
+      "pct30d": -24.1
     },
     "goldOil": {
       "avg1y": 54.33
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46960.77,
-      "sma20": 48552.17,
-      "diffPct": -3.28,
+      "price": 46980.77,
+      "sma20": 48553.17,
+      "diffPct": -3.24,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-19",
-          46961.0,
-          48552.0
+          46981.0,
+          48553.0
         ]
       ]
     }
@@ -12795,10 +12795,24 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "19.12. 09:54",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "19.12. 04:28",
       "source": "Yahoo! Finance Canada",
       "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1KSGVnVXZ1cjVQOUFlaEowNDQ2TFBGVFJxY3hmY1l3dmFqT29zTnk0NHNSZVI0dDk3clRKcEtTTi1uRktPN1JwMmMzUnI1VkU?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "19.12. 01:26",
+      "source": "Reuters",
+      "title": "Stocks close higher for third day but Micron weighs on chip rally",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5"
     },
     {
       "topic": "aktien",
@@ -12809,24 +12823,10 @@
     },
     {
       "topic": "aktien",
-      "published": "18.12. 22:56",
+      "published": "18.12. 22:00",
       "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "18.12. 16:15",
-      "source": "CNBC TV18",
-      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZXJMaEN6ZWgyMEZ2UXZBcllyWnlLRjF0Tkk1UzFWSmROYW15Q3BQUTdFSjVRUGtWZ0tJVjhMaXZWRmx6ZG93T0dGLVJSSUpmWEtEQ2ZnVzFGS1JLS3Q2a09UM1RmNGk5RzJrdFpwVUhPSGJ4QV9xNmJpT1hwU28zN0lhSUVTa3dqcU9jZ3Z1ZTBRbHotdW12bVlFcGpjczh5VllxMzIyOUFoQWpaOGpmcVM4cmo1bG1GX2lOTXlHbGdqMU1uTlNN0gHMAUFVX3lxTE53ZElvbzM0a1dPdHZ2bnBIYzItbXZfOTktaVRMei1mdjRQZk45b1RVVkdWVm9VWnF4R2FESlNGY3gxeUdpVW1YcHVlb2dvUENfOTk2VG5LUGNaNzRIT3NiN2x1V2ROVEpwZTNCOVA2ZW43MlR5Wnc5SHd5YW9CZ1pvRFh5aW82VkJheWNhcV9LUF9lekNKcjdUZjdWWjV3R2dENEppcDd3aTJwVy1pVDVHRVNNbjBHa0VrQUFCNG92VVFBcWZrM0stM3hEZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "18.12. 16:09",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Today: What Investors Need to Know at the Stock Market’s Open",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYm5FOEM1NWMyeGdET1hxNFVVSUY4RUxfVTB4eGtxdzdhMTdieWtGSHNYMm5SYmdhLXNWaDFzTFQ2aGlRLWRlSXBvVVlHM0haTS1PMjFYWWtsMWY3RnBfU2NERzhkbWZtNHctZkJ2RWUzNVY5SDIzRC1Id083VjhKVHVOaXZNa0FtZ0tSd0JpOHZpWWE2NEE?oc=5"
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hN2Yzb21HQm9hUndUdmt6elg0aGpLMXRNYjhwbDhtWnU4OWxNZmx3MXlzQWpia25GcENPa3lRcC1nVGhDdmxIamhuUHhrWUVoTFU2Q1prajgwYUQ4WkNzX2F2alZZeG81?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12848,13 +12848,6 @@
       "source": "Yahoo Finance",
       "title": "Fed officials united on inflation fight, but keeping rate view cards close",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40VkdqcnFsTHowbXBNMWQ4dWNjMDVkYjNEa2IxRFNmcU1uQ1ZfeFhiVGltRUJrMHZRWWZRTXlRZ1F6ZENFSEUtX05WN2JHcjQ4UVRKWjdGaS1uZTNScXoxcnZWUGpKQkxJc0taMXFOVktUWlJpd05zZkRYSlE?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "17.12. 10:42",
-      "source": "Yahoo Finance",
-      "title": "U.S. yields hit 1-week highs as Fed hawks, ECB hike fuel prolonged inflation fear",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZFRTS3RVdzJ1dXF5SWx0dmVMM2tnd3MyUkxNYkx1LW9BZHdqZUdYY0Rfc2ptbWtab2lPRmNxMmxjekhNN2FTRWQ4R3N5OXg5VmpxbThyMURvUXFlZlFoT3VFcXNKdjNMY3Nxa2pyb3RsZGtwbVhYZ1FxaHc5TUc4OS1FUmgzZ0xwTzZ5WW91d0daUzhGSExQY2t3?oc=5"
     },
     {
       "topic": "kredit",
