@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T16:05+00:00",
+  "updated": "2026-12-19T16:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -12799,6 +12799,13 @@
       "source": "Yahoo! Finance Canada",
       "title": "Micron Technology, Inc. (MU) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1KSGVnVXZ1cjVQOUFlaEowNDQ2TFBGVFJxY3hmY1l3dmFqT29zTnk0NHNSZVI0dDk3clRKcEtTTi1uRktPN1JwMmMzUnI1VkU?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "19.12. 02:31",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nSERQQVRveU9INHo3SS1sSXV6MEFLSnRtb2c5TDJMbGQ2V05RUHZRUGEwU3dPSVN4RkUyanJwWTBMU01CNW11NWtkcjNDbDAyN0dibVVCYWZRUQ?oc=5"
     },
     {
       "topic": "aktien",
