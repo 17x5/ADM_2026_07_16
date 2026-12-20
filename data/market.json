@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T15:35+00:00",
+  "updated": "2026-12-20T16:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46302.03,
+      "value": 46354.12,
       "prev": 47046.84,
-      "changePct": -1.58,
+      "changePct": -1.47,
       "date": "2026-12-20",
-      "pct7d": -2.7,
-      "pct30d": -21.25
+      "pct7d": -2.59,
+      "pct30d": -21.17
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46293.08,
-      "sma20": 47894.34,
-      "diffPct": -3.34,
+      "price": 46354.12,
+      "sma20": 47897.4,
+      "diffPct": -3.22,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46293.0,
-          47894.0
+          46354.0,
+          47897.0
         ]
       ]
     }
@@ -12785,6 +12785,13 @@
     }
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "20.12. 14:11",
+      "source": "Barron's",
+      "title": "Nvidia, Micron, Broadcom, Coinbase, AeroVironment, and More Stocks That Explain Today’s Market",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGOEQyRmZDUDlCbjJTQWc1S2t5Ym90a2pQZXNfRVJVNXkzWXdoZEtTTko4cEY5MURsbDUwTC1JazdYUWRwYTNCb19rRVFRNjB6RldabkVkZ1BIUlpjME0wM2pTNkU?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "20.12. 13:45",
