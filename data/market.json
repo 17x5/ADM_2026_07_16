@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T14:44+00:00",
+  "updated": "2026-12-20T15:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46243.0,
+      "value": 46140.4,
       "prev": 47046.84,
-      "changePct": -1.71,
+      "changePct": -1.93,
       "date": "2026-12-20",
-      "pct7d": -2.82,
-      "pct30d": -21.35
+      "pct7d": -3.04,
+      "pct30d": -21.53
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46243.0,
-      "sma20": 47891.84,
-      "diffPct": -3.44,
+      "price": 46140.4,
+      "sma20": 47886.71,
+      "diffPct": -3.65,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46243.0,
-          47892.0
+          46140.0,
+          47887.0
         ]
       ]
     }
@@ -12785,20 +12785,6 @@
     }
   },
   "news": [
-    {
-      "topic": "aktien",
-      "published": "20.12. 15:00",
-      "source": "MarketWatch",
-      "title": "Can stocks pull off a Christmas miracle like we haven’t seen in 18 years?",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQ0w5em1Hem5CQkVlUVV5RVg4NEZzYUxQUVl5SXdVYWtFanpBekF5RVZKdGYxbnhiNWloWDludWFyVnJSMlRmZ1FCVlRCd2xjRkVOcTJqMmhoWFlvOEdHVlMtelZDSjFkNGdndVA0WFlMVmw1Rk1Gd2ppME9RaGdYM2wzeXpsX2FENm4xRnJFYm5iVWdCTXFHZ3RUVE5fbkotWGdCX216cnRmS0VTN2NEVXl0UGM?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "20.12. 14:11",
-      "source": "Barron's",
-      "title": "Nvidia, Micron, Broadcom, Coinbase, AeroVironment, and More Stocks That Explain Today’s Market",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGOEQyRmZDUDlCbjJTQWc1S2t5Ym90a2pQZXNfRVJVNXkzWXdoZEtTTko4cEY5MURsbDUwTC1JazdYUWRwYTNCb19rRVFRNjB6RldabkVkZ1BIUlpjME0wM2pTNkU?oc=5"
-    },
     {
       "topic": "aktien",
       "published": "20.12. 13:45",
