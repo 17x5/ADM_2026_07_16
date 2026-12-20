@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T07:05+00:00",
+  "updated": "2026-12-20T07:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46421.31,
+      "value": 46437.33,
       "prev": 47046.84,
-      "changePct": -1.33,
+      "changePct": -1.3,
       "date": "2026-12-20",
-      "pct7d": -2.45,
-      "pct30d": -21.05
+      "pct7d": -2.41,
+      "pct30d": -21.02
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46421.31,
-      "sma20": 47900.76,
-      "diffPct": -3.09,
+      "price": 46437.33,
+      "sma20": 47901.56,
+      "diffPct": -3.06,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46421.0,
-          47901.0
+          46437.0,
+          47902.0
         ]
       ]
     }
@@ -12798,13 +12798,6 @@
       "source": "Yahoo Finance",
       "title": "5 Wall Street Banks See the S&P 500 at 8,700+ in 2027 — and History Backs Them Up",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPalluNFRZYUhPSUN5d2Jhdy1JVlhmQkRyYmxqWXpvYk9NSnp0amVuYUxuR0w2SmtNeUsxdnBDaTQzai14d0F0Z2paTlpZQ3JVaF9jRlVFMzdZNllFQlEzbDh4Zzc3MVMtQmp2OFllREdhR1A5Q3RYUU5DaGgtMkgxTGVQMjUtQ25td1VSeFNINXNTZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "19.12. 10:53",
-      "source": "Yahoo Finance UK",
-      "title": "Annvrridhhi Ventures Limited (ANNVRPP.BO) latest stock news and headlines",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51dHF2cmE0TDVRNmxTN2lma0phQkc1NzFxeEFyYzZFVXZJMko5a1pudV9PaGNRMHA5T1BYanROWVlURTJZZGVoeEdkdjdodEFjNXZkSXdYU2xtNVJETVlYYg?oc=5"
     },
     {
       "topic": "zinsen",
