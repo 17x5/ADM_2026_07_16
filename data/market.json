@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T08:35+00:00",
+  "updated": "2026-12-20T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46594.65,
+      "value": 46525.72,
       "prev": 47046.84,
-      "changePct": -0.96,
+      "changePct": -1.11,
       "date": "2026-12-20",
-      "pct7d": -2.08,
-      "pct30d": -20.76
+      "pct7d": -2.23,
+      "pct30d": -20.87
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46594.65,
-      "sma20": 47909.42,
-      "diffPct": -2.74,
+      "price": 46525.72,
+      "sma20": 47905.98,
+      "diffPct": -2.88,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46595.0,
-          47909.0
+          46526.0,
+          47906.0
         ]
       ]
     }
@@ -12785,13 +12785,6 @@
     }
   },
   "news": [
-    {
-      "topic": "aktien",
-      "published": "19.12. 22:42",
-      "source": "Yahoo! Finance Canada",
-      "title": "Rubrik, Inc. (RBRK) Latest Stock News & Headlines - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1pWGVsTG0zVEgtZVdha09NNzJrOVlDOXpneWF4bE5GYWU5bzkxY0pZQWNTX3ZjXzJWRjZITmdEMTRaWHpON2MtZTFLcjd1WFdWZFJzZWRCX3E?oc=5"
-    },
     {
       "topic": "aktien",
       "published": "19.12. 11:20",
