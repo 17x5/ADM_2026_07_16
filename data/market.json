@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T13:05+00:00",
+  "updated": "2026-12-20T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46549.79,
+      "value": 47261.18,
       "prev": 47046.84,
-      "changePct": -1.06,
+      "changePct": 0.46,
       "date": "2026-12-20",
-      "pct7d": -2.18,
-      "pct30d": -20.83
+      "pct7d": -0.68,
+      "pct30d": -19.62
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46549.79,
-      "sma20": 47907.18,
-      "diffPct": -2.83,
+      "price": 47261.18,
+      "sma20": 47942.75,
+      "diffPct": -1.42,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46550.0,
-          47907.0
+          47261.0,
+          47943.0
         ]
       ]
     }
@@ -12787,17 +12787,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "20.12. 13:45",
+      "source": "CNBC",
+      "title": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9fbExObm9ZT29nam80elJ0NmF0T3NNWHhkWDYyNEotOTZHVUlsWGhibWRBNksta0hSX1djLVM0Ry1IRVlrd20tdzg3dVNVbGdsNUNaenNOSUFYajBiOE1jNDE5UEtxNC1hUGstZ2FaMmxqRU5w0gF6QVVfeXFMTy1aVzREcFIzQkRZRC1HU2lqSTN3Y0FSQV9DczJ5MHpnRDFuYWd4LUtTUWR2ZnRBRFg2UWV2c1hERUI1RG9JUUVHVEpPaDJmV3hIN0Rkb0xSUzZGU2g0MExoamJlSWxWNUo0UFA3em1vY19jYTh6QU93b1E?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "20.12. 12:46",
       "source": "Yahoo! Finance Canada",
       "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "20.12. 12:26",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EY3hOU1JCejYtdHZkeEN4aXBzbERlSnpMZS1mSzMxcmE3bV9fcVo2T2FlN3k0MjMtdTN5djNtdnQzTVZIcjFubGtTZkFBanRmdFBYZ2dVcENvTjVBNmYwaDZ2aDRCZncySjFpTThkclk3X2NWNFZ2SzdhVQ?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12805,13 +12805,6 @@
       "source": "Yahoo Finance",
       "title": "Fed to Look Beyond Moderation in Preferred Inflation Gauge",
       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWVNDclA0QVNqdjJMTGkwUWVpYkJaMlFHeVZoZXozTkhKX045aWhNb1FIRk1UbVVoa3ZMZ1VIbWE3ZnZiNm5sbGVSbVFUcTU3cUpCY3hQZVIxSjRfSVMxb2ZlQlEydXladWE1WDI2bnhOdmVURWMtMGpjQ1ZuX0lHY29LcWRvTDNReGVQeDdrSUgwUC04ZHJPdkFfXzl1OEk5cHFj?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "18.12. 14:12",
-      "source": "WSJ",
-      "title": "Week Ahead for FX, Bonds: Low Liquidity Over Festive Period Could Bring Increased Volatility",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNaDRXZUpHS3cxc2Qyb1ZkUXhkbENTeDlJZkQ4Qzh6SzdYUk9vN3BjNnY2Mk15OTdJMTdUeG1zUllqOGNjV3d5RDRGRFpPTjNGMXkydHB0TkJmTWRUTkk3QlM1eFVQcUxDVDNBUzVyd1QzWXB3M1RVRVR6X28yLWQwTS04ak8yLTBOOWJVTnkxQXFIM1J0TWNDbXUyVEtVZzZVeXRwalVwZ2poQ0FnRTVweXUtb1hEcGJCcGpzeWtPSFhzakZLRlpV?oc=5"
     },
     {
       "topic": "kredit",
