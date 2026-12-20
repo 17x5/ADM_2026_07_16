@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T11:35+00:00",
+  "updated": "2026-12-20T12:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46480.55,
+      "value": 46451.38,
       "prev": 47046.84,
-      "changePct": -1.2,
+      "changePct": -1.27,
       "date": "2026-12-20",
-      "pct7d": -2.32,
-      "pct30d": -20.95
+      "pct7d": -2.38,
+      "pct30d": -21.0
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46480.79,
-      "sma20": 47903.73,
-      "diffPct": -2.97,
+      "price": 46451.38,
+      "sma20": 47902.26,
+      "diffPct": -3.03,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46481.0,
-          47904.0
+          46451.0,
+          47902.0
         ]
       ]
     }
@@ -12793,20 +12793,6 @@
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "20.12. 10:23",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "20.12. 10:14",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EY3hOU1JCejYtdHZkeEN4aXBzbERlSnpMZS1mSzMxcmE3bV9fcVo2T2FlN3k0MjMtdTN5djNtdnQzTVZIcjFubGtTZkFBanRmdFBYZ2dVcENvTjVBNmYwaDZ2aDRCZncySjFpTThkclk3X2NWNFZ2SzdhVQ?oc=5"
-    },
-    {
       "topic": "zinsen",
       "published": "19.12. 22:00",
       "source": "Yahoo Finance",
@@ -12847,13 +12833,6 @@
       "source": "Reuters",
       "title": "Riskiest US junk bonds signal mounting distress, fuel broader credit fears",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNcFlCMlhMclJPM0RBOVdMVGg3MjZOV056OVVGTUx3OWhTZU5qdUFaY3dHWXMxZ0lmUjMxZ013QV9SaXpHWk9tQWdicmdaeVVJNm9pUVFDaEtoVDNOMkQ1Mzk1UGUtVWZ3OHVvWkhCcGRwYTVCVk81dEZZVEtxOWkzQnNJd1R5clBNWmdCOUFhTERGbmdySW9RbWFwTElHZl9ScWNvWWxCQjdXWGRkRm5YUnZKdkR5Y0FGSGQ1V1RLMTUwU0JxRUJaUA?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "15.12. 13:00",
-      "source": "Bloomberg.com",
-      "title": "Distressed Debt Funds Are Gearing Up for Once-in-Career Bonanza",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVjNvRHhXc2hSazN2Vnl6dlZTc0N3Y0pKS2x6cGN1WndZbEh0a092YVpxR3NHYjJybnhqekJ1NUllcUtfcFNyS0hSMl9OTEF3T211QnRWc2tmRkpBeVZHbFJuRTRKM3FwRkUzVnhySk9HSjhBYU9VLTFFcWtwT0VkX05DSTBYYzVob3Y3aThobmVBSTQ3TVRhdE0ySEVTSHd4bjJSUG9qNVlTbF9aem1ZUUhPdkI?oc=5"
     }
   ],
   "errors": [],
