@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T13:35+00:00",
+  "updated": "2026-12-20T14:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 47261.18,
+      "value": 46433.92,
       "prev": 47046.84,
-      "changePct": 0.46,
+      "changePct": -1.3,
       "date": "2026-12-20",
-      "pct7d": -0.68,
-      "pct30d": -19.62
+      "pct7d": -2.42,
+      "pct30d": -21.03
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47261.18,
-      "sma20": 47942.75,
-      "diffPct": -1.42,
+      "price": 46433.92,
+      "sma20": 47901.39,
+      "diffPct": -3.06,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          47261.0,
-          47943.0
+          46434.0,
+          47901.0
         ]
       ]
     }
@@ -12798,6 +12798,13 @@
       "source": "Yahoo! Finance Canada",
       "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "20.12. 12:26",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EY3hOU1JCejYtdHZkeEN4aXBzbERlSnpMZS1mSzMxcmE3bV9fcVo2T2FlN3k0MjMtdTN5djNtdnQzTVZIcjFubGtTZkFBanRmdFBYZ2dVcENvTjVBNmYwaDZ2aDRCZncySjFpTThkclk3X2NWNFZ2SzdhVQ?oc=5"
     },
     {
       "topic": "zinsen",
