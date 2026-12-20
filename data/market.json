@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T10:05+00:00",
+  "updated": "2026-12-20T10:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46432.98,
+      "value": 46311.79,
       "prev": 47046.84,
-      "changePct": -1.3,
+      "changePct": -1.56,
       "date": "2026-12-20",
-      "pct7d": -2.42,
-      "pct30d": -21.03
+      "pct7d": -2.68,
+      "pct30d": -21.24
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46432.98,
-      "sma20": 47901.34,
-      "diffPct": -3.07,
+      "price": 46311.79,
+      "sma20": 47895.28,
+      "diffPct": -3.31,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46433.0,
-          47901.0
+          46312.0,
+          47895.0
         ]
       ]
     }
@@ -12787,10 +12787,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "19.12. 11:20",
+      "published": "20.12. 10:38",
+      "source": "Yahoo! Finance Canada",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "20.12. 09:14",
       "source": "Yahoo Finance",
-      "title": "5 Wall Street Banks See the S&P 500 at 8,700+ in 2027 — and History Backs Them Up",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPalluNFRZYUhPSUN5d2Jhdy1JVlhmQkRyYmxqWXpvYk9NSnp0amVuYUxuR0w2SmtNeUsxdnBDaTQzai14d0F0Z2paTlpZQ3JVaF9jRlVFMzdZNllFQlEzbDh4Zzc3MVMtQmp2OFllREdhR1A5Q3RYUU5DaGgtMkgxTGVQMjUtQ25td1VSeFNINXNTZw?oc=5"
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9EY3hOU1JCejYtdHZkeEN4aXBzbERlSnpMZS1mSzMxcmE3bV9fcVo2T2FlN3k0MjMtdTN5djNtdnQzTVZIcjFubGtTZkFBanRmdFBYZ2dVcENvTjVBNmYwaDZ2aDRCZncySjFpTThkclk3X2NWNFZ2SzdhVQ?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12801,10 +12808,10 @@
     },
     {
       "topic": "zinsen",
-      "published": "18.12. 21:03",
-      "source": "Yahoo Finance",
-      "title": "Gold Slides for a Second Week as Global Rate Hikes Bite",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNREdMYndWLWlHTUJ2cHA4dmkxWlotVVlRdWJZZzJReUtUYVhVWXlhUFE1R1NpU01HMEFmTkxGeGJLQkJDd1NrRlpSdlFZc3llbFkxRVp4aldrUGxOb1JCV3Z6XzhLY0NnOUYzMWExUGs1VVVPVWxYR2NmNnFLTk9ZLV9ib0htVnY4NXdWcFh5ejNoRTcybTQ4YXYzRjdNaXVBRWc?oc=5"
+      "published": "18.12. 21:47",
+      "source": "Bloomberg",
+      "title": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4%",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNV0xmTzIxSzMtZnM5cENBcEpyWmhIN1lNQllLRWlJSFN5X0hSQzZWdG43YUJuX0lsb0ZIazl1OHhSMmRCRVdqQTJjTkhwVEhfVW8xVnpqVVhCdWFJd0JybTZ4YnVKM3F0bWhQbFBkSmppSlJ4LWhjb1UtU0xwaTRHZ2podG4tRWhJem1QcGNseTdrLTZkOUpRdTFUX2JOZmF6VHUyQWtOUnFfa3VSNE5sTFhRZHU?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12816,7 +12823,7 @@
     {
       "topic": "kredit",
       "published": "19.12. 21:00",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5"
     },
