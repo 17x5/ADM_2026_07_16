@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T18:05+00:00",
+  "updated": "2026-12-20T18:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46674.32,
+      "value": 46723.83,
       "prev": 47046.84,
-      "changePct": -0.79,
+      "changePct": -0.69,
       "date": "2026-12-20",
-      "pct7d": -1.92,
-      "pct30d": -20.62
+      "pct7d": -1.81,
+      "pct30d": -20.54
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46674.33,
-      "sma20": 47913.41,
-      "diffPct": -2.59,
+      "price": 46730.76,
+      "sma20": 47916.23,
+      "diffPct": -2.47,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46674.0,
-          47913.0
+          46731.0,
+          47916.0
         ]
       ]
     }
@@ -12805,6 +12805,20 @@
       "source": "CNBC",
       "title": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9fbExObm9ZT29nam80elJ0NmF0T3NNWHhkWDYyNEotOTZHVUlsWGhibWRBNksta0hSX1djLVM0Ry1IRVlrd20tdzg3dVNVbGdsNUNaenNOSUFYajBiOE1jNDE5UEtxNC1hUGstZ2FaMmxqRU5w0gF6QVVfeXFMTy1aVzREcFIzQkRZRC1HU2lqSTN3Y0FSQV9DczJ5MHpnRDFuYWd4LUtTUWR2ZnRBRFg2UWV2c1hERUI1RG9JUUVHVEpPaDJmV3hIN0Rkb0xSUzZGU2g0MExoamJlSWxWNUo0UFA3em1vY19jYTh6QU93b1E?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "20.12. 03:39",
+      "source": "Yahoo! Finance Canada",
+      "title": "FTSE XUS CHEMICALS (WIXUSAS1350.FGI) Interactive Stock Chart - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1tb0tHdzMyLXR4eWVjV0c1QmVuQlZSYl9TWFNHaHJ4cFk4NHkyejdEbFRaZl9XbHdJWTU1Ri1ZSnNSWG1KdElUWE10VkZEcHlSckdQWExjY2t1WUxqNEFsZGlkdUw4cHZ5?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "19.12. 23:07",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "zinsen",
