@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T16:35+00:00",
+  "updated": "2026-12-20T17:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.3
     },
     "bitcoin": {
-      "value": 46474.86,
+      "value": 46785.43,
       "prev": 47046.84,
-      "changePct": -1.22,
+      "changePct": -0.56,
       "date": "2026-12-20",
-      "pct7d": -2.33,
-      "pct30d": -20.96
+      "pct7d": -1.68,
+      "pct30d": -20.43
     },
     "goldOil": {
       "avg1y": 54.23
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46474.17,
-      "sma20": 47903.4,
-      "diffPct": -2.98,
+      "price": 46785.43,
+      "sma20": 47918.96,
+      "diffPct": -2.37,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-20",
-          46474.0,
-          47903.0
+          46785.0,
+          47919.0
         ]
       ]
     }
@@ -12787,6 +12787,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "20.12. 15:00",
+      "source": "Bloomberg",
+      "title": "Chastened Stock Watchers Sees Rocky Path to Eventual Gains in 2027",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZjRGNWxOUDNIOXoyUTEtazZoajlUajBlekp4dGNUYndiUlVsWmhIU09jTDdfS2JlTi1DQ1hYVjV5Ynpoa2FnWEUySXJROFM3U2dVREw3UjRZeWM2OEstUW05NG04aXBOVG9CTTRwczJiZ1hqWkZPUTN4cGtraUdWbE1icHRVZnRMOWUtUGtWVTczcTVBRnFOeE43em03RUdSeUtfSjVORjRVbmMySk03Z0NfUTJxWHRF?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "20.12. 14:11",
       "source": "Barron's",
       "title": "Nvidia, Micron, Broadcom, Coinbase, AeroVironment, and More Stocks That Explain Today’s Market",
@@ -12801,10 +12808,10 @@
     },
     {
       "topic": "aktien",
-      "published": "19.12. 19:40",
+      "published": "19.12. 23:07",
       "source": "Yahoo Finance",
-      "title": "The S&P 500 and Dow Just Had a Surprise Holiday Correction. Here Are 3 Blue Chip Stocks Built for Times Like These.",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMlhFaF9xbThTMjZwdjFYcXpmLWNya0pOcUpKb0ZXZm1hejF3SDh4UzJleGJZNlhrTzNKel80UDFQdmQtQ1VhT0xXQVZFQXl4S01xQXBJaEVRUUU2bzh1VGRlUWdmUDI3ZG45azFBZzUyWU5jNHFQeW9MQ2lQdEl3UnRnbktxOElPa1dB?oc=5"
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "zinsen",
