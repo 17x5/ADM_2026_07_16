@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T13:35+00:00",
+  "updated": "2026-12-21T14:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 46.7,
@@ -8,11 +8,11 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.35,
+      "value": 17.44,
       "prev": 17.39
     },
     "putCall": {
-      "value": 0.727,
+      "value": 0.726,
       "prev": 0.837,
       "avg1y": 0.7677
     },
@@ -39,7 +39,7 @@
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
-        "2026-12-21": 17.35
+        "2026-12-21": 17.44
       },
       "putCall": {
         "2026-12-08": 0.824,
@@ -51,7 +51,7 @@
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
-        "2026-12-21": 0.727
+        "2026-12-21": 0.726
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "fear"
       },
       "put_call_options": {
-        "score": 85.2,
+        "score": 85.4,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-21",
-          17.35
+          17.44
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3659.1,
+      "value": 3645.5,
       "prev": 3677.9,
-      "changePct": -0.51,
+      "changePct": -0.88,
       "date": "2026-12-21",
-      "sma50": 3882.37,
-      "diffPct": -5.75
+      "sma50": 3882.09,
+      "diffPct": -6.09
     },
     "oil": {
-      "value": 81.34,
+      "value": 81.73,
       "prev": 81.25,
-      "changePct": 0.11,
+      "changePct": 0.59,
       "date": "2026-12-21",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 44984.0,
+      "value": 45200.01,
       "prev": 46406.33,
-      "changePct": -3.06,
+      "changePct": -2.6,
       "date": "2026-12-21",
-      "pct7d": -1.56,
-      "pct30d": -25.14
+      "pct7d": -1.09,
+      "pct30d": -24.78
     },
     "goldOil": {
       "avg1y": 54.2
@@ -3433,9 +3433,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.8,
+      "price": 157.78,
       "prevClose": 157.1,
-      "changePct": 0.45,
+      "changePct": 0.43,
       "date": "2026-12-21",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -3443,10 +3443,10 @@
       "expected": "2026-12-18",
       "stale": false,
       "sma200": 150.649,
-      "trendPct": 4.75,
+      "trendPct": 4.73,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.82,
+      "drawdownPct": -2.83,
       "chart": [
         [
           "2025-12-17",
@@ -4705,7 +4705,7 @@
         ],
         [
           "2026-12-21",
-          157.8,
+          157.78,
           150.65
         ]
       ]
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44984.0,
-      "sma20": 47168.13,
-      "diffPct": -4.63,
+      "price": 45200.01,
+      "sma20": 47178.93,
+      "diffPct": -4.19,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -6561,20 +6561,20 @@
         ],
         [
           "2026-12-21",
-          44984.0,
-          47168.0
+          45200.0,
+          47179.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 157.8,
+    "price": 157.78,
     "upper": 159.95,
     "middle": 153.43,
     "lower": 146.9,
-    "percentB": 0.835,
-    "bandwidthPct": 8.51,
+    "percentB": 0.834,
+    "bandwidthPct": 8.5,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -6585,7 +6585,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.35,
+      "vix": 17.44,
       "vix3m": 20.29,
       "limit": 19.28,
       "green": true,
@@ -12795,10 +12795,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "21.12. 13:19",
+      "published": "21.12. 14:35",
       "source": "Bloomberg.com",
       "title": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "21.12. 14:07",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5"
     },
     {
       "topic": "aktien",
@@ -12820,13 +12827,6 @@
       "source": "Yahoo Finance UK",
       "title": "2 FTSE 100 stocks I think could smash the S&P 500 AGAIN in 2027",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kVUE0dXRfNGxhZlMtdXlzUGRFQnd0OWhYaFR6VEZPZGxsdzRydVY0RjlEdUFpR1gwSlpJQTd5dzRtamNUY3ktY1pCQVA3dFpBeWVQWjh1Y3pUWGZvTzNsRHg0WTJ5REs5dS00Y2Y1U1Y1dm5VSFM5X3BfbV8?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "21.12. 06:40",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Could Rally 18% In 2027, Says Jay Woods — Why NKE, MRK, MCD And Other Dogs Of The Dow Could Lead The Comeback",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQnVLYkJUWS1Zd0hxMnhKSE5maXRHUlBLcjEyY3ljeEROVHBfMEduVHRHUmJJRGJPeHdxeURSSTY0N0R0OXZGSGxRTVFEQ21kZ3VOdjlUWEtuVU01WFREdENmTWRJWmwzYTZBNHJTODV0cUpnU0xUWS1kaXBtWDlQR1BCNjg0MWtHNGpUR0pR?oc=5"
     },
     {
       "topic": "zinsen",
