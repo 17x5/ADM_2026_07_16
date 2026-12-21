@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T07:05+00:00",
+  "updated": "2026-12-21T07:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.4,
@@ -2120,27 +2120,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3670.3,
+      "value": 3667.3,
       "prev": 3677.9,
-      "changePct": -0.21,
+      "changePct": -0.29,
       "date": "2026-12-21",
-      "sma50": 3882.59,
-      "diffPct": -5.47
+      "sma50": 3882.53,
+      "diffPct": -5.54
     },
     "oil": {
-      "value": 80.76,
+      "value": 80.51,
       "prev": 81.25,
-      "changePct": -0.6,
+      "changePct": -0.91,
       "date": "2026-12-21",
       "avg1y": 84.28
     },
     "bitcoin": {
-      "value": 45818.29,
+      "value": 45989.32,
       "prev": 46406.33,
-      "changePct": -1.27,
+      "changePct": -0.9,
       "date": "2026-12-21",
-      "pct7d": 0.27,
-      "pct30d": -23.76
+      "pct7d": 0.64,
+      "pct30d": -23.47
     },
     "goldOil": {
       "avg1y": 54.2
@@ -4722,9 +4722,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45818.29,
-      "sma20": 47209.84,
-      "diffPct": -2.95,
+      "price": 45989.32,
+      "sma20": 47218.39,
+      "diffPct": -2.6,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6553,8 +6553,8 @@
         ],
         [
           "2026-12-21",
-          45818.0,
-          47210.0
+          45989.0,
+          47218.0
         ]
       ]
     }
@@ -12801,13 +12801,6 @@
     },
     {
       "topic": "aktien",
-      "published": "21.12. 05:26",
-      "source": "Bloomberg.com",
-      "title": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "21.12. 05:01",
       "source": "Yahoo Finance",
       "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
@@ -12821,11 +12814,25 @@
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPb0p1UVhfMVgtUHlETElkaFM4NEhobjhQS1BZSXhUOUNwbW1PTy1ycldNZFA3c29fdVJnam5PTk41ejVOYUJxalVKM2FaaWZKQ04yRkdTTU9IN0RkS0k5eERJZUVRSVVLa1ZaS1ExQm9xcE9UbVNRV05ZSjRSTlhRR0hXeUpqdnJkTDJz?oc=5"
     },
     {
+      "topic": "aktien",
+      "published": "20.12. 18:34",
+      "source": "Yahoo Finance",
+      "title": "Did Johnson & Johnson Beat the S&P 500 Over a Decade? $1,000 From 2016 Is Worth Less Than $3,000 Today",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaXpBZWV6eGEySlVzdlFMczEzbjIwcU1UU2R2SExIR3g0ZFZIZlA2LXdtN3QyWmFVLVBVMEpnMVp0QW1yYnVBQWJCQ2dTZnprcDNoNUctZUxqRndSajhrLW1XR2NlSVZkc19PRnBrMUNMOUlCZ2dJUnZQdHB2QVlJd1pBUjNrcU9PTEVLSkxwTXRYeTRZOFE?oc=5"
+    },
+    {
       "topic": "zinsen",
       "published": "21.12. 01:58",
       "source": "Yahoo Finance",
       "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOamhwRmlXa09NVF8tU0xQdl9GbjRqb2YxalpJaU9BelFlSUZCZG4zVkR2dngyYU9SVkF5bVZuX0pXaWd4RWl0UVJxeVN2SWFSQnVVQUxzenpHQUYyZlRxOTBRRUlsRVpoc0VrV2plOWE4OVcyVGFwcGJPVWo2dmNBbDFtaDV0NnBRZDBXWnNxQktyMWhsYWlsdk9XOXg0UQ?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "20.12. 19:00",
+      "source": "Yahoo Finance",
+      "title": "Santa Rally, AI Bounce and Other Key Things to Watch this Week",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcno4dDRpUFRXQmpOMEhUSkJILWg4VFVlMXo5empPZDR2QWlmQUloR01MdlRXb0t5bmZsVkRra016Q2h3VmdiTzNkSlVPQ3V5SHpSNnhMcFVIRFd6WFItVlJuQkRZc3QtbF85SllWb3RaWUVJQ0ZDQXhzeHB0Ni1fVkFiYjZERGFRSjlRMlhR?oc=5"
     },
     {
       "topic": "zinsen",
