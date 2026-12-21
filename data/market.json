@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-21T16:47+00:00",
+  "updated": "2026-12-21T17:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 40.2,
+      "value": 39.8,
       "prev": 38.6,
       "week": 25.8,
       "rating": "fear"
     },
     "vix": {
-      "value": 17.56,
+      "value": 17.73,
       "prev": 17.39
     },
     "putCall": {
-      "value": 0.794,
+      "value": 0.796,
       "prev": 0.837,
       "avg1y": 0.7677
     },
@@ -27,7 +27,7 @@
         "2026-12-16": 28.2,
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
-        "2026-12-21": 40.2
+        "2026-12-21": 39.8
       },
       "vix": {
         "2026-12-08": 21.83,
@@ -39,7 +39,7 @@
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
-        "2026-12-21": 17.56
+        "2026-12-21": 17.73
       },
       "putCall": {
         "2026-12-08": 0.824,
@@ -51,12 +51,12 @@
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
-        "2026-12-21": 0.794
+        "2026-12-21": 0.796
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 14.4,
+        "score": 14.2,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -68,7 +68,7 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 46.8,
+        "score": 46.0,
         "rating": "neutral"
       },
       "market_volatility_vix": {
@@ -80,7 +80,7 @@
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 80.4,
+        "score": 79.6,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       28.2,
       37.4,
       44.5,
-      40.2
+      39.8
     ],
     "chart": {
       "vix": [
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-21",
-          17.56
+          17.73
         ]
       ],
       "fearGreed": [
@@ -2107,48 +2107,48 @@
         ],
         [
           "2026-12-21",
-          40.2
+          39.8
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7328.31,
+      "value": 7326.22,
       "prev": 7301.33,
-      "changePct": 0.37,
+      "changePct": 0.34,
       "date": "2026-12-21",
-      "sma200": 7382.36,
+      "sma200": 7382.35,
       "below200": true
     },
     "move": {
-      "value": 86.87,
+      "value": 86.85,
       "prev": 87.04,
-      "changePct": -0.2,
+      "changePct": -0.22,
       "date": "2026-12-21"
     },
     "gold": {
-      "value": 3644.1,
+      "value": 3645.2,
       "prev": 3677.9,
-      "changePct": -0.92,
+      "changePct": -0.89,
       "date": "2026-12-21",
-      "sma50": 3882.07,
-      "diffPct": -6.13
+      "sma50": 3882.09,
+      "diffPct": -6.1
     },
     "oil": {
-      "value": 81.16,
+      "value": 81.37,
       "prev": 81.25,
-      "changePct": -0.11,
+      "changePct": 0.15,
       "date": "2026-12-21",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 45301.66,
+      "value": 45125.89,
       "prev": 46406.33,
-      "changePct": -2.38,
+      "changePct": -2.76,
       "date": "2026-12-21",
-      "pct7d": -0.86,
-      "pct30d": -24.62
+      "pct7d": -1.25,
+      "pct30d": -24.91
     },
     "goldOil": {
       "avg1y": 54.2
@@ -3440,7 +3440,7 @@
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
-      "expected": "2026-12-18",
+      "expected": "2026-12-21",
       "stale": false,
       "sma200": 150.648,
       "trendPct": 4.51,
@@ -4713,15 +4713,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 267.29,
-      "sma50": 272.86,
-      "diffPct": -2.04,
+      "price": 266.93,
+      "sma50": 272.85,
+      "diffPct": -2.17,
       "red": true
     },
     "breadth": {
-      "price": 214.29,
+      "price": 214.18,
       "sma50": 216.26,
-      "diffPct": -0.91,
+      "diffPct": -0.96,
       "red": true
     },
     "credit": {
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45301.66,
-      "sma20": 47184.01,
-      "diffPct": -3.99,
+      "price": 45130.36,
+      "sma20": 47175.45,
+      "diffPct": -4.34,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-21",
-          45302.0,
-          47184.0
+          45130.0,
+          47175.0
         ]
       ]
     }
@@ -6580,14 +6580,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 40.2,
+      "value": 39.8,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 17.56,
-      "vix3m": 20.26,
-      "limit": 19.25,
+      "vix": 17.71,
+      "vix3m": 20.38,
+      "limit": 19.36,
       "green": true,
       "chart": [
         [
@@ -7596,7 +7596,7 @@
         ],
         [
           "2026-12-21",
-          0.867
+          0.869
         ]
       ]
     },
@@ -7665,11 +7665,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-21",
-    "price": 7328.03,
+    "price": 7325.77,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.28,
-    "sma200": 7382.35,
+    "drawdownPct": -6.31,
+    "sma200": 7382.34,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8929,7 +8929,7 @@
       ],
       [
         "2026-12-21",
-        7328.0,
+        7326.0,
         7382.0
       ]
     ]
@@ -12795,6 +12795,20 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "21.12. 17:41",
+      "source": "Bloomberg.com",
+      "title": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "21.12. 17:05",
+      "source": "Bloomberg.com",
+      "title": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "21.12. 16:33",
       "source": "Yahoo Finance",
       "title": "Elevance Turned $1,000 Into $891 in Five Years While the S&P 500 Reached $1,703",
@@ -12802,10 +12816,10 @@
     },
     {
       "topic": "aktien",
-      "published": "21.12. 15:55",
-      "source": "Bloomberg.com",
-      "title": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5"
+      "published": "21.12. 15:52",
+      "source": "Yahoo Finance UK",
+      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
     },
     {
       "topic": "aktien",
@@ -12813,20 +12827,6 @@
       "source": "Yahoo Finance",
       "title": "Stock Market Today: Futures Rise After 3 Days of Big Gains for Major Indexes",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXoxYVBJZmQxUTRUT2xjSUZHRW1vOUdtYWQxSjRIME5tb24zVHdwY19mQWliTGtmUGxEd01DNS1TZTNkVWUzMmZlbjlzY2pYV3E0Y2N1MmFlNUFaNW5jY21LUWxhTVRjcG5JV1hkeGo3c19WRFI3SUxaOVJTRF85Y0JLdjJLdWhnSWg1a2FDcjNGcWo0dzRPZUMyUHU?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "21.12. 14:07",
-      "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "21.12. 13:07",
-      "source": "Yahoo Finance",
-      "title": "The Nasdaq Got a Death Cross and Stocks Took Off. Is the S&P 500 Next?",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOa3N6M2JtVkhGb3ZVTTdNbDV5Qlp3NlVQbGxPOEhENjE4WEl5aEgweWJvQXVhc2l4VHljZVhJcmRDWU9JdkFQVXdGajQyN3gzSzdUb09jYW1jc19DeFpMQ3VwaXhFcVdrRGw4RURVRkVBa3RpNXZyNDVreDI0RmY3MEtZWlZvTmhOazZOdHdUYmVZSDNYVlBlWm1R?oc=5"
     },
     {
       "topic": "zinsen",
