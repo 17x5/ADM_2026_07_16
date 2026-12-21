@@ -1,7 +1,7 @@
 {
   "confirmed": {
     "blitz": "off",
-    "er": "green",
+    "er": "no",
     "fw": "red",
     "gewitter": "off",
     "phase": "ruecksetzer",
@@ -9,11 +9,6 @@
     "trend": "above",
     "wave": "A"
   },
-  "pending": {
-    "er": {
-      "runs": 1,
-      "value": "no"
-    }
-  },
+  "pending": {},
   "sent": {}
 }
