@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-21T18:06+00:00",
+  "updated": "2026-12-21T18:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 40.1,
+      "value": 39.9,
       "prev": 38.6,
       "week": 25.8,
       "rating": "fear"
     },
     "vix": {
-      "value": 17.33,
+      "value": 17.26,
       "prev": 17.39
     },
     "putCall": {
-      "value": 0.799,
+      "value": 0.8,
       "prev": 0.837,
       "avg1y": 0.7677
     },
@@ -27,7 +27,7 @@
         "2026-12-16": 28.2,
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
-        "2026-12-21": 40.1
+        "2026-12-21": 39.9
       },
       "vix": {
         "2026-12-08": 21.83,
@@ -39,7 +39,7 @@
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
-        "2026-12-21": 17.33
+        "2026-12-21": 17.26
       },
       "putCall": {
         "2026-12-08": 0.824,
@@ -51,12 +51,12 @@
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
-        "2026-12-21": 0.799
+        "2026-12-21": 0.8
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 15.2,
+        "score": 15.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -68,8 +68,8 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 45.2,
-        "rating": "neutral"
+        "score": 44.4,
+        "rating": "fear"
       },
       "market_volatility_vix": {
         "score": 50.0,
@@ -80,7 +80,7 @@
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 81.2,
+        "score": 80.6,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       28.2,
       37.4,
       44.5,
-      40.1
+      39.9
     ],
     "chart": {
       "vix": [
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-21",
-          17.33
+          17.26
         ]
       ],
       "fearGreed": [
@@ -2107,18 +2107,18 @@
         ],
         [
           "2026-12-21",
-          40.1
+          39.9
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7337.37,
+      "value": 7334.62,
       "prev": 7301.33,
-      "changePct": 0.49,
+      "changePct": 0.46,
       "date": "2026-12-21",
-      "sma200": 7382.4,
+      "sma200": 7382.39,
       "below200": true
     },
     "move": {
@@ -2128,27 +2128,27 @@
       "date": "2026-12-21"
     },
     "gold": {
-      "value": 3639.5,
+      "value": 3635.8,
       "prev": 3677.9,
-      "changePct": -1.04,
+      "changePct": -1.14,
       "date": "2026-12-21",
-      "sma50": 3881.97,
-      "diffPct": -6.25
+      "sma50": 3881.9,
+      "diffPct": -6.34
     },
     "oil": {
-      "value": 81.19,
+      "value": 81.26,
       "prev": 81.25,
-      "changePct": -0.07,
+      "changePct": 0.01,
       "date": "2026-12-21",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 44844.9,
+      "value": 44785.31,
       "prev": 46406.33,
-      "changePct": -3.36,
+      "changePct": -3.49,
       "date": "2026-12-21",
-      "pct7d": -1.86,
-      "pct30d": -25.38
+      "pct7d": -1.99,
+      "pct30d": -25.47
     },
     "goldOil": {
       "avg1y": 54.2
@@ -4713,15 +4713,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 267.11,
-      "sma50": 272.85,
-      "diffPct": -2.11,
+      "price": 267.33,
+      "sma50": 272.86,
+      "diffPct": -2.03,
       "red": true
     },
     "breadth": {
-      "price": 214.58,
-      "sma50": 216.27,
-      "diffPct": -0.78,
+      "price": 214.51,
+      "sma50": 216.26,
+      "diffPct": -0.81,
       "red": true
     },
     "credit": {
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44844.9,
-      "sma20": 47161.17,
-      "diffPct": -4.91,
+      "price": 44785.31,
+      "sma20": 47158.19,
+      "diffPct": -5.03,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-21",
-          44845.0,
-          47161.0
+          44785.0,
+          47158.0
         ]
       ]
     }
@@ -6580,14 +6580,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 40.1,
+      "value": 39.9,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 17.34,
-      "vix3m": 20.09,
-      "limit": 19.09,
+      "vix": 17.26,
+      "vix3m": 20.03,
+      "limit": 19.03,
       "green": true,
       "chart": [
         [
@@ -7596,7 +7596,7 @@
         ],
         [
           "2026-12-21",
-          0.863
+          0.862
         ]
       ]
     },
@@ -7665,11 +7665,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-21",
-    "price": 7337.18,
+    "price": 7334.65,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.16,
-    "sma200": 7382.4,
+    "drawdownPct": -6.19,
+    "sma200": 7382.39,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8929,7 +8929,7 @@
       ],
       [
         "2026-12-21",
-        7337.0,
+        7335.0,
         7382.0
       ]
     ]
@@ -12795,6 +12795,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "21.12. 18:58",
+      "source": "Bloomberg.com",
+      "title": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "21.12. 18:31",
       "source": "Bloomberg.com",
       "title": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
@@ -12802,10 +12809,10 @@
     },
     {
       "topic": "aktien",
-      "published": "21.12. 17:05",
-      "source": "Bloomberg.com",
-      "title": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5"
+      "published": "21.12. 18:14",
+      "source": "WSJ",
+      "title": "Stocks Extend Winning Streak, but AI Jitters Persist",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWTBiZ3hwUTQzaE1uYW03NkVpc2hZT19zNzdKOVRBdGJTQ0xPVUl1NVNWWk4ydWxhSy03cE4xMkFuZ3A1eWVWcWlVOU1SM2phMHZFWWdaRk4xVGptd3JXQ2p1dml5VmFxQjVNM2pOS0gweVNKWTIwdTRMY18yWmtLX2x0WDJMTEphWUp2WWFLSjVnUWdRWk5qck9mRFlJeDJiSkZZ?oc=5"
     },
     {
       "topic": "aktien",
@@ -12820,13 +12827,6 @@
       "source": "Yahoo Finance",
       "title": "Stock Market Today: Futures Rise After 3 Days of Big Gains for Major Indexes",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXoxYVBJZmQxUTRUT2xjSUZHRW1vOUdtYWQxSjRIME5tb24zVHdwY19mQWliTGtmUGxEd01DNS1TZTNkVWUzMmZlbjlzY2pYV3E0Y2N1MmFlNUFaNW5jY21LUWxhTVRjcG5JV1hkeGo3c19WRFI3SUxaOVJTRF85Y0JLdjJLdWhnSWg1a2FDcjNGcWo0dzRPZUMyUHU?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "21.12. 14:07",
-      "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12844,13 +12844,6 @@
     },
     {
       "topic": "zinsen",
-      "published": "21.12. 13:01",
-      "source": "Yahoo Finance",
-      "title": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares Join Nasdaq-100 – 3 Charts To Watch This Week",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcVhkYmpNWEJpVGlaNjd6YlQ0bVhIQW51cExwU2Z0ZFVVVWlQa1VEVFNYNFYzVjBGaURpWFlvVGJlWmNYdkNEMFoyR1N1V09SYks5YnFrNk10dHRwS1FERl9vaHdhOFJzTTVwR3RHa2NZZl91VThoejc5aWNOd3R5dTh3eDZvZmlzU3BtX1M5LWlaVnA4RWg5LVR3?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "21.12. 01:58",
       "source": "Yahoo Finance",
       "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
@@ -12862,6 +12855,13 @@
       "source": "Yahoo Finance",
       "title": "Santa Rally, AI Bounce and Other Key Things to Watch this Week",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcno4dDRpUFRXQmpOMEhUSkJILWg4VFVlMXo5empPZDR2QWlmQUloR01MdlRXb0t5bmZsVkRra016Q2h3VmdiTzNkSlVPQ3V5SHpSNnhMcFVIRFd6WFItVlJuQkRZc3QtbF85SllWb3RaWUVJQ0ZDQXhzeHB0Ni1fVkFiYjZERGFRSjlRMlhR?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "20.12. 16:00",
+      "source": "Yahoo Finance",
+      "title": "Get Ready for Kevin Warsh to Decide the 10-Year Bond’s Fate in 2027 — and How You Can Succeed No Matter What",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeTROTnl1YjNrWDN1WEFKSUpNUWxGV3NaRHFnRVZrRFE1ZHhaZ3lBWjN2V0JXcXRwNFZZdUt6OEVpNTdkVl9DWUZ3N2d0WFNDb3JlcHdvTHdhQUZwTWdGaThTaWQwYTJ6dDVEeVMteUVnRUJlZ251MnRrSnNJbWxGMXVQSkhlMW1PR1RFQUxhbE1uQ2d5cXdrVQ?oc=5"
     },
     {
       "topic": "kredit",
