@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T21:35+00:00",
+  "updated": "2026-12-21T23:30+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.1,
@@ -14,17 +14,17 @@
     "putCall": {
       "value": 0.804,
       "prev": 0.837,
-      "avg1y": 0.7677
+      "avg1y": 0.768
     },
     "days": {
       "fearGreed": {
         "2026-12-08": 29.3,
         "2026-12-09": 27.9,
-        "2026-12-10": 24.5,
-        "2026-12-11": 27.8,
+        "2026-12-10": 24.6,
+        "2026-12-11": 27.9,
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
-        "2026-12-16": 28.2,
+        "2026-12-16": 28.3,
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
         "2026-12-21": 40.1
@@ -85,18 +85,18 @@
       }
     },
     "fearGreedHistory": [
-      32.5,
+      32.4,
       43.2,
-      41.9,
+      42.0,
       33.7,
-      31.3,
+      31.4,
       29.3,
       27.9,
-      24.5,
-      27.8,
+      24.6,
+      27.9,
       25.8,
       24.0,
-      28.2,
+      28.3,
       37.4,
       44.5,
       40.1
@@ -1947,27 +1947,27 @@
         ],
         [
           "2026-10-26",
-          29.8
+          21.0
         ],
         [
           "2026-10-27",
-          32.9
+          31.2
         ],
         [
           "2026-10-28",
-          34.4
+          34.1
         ],
         [
           "2026-10-29",
-          30.8
+          30.3
         ],
         [
           "2026-10-30",
-          26.3
+          27.7
         ],
         [
           "2026-11-02",
-          19.4
+          19.5
         ],
         [
           "2026-11-03",
@@ -1975,7 +1975,7 @@
         ],
         [
           "2026-11-04",
-          34.2
+          34.3
         ],
         [
           "2026-11-05",
@@ -1987,19 +1987,19 @@
         ],
         [
           "2026-11-09",
-          31.5
+          31.6
         ],
         [
           "2026-11-10",
-          37.4
+          37.5
         ],
         [
           "2026-11-11",
-          35.9
+          36.0
         ],
         [
           "2026-11-12",
-          40.3
+          40.5
         ],
         [
           "2026-11-13",
@@ -2015,11 +2015,11 @@
         ],
         [
           "2026-11-18",
-          29.9
+          30.0
         ],
         [
           "2026-11-19",
-          15.9
+          16.0
         ],
         [
           "2026-11-20",
@@ -2047,11 +2047,11 @@
         ],
         [
           "2026-11-30",
-          30.0
+          30.1
         ],
         [
           "2026-12-01",
-          32.5
+          32.4
         ],
         [
           "2026-12-02",
@@ -2059,7 +2059,7 @@
         ],
         [
           "2026-12-03",
-          41.9
+          42.0
         ],
         [
           "2026-12-04",
@@ -2067,7 +2067,7 @@
         ],
         [
           "2026-12-07",
-          31.3
+          31.4
         ],
         [
           "2026-12-08",
@@ -2079,11 +2079,11 @@
         ],
         [
           "2026-12-10",
-          24.5
+          24.6
         ],
         [
           "2026-12-11",
-          27.8
+          27.9
         ],
         [
           "2026-12-14",
@@ -2095,7 +2095,7 @@
         ],
         [
           "2026-12-16",
-          28.2
+          28.3
         ],
         [
           "2026-12-17",
@@ -2128,27 +2128,27 @@
       "date": "2026-12-21"
     },
     "gold": {
-      "value": 3636.5,
+      "value": 3643.8,
       "prev": 3677.9,
-      "changePct": -1.13,
+      "changePct": -0.93,
       "date": "2026-12-21",
-      "sma50": 3881.91,
-      "diffPct": -6.32
+      "sma50": 3882.06,
+      "diffPct": -6.14
     },
     "oil": {
-      "value": 81.79,
+      "value": 81.78,
       "prev": 81.25,
-      "changePct": 0.66,
+      "changePct": 0.65,
       "date": "2026-12-21",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 44774.99,
+      "value": 44846.17,
       "prev": 46406.33,
-      "changePct": -3.52,
+      "changePct": -3.36,
       "date": "2026-12-21",
-      "pct7d": -2.02,
-      "pct30d": -25.49
+      "pct7d": -1.86,
+      "pct30d": -25.37
     },
     "goldOil": {
       "avg1y": 54.19
@@ -2156,9 +2156,9 @@
   },
   "rates": {
     "yieldCurve": {
-      "value": 0.17,
-      "prev": 0.18,
-      "date": "2026-12-18"
+      "value": 0.16,
+      "prev": 0.17,
+      "date": "2026-12-21"
     },
     "hySpread": {
       "value": 3.65,
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44761.94,
-      "sma20": 47157.02,
-      "diffPct": -5.08,
+      "price": 44846.17,
+      "sma20": 47161.24,
+      "diffPct": -4.91,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,8 +6561,8 @@
         ],
         [
           "2026-12-21",
-          44762.0,
-          47157.0
+          44846.0,
+          47161.0
         ]
       ]
     }
@@ -8937,11 +8937,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-18",
-    "price": 7301.33,
+    "date": "2026-12-21",
+    "price": 7349.16,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -6.62,
+    "fromPeakPct": -6.01,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer",
@@ -8949,7 +8949,7 @@
     ],
     "history": [
       [
-        "2023-10-12",
+        "2023-10-13",
         "aufwaerts"
       ],
       [
@@ -9010,18 +9010,14 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-18",
-      "pct": 0.06,
-      "target": 7656.0,
+      "date": "2026-12-21",
+      "pct": 1.75,
+      "target": 7693.0,
       "active": false,
       "signalDate": "2026-04-13"
     },
-    "historyFrom": "2023-10-12",
+    "historyFrom": "2023-10-13",
     "chart": [
-      [
-        "2023-10-12",
-        4350
-      ],
       [
         "2023-10-13",
         4328
@@ -12217,6 +12213,10 @@
       [
         "2026-12-18",
         7301
+      ],
+      [
+        "2026-12-21",
+        7349
       ]
     ]
   },
@@ -12795,17 +12795,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "21.12. 20:22",
+      "published": "21.12. 23:06",
       "source": "Bloomberg.com",
-      "title": "Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQXRXMU1vMFZCNDNFLUtURk03b2sxZmNNVjMyMnI5elYzVkphVXEydUdjRzEzZjRJbmpFbmtNZWs1OWhpcG1wZVIxalRtOFJmR1NSUGtMalFNbEFOZTIydm1FLS1QTHNoRDlveHZYN2xMaDZYemZtbF85cXhtdGlMeTdBcjNWdG1uaDF0UENNT1FvNU82YTRrYjR5VU9XWThRc2h4c2lVLTVFMzFwWnpnTmQ4Zy1sQQ?oc=5"
+      "title": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "21.12. 18:58",
-      "source": "Bloomberg.com",
-      "title": "US Stock Futures Rise as Megacap Tech Fuels Year-End Rally Hopes",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1g1SGxNcUlzOXZKNkNVVFkyMHJvVktWbjZubWZFUEowZ3VSZVZ5ZmhiYzUtdFR6VmxySk1sZFJkQy12aXFwbFNEeDRSeFFyNlRIUUQwcTluSVhFbFlwbUZ6S2kwdE5QamJDTjlJX2ZtNnQ2Q0UxMm1HT3IxUUpkOTNmNHFfaGFIQlhyanU0ZHZQVFNZV2ZBTmlSNjVvLWNZQ3VDVlE1NVNycGlIalE5SXdmcTVTUQ?oc=5"
+      "published": "21.12. 22:25",
+      "source": "Reuters",
+      "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5"
     },
     {
       "topic": "aktien",
@@ -12816,17 +12816,17 @@
     },
     {
       "topic": "aktien",
-      "published": "21.12. 15:17",
-      "source": "Yahoo Finance",
-      "title": "Is Lumentum Holdings Stock Outperforming the S&P 500?",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUTdWSHZHaXFiMjhKeGcwM05tcHQyWlhUYVpwQnRTWnVadjU0VkpYT1J0V3FXcXNXSXBzSlZvWk80VDNrQzZmZVhKYU9zT21Vb3pxLUhnS2hrNURieUtOQWhKSTNoV0RhQ0VtaG1SNjZ2bmR5ZkJMNWtSSmhISTJSNkZZak5HOEEwOGx2VFpvcEIyVWt6c1c4MDh6T2xQYU9EdzJxUlg5UQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "21.12. 14:34",
       "source": "Yahoo Finance",
       "title": "Stock Market Today: Futures Rise After 3 Days of Big Gains for Major Indexes",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXoxYVBJZmQxUTRUT2xjSUZHRW1vOUdtYWQxSjRIME5tb24zVHdwY19mQWliTGtmUGxEd01DNS1TZTNkVWUzMmZlbjlzY2pYV3E0Y2N1MmFlNUFaNW5jY21LUWxhTVRjcG5JV1hkeGo3c19WRFI3SUxaOVJTRF85Y0JLdjJLdWhnSWg1a2FDcjNGcWo0dzRPZUMyUHU?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "21.12. 14:07",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5"
     },
     {
       "topic": "zinsen",
@@ -12851,17 +12851,17 @@
     },
     {
       "topic": "zinsen",
-      "published": "21.12. 13:01",
-      "source": "Yahoo Finance",
-      "title": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares Join Nasdaq-100 – 3 Charts To Watch This Week",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcVhkYmpNWEJpVGlaNjd6YlQ0bVhIQW51cExwU2Z0ZFVVVWlQa1VEVFNYNFYzVjBGaURpWFlvVGJlWmNYdkNEMFoyR1N1V09SYks5YnFrNk10dHRwS1FERl9vaHdhOFJzTTVwR3RHa2NZZl91VThoejc5aWNOd3R5dTh3eDZvZmlzU3BtX1M5LWlaVnA4RWg5LVR3?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "21.12. 01:58",
       "source": "Yahoo Finance",
       "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOamhwRmlXa09NVF8tU0xQdl9GbjRqb2YxalpJaU9BelFlSUZCZG4zVkR2dngyYU9SVkF5bVZuX0pXaWd4RWl0UVJxeVN2SWFSQnVVQUxzenpHQUYyZlRxOTBRRUlsRVpoc0VrV2plOWE4OVcyVGFwcGJPVWo2dmNBbDFtaDV0NnBRZDBXWnNxQktyMWhsYWlsdk9XOXg0UQ?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "20.12. 19:00",
+      "source": "Yahoo Finance",
+      "title": "Santa Rally, AI Bounce and Other Key Things to Watch this Week",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcno4dDRpUFRXQmpOMEhUSkJILWg4VFVlMXo5empPZDR2QWlmQUloR01MdlRXb0t5bmZsVkRra016Q2h3VmdiTzNkSlVPQ3V5SHpSNnhMcFVIRFd6WFItVlJuQkRZc3QtbF85SllWb3RaWUVJQ0ZDQXhzeHB0Ni1fVkFiYjZERGFRSjlRMlhR?oc=5"
     },
     {
       "topic": "kredit",
