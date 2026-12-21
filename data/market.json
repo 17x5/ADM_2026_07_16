@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T10:35+00:00",
+  "updated": "2026-12-21T11:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 38.6,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 17.75,
+      "value": 17.7,
       "prev": 17.39
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
-        "2026-12-21": 17.75
+        "2026-12-21": 17.7
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-21",
-          17.75
+          17.7
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3661.6,
+      "value": 3660.5,
       "prev": 3677.9,
-      "changePct": -0.44,
+      "changePct": -0.47,
       "date": "2026-12-21",
-      "sma50": 3882.42,
-      "diffPct": -5.69
+      "sma50": 3882.39,
+      "diffPct": -5.72
     },
     "oil": {
-      "value": 80.6,
+      "value": 80.91,
       "prev": 81.25,
-      "changePct": -0.8,
+      "changePct": -0.42,
       "date": "2026-12-21",
       "avg1y": 84.28
     },
     "bitcoin": {
-      "value": 45178.78,
+      "value": 45066.67,
       "prev": 46406.33,
-      "changePct": -2.65,
+      "changePct": -2.89,
       "date": "2026-12-21",
-      "pct7d": -1.13,
-      "pct30d": -24.82
+      "pct7d": -1.38,
+      "pct30d": -25.01
     },
     "goldOil": {
       "avg1y": 54.2
@@ -3433,9 +3433,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.84,
+      "price": 157.88,
       "prevClose": 157.1,
-      "changePct": 0.47,
+      "changePct": 0.5,
       "date": "2026-12-21",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -3443,10 +3443,10 @@
       "expected": "2026-12-18",
       "stale": false,
       "sma200": 150.65,
-      "trendPct": 4.77,
+      "trendPct": 4.8,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.8,
+      "drawdownPct": -2.77,
       "chart": [
         [
           "2025-12-17",
@@ -4705,7 +4705,7 @@
         ],
         [
           "2026-12-21",
-          157.84,
+          157.88,
           150.65
         ]
       ]
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45178.78,
-      "sma20": 47177.87,
-      "diffPct": -4.24,
+      "price": 45066.67,
+      "sma20": 47172.26,
+      "diffPct": -4.46,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,20 +6561,20 @@
         ],
         [
           "2026-12-21",
-          45179.0,
-          47178.0
+          45067.0,
+          47172.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 157.84,
-    "upper": 159.96,
+    "price": 157.88,
+    "upper": 159.97,
     "middle": 153.43,
     "lower": 146.9,
-    "percentB": 0.838,
-    "bandwidthPct": 8.51,
+    "percentB": 0.84,
+    "bandwidthPct": 8.52,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -6585,7 +6585,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.75,
+      "vix": 17.7,
       "vix3m": 20.29,
       "limit": 19.28,
       "green": true,
@@ -12795,7 +12795,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "21.12. 10:27",
+      "published": "21.12. 11:33",
       "source": "Bloomberg.com",
       "title": "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
@@ -12868,7 +12868,7 @@
       "published": "19.12. 14:31",
       "source": "MarketWatch",
       "title": "Opinion: Why this bond-market indicator suggests the stock market’s selloff has further to go",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVjYxanJUb25GRnk5U0pxRHprNk5CNm1keXRwWnlPcXgyeEpSdjlnWFpSZ2xKTjBKbUVoZU1laG9nUEItekFKRlZRWldpUzJQeldYRmFJS0FDcWJqTjFSSzJhWldDNUs1eVNaVGdPbk12ZzcwOGVGN0h5SW83S2JwNUFGTWpKVUlPSFdEcDdsVHVnMHRsM3RlYnd6RHlWT3BDSWVCTXhORWkwMFQwRkdjM2dJbHE1eVFmZmRxbnlpQlpIRFJr?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVERpQlRxbGxfMkgtRjRmWmtodjZTY2xUZnpJamxyNS1WWmN3R3h4Rk13b2NZYnVfUzI5S3lwdWY5VXZWV3FaNVo4ZkszVUdJRTgzemJ2dmduSUVzaTRreWVrUzI1enFqX0hEcWpSeEd0MldSbVJPVHZMRFhWSFVjalVQcGJSRWN4VUowd2puTjdiS1AtS2g5WXM1b19MNC0zb3BBLUdTQ3U0MEhhbjNoelpaeDEza2w1RFlBVXlKVTBnbnlIaVFrUUJhT05XYnR5UGRhbA?oc=5"
     },
     {
       "topic": "kredit",
