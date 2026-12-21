@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T09:05+00:00",
+  "updated": "2026-12-21T09:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 38.6,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 17.71,
+      "value": 17.74,
       "prev": 17.39
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-16": 23.77,
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
-        "2026-12-21": 17.71
+        "2026-12-21": 17.74
       },
       "putCall": {
         "2026-12-07": 0.8,
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-21",
-          17.71
+          17.74
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-18"
     },
     "gold": {
-      "value": 3662.5,
+      "value": 3660.5,
       "prev": 3677.9,
-      "changePct": -0.42,
+      "changePct": -0.47,
       "date": "2026-12-21",
-      "sma50": 3882.43,
-      "diffPct": -5.67
+      "sma50": 3882.39,
+      "diffPct": -5.72
     },
     "oil": {
-      "value": 80.44,
+      "value": 80.55,
       "prev": 81.25,
-      "changePct": -1.0,
+      "changePct": -0.86,
       "date": "2026-12-21",
       "avg1y": 84.28
     },
     "bitcoin": {
-      "value": 45357.53,
+      "value": 45366.98,
       "prev": 46406.33,
-      "changePct": -2.26,
+      "changePct": -2.24,
       "date": "2026-12-21",
-      "pct7d": -0.74,
-      "pct30d": -24.52
+      "pct7d": -0.72,
+      "pct30d": -24.51
     },
     "goldOil": {
       "avg1y": 54.2
@@ -3433,20 +3433,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.9,
+      "price": 157.72,
       "prevClose": 157.1,
-      "changePct": 0.51,
+      "changePct": 0.39,
       "date": "2026-12-21",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-18",
       "stale": false,
-      "sma200": 150.65,
-      "trendPct": 4.81,
+      "sma200": 150.649,
+      "trendPct": 4.69,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.76,
+      "drawdownPct": -2.87,
       "chart": [
         [
           "2025-12-17",
@@ -4705,7 +4705,7 @@
         ],
         [
           "2026-12-21",
-          157.9,
+          157.72,
           150.65
         ]
       ]
@@ -4730,9 +4730,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45357.53,
-      "sma20": 47186.8,
-      "diffPct": -3.88,
+      "price": 45366.98,
+      "sma20": 47187.28,
+      "diffPct": -3.86,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -6561,7 +6561,7 @@
         ],
         [
           "2026-12-21",
-          45358.0,
+          45367.0,
           47187.0
         ]
       ]
@@ -6569,12 +6569,12 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 157.9,
-    "upper": 159.97,
-    "middle": 153.43,
-    "lower": 146.89,
-    "percentB": 0.842,
-    "bandwidthPct": 8.52,
+    "price": 157.72,
+    "upper": 159.94,
+    "middle": 153.42,
+    "lower": 146.91,
+    "percentB": 0.83,
+    "bandwidthPct": 8.49,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -12796,9 +12796,9 @@
     {
       "topic": "aktien",
       "published": "21.12. 10:00",
-      "source": "Yahoo Finance Singapore",
+      "source": "Yahoo Finance",
       "title": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNkptUm4tTS10QkliekFsLXdfdWRLMVNfdlV0b1dXWXE2VlI4cmZBekxXYlZTRXlQNHJaV014WnpUdjVXb2stWlZUQ0JSOV95YkxOdXJfTnBnWkVwQ3pOdXNGNFExTDFuNUc4dXBabU1vY0FSZzMwc1JNZFpWT000V1M1NHpnUkFkVTdiRFlrVmdXYTdCSXAySTVzeHdjbkRDbFNiU0ItcXc1Q29zRWlIUExicmtOb1ZzUzl2d1FLLTh4NWxZOU1yNF8zQXJ5UlhsTFR5R3ZfWWtzdw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNnlGWGt4RlFXellfZkNFcDJsTTRaMXFwaEJDaHhzU01vb29laWRGZDBicHprMnBVb2RGS1FZVWZxajZsbXpmMXByTllteXY3VmxhN1M1RXVpVHMyeUVseG5qM0RveDVqUS1PVFpGRHdTU1lOamYyaTRxbklmSnlTajBKQkpVRkEzYUpjbWlfUEl0OUVVaHd5Vy1fT0pMcmJVMVVCbXp4a1hBYjNUTTk4T210VURWNVRpNUQ4WEYzb2FnRV9JYVZRTmtleEh0U0JKRjNKek5wcTQwUHJZYThGalBNWVI?oc=5"
     },
     {
       "topic": "aktien",
