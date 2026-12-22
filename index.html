@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-22 | 13:30";</script>
+<script>const APP_VERSION = "2026-12-22 | 16:08";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -453,6 +453,7 @@ const T = {
   strength:     { yellow: 75, red: 35, lowerIsWorse: true },
   hySpread:     { yellow: 3.5, red: 5 },                  // High-Yield-Aufschlag in Prozentpunkten
   move:         { yellow: 70,  red: 110 },
+  us10y:        { yellow: 4.75, red: 5 },   // US-Rendite 10 J (22.12.2026): nur Anzeige, zählt nicht
   yieldCurve:   { yellow: 0.5, red: 0, lowerIsWorse: true },
   goldOilRatio: { yellow: 15,  red: 30 },                  // Abstand zum eigenen 1-Jahres-Schnitt in %
   oil:          { yellow: 20,  red: 35 },                 // Abstand zum 1-Jahres-Schnitt in %, beidseitig
@@ -1105,6 +1106,9 @@ function buildModel(m) {
       row("Marktbreite (CNN)", isNum(breadth) ? `${Math.round(breadth)} / 100` : "–", level(breadth, T.breadth), "Fliesst mehr Volumen in steigende oder in fallende Aktien? Bis 50 gelb, bis 35 rot."),
       row("Aktien-Stärke", isNum(score("stock_price_strength")) ? `${Math.round(score("stock_price_strength"))} / 100` : "–", level(score("stock_price_strength"), T.strength), "Aktien auf 52-Wochen-Hochs im Vergleich zu Tiefs."),
       row("MOVE-Index", fmt(q.move?.value, 1), level(rd(q.move?.value, 1), T.move), "Erwartete Schwankung von US-Staatsanleihen, das Gegenstück zum VIX.", trend(q.move?.value, q.move?.prev)),
+      row("US-Rendite 10 J", isNum(r.us10y?.value) ? fmt(r.us10y.value, 2) + " %" : "–", level(rd(r.us10y?.value, 2), T.us10y),
+        "Rendite 10-jähriger US-Staatsanleihen. Börsen-Faustregel: ab 5 % werden Anleihen eine echte Alternative zu Aktien. Gelb ab 4,75 %, rot ab 5 %. Zählt nicht, weil ein Test 1962–2026 danach kein erhöhtes Crash-Risiko zeigt.",
+        trend(r.us10y?.value, r.us10y?.prev, false, 0.5), "us10y"),
       row("Gold-Öl-Ratio", isNum(ratio) ? `${fmt(ratio, 1)} : 1 · ${fmtPct(ratioDiff)}` : "–", level(ratioDiff, T.goldOilRatio), "So viele Fass Öl kostet eine Unze Gold. Prozent = Abstand zum 1-Jahres-Schnitt. Starker Anstieg = Krisenstimmung. Ab +15 % gelb, ab +30 % rot."),
       row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(isNum(goldDiff) ? Math.abs(goldDiff) : null, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt. Starker Anstieg = Flucht in Sicherheit, starker Fall = Notverkäufe. Ab ±3 % gelb, ab ±7 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
       row("Öl (WTI)", isNum(q.oil?.value) ? `${fmt(q.oil.value, 2)} USD · ${fmtPct(oilDiff)}` : "–", level(isNum(oilDiff) ? Math.abs(oilDiff) : null, T.oil), "Spiegel der globalen Energienachfrage. Prozent = Abstand zum 1-Jahres-Schnitt. Ab ±20 % gelb, ab ±35 % rot.", trend(q.oil?.value, q.oil?.prev, oilDiff < 0)),
@@ -1784,6 +1788,14 @@ const pctWord = (v) => fmtPct(v, 1).replace(/^[+−]/, "");   // "2,0 %" ohne Vo
 const CHARTS = {
   trend: (m) => worldChart(m, "trend"),
   high:  (m) => worldChart(m, "high"),
+  us10y: (m) => {
+    const v = m.rates?.us10y?.value, lv = level(rd(v, 2), T.us10y);
+    return { title: "US-Rendite 10 J · %", rows: m.rates?.us10y?.chart, digits: 2,
+      lines: [[T.us10y.yellow, "var(--yellow)", "dashed", "4,75"], [T.us10y.red, "var(--red)", "dashed", "5"]],
+      level: lv,
+      text: `Rendite ${fmt(v, 2)} %: ${{ green: "unter 4,75 %", yellow: "nahe an 5 % (4,75 - 5)", red: "über 5 %, Anleihen werden zur Alternative zu Aktien" }[lv] || "keine Daten"}. `
+        + "Nur Anzeige: Nach den Durchbrüchen über 5 % (1966, 1967, 2006, 2007, 2026) folgte kein Crash." };
+  },
   vix: (m) => {
     const v = m.sentiment?.vix?.value;
     return { title: "VIX · 1 Jahr", rows: m.sentiment?.chart?.vix, digits: 1,
@@ -2091,7 +2103,7 @@ function openPhaseChart(model) {
 // Lange Verläufe (22.12.2026): data/charts.json wird erst beim ersten Öffnen eines Charts geladen.
 // Kompakt gespeichert: {from, r: [[Tage seit from, Wert, Schnitt?], ...]}; älter als rund 1 Jahr 1 Punkt pro Woche.
 const LONG_KEY = { trend: "world", high: "world", vix: "vix", fearGreed: "fearGreed", credit: "credit", sp500: "sp500",
-  vixCurve: "vixCurve", stress: "stress", bitcoin: "bitcoin", sahm: "sahm" };
+  vixCurve: "vixCurve", stress: "stress", bitcoin: "bitcoin", sahm: "sahm", us10y: "us10y" };
 let longCharts = null, longChartsJob = null;
 function loadLongCharts() {
   if (longCharts || longChartsJob) return longChartsJob;

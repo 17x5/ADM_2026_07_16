@@ -240,6 +240,7 @@ def load_charts(errors: list) -> dict:
     add("bitcoin", lambda: long_rows(yahoo_closes("BTC-USD", "10y"), BTC_SMA_DAYS, 0))
     add("stress", lambda: [[d, rnd(v, 3)] for d, v in fred_series("STLFSI4", 540)])       # wöchentlich, rund 10 Jahre
     add("sahm", lambda: [[d, rnd(v, 2)] for d, v in fred_series("SAHMREALTIME", 122)])    # monatlich, rund 10 Jahre
+    add("us10y", lambda: long_rows(fred_series("DGS10", 2700), None, 2))                   # US-Rendite 10 J
     return out
 
 
@@ -383,7 +384,9 @@ def load_quotes(errors: list) -> dict:
 def load_rates() -> dict:
     zk = fred_series("T10Y2Y", 10)
     hy = fred_series("BAMLH0A0HYM2", CHART_DAYS + SMA_DAYS)   # 1 Jahr plus Vorlauf für den 50-Tage-Schnitt
+    us = fred_series("DGS10", CHART_DAYS + 5)                 # Rendite 10-jährige US-Staatsanleihen (22.12.2026, nur Anzeige)
     return {
+        "us10y": {"value": us[-1][1], "prev": us[-2][1], "date": us[-1][0], "chart": chart_rows(us, None, 2)},
         "yieldCurve": {"value": zk[-1][1], "prev": zk[-2][1], "date": zk[-1][0]},
         "hySpread": {"value": hy[-1][1], "prev": hy[-2][1], "date": hy[-1][0],
                      "sma50": rnd(sma([v for _, v in hy], SMA_DAYS), 3),

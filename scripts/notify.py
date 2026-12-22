@@ -83,6 +83,10 @@ def observe(m: dict, now: datetime) -> dict:
     if er != "none":
         obs["er"] = "green" if er == "green" else "no"
 
+    us = (m.get("rates") or {}).get("us10y") or {}
+    if us.get("value") is not None:                        # US-Rendite 10 J über/unter 5 % (22.12.2026)
+        obs["us10y"], obs["us10yVal"] = "above" if us["value"] >= 5 else "below", us["value"]
+
     w = (m.get("etfs") or {}).get("world") or {}
     if w.get("price") is None or w.get("stale"):
         return obs
@@ -165,6 +169,12 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
         if changed:
             lines.append(("🟢 Erholungs-Radar: jetzt GRÜN – Panik lässt nach", 4) if obs["er"] == "green"
                          else ("🟡 Erholungs-Radar: nicht mehr grün", 3))
+
+    if "us10y" in obs:
+        changed, _ = confirm(state, "us10y", obs["us10y"])
+        if changed:
+            lines.append((f"🏦 US-Rendite 10 J über 5 % ({fmt(obs['us10yVal'], 2)} %) – Anleihen werden zur Alternative", 4) if obs["us10y"] == "above"
+                         else (f"🏦 US-Rendite 10 J wieder unter 5 % ({fmt(obs['us10yVal'], 2)} %)", 3))
 
     if obs.get("thrust"):                                 # Schlusskurse stehen fest: keine Bestätigung über 2 Läufe nötig
         sent = state.setdefault("sent", {})
