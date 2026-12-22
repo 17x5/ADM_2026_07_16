@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-22T14:53+00:00",
+  "updated": "2026-12-22T15:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 45.3,
+      "value": 45.5,
       "prev": 40.1,
       "week": 24.0,
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.54,
+      "value": 17.56,
       "prev": 17.0
     },
     "putCall": {
-      "value": 0.759,
+      "value": 0.753,
       "prev": 0.804,
       "avg1y": 0.7678
     },
@@ -27,7 +27,7 @@
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
         "2026-12-21": 43.3,
-        "2026-12-22": 45.3
+        "2026-12-22": 45.5
       },
       "vix": {
         "2026-12-09": 20.73,
@@ -39,7 +39,7 @@
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
         "2026-12-21": 17.0,
-        "2026-12-22": 17.54
+        "2026-12-22": 17.56
       },
       "putCall": {
         "2026-12-09": 0.838,
@@ -51,7 +51,7 @@
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
         "2026-12-21": 0.804,
-        "2026-12-22": 0.759
+        "2026-12-22": 0.753
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 67.0,
+        "score": 68.6,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 11.8,
+        "score": 11.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 81.0,
+        "score": 80.2,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       37.4,
       44.5,
       43.3,
-      45.3
+      45.5
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-22",
-          17.54
+          17.56
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-22",
-          45.3
+          45.5
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7307.46,
+      "value": 7293.58,
       "prev": 7349.16,
-      "changePct": -0.57,
+      "changePct": -0.76,
       "date": "2026-12-22",
-      "sma200": 7385.02,
+      "sma200": 7384.95,
       "below200": true
     },
     "move": {
-      "value": 86.82,
+      "value": 86.83,
       "prev": 86.93,
-      "changePct": -0.13,
+      "changePct": -0.11,
       "date": "2026-12-22"
     },
     "gold": {
-      "value": 3621.5,
+      "value": 3620.6,
       "prev": 3635.9,
-      "changePct": -0.4,
+      "changePct": -0.42,
       "date": "2026-12-22",
-      "sma50": 3870.52,
-      "diffPct": -6.43
+      "sma50": 3870.5,
+      "diffPct": -6.46
     },
     "oil": {
-      "value": 83.79,
+      "value": 84.07,
       "prev": 81.94,
-      "changePct": 2.26,
+      "changePct": 2.6,
       "date": "2026-12-22",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 45349.07,
+      "value": 45415.82,
       "prev": 44984.32,
-      "changePct": 0.81,
+      "changePct": 0.96,
       "date": "2026-12-22",
-      "pct7d": 2.52,
-      "pct30d": -25.85
+      "pct7d": 2.67,
+      "pct30d": -25.74
     },
     "goldOil": {
       "avg1y": 54.15
@@ -3441,20 +3441,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 156.36,
+      "price": 156.44,
       "prevClose": 157.44,
-      "changePct": -0.69,
+      "changePct": -0.64,
       "date": "2026-12-22",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-21",
       "stale": false,
-      "sma200": 150.644,
-      "trendPct": 3.82,
+      "sma200": 150.643,
+      "trendPct": 3.74,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.68,
+      "drawdownPct": -3.76,
       "chart": [
         [
           "2025-12-17",
@@ -4713,7 +4713,7 @@
         ],
         [
           "2026-12-22",
-          156.4,
+          156.28,
           150.64
         ]
       ]
@@ -4721,15 +4721,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 265.78,
+      "price": 265.56,
       "sma50": 272.62,
-      "diffPct": -2.51,
+      "diffPct": -2.59,
       "red": true
     },
     "breadth": {
-      "price": 214.41,
+      "price": 213.98,
       "sma50": 216.29,
-      "diffPct": -0.87,
+      "diffPct": -1.07,
       "red": true
     },
     "credit": {
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45355.77,
-      "sma20": 46492.53,
-      "diffPct": -2.45,
+      "price": 45415.82,
+      "sma20": 46495.54,
+      "diffPct": -2.32,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -6569,33 +6569,33 @@
         ],
         [
           "2026-12-22",
-          45356.0,
-          46493.0
+          45416.0,
+          46496.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 156.4,
-    "upper": 159.78,
+    "price": 156.28,
+    "upper": 159.76,
     "middle": 153.37,
     "lower": 146.97,
-    "percentB": 0.736,
-    "bandwidthPct": 8.35,
+    "percentB": 0.728,
+    "bandwidthPct": 8.34,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 45.3,
+      "value": 45.5,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 17.56,
-      "vix3m": 20.23,
-      "limit": 19.22,
+      "vix": 17.57,
+      "vix3m": 20.25,
+      "limit": 19.24,
       "green": true,
       "chart": [
         [
@@ -7673,11 +7673,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-22",
-    "price": 7306.54,
+    "price": 7292.77,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.55,
-    "sma200": 7385.01,
+    "drawdownPct": -6.73,
+    "sma200": 7384.94,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -8937,7 +8937,7 @@
       ],
       [
         "2026-12-22",
-        7307.0,
+        7293.0,
         7385.0
       ]
     ]
