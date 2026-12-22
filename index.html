@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-22 | 12:15";</script>
+<script>const APP_VERSION = "2026-12-22 | 12:45";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1920,6 +1920,12 @@ function chartSvg(c) {
 // Phasen-Fenster (18.12.2026): Kurskurve S&P 500 in der Phasenfarbe, Fläche darunter 25 % Deckkraft, Hoch und Tief als Linien
 const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
+// Stichwort zum Abwärtstrend im Chart-Fenster (22.12.2026): Tiefpunkt im Datumsbereich [von, bis]. Nur belegte Ereignisse, nichts raten.
+// Neue Abwärtstrends bleiben ohne Stichwort, bis es hier nachgetragen wird.
+const CRASH_EVENTS = [
+  ["2025-04-02", "2025-04-30", "US-Zollschock"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
+];
+const crashEvent = (date) => CRASH_EVENTS.find(([a, b]) => date >= a && date <= b)?.[2] || "";
 // Jeder Abwärtstrend bekommt ein rotes Warndreieck mit Linie zum Tiefpunkt, im Fenster dazu den Rückgang vom Hoch (18.12.2026).
 // Zu nahe beieinander: ein Dreieck für den tiefsten Punkt. Prozentzahl nur, wo sie nichts überdeckt.
 function redMarks(segs, rows, x, y, sz, right, chart) {
@@ -1944,6 +1950,12 @@ function redMarks(segs, rows, x, y, sz, right, chart) {
         m.t -= spot.up; m.b -= spot.up;
         boxes.push(spot);
         text = `<text x="${spot.l + w / 2}" y="${m.b - 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red-text)" stroke="var(--card)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">−${fmt((1 - low / high) * 100, 0)} %</text>`;
+        // Stichwort in der Zeile darunter, auf der Seite der Prozentzahl, nie über den Rand
+        const ev = crashEvent(date), ew = ev.length * 5.6, rightSide = spot.l > m.l;
+        if (ev) {
+          const ex = rightSide ? Math.min(spot.l, right - ew) : Math.max(spot.r - ew, 0);
+          text += `<text x="${ex}" y="${m.b + 9}" font-size="10" font-weight="600" fill="var(--red-text)" stroke="var(--card)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${esc(ev)}</text>`;
+        }
       }
     }
     return `<g class="rm"><line x1="${m.x}" x2="${m.x}" y1="${m.b - 1}" y2="${m.yl}" stroke="${red}" stroke-width="1.6"/>
