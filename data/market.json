@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-22T15:35+00:00",
+  "updated": "2026-12-22T16:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 43.9,
+      "value": 44.4,
       "prev": 40.1,
       "week": 24.0,
       "rating": "fear"
     },
     "vix": {
-      "value": 17.6,
+      "value": 17.48,
       "prev": 17.0
     },
     "putCall": {
-      "value": 0.776,
+      "value": 0.764,
       "prev": 0.804,
       "avg1y": 0.7678
     },
@@ -27,7 +27,7 @@
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
         "2026-12-21": 43.3,
-        "2026-12-22": 43.9
+        "2026-12-22": 44.4
       },
       "vix": {
         "2026-12-09": 20.73,
@@ -39,7 +39,7 @@
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
         "2026-12-21": 17.0,
-        "2026-12-22": 17.6
+        "2026-12-22": 17.48
       },
       "putCall": {
         "2026-12-09": 0.838,
@@ -51,7 +51,7 @@
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
         "2026-12-21": 0.804,
-        "2026-12-22": 0.776
+        "2026-12-22": 0.764
       }
     },
     "parts": {
@@ -68,19 +68,19 @@
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 53.8,
-        "rating": "neutral"
+        "score": 59.8,
+        "rating": "greed"
       },
       "market_volatility_vix": {
         "score": 50.0,
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 12.0,
+        "score": 12.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 82.6,
+        "score": 81.0,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       37.4,
       44.5,
       43.3,
-      43.9
+      44.4
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-22",
-          17.6
+          17.48
         ]
       ],
       "fearGreed": [
@@ -2115,14 +2115,14 @@
         ],
         [
           "2026-12-22",
-          43.9
+          44.4
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7306.73,
+      "value": 7306.59,
       "prev": 7349.16,
       "changePct": -0.58,
       "date": "2026-12-22",
@@ -2130,33 +2130,33 @@
       "below200": true
     },
     "move": {
-      "value": 86.92,
+      "value": 86.89,
       "prev": 86.93,
-      "changePct": -0.02,
+      "changePct": -0.05,
       "date": "2026-12-22"
     },
     "gold": {
-      "value": 3628.2,
+      "value": 3618.3,
       "prev": 3635.9,
-      "changePct": -0.21,
+      "changePct": -0.48,
       "date": "2026-12-22",
-      "sma50": 3870.65,
-      "diffPct": -6.27
+      "sma50": 3870.46,
+      "diffPct": -6.51
     },
     "oil": {
-      "value": 84.25,
+      "value": 84.35,
       "prev": 81.94,
-      "changePct": 2.82,
+      "changePct": 2.94,
       "date": "2026-12-22",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 45372.19,
+      "value": 45538.24,
       "prev": 44984.32,
-      "changePct": 0.86,
+      "changePct": 1.23,
       "date": "2026-12-22",
-      "pct7d": 2.57,
-      "pct30d": -25.82
+      "pct7d": 2.93,
+      "pct30d": -25.55
     },
     "goldOil": {
       "avg1y": 54.15
@@ -4432,9 +4432,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 156.54,
+      "price": 156.62,
       "prevClose": 157.44,
-      "changePct": -0.57,
+      "changePct": -0.52,
       "date": "2026-12-22",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4442,10 +4442,10 @@
       "expected": "2026-12-21",
       "stale": false,
       "sma200": 150.645,
-      "trendPct": 3.91,
+      "trendPct": 3.97,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.6,
+      "drawdownPct": -3.55,
       "chart": [
         [
           "2025-12-17",
@@ -5704,23 +5704,23 @@
         ],
         [
           "2026-12-22",
-          156.54,
-          150.64
+          156.62,
+          150.65
         ]
       ]
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 266.28,
-      "sma50": 272.63,
-      "diffPct": -2.33,
+      "price": 265.89,
+      "sma50": 272.62,
+      "diffPct": -2.47,
       "red": true
     },
     "breadth": {
-      "price": 214.29,
+      "price": 214.26,
       "sma50": 216.29,
-      "diffPct": -0.92,
+      "diffPct": -0.94,
       "red": true
     },
     "credit": {
@@ -5729,9 +5729,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45402.03,
-      "sma20": 46494.85,
-      "diffPct": -2.35,
+      "price": 45532.43,
+      "sma20": 46501.37,
+      "diffPct": -2.08,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7560,33 +7560,33 @@
         ],
         [
           "2026-12-22",
-          45402.0,
-          46495.0
+          45532.0,
+          46501.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 156.54,
-    "upper": 159.8,
-    "middle": 153.38,
+    "price": 156.62,
+    "upper": 159.81,
+    "middle": 153.39,
     "lower": 146.96,
-    "percentB": 0.746,
-    "bandwidthPct": 8.37,
+    "percentB": 0.752,
+    "bandwidthPct": 8.38,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 43.9,
+      "value": 44.4,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 17.44,
-      "vix3m": 20.19,
-      "limit": 19.18,
+      "vix": 17.49,
+      "vix3m": 20.26,
+      "limit": 19.25,
       "green": true,
       "chart": [
         [
@@ -8595,7 +8595,7 @@
         ],
         [
           "2026-12-22",
-          0.864
+          0.863
         ]
       ]
     },
@@ -8664,7 +8664,7 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-22",
-    "price": 7306.25,
+    "price": 7305.87,
     "high": 7818.93,
     "highDate": "2026-10-06",
     "drawdownPct": -6.56,
@@ -15531,17 +15531,17 @@
     },
     {
       "topic": "aktien",
-      "published": "22.12. 12:59",
-      "source": "Bloomberg.com",
-      "title": "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "22.12. 11:51",
       "source": "Yahoo Finance UK",
       "title": "Microsoft Corporation (MSFT) stock price, news, quote and history",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE41d2UzenppWG9mNk9od2RxVTIxSzNxTFJIYlV1U3lBX284NVY2NTBSSnRVclctbDNIODhyRTZPTFVYZ25YcHlYdVdOYUJXc3dvdnc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "22.12. 02:10",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rck5HYWNDM0tPUnNlSHpKMzNZLTBiMUMtRjlDRGdEX2lNREVWS1RPb2lUVTFSMjhIVzdqSkduTThqMjdTMFMwa1ZpUmdFWDItU3ZHYlVpTzZ2QQ?oc=5"
     },
     {
       "topic": "zinsen",
