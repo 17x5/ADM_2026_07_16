@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-22T17:05+00:00",
+  "updated": "2026-12-22T17:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 43.4,
+      "value": 42.7,
       "prev": 40.1,
       "week": 24.0,
       "rating": "fear"
     },
     "vix": {
-      "value": 17.61,
+      "value": 17.91,
       "prev": 17.0
     },
     "putCall": {
-      "value": 0.774,
+      "value": 0.777,
       "prev": 0.804,
       "avg1y": 0.7678
     },
@@ -27,7 +27,7 @@
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
         "2026-12-21": 43.3,
-        "2026-12-22": 43.4
+        "2026-12-22": 42.7
       },
       "vix": {
         "2026-12-09": 20.73,
@@ -39,7 +39,7 @@
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
         "2026-12-21": 17.0,
-        "2026-12-22": 17.61
+        "2026-12-22": 17.91
       },
       "putCall": {
         "2026-12-09": 0.838,
@@ -51,12 +51,12 @@
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
         "2026-12-21": 0.804,
-        "2026-12-22": 0.774
+        "2026-12-22": 0.777
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 14.2,
+        "score": 13.6,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -64,11 +64,11 @@
         "rating": "fear"
       },
       "stock_price_breadth": {
-        "score": 49.0,
+        "score": 48.8,
         "rating": "neutral"
       },
       "put_call_options": {
-        "score": 55.0,
+        "score": 53.0,
         "rating": "neutral"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 11.0,
+        "score": 11.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 80.2,
+        "score": 77.4,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       37.4,
       44.5,
       43.3,
-      43.4
+      42.7
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-22",
-          17.61
+          17.91
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-22",
-          43.4
+          42.7
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7285.52,
+      "value": 7281.24,
       "prev": 7349.16,
-      "changePct": -0.87,
+      "changePct": -0.92,
       "date": "2026-12-22",
-      "sma200": 7384.91,
+      "sma200": 7384.89,
       "below200": true
     },
     "move": {
-      "value": 86.87,
+      "value": 86.89,
       "prev": 86.93,
-      "changePct": -0.06,
+      "changePct": -0.05,
       "date": "2026-12-22"
     },
     "gold": {
-      "value": 3614.0,
+      "value": 3606.5,
       "prev": 3635.9,
-      "changePct": -0.6,
+      "changePct": -0.81,
       "date": "2026-12-22",
-      "sma50": 3870.37,
-      "diffPct": -6.62
+      "sma50": 3870.22,
+      "diffPct": -6.81
     },
     "oil": {
-      "value": 84.09,
+      "value": 84.29,
       "prev": 81.94,
-      "changePct": 2.62,
+      "changePct": 2.87,
       "date": "2026-12-22",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 45207.67,
+      "value": 44956.28,
       "prev": 44984.32,
-      "changePct": 0.5,
+      "changePct": -0.06,
       "date": "2026-12-22",
-      "pct7d": 2.2,
-      "pct30d": -26.09
+      "pct7d": 1.63,
+      "pct30d": -26.5
     },
     "goldOil": {
       "avg1y": 54.15
@@ -5712,15 +5712,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 264.85,
+      "price": 264.88,
       "sma50": 272.6,
-      "diffPct": -2.85,
+      "diffPct": -2.83,
       "red": true
     },
     "breadth": {
-      "price": 213.94,
+      "price": 213.74,
       "sma50": 216.28,
-      "diffPct": -1.08,
+      "diffPct": -1.17,
       "red": true
     },
     "credit": {
@@ -5729,9 +5729,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45207.67,
-      "sma20": 46485.13,
-      "diffPct": -2.75,
+      "price": 44956.28,
+      "sma20": 46472.56,
+      "diffPct": -3.26,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7560,8 +7560,8 @@
         ],
         [
           "2026-12-22",
-          45208.0,
-          46485.0
+          44956.0,
+          46473.0
         ]
       ]
     }
@@ -7579,14 +7579,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 43.4,
+      "value": 42.7,
       "min10": 24.0,
-      "green": true
+      "green": false
     },
     "vixCurve": {
-      "vix": 17.56,
-      "vix3m": 20.29,
-      "limit": 19.28,
+      "vix": 18.08,
+      "vix3m": 20.56,
+      "limit": 19.53,
       "green": true,
       "chart": [
         [
@@ -8595,7 +8595,7 @@
         ],
         [
           "2026-12-22",
-          0.865
+          0.879
         ]
       ]
     },
@@ -8664,11 +8664,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-22",
-    "price": 7285.34,
+    "price": 7281.15,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.82,
-    "sma200": 7384.91,
+    "drawdownPct": -6.88,
+    "sma200": 7384.89,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -9928,7 +9928,7 @@
       ],
       [
         "2026-12-22",
-        7285.0,
+        7281.0,
         7385.0
       ]
     ]
@@ -15510,6 +15510,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "22.12. 17:01",
+      "source": "Bloomberg.com",
+      "title": "Here’s the S&P 500’s Bull Case for 2027",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY2pEU1ZVUFh1TWFjUHpYRVBrb0J6bUZIUDQycmxISmxXcEhhRVJZRm1WaURXQnBvazA4NDJVbFBVVmRrUDVmS000a3BxT3dyOEVvVFJmNmdKaXZtOEw3TlBVYnNYWHd4WHhJNVRvMGpjSTcxVG5MblZ2VkYwZENEUFQya0o5R09lbWFBQ0xSbHZYbVNlMjdjblFzWUpmcGxVQnd3?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "22.12. 16:44",
       "source": "Reuters",
       "title": "Wall St falls as chip export curbs jolt AI trade",
@@ -15524,24 +15531,17 @@
     },
     {
       "topic": "aktien",
+      "published": "22.12. 15:11",
+      "source": "Yahoo Finance UK",
+      "title": "Anthropic, PBC (ANT) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9OVVM4T2NUcXA1MDZwV2hCX1kzd3c2dGZUVlBBNDZfdGdVZXY2NnFNOXRTYXpEWXBZTm13dldsSFhkeksxelFEN1lnQlJabl9x?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "22.12. 14:10",
       "source": "Yahoo! Finance Canada",
       "title": "US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1VR3dPM0FrYmpVMlVYeVpMVmlORVFlZ3VyRnJrQTliZnBxLVRSOEt1X01VdXU5UURZbUZ0S04zVENHejZsSGluVjF2X2JQeWVOeWt2MUdHeHVXOHowdlNJYTh6SEM2Sk94MXpjTUcxUVl4SmNPZ1FET0lMZEM?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "22.12. 11:51",
-      "source": "Yahoo Finance UK",
-      "title": "Microsoft Corporation (MSFT) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE41d2UzenppWG9mNk9od2RxVTIxSzNxTFJIYlV1U3lBX284NVY2NTBSSnRVclctbDNIODhyRTZPTFVYZ25YcHlYdVdOYUJXc3dvdnc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "22.12. 02:10",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rck5HYWNDM0tPUnNlSHpKMzNZLTBiMUMtRjlDRGdEX2lNREVWS1RPb2lUVTFSMjhIVzdqSkduTThqMjdTMFMwa1ZpUmdFWDItU3ZHYlVpTzZ2QQ?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15628,6 +15628,6 @@
   },
   "today": {
     "date": "2026-12-22",
-    "breadth": 49.0
+    "breadth": 48.8
   }
 }
