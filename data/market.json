@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T08:36+00:00",
+  "updated": "2026-12-22T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.55,
+      "value": 17.6,
       "prev": 17.0
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-17": 20.38,
         "2026-12-18": 17.39,
         "2026-12-21": 17.0,
-        "2026-12-22": 17.55
+        "2026-12-22": 17.6
       },
       "putCall": {
         "2026-12-08": 0.824,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-22",
-          17.55
+          17.6
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-21"
     },
     "gold": {
-      "value": 3616.4,
+      "value": 3613.3,
       "prev": 3635.9,
-      "changePct": -0.54,
+      "changePct": -0.62,
       "date": "2026-12-22",
-      "sma50": 3870.42,
-      "diffPct": -6.56
+      "sma50": 3870.35,
+      "diffPct": -6.64
     },
     "oil": {
-      "value": 81.83,
+      "value": 82.12,
       "prev": 81.94,
-      "changePct": -0.13,
+      "changePct": 0.22,
       "date": "2026-12-22",
       "avg1y": 84.28
     },
     "bitcoin": {
-      "value": 45362.17,
+      "value": 45524.99,
       "prev": 44984.32,
-      "changePct": 0.84,
+      "changePct": 1.2,
       "date": "2026-12-22",
-      "pct7d": 2.55,
-      "pct30d": -25.83
+      "pct7d": 2.92,
+      "pct30d": -25.57
     },
     "goldOil": {
       "avg1y": 54.15
@@ -3441,20 +3441,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.38,
+      "price": 157.22,
       "prevClose": 157.44,
-      "changePct": -0.04,
+      "changePct": -0.14,
       "date": "2026-12-22",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-21",
       "stale": false,
-      "sma200": 150.649,
-      "trendPct": 4.43,
+      "sma200": 150.648,
+      "trendPct": 4.36,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.12,
+      "drawdownPct": -3.18,
       "chart": [
         [
           "2025-12-17",
@@ -4713,7 +4713,7 @@
         ],
         [
           "2026-12-22",
-          157.32,
+          157.22,
           150.65
         ]
       ]
@@ -4738,9 +4738,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 45362.17,
-      "sma20": 46492.85,
-      "diffPct": -2.43,
+      "price": 45524.99,
+      "sma20": 46500.99,
+      "diffPct": -2.1,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -6569,20 +6569,20 @@
         ],
         [
           "2026-12-22",
-          45362.0,
-          46493.0
+          45525.0,
+          46501.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 157.32,
-    "upper": 159.93,
+    "price": 157.22,
+    "upper": 159.91,
     "middle": 153.42,
     "lower": 146.92,
-    "percentB": 0.8,
-    "bandwidthPct": 8.48,
+    "percentB": 0.793,
+    "bandwidthPct": 8.46,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -6593,7 +6593,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.53,
+      "vix": 17.62,
       "vix3m": 19.89,
       "limit": 18.9,
       "green": true,
@@ -12803,10 +12803,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "22.12. 07:56",
+      "published": "22.12. 09:59",
       "source": "Bloomberg.com",
       "title": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "22.12. 07:48",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "aktien",
@@ -12828,13 +12835,6 @@
       "source": "Bloomberg.com",
       "title": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "21.12. 21:47",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "zinsen",
