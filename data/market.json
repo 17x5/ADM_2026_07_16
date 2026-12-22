@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T23:30+00:00",
+  "updated": "2026-12-22T02:45+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.1,
@@ -2128,30 +2128,30 @@
       "date": "2026-12-21"
     },
     "gold": {
-      "value": 3643.8,
-      "prev": 3677.9,
-      "changePct": -0.93,
-      "date": "2026-12-21",
-      "sma50": 3882.06,
-      "diffPct": -6.14
+      "value": 3634.1,
+      "prev": 3635.9,
+      "changePct": -0.05,
+      "date": "2026-12-22",
+      "sma50": 3870.77,
+      "diffPct": -6.11
     },
     "oil": {
-      "value": 81.78,
-      "prev": 81.25,
-      "changePct": 0.65,
-      "date": "2026-12-21",
-      "avg1y": 84.29
+      "value": 81.49,
+      "prev": 81.67,
+      "changePct": -0.22,
+      "date": "2026-12-22",
+      "avg1y": 84.28
     },
     "bitcoin": {
-      "value": 44846.17,
-      "prev": 46406.33,
-      "changePct": -3.36,
-      "date": "2026-12-21",
-      "pct7d": -1.86,
-      "pct30d": -25.37
+      "value": 45503.59,
+      "prev": 44983.71,
+      "changePct": 1.16,
+      "date": "2026-12-22",
+      "pct7d": 2.87,
+      "pct30d": -25.6
     },
     "goldOil": {
-      "avg1y": 54.19
+      "avg1y": 54.16
     }
   },
   "rates": {
@@ -4730,20 +4730,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 44846.17,
-      "sma20": 47161.24,
-      "diffPct": -4.91,
+      "price": 45510.34,
+      "sma20": 46500.23,
+      "diffPct": -2.13,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
       "confirms": 1,
       "red": true,
       "chart": [
-        [
-          "2025-12-22",
-          88490.0,
-          89539.0
-        ],
         [
           "2025-12-23",
           87414.0,
@@ -6561,8 +6556,13 @@
         ],
         [
           "2026-12-21",
-          44846.0,
-          47161.0
+          44984.0,
+          47168.0
+        ],
+        [
+          "2026-12-22",
+          45510.0,
+          46500.0
         ]
       ]
     }
@@ -12795,31 +12795,24 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "21.12. 23:06",
+      "published": "22.12. 02:59",
       "source": "Bloomberg.com",
       "title": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "21.12. 22:25",
+      "published": "22.12. 01:04",
       "source": "Reuters",
       "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "21.12. 16:33",
-      "source": "Yahoo Finance",
-      "title": "Elevance Turned $1,000 Into $891 in Five Years While the S&P 500 Reached $1,703",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNazQ5U29rWF9rRTF3Y2hOT081VFZId2s0UG90SWRVbDZhSzBaeVE4YXNMTkFXLUdUdkRnVXoyaWUyeHhqVXJkSVpmalIyTXV3WGdiTUdDLVkwZlpWbm0yN0ZOTWE4N2NLdjBoNldLdUlPMVNYTWVuQlZtV3NjQ3lKejI4cGRweGNPR2o2MHU5dw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "21.12. 14:34",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Futures Rise After 3 Days of Big Gains for Major Indexes",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXoxYVBJZmQxUTRUT2xjSUZHRW1vOUdtYWQxSjRIME5tb24zVHdwY19mQWliTGtmUGxEd01DNS1TZTNkVWUzMmZlbjlzY2pYV3E0Y2N1MmFlNUFaNW5jY21LUWxhTVRjcG5JV1hkeGo3c19WRFI3SUxaOVJTRF85Y0JLdjJLdWhnSWg1a2FDcjNGcWo0dzRPZUMyUHU?oc=5"
+      "published": "21.12. 22:14",
+      "source": "Bloomberg.com",
+      "title": "S&P 500 Set for Longest Winning Run Since October: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
     },
     {
       "topic": "aktien",
@@ -12829,18 +12822,25 @@
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRTNMaTZENkdJUXcxTDlZRnFwQk1YRng1bFpZM18wc21JUGVLaDhTNEFuRHRFZnNzR05JblNSODR3el82UGFWSTVZZTJxM0s1eHVQdEFJX0dYZlBPOUVTSjlFdjlWU1FCMk0wdzh3SWRFLTZidUZXNFdHVDYwX1FXLVhuWTI0MXZNblgtNHZHeXBhZw?oc=5"
     },
     {
+      "topic": "aktien",
+      "published": "21.12. 10:00",
+      "source": "Yahoo Finance",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNnlGWGt4RlFXellfZkNFcDJsTTRaMXFwaEJDaHhzU01vb29laWRGZDBicHprMnBVb2RGS1FZVWZxajZsbXpmMXByTllteXY3VmxhN1M1RXVpVHMyeUVseG5qM0RveDVqUS1PVFpGRHdTU1lOamYyaTRxbklmSnlTajBKQkpVRkEzYUpjbWlfUEl0OUVVaHd5Vy1fT0pMcmJVMVVCbXp4a1hBYjNUTTk4T210VURWNVRpNUQ4WEYzb2FnRV9JYVZRTmtleEh0U0JKRjNKek5wcTQwUHJZYThGalBNWVI?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "22.12. 01:08",
+      "source": "Yahoo Finance Australia",
+      "title": "Gold rebounds above US$3,640 as investors await US inflation figures",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5wTDVyRjlMTklvR24xdjFlN19SdXNxanVKV0VWdWpWVFpaZ1loaUVhQV9fYnVpM1hCZXlnd3RaRWJtWGpjYVhOdmVadV9GdG5nbEstVkVlQk1oYXR6dmU0SGVwUGJfLXczekdRZzFhZkNNWTczZEsyckVLR083Zw?oc=5"
+    },
+    {
       "topic": "zinsen",
       "published": "21.12. 21:17",
       "source": "Bloomberg.com",
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "21.12. 16:01",
-      "source": "Yahoo Finance",
-      "title": "Dollar dips as improving risk appetite lifts stocks",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLVlJUkNvTjE5TVhXZHRoQ1YtZXJoNnpJdU5HRTlKQmJBWDJ3dWZCd0FEUk1rRGpCX3ZraEJ0dXIzUVB3am5WWXo4dTE0RTB2NG82c05BSktLMnd3OU1hbHJ6NXFRaGRBUmxveGliSkVrZjF5eG93N3JXVm1wUzZGbjBBZXZJbzNyVTJLUjdoM3BOWWRHNVdFcExyc3BOX1NTWkhxRkhB?oc=5"
     },
     {
       "topic": "zinsen",
