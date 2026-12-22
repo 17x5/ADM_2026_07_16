@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-22 | 10:30";</script>
+<script>const APP_VERSION = "2026-12-22 | 12:15";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -985,19 +985,22 @@ function buyPlan(a, ack, today, ctx = {}) {
   const base = { due, dueMonth: latest, next, inDays, phase: valid ? a.phase : null, ctx };
   if (!valid) return { ...base, kind: "none", title: "KEINE DATEN", amount: "", words: null, pulse: false, button: "" };
 
-  // Pyramide (15.12.2026): Fundament → Stimmung → Kurs. Monatstranche setzt nur aus, wenn das Fundament krank ist.
-  // Zusatztranche nur bei gesundem Fundament, nervöser oder panischer Börse und Rückkehr ins Bollinger-Band; höchstens eine pro Monat.
-  const extraOk = ctx.basis === "gesund" && ["nervös", "Panik"].includes(ctx.mood) && ctx.turn;
+  // Pyramide (15.12.2026): Fundament → Stimmung → Kurs. Seit 22.12.2026 setzt die Monatstranche nie aus.
+  // 22.12.2026: Monatstranche läuft immer, auch in der Krise (buy the dip, kein Market-Timing). Begriffe solide · angespannt · Krise.
+  // Zusatztranche: solide + nervöse/panische Börse + Rückkehr ins Bollinger-Band, oder angespannt/Krise + Erholungs-Radar grün; höchstens eine pro Monat.
+  const extraOk = (ctx.basis === "solide" && ["nervös", "Panik"].includes(ctx.mood) && ctx.turn)
+    || (["angespannt", "Krise"].includes(ctx.basis) && ctx.er === "green");
   const extra = extraOk && ack?.extra !== month ? month : null;
-  const hold = ctx.basis === "krank";
+  const hold = false;                // HALTEN gibt es nicht mehr (22.12.2026)
+  const crisis = ctx.basis === "Krise";
   const count = (due && !hold ? 1 : 0) + (extra ? 1 : 0);
   const when = buyDay(latest) === today ? "HEUTE" : "JETZT";
   return {
     ...base, extra,
-    kind: hold ? "hold" : "buy",
+    kind: crisis && !due && !extra ? "hold" : "buy",   // Krise ohne Kauf heute: gelber Rahmen
     // 15.12.2026: Handlung immer mit Zeitpunkt. Ohne fälligen Kauf kein "KAUFEN", sondern die Lage + "Heute: nichts tun"
     title: hold ? "HALTEN" : extra ? "HEUTE ZUKAUFEN" : due ? `${when} KAUFEN`
-      : ctx.basis === "gesund" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
+      : ctx.basis === "solide" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
     amount: hold ? "0 Tranchen" : count === 2 ? "2 Tranchen" : extra ? "1 Tranche extra" : due ? "1 Tranche" : "Heute: nichts tun",
     words: extra ? ["ZUSÄTZLICHER", "KAUF", "EMPFOHLEN"] : due ? [when, hold ? "HALTEN" : "KAUFEN"]
       : inDays <= BUY.countdownDays ? ["KAUF", "IN", inDays === 1 ? "1 TAG" : `${inDays} TAGEN`] : null,
@@ -1007,23 +1010,24 @@ function buyPlan(a, ack, today, ctx = {}) {
   };
 }
 
-// Grundlage für den Tab Action: Fundament (gesund · angeschlagen · krank), Stimmung (Lagebild Börse), Kurs (Bollinger VWRA)
+// Grundlage für den Tab Action: Fundament (solide · angespannt · Krise), Stimmung (Lagebild Börse), Kurs (Bollinger VWRA)
 function actionContext(model) {
   const d = model.diag, x = d.facts || {}, b = model.raw.bollinger;
   const wirt = (d.parts || []).find((p) => p.q === LAGE_Q.wirtschaft)?.word;
-  const basis = d.level === "none" ? null : d.title === "Bärenmarkt-Gefahr" ? "krank"
-    : model.fwLevel === "red" || (isNum(x.stress) && x.stress > 0) || wirt === "schwächelt" ? "angeschlagen" : "gesund";
+  const basis = d.level === "none" ? null : d.title === "Bärenmarkt-Gefahr" ? "Krise"
+    : model.fwLevel === "red" || (isNum(x.stress) && x.stress > 0) || wirt === "schwächelt" ? "angespannt" : "solide";
   const mood = (d.parts || []).find((p) => p.q === LAGE_Q.boerse)?.word || null;
   const pb = b?.ticker === "VWRA.SW" ? b.percentB : null;
-  return { basis, mood, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand) };
+  return { basis, mood, er: model.erLevel, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand) };
 }
 // Begründung in einem Satz, passend zur Entscheidung
 function actionReason(p, ctx) {
   if (!p.phase) return "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten.";
-  if (ctx.basis === "krank") return "Das Fundament ist krank: Gefahr eines Bärenmarkts. Der Plan setzt aus. Nicht verkaufen.";
-  const plan = ctx.basis === "gesund" ? "Das Fundament hält, der Plan läuft." : "Das Fundament ist angeschlagen, aber nicht krank: Der Plan läuft weiter.";
-  const extra = p.extra ? `Zusatztranche: Die Börse ist ${ctx.mood}, und der Kurs kehrt ins Bollinger-Band zurück.`
-    : ctx.basis !== "gesund" ? "Keine Zusatztranche, solange das Fundament angeschlagen ist."
+  const plan = ctx.basis === "Krise" ? "Fundament: Krise – Gefahr eines Bärenmarkts, die Kurse können weiter fallen. Monatstranche trotzdem kaufen. Nicht verkaufen."
+    : ctx.basis === "solide" ? "Das Fundament hält, der Plan läuft." : "Das Fundament ist angespannt: Der Plan läuft weiter.";
+  const extra = p.extra && ctx.basis !== "solide" ? "Zusatztranche: Die Panik lässt nach, ein Boden wird wahrscheinlicher."
+    : p.extra ? `Zusatztranche: Die Börse ist ${ctx.mood}, und der Kurs kehrt ins Bollinger-Band zurück.`
+    : ctx.basis !== "solide" ? "Nichts zusätzlich, bis der Erholungs-Radar grün ist."
     : !["nervös", "Panik"].includes(ctx.mood) ? `Keine Zusatztranche: Die Börse ist ${ctx.mood || "ohne Daten"}.`
     : ctx.price === "günstig" ? "Zusatztranche erst, wenn der Kurs ins Bollinger-Band zurückkehrt."
     : "Keine Zusatztranche: Der Kurs ist nicht günstig.";
@@ -2156,7 +2160,7 @@ const PANELS = {
       <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
       <div class="buy__bar" data-kind="${p.kind}" data-now="${p.pulse}"><b>${p.title}</b><span>${p.amount}</span></div>
       <p>${esc(actionReason(p, ctx))}</p>
-      <div class="kv">${dot({ gesund: "green", angeschlagen: "yellow", krank: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
+      <div class="kv">${dot({ solide: "green", angespannt: "yellow", Krise: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
       <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
@@ -2236,11 +2240,11 @@ const focusTarget = () => ui.focus ? $("tabPanel").querySelector(`[data-focus-id
 function currentPlan(model) {
   if (!TEST_MODE) return buyPlan(model.raw.action, store.get(CONFIG.storage.buy), zurichToday(), actionContext(model));
   const today = TEST_MODE === "countdown" ? addDays(buyDay("2027-01"), -3) : TEST_MODE === "zukauf" ? "2027-01-20" : buyDay("2027-01");
-  const phase = { kauf: "HOCH", zukauf: "ERHOLUNG", halten: "ABSTIEG", countdown: "HOCH" }[TEST_MODE];
+  const phase = { kauf: "HOCH", zukauf: "ERHOLUNG", krise: "CRASH", countdown: "HOCH" }[TEST_MODE];
   const a = model.raw.action;
   if (a) Object.assign(a, { phase, date: today, extra: TEST_MODE === "zukauf" ? "2027-01-19" : null });
-  const ctx = { kauf: { basis: "gesund", mood: "ruhig", price: "normal" }, countdown: { basis: "gesund", mood: "ruhig", price: "normal" },
-    zukauf: { basis: "gesund", mood: "nervös", price: "normal", turn: true }, halten: { basis: "krank", mood: "Panik", price: "günstig" } }[TEST_MODE];
+  const ctx = { kauf: { basis: "solide", mood: "ruhig", price: "normal" }, countdown: { basis: "solide", mood: "ruhig", price: "normal" },
+    zukauf: { basis: "solide", mood: "nervös", price: "normal", turn: true }, krise: { basis: "Krise", mood: "Panik", price: "günstig" } }[TEST_MODE];
   return buyPlan(a, ui.testAck || (TEST_MODE === "zukauf" ? { month: "2027-01" } : null), today, ctx);
 }
 
@@ -2432,7 +2436,7 @@ const ui = {
 };
 
 // Testansicht: ?test=kauf | zukauf | halten | countdown
-const TEST_MODE = ((t) => ["kauf", "zukauf", "halten", "countdown"].includes(t) ? t : null)(new URLSearchParams(location.search).get("test"));
+const TEST_MODE = ((t) => ["kauf", "zukauf", "krise", "countdown"].includes(t) ? t : null)(new URLSearchParams(location.search).get("test"));
 
 // Wann Gemini gefragt wird:
 //   Stop        → nie automatisch
