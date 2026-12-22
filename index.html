@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-18 | 22:00";</script>
+<script>const APP_VERSION = "2026-12-22 | 10:30";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -2422,7 +2422,7 @@ const ui = {
   analysisJob: null,         // laufendes Fazit
   style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
   phaseRange: ["6M", "12M", "3J"].includes(store.get(CONFIG.storage.phaseRange)) ? store.get(CONFIG.storage.phaseRange) : "12M",   // Zeitleiste Marktphase
-  aiMode: AI_MODES.includes(store.get(CONFIG.storage.aiMode)) ? store.get(CONFIG.storage.aiMode) : "once",
+  aiMode: "off",             // Gemini startet nie von selbst: beim Öffnen/Neuladen immer Stop
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
   focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
