@@ -532,7 +532,7 @@ def load_action() -> dict:
 # Test 2003–2026: Rückgang ≥ 10 % in 3 Monaten bei Sonne 3 %, Wolke 16 %, Gewitter 18 % der Tage.
 PHASE_MOVE = 8.0
 PHASE_BLITZ = 5.0
-PHASE_HISTORY_DAYS = 800   # Verlauf für die 3-Jahres-Ansicht
+PHASE_HISTORY_DAYS = 2530  # Verlauf für die 10-Jahres-Ansicht (22.12.2026, vorher 800 für 3 J)
 
 
 def phase_series(rows: list[tuple[str, float]], move: float = PHASE_MOVE) -> tuple[list[tuple[str, str]], dict]:
@@ -605,7 +605,10 @@ def phase_signals(rates: dict | None, sentiment: dict | None) -> list[str]:
 
 
 def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
-    rows = yahoo_closes(QUOTES["sp500"], "10y")
+    rows = safe(lambda: yahoo_closes(QUOTES["sp500"], "max"), "S&P 500 max", []) or []   # ab dem ältesten Kurs rechnen (10-J-Ansicht)
+    daily = len(rows) >= 5000 and (date.fromisoformat(rows[-1][0]) - date.fromisoformat(rows[-30][0])).days < 60
+    if not daily:   # Schutz: kein Tagesverlauf → wie bisher 10 Jahre
+        rows = yahoo_closes(QUOTES["sp500"], "10y")
     ny = datetime.now(ZoneInfo("America/New_York"))
     if rows[-1][0] == ny.date().isoformat() and ny.hour < 17:   # nur fertige Schlusskurse: kein Phasenwechsel während des Handels
         rows = rows[:-1]
@@ -633,7 +636,7 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
             "low": rnd(st["low"]), "fromPeakPct": rnd((price / peak - 1) * 100) if peak else None,
             "symbol": symbol, "signals": signals, "history": hist, "thrust": thrust_signal(rows),
             "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0],
-            "chart": [[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]]}   # Kurs für das Phasen-Fenster (bis 3 J), 18.12.2026
+            "chart": [[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]]}   # Kurs für das Phasen-Fenster (bis 10 J), 22.12.2026
 
 
 def load_news(errors: list) -> list[dict]:
