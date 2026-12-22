@@ -223,21 +223,21 @@ def load_charts(errors: list) -> dict:
         rows = safe(fn, f"Chart {key}", errors)
         if rows:
             out[key] = pack(rows)
-    add("sp500", lambda: long_rows(yahoo_closes(QUOTES["sp500"], "max"), TREND_DAYS, 0, both=True))
-    add("world", lambda: long_rows(yahoo_closes(ETFS["world"]["ticker"], "max"), TREND_DAYS, 3, both=True))
-    add("vix", lambda: long_rows(yahoo_closes("^VIX", "max"), None, 2))
+    # "10y" statt "max": bei "max" liefert Yahoo nur Monatswerte (22.12.2026)
+    add("sp500", lambda: long_rows(yahoo_closes(QUOTES["sp500"], "10y"), TREND_DAYS, 0, both=True))
+    add("world", lambda: long_rows(yahoo_closes(ETFS["world"]["ticker"], "10y"), TREND_DAYS, 3, both=True))
+    add("vix", lambda: long_rows(yahoo_closes("^VIX", "10y"), None, 2))
     def vix_curve():
-        v3 = dict(yahoo_closes("^VIX3M", "max"))
-        return long_rows([(d, v / v3[d]) for d, v in yahoo_closes("^VIX", "max") if v3.get(d)], None, 3)
+        v3 = dict(yahoo_closes("^VIX3M", "10y"))
+        return long_rows([(d, v / v3[d]) for d, v in yahoo_closes("^VIX", "10y") if v3.get(d)], None, 3)
     add("vixCurve", vix_curve)
     def fear():
-        start = (date.today() - timedelta(days=round(LONG_YEARS * 365.25))).isoformat()
-        data = json.loads(get(f"https://production.dataviz.cnn.io/index/fearandgreed/graphdata/{start}", CNN_HEADERS))
+        data = json.loads(get("https://production.dataviz.cnn.io/index/fearandgreed/graphdata/2021-01-01", CNN_HEADERS))   # CNN hat erst ab 2021, früheres Startdatum gibt Fehler 500
         days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date().isoformat(): p["y"] for p in data["fear_and_greed_historical"]["data"]}
         return thin([[d, rnd(v, 1)] for d, v in sorted(days.items())])
     add("fearGreed", fear)
     add("credit", lambda: long_rows(fred_series("BAMLH0A0HYM2", 5000), SMA_DAYS, 2))   # FRED gibt nur rund 3 Jahre heraus
-    add("bitcoin", lambda: long_rows(yahoo_closes("BTC-USD", "max"), BTC_SMA_DAYS, 0))
+    add("bitcoin", lambda: long_rows(yahoo_closes("BTC-USD", "10y"), BTC_SMA_DAYS, 0))
     add("stress", lambda: [[d, rnd(v, 3)] for d, v in fred_series("STLFSI4", 540)])       # wöchentlich, rund 10 Jahre
     add("sahm", lambda: [[d, rnd(v, 2)] for d, v in fred_series("SAHMREALTIME", 122)])    # monatlich, rund 10 Jahre
     return out
@@ -682,10 +682,7 @@ def phase_signals(rates: dict | None, sentiment: dict | None) -> list[str]:
 
 
 def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
-    rows = safe(lambda: yahoo_closes(QUOTES["sp500"], "max"), "S&P 500 max", []) or []   # ab dem ältesten Kurs rechnen (10-J-Ansicht)
-    daily = len(rows) >= 5000 and (date.fromisoformat(rows[-1][0]) - date.fromisoformat(rows[-30][0])).days < 60
-    if not daily:   # Schutz: kein Tagesverlauf → wie bisher 10 Jahre
-        rows = yahoo_closes(QUOTES["sp500"], "10y")
+    rows = yahoo_closes(QUOTES["sp500"], "10y")   # "max" liefert bei Yahoo nur Monatswerte (22.12.2026)
     ny = datetime.now(ZoneInfo("America/New_York"))
     if rows[-1][0] == ny.date().isoformat() and ny.hour < 17:   # nur fertige Schlusskurse: kein Phasenwechsel während des Handels
         rows = rows[:-1]
