@@ -30,6 +30,9 @@ from urllib.request import Request, urlopen
 
 # ── Konfiguration ─────────────────────────────────────────────
 OUT_FILE = Path("data/market.json")
+CHARTS_FILE = Path("data/charts.json")   # lange Verläufe für die Chart-Fenster (22.12.2026), lädt das Cockpit erst beim Öffnen
+LONG_YEARS = 10
+DAILY_DAYS = 400      # jüngster Teil Tag für Tag, älter: 1 Punkt pro Woche
 TIMEOUT = 30
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/130.0 Safari/537.36"}
@@ -163,6 +166,80 @@ def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digit
         if avg_days:
             r.append(rnd(sma(vals[: i + 1], avg_days), digits) if i + 1 >= avg_days else None)
         out.append(r)
+    return out
+
+
+def thin(rows: list[list], daily_days: int = DAILY_DAYS, both: bool = False) -> list[list]:
+    """Ältere Werte auf 1 Punkt pro Woche verdichten (22.12.2026). Pro Woche bleibt der Wert, der am stärksten
+    vom zuletzt behaltenen abweicht: so bleiben Tiefs und Spitzen erhalten. Jüngster Teil Tag für Tag.
+    both=True (Kurse): Hoch UND Tief jeder Woche bleiben, damit Rückgänge vom Hoch auf das Prozent genau stimmen."""
+    if not rows:
+        return rows
+    cut = (date.fromisoformat(rows[-1][0]) - timedelta(days=daily_days)).isoformat()
+    old, new = [r for r in rows if r[0] < cut], [r for r in rows if r[0] >= cut]
+    out, week, last = [], [], None
+    def flush():
+        nonlocal last
+        if week:
+            if both:
+                lo, hi = min(week, key=lambda r: r[1]), max(week, key=lambda r: r[1])
+                picks = sorted({id(lo): lo, id(hi): hi}.values(), key=lambda r: r[0])
+            else:
+                picks = [max(week, key=lambda r: abs(r[1] - last)) if last is not None else week[0]]
+            out.extend(picks)
+            last = picks[-1][1]
+    for r in old:
+        if r[1] is None:
+            continue
+        k = date.fromisoformat(r[0]).isocalendar()[:2]
+        if week and date.fromisoformat(week[0][0]).isocalendar()[:2] != k:
+            flush()
+            week = []
+        week.append(r)
+    flush()
+    return out + new
+
+
+def pack(rows: list[list]) -> dict:
+    """Kompakt: Startdatum einmal, danach [Tage seit Start, Wert, (Schnitt)]."""
+    rows = [r for r in rows if r[1] is not None]
+    if not rows:
+        return {}
+    d0 = date.fromisoformat(rows[0][0])
+    return {"from": rows[0][0], "r": [[(date.fromisoformat(r[0]) - d0).days, *r[1:]] for r in rows]}
+
+
+def long_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2, both: bool = False) -> list[list]:
+    """Letzte 10 Jahre (Schnitt mit Vorlauf berechnet), verdichtet."""
+    start = (date.fromisoformat(rows[-1][0]) - timedelta(days=round(LONG_YEARS * 365.25) + 7)).isoformat()
+    full = chart_rows(rows, avg_days, digits, len(rows))
+    return thin([r for r in full if r[0] >= start], both=both)
+
+
+def load_charts(errors: list) -> dict:
+    """Lange Verläufe für alle grossen Charts. Fällt eine Quelle aus, bleibt ihr alter Verlauf (siehe main)."""
+    out = {}
+    def add(key, fn):
+        rows = safe(fn, f"Chart {key}", errors)
+        if rows:
+            out[key] = pack(rows)
+    add("sp500", lambda: long_rows(yahoo_closes(QUOTES["sp500"], "max"), TREND_DAYS, 0, both=True))
+    add("world", lambda: long_rows(yahoo_closes(ETFS["world"]["ticker"], "max"), TREND_DAYS, 3, both=True))
+    add("vix", lambda: long_rows(yahoo_closes("^VIX", "max"), None, 2))
+    def vix_curve():
+        v3 = dict(yahoo_closes("^VIX3M", "max"))
+        return long_rows([(d, v / v3[d]) for d, v in yahoo_closes("^VIX", "max") if v3.get(d)], None, 3)
+    add("vixCurve", vix_curve)
+    def fear():
+        start = (date.today() - timedelta(days=round(LONG_YEARS * 365.25))).isoformat()
+        data = json.loads(get(f"https://production.dataviz.cnn.io/index/fearandgreed/graphdata/{start}", CNN_HEADERS))
+        days = {datetime.fromtimestamp(p["x"] / 1000, timezone.utc).date().isoformat(): p["y"] for p in data["fear_and_greed_historical"]["data"]}
+        return thin([[d, rnd(v, 1)] for d, v in sorted(days.items())])
+    add("fearGreed", fear)
+    add("credit", lambda: long_rows(fred_series("BAMLH0A0HYM2", 5000), SMA_DAYS, 2))   # FRED gibt nur rund 3 Jahre heraus
+    add("bitcoin", lambda: long_rows(yahoo_closes("BTC-USD", "max"), BTC_SMA_DAYS, 0))
+    add("stress", lambda: [[d, rnd(v, 3)] for d, v in fred_series("STLFSI4", 540)])       # wöchentlich, rund 10 Jahre
+    add("sahm", lambda: [[d, rnd(v, 2)] for d, v in fred_series("SAHMREALTIME", 122)])    # monatlich, rund 10 Jahre
     return out
 
 
@@ -636,7 +713,7 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
             "low": rnd(st["low"]), "fromPeakPct": rnd((price / peak - 1) * 100) if peak else None,
             "symbol": symbol, "signals": signals, "history": hist, "thrust": thrust_signal(rows),
             "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0],
-            "chart": [[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]]}   # Kurs für das Phasen-Fenster (bis 10 J), 22.12.2026
+            "chart": thin([[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]], both=True)}   # älter als 400 Tage: Hoch und Tief pro Woche   # Kurs für das Phasen-Fenster (bis 10 J), 22.12.2026
 
 
 def load_news(errors: list) -> list[dict]:
@@ -776,6 +853,16 @@ def main() -> int:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    # Lange Verläufe (22.12.2026): ausgefallene Quellen behalten ihren alten Verlauf, Fehler nur in charts.json
+    chart_errors: list[str] = []
+    try:
+        old_charts = json.loads(CHARTS_FILE.read_text(encoding="utf-8")).get("series", {})
+    except Exception:
+        old_charts = {}
+    series = {**old_charts, **(safe(lambda: load_charts(chart_errors), "Charts", chart_errors) or {})}
+    CHARTS_FILE.write_text(json.dumps({"updated": result["updated"], "series": series, "errors": chart_errors},
+                                      ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("charts.json:", {k: len(v.get("r", [])) for k, v in series.items()}, chart_errors)
     sections = ("sentiment", "quotes", "rates", "etfs", "fruehwarner", "bollinger", "erholung")
     return 1 if all(result[k] is None for k in sections) else 0
 

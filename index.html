@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-22 | 12:55";</script>
+<script>const APP_VERSION = "2026-12-22 | 13:30";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -428,7 +428,7 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
-  storage: { phaseRange: "cockpit.phase.range", style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
+  storage: { phaseRange: "cockpit.phase.range", chartRange: "cockpit.chart.range", style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
 // Kaufplan: Kauftag ist der 5., sonst der nächste Börsentag der SIX
@@ -1645,7 +1645,7 @@ function phaseMiniSvg(mp, rangeKey, today, H = 92) {
   if (rows.length < 20) return phaseTimeline(mp, rangeKey, today);
   const W = 388, PL = 4, PR = mp.symbol ? 34 : 4, PT = 6, PB = 16, yb = H - PB;
   const vals = rows.map((r) => r[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
-  const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR), y = (v) => PT + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (yb - PT);
+  const x = dateX(rows, PL, W - PR), y = (v) => PT + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (yb - PT);
   const segs = [];
   rows.forEach((r, i) => {
     const code = phaseAt(mp, r[0]) || segs.at(-1)?.code || mp.code;
@@ -1883,6 +1883,11 @@ function worldChart(m, kind) {
         + `Korrektur ab −10 % (unter ${fmt(w.high * 0.9, 2)}), Bärenmarkt ab −20 % (unter ${fmt(w.high * 0.8, 2)}).`) };
 }
 
+// x-Position nach Datum statt nach Index: Tageswerte und Wochenwerte liegen so richtig auf der Zeitachse (22.12.2026)
+function dateX(rows, left, right) {
+  const t = rows.map((r) => Date.parse(`${r[0]}T12:00:00Z`)), t0 = t[0], dt = (t.at(-1) - t0) || 1;
+  return (i) => left + ((t[i] - t0) / dt) * (right - left);
+}
 // c = Eintrag aus CHARTS. rows: [Datum, Wert, Schnitt?]
 function chartSvg(c) {
   const rows = (c.rows || []).filter((r) => isNum(r[1]));
@@ -1892,7 +1897,7 @@ function chartSvg(c) {
   const vals = rows.flatMap((r) => [r[1], r[2]]).concat(lines.map((l) => l[0])).filter(isNum);
   const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
   const [lo, hi] = c.range || [Math.min(...vals) - pad, Math.max(...vals) + pad];
-  const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR);
+  const x = dateX(rows, PL, W - PR);   // nach Datum: ältere Werte sind wöchentlich (22.12.2026)
   const y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
   const path = (col) => rows.map((r, i) => isNum(r[col]) ? `${x(i).toFixed(1)},${y(r[col]).toFixed(1)}` : null).filter(Boolean).join(" ");
   const zones = (c.zones || []).map(([a, b, col]) =>
@@ -1903,11 +1908,13 @@ function chartSvg(c) {
     <line x1="${PL}" x2="${W - PR}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="${bold ? 2 : 1.2}" stroke-dasharray="${STROKE[kind]}"/>
     ${Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 9}" y="${y(v) + 4}" font-size="10.5" fill="${col}">${label}</text>`}`).join("");
   // Monatsbeschriftung: Jan, Apr, Jul, Okt
-  const long = (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5 > 500;   // über 1,5 Jahre: nur Januar beschriften
+  const days = (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5;
+  const long = days > 500, decade = days > 2000;   // über 1,5 Jahre: nur Januar; über 5 Jahre: jedes zweite Jahr, nur Jahreszahl
   const MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
-  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)])
+  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)]
+      && (!decade || Number(d.slice(0, 4)) % 2 === 0) && x(i) < W - PR - 14)
     .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
-      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}</text>`).join("");
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`}</text>`).join("");
   const last = rows.at(-1);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
@@ -1982,7 +1989,7 @@ function redMarks(segs, rows, x, y, sz, right, chart, avoid = []) {
   }
   return marks.map((m) => {
     const text = m.text || "";
-    return `<g class="rm"><line x1="${m.x}" x2="${m.x}" y1="${m.b - 1}" y2="${m.yl}" stroke="${red}" stroke-width="1.6"/>
+    return `<g class="rm"><!-- 22.12.2026: keine senkrechte Linie zum Tiefpunkt mehr (störte die Kurve) -->
       <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 1.2 15.2 14.4H.8z" fill="${red}" stroke="${red}" stroke-width="1.4" stroke-linejoin="round"/>
       <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 5.6v4.2M8 12.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>${text}</g>`;
   }).join("");
@@ -2000,7 +2007,7 @@ function phaseChartSvg(mp, rangeKey, today) {
   const lo = Math.min(...all) - pad, hi = Math.max(...all) + pad;
   const peak = show.find((l) => l[1] === "Hoch")?.[0], tight = isNum(peak) && (peak - rows.at(-1)[1]) / (hi - lo) * 141 < 26;
   const PT = tight ? 32 : 12, H = 163 + PT, yb = H - PB;   // Kurs nahe am Hoch: oben Platz für Hoch samt Wert
-  const x = (i) => PL + (i / (rows.length - 1)) * (W - PL - PR), y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (yb - PT);
+  const x = dateX(rows, PL, W - PR), y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (yb - PT);
   // Abschnitte gleicher Phase; jeder Abschnitt beginnt am letzten Punkt des vorherigen, damit die Kurve durchgeht
   const segs = [];
   rows.forEach((r, i) => {
@@ -2081,9 +2088,41 @@ function openPhaseChart(model) {
   document.body.style.overflow = "hidden";
 }
 
+// Lange Verläufe (22.12.2026): data/charts.json wird erst beim ersten Öffnen eines Charts geladen.
+// Kompakt gespeichert: {from, r: [[Tage seit from, Wert, Schnitt?], ...]}; älter als rund 1 Jahr 1 Punkt pro Woche.
+const LONG_KEY = { trend: "world", high: "world", vix: "vix", fearGreed: "fearGreed", credit: "credit", sp500: "sp500",
+  vixCurve: "vixCurve", stress: "stress", bitcoin: "bitcoin", sahm: "sahm" };
+let longCharts = null, longChartsJob = null;
+function loadLongCharts() {
+  if (longCharts || longChartsJob) return longChartsJob;
+  longChartsJob = fetch(`data/charts.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null)
+    .then((j) => { longCharts = Object.fromEntries(Object.entries(j?.series || {}).map(([k, v]) => [k, unpackRows(v)])); })
+    .catch(() => {}).finally(() => { longChartsJob = null; });
+  return longChartsJob;
+}
+function unpackRows(s) {
+  if (!s?.from || !Array.isArray(s.r)) return [];
+  const d0 = Date.parse(`${s.from}T12:00:00Z`);
+  return s.r.map(([o, ...v]) => [new Date(d0 + o * 864e5).toISOString().slice(0, 10), ...v]);
+}
+// Verlauf für den gewählten Zeitraum: lange Reihe bis zum Beginn der Tageswerte aus market.json, danach diese
+function rangeRows(rows, kind, rangeKey, today) {
+  const long = longCharts?.[LONG_KEY[kind]] || [], cur = rows || [];
+  const all = cur.length ? long.filter((r) => r[0] < cur[0][0]).concat(cur) : long;
+  const span = (PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1])[2];
+  const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
+  const out = all.filter((r) => r[0] >= from);
+  return { rows: out, short: out.length && out[0][0] > addDays(from, 45) ? out[0][0].slice(0, 4) : null, loading: !longCharts && span > 365 };
+}
+const chartRangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
+  `<button type="button" data-action="chart-range" data-range="${k}" aria-pressed="${k === ui.chartRange}">${t}</button>`).join("")}</div>`;
 function openChart(model, kind) {
   const c = CHARTS[kind]?.(model.raw);
   if (!c) return;
+  if (!longCharts) loadLongCharts()?.then(() => { if (!$("chartSheet").hidden && $("chartSheet").dataset.kind === kind) openChart(model, kind); });
+  const rr = rangeRows(c.rows, kind, ui.chartRange, zurichToday());
+  c.rows = rr.rows;
+  c.title = c.title.replace(/ · \d+ (Jahre|Jahr)/, "") + (rr.short ? ` · ab ${rr.short}` : "");
   $("chartSheet").dataset.kind = kind;
   const legend = [["Verlauf", "var(--text)", "solid"]]
     .concat(c.avg ? [[c.avg, "var(--blue)", "dashed"]] : [])
@@ -2092,7 +2131,8 @@ function openChart(model, kind) {
   const sheet = $("chartSheet");
   sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
     <div class="sheet__head"><span>${esc(c.title)}</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
-    ${chartSvg(c)}
+    ${chartRangeButtons()}
+    ${rr.loading && c.rows.length < 20 ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c)}
     <div class="legend">${legend.map(([t, col, s]) => `<span style="--c:${col};--s:${s}">${esc(t)}</span>`).join("")}</div>
     <p>${esc(c.text)}</p>
   </div>`;
@@ -2373,6 +2413,13 @@ function bindEvents() {
       if (!$("chartSheet").hidden && $("chartSheet").dataset.kind === "phase") openPhaseChart(model);
       return;
     }
+    const crng = ev.target.closest("[data-action='chart-range']");
+    if (crng && model) {   // Zeitraum in den übrigen Chart-Fenstern (22.12.2026), gilt für alle
+      ui.chartRange = crng.dataset.range;
+      store.set(CONFIG.storage.chartRange, ui.chartRange);
+      openChart(model, $("chartSheet").dataset.kind);
+      return;
+    }
     const chart = ev.target.closest("[data-action='chart']");
     if (chart && model) { chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
     if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
@@ -2462,6 +2509,7 @@ const ui = {
   analysisJob: null,         // laufendes Fazit
   style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
   phaseRange: ["6M", "12M", "3J", "10J"].includes(store.get(CONFIG.storage.phaseRange)) ? store.get(CONFIG.storage.phaseRange) : "12M",   // Zeitleiste Marktphase
+  chartRange: ["6M", "12M", "3J", "10J"].includes(store.get(CONFIG.storage.chartRange)) ? store.get(CONFIG.storage.chartRange) : "12M",   // übrige Chart-Fenster (22.12.2026)
   aiMode: "off",             // Gemini startet nie von selbst: beim Öffnen/Neuladen immer Stop
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
