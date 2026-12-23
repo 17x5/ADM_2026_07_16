@@ -70,28 +70,6 @@ um.six_quote = lambda *a: None
 assert um.etf_quote({"isin": "X", "currency": "CHF", "ticker": "T"})["source"] == "Yahoo"  # SIX fällt aus
 print("SIX-Handelstage und ETF-Quelle ok")
 
-# 15.12.2026: Welle mit Gedächtnis – alle 8 Wellen erreichbar
-nw = lambda prev, fg, breadth=50, vix=20, peak=None: um.next_wave(prev, peak, fg, breadth, vix)[0]
-assert nw(None, 40) == "A" and nw(None, 50) == "W3"                     # ohne Vortag wie bisher
-assert nw("W3", 25, 50, 35) == "C"                                       # Panik aus jeder Welle
-assert nw("C", 32, 40, 27) == "W1"                                       # Panik vorbei: Aufbruch statt A
-assert um.next_wave("C", None, 32, 40, 27) == ("W1", 32)
-assert nw("W1", 36, 40, 25, peak=40) == "W1" and nw("W1", 35, 40, 25, peak=40) == "W2"
-assert nw("W1", 50, 50, 18, peak=40) == "W3" and nw("W2", 50) == "W3" and nw("W2", 40) == "W2"
-assert nw("W3", 40) == "W4" and nw("W4", 50) == "W3" and nw("W4", 28, 50, 25) == "A"
-assert nw("W3", 80) == "W5" and nw("W5", 65) == "W5" and nw("W5", 58) == "A"
-assert nw("A", 48) == "B" and nw("B", 48) == "B" and nw("B", 56, 52) == "W3" and nw("B", 40) == "A"
-assert nw("W3", 50, 30) == "B"                                           # dünne Basis bleibt
-reached = {nw(p, f, b, v, k) for p, f, b, v, k in [(None, 50, 50, 20, None), ("C", 32, 40, 27, None), ("W1", 30, 40, 25, 40),
-           ("W3", 40, 50, 20, None), ("W3", 80, 50, 20, None), ("W5", 50, 50, 20, None), ("A", 48, 50, 20, None), ("A", 20, 50, 35, None)]}
-assert reached == {"W1", "W2", "W3", "W4", "W5", "A", "B", "C"}, reached
-base = {"wave": {"date": "2026-12-14", "code": "C", "peak": None, "log": {"2026-12-14": "C"}}}
-sen = {"days": {"vix": {"2026-12-15": 26}}, "fearGreed": {"value": 33}, "vix": {"value": 26}, "parts": {"stock_price_breadth": {"score": 40}}}
-w = um.load_wave(sen, base)
-assert w["code"] == "W1" and w["base"]["code"] == "C" and w["log"] == {"2026-12-14": "C", "2026-12-15": "W1"}
-assert um.load_wave(sen, {"wave": w})["code"] == "W1"                    # zweiter Lauf am selben Tag rechnet wieder vom Vortag
-print("Wellen-Gedächtnis ok")
-
 # ── Marktphase (17.12.2026): 8 % Mindestbewegung, Phase bleibt bis zur Gegenbewegung ──
 def ps(prices):
     rows = [(f"d{i:03d}", p) for i, p in enumerate(prices)]

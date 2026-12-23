@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-22 | 16:08";</script>
+<script>const APP_VERSION = "2026-12-23 | 15:32";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -464,23 +464,10 @@ const T = {
   vixCurve:     { yellow: 0.95, red: 1 },                // VIX ÷ VIX3M: bis 0,95 entspannt (wie Erholungs-Radar), über 1 Panik
   stress:       { yellow: 0,   red: 1 },                  // Finanzstress-Index St. Louis Fed: 0 = Durchschnitt
   sahm:         { yellow: 0.3, red: 0.5 },                // Sahm-Regel: ab 0,5 Rezessionssignal
-  // Wellen-Modell (aus dem bisherigen Cockpit übernommen)
-  phase: { overheatScore: 76, illusionBreadth: 35, illusionScoreMin: 35,
-           knifeScore: 30, knifeVix: 28, correctionScore: 45, correctionBreadth: 45 },
+  // Stimmung fürs Lagebild (23.12.2026, ersetzt die Elliott-Wellen): nur der aktuelle Wert zählt
+  mood: { panicFear: 30, panicVix: 28, overheated: 76, thinBreadth: 35, thinFear: 35 },
 };
 
-// Stimmungsphase (intern, nur fürs Lagebild: Panik/Überhitzung). Seit 17.12.2026 nicht mehr als Elliott-Welle angezeigt.
-const PHASES = {
-  W1: { level: "green",  x: 48,  y: 50, name: "Welle 1: Der Aufbruch", desc: "Erste zaghafte Erholung nach einem Bärenmarkt, meist von institutionellen Anlegern getragen." },
-  W2: { level: "yellow", x: 82,  y: 62, name: "Welle 2: Der Rückstau", desc: "Scharfer Rücksetzer, weil die alte Angst nachwirkt. Welle 2 macht keine neuen Tiefs." },
-  W3: { level: "green",  x: 150, y: 28, name: "Welle 3: Gesunder Markt", desc: "Die Stimmung ist neutral bis gierig, und die Marktbreite stützt." },
-  W4: { level: "yellow", x: 186, y: 46, name: "Welle 4: Die Verschnaufpause", desc: "Gewinnmitnahmen, unruhige Seitwärtsphase. Letzte gesunde Kaufgelegenheit." },
-  W5: { level: "yellow", x: 236, y: 18, name: "Welle 5: Die Euphorie", desc: "Die Gier ist extrem. Das Risiko für einen Rückschlag ist erhöht." },
-  A:  { level: "yellow", x: 272, y: 56, name: "Welle A: Der Warnschuss", desc: "Die Anleger sind ängstlich, oder die Marktbreite ist schwach. Das kann sich beruhigen oder in einen grösseren Rückgang übergehen." },
-  B:  { level: "yellow", x: 304, y: 38, name: "Welle B: Die Scheinerholung", desc: "Der Markt erholt sich, aber nur wenige Aktien tragen ihn. Eine Erholung kann schnell enden." },
-  C:  { level: "red",    x: 366, y: 80, name: "Welle C: Die Panik", desc: "Die Angst ist gross, und der Markt erwartet starke Schwankungen. Ein Boden ist nicht bestätigt." },
-};
-// Marktphase des S&P 500 (17.12.2026): 4 Phasen nach Hochs und Tiefs mit 8 % Mindestbewegung (scripts/update_market.py, load_phase).
 // Ersetzt die Elliott-Wellen: Deren Zählung ist nicht eindeutig (Test 2021–2026: ~30 Wechsel pro Jahr, Ergebnis abhängig vom Startpunkt).
 const MPHASE = {
   // level = Ampel fürs Scoring; color = Anzeige nach Risiko im Test (Grün 9 %, Gelb 26 %, Orange 33 %, Rot 35 %), 18.12.2026
@@ -765,32 +752,19 @@ function erLight(key, m) {
 }
 const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
 
-// Wellen-Modell: Phase aus Angst & Gier, Marktbreite und VIX.
-// known = Welle aus market.json (mit Gedächtnis); fehlt sie, gilt die Regel ohne Vortag.
-const PHASE_STATUS = { W1: "Aufbruch", W2: "Rückstau", W3: "Gesund", W4: "Verschnaufpause", W5: "Überhitzt", A: "Angespannt", B: "Dünne Basis", C: "Panik" };
-function detectPhase(fg, breadth, vix, known) {
-  const p = T.phase;
-  if (!isNum(fg)) return { code: null, status: "Keine Daten" };
-  if (known in PHASE_STATUS) return { code: known, status: PHASE_STATUS[known] };
-  if (fg >= p.overheatScore) return { code: "W5", status: "Überhitzt" };
-  if (isNum(breadth) && breadth < p.illusionBreadth && fg >= p.illusionScoreMin) return { code: "B", status: "Dünne Basis" };
-  if (fg < p.knifeScore && isNum(vix) && vix > p.knifeVix) return { code: "C", status: "Panik" };
-  if (fg < p.correctionScore || (isNum(breadth) && breadth < p.correctionBreadth)) return { code: "A", status: "Angespannt" };
-  return { code: "W3", status: "Gesund" };
-}
-
-// Marktdiagnose = Welle × Frühwarner × Erholungs-Radar
 // Lagebild (14.12.2026): Das Cockpit vergleicht und deutet die Werte selbst, in drei Fragen.
 // Ersetzt die frühere Diagnose Welle × Frühwarner × Erholung. Nie Kauf-Wörter: das entscheidet der Tab Action.
 const LAGE_Q = { boerse: "Wie nervös ist die Börse?", fundament: "Steckt der Stress das Finanzsystem an?", wirtschaft: "Hält die Wirtschaft?" };
 
-function lageBoerse({ phase, vix, vixRatio, fg, putCall, pcLim = T.putCall }) {
-  if (!phase) return null;
+function lageBoerse({ breadth, vix, vixRatio, fg, putCall, pcLim = T.putCall }) {
+  if (!isNum(fg)) return null;
+  const M = T.mood;
   const curve = isNum(vixRatio) ? ` VIX-Kurve ${fmt(vixRatio, 2)}${vixRatio > 1 ? " (über 1)" : " (unter 1: keine Panik)"}.` : "";
-  if (phase === "C" || (isNum(vixRatio) && vixRatio > 1 && vix >= T.vix.red))
+  if ((fg < M.panicFear && isNum(vix) && vix > M.panicVix) || (isNum(vixRatio) && vixRatio > 1 && vix >= T.vix.red))
     return { word: "Panik", level: "red", why: `VIX ${fmt(vix, 1)}, Angst & Gier ${Math.round(fg)}.${curve}` };
-  if (phase === "W5") return { word: "überhitzt", level: "yellow", why: `Angst & Gier ${Math.round(fg)}: extreme Gier.` };
-  if (phase === "B") return { word: "überhitzt", level: "yellow", why: "Die Stimmung ist gut, aber nur wenige Aktien steigen mit." };
+  if (fg >= M.overheated) return { word: "überhitzt", level: "yellow", why: `Angst & Gier ${Math.round(fg)}: extreme Gier.` };
+  if (isNum(breadth) && breadth < M.thinBreadth && fg >= M.thinFear)
+    return { word: "dünn getragen", level: "yellow", why: `Marktbreite ${Math.round(breadth)}: Nur wenige Aktien tragen den Markt.` };
   const hits = [vix >= T.vix.yellow && `VIX ${fmt(vix, 1)}`, fg < 30 && `Angst & Gier ${Math.round(fg)}`,
     isNum(putCall) && putCall >= pcLim.red && `Put/Call ${fmt(putCall, 2)}`].filter(Boolean);
   return hits.length ? { word: "nervös", level: "yellow", why: `${hits.join(", ")}.${curve}` }
@@ -830,6 +804,8 @@ function diagnose(x) {
     d = { level: "yellow", title: "Beruhigung", text: f.word === "stabil" ? "Die Panik lässt nach und das Fundament hält. Ein Boden ist wahrscheinlich, aber noch nicht bestätigt." : "Die Panik lässt nach, aber das Fundament wackelt noch. Nach solchen Phasen fielen die Kurse oft nochmals." };
   else if (b.word === "überhitzt")
     d = { level: "yellow", title: "Überhitzt", text: "Die Stimmung ist zu gut. Das Risiko für einen Rückschlag ist erhöht. Plan beibehalten, nichts zusätzlich." };
+  else if (b.word === "dünn getragen")
+    d = { level: "yellow", title: "Dünne Basis", text: "Nur wenige Aktien tragen den Markt. Eine Erholung kann schnell enden. Plan beibehalten, nichts zusätzlich." };
   else if (b.word === "ruhig")
     d = warn ? { level: "yellow", title: "Ruhe mit Rissen", text: `An der Börse ist es ruhig, aber ${f.word === "wackelt" ? "das Finanzsystem zeigt erste Risse" : "die Wirtschaft schwächelt"}. Genau hinschauen.` }
       : { level: "green", title: "Normal", text: "Ruhige Börse, stabiles Finanzsystem, intakte Wirtschaft. Nichts zu tun, der Plan läuft." };
@@ -1058,8 +1034,6 @@ function buildModel(m) {
   const putCall = rd(s.putCall?.value, 2), pcAvg = s.putCall?.avg1y, pcLim = putCallLimits(pcAvg);
   (m.history || []).forEach((h) => { h.putCallAvg ??= pcAvg; });    // Vortage mit demselben Schnitt messen
   const breadth = rd(score("stock_price_breadth"));
-  const phase = detectPhase(fg, breadth, vix, m.wave?.code);        // intern fürs Lagebild (Panik/Überhitzung)
-  const phaseLevel = phase.code ? PHASES[phase.code].level : "none";
   const mp = m.phase?.code in MPHASE ? m.phase : null;              // Marktphase S&P 500 (Anzeige, Score)
   (m.history || []).forEach((h) => { h.mphase = phaseAt(m.phase, h.date); });
   const fwLevel = fruehwarnerLevel(m.fruehwarner);
@@ -1157,7 +1131,7 @@ function buildModel(m) {
   const total = overallScore(Object.fromEntries(signals.map((x) => [x.key, x.level])), q.sp500?.below200, m.history,
     { Puls: vix, Schutz: putCallScale(putCall, pcLim), Stimmung: fg });
 
-  const diag = diagnose({ phase: phase.code, vix, vixRatio, fg, putCall, pcLim, fwLevel, fw: m.fruehwarner, stress: macro.stress?.value, hy: r.hySpread?.value,
+  const diag = diagnose({ breadth, vix, vixRatio, fg, putCall, pcLim, fwLevel, fw: m.fruehwarner, stress: macro.stress?.value, hy: r.hySpread?.value,
     sahm: macro.sahm?.value, yc: r.yieldCurve?.value, erLevel, overall: total.level });
   // Punkt der drei Lagebild-Gruppen = Antwort des Lagebilds (nicht der schlechteste Einzelwert)
   const lageLevel = Object.fromEntries((diag.parts || []).map((p) => [p.q, p.level]));
@@ -1167,7 +1141,7 @@ function buildModel(m) {
   });
 
   return {
-    raw: m, groups, signals, phase, phaseLevel, mphase: mp, fwLevel, erLevel,
+    raw: m, groups, signals, mphase: mp, fwLevel, erLevel,
     score: total,
     get overall() { return this.score.level; },
     diag,
@@ -1799,10 +1773,10 @@ const CHARTS = {
   vix: (m) => {
     const v = m.sentiment?.vix?.value;
     return { title: "VIX · 1 Jahr", rows: m.sentiment?.chart?.vix, digits: 1,
-      lines: [[T.vix.yellow, "var(--yellow)", "dashed", "20"], [T.vix.red, "var(--red)", "dashed", "25"], [T.phase.knifeVix, "var(--red)", "dotted", "28"]],
+      lines: [[T.vix.yellow, "var(--yellow)", "dashed", "20"], [T.vix.red, "var(--red)", "dashed", "25"], [T.mood.panicVix, "var(--red)", "dotted", "28"]],
       level: level(rd(v, 1), T.vix),
       text: `VIX ${fmt(v, 1)}: ${{ green: "ruhig (unter 20)", yellow: "nervös (20 - 25)", red: "Stress (über 25)" }[level(rd(v, 1), T.vix)] || "keine Daten"}. `
-        + "Ab 28 und Angst & Gier unter 30 zeigt das Cockpit Welle C (Panik)." };
+        + "Ab 28 und Angst & Gier unter 30 zeigt das Cockpit Panik." };
   },
   fearGreed: (m) => {
     const v = m.sentiment?.fearGreed?.value;
@@ -2249,7 +2223,7 @@ const PANELS = {
       <div class="buy__bar" data-kind="${p.kind}" data-now="${p.pulse}"><b>${p.title}</b><span>${p.amount}</span></div>
       <p>${esc(actionReason(p, ctx))}</p>
       <div class="kv">${dot({ solide: "green", angespannt: "yellow", Krise: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
-      <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
+      <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow", "dünn getragen": "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>

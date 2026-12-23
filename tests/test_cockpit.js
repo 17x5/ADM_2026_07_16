@@ -11,7 +11,7 @@ const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_V
 try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, PHASES, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, detectPhase, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
+;({ T, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -51,7 +51,7 @@ const none = (cond) => { const hit = models.find(([o, m]) => cond(m, o)); return
 
 test("Ruhiger Markt ist grün", () => expect(overall(), "green"));
 test("Grüne Diagnose nur bei Gesamt Grün", () => none((m) => m.diag.level === "green" && m.overall !== "green"));
-test("Keine grüne Diagnose bei Welle C, B oder 5", () => none((m) => m.diag.level === "green" && ["C", "B", "W5"].includes(m.phase.code)));
+test("Keine grüne Diagnose bei Panik, Überhitzung oder dünner Basis", () => none((m) => m.diag.level === "green" && ["Panik", "überhitzt", "dünn getragen"].includes(m.diag.parts[0]?.word)));
 test("Keine rote Diagnose bei Gesamt Grün", () => none((m) => m.diag.level === "red" && m.overall === "green"));
 test("Nie eine Kaufempfehlung in der Diagnose", () => none((m) => /kauf|tranche/i.test(m.diag.title + m.diag.text)));
 test("Unter der 200-Tage-Linie nie Gesamt Grün", () => none((m, o) => o.below200 && m.overall === "green"));
@@ -127,9 +127,15 @@ test("14.12.2026: Fazit hat genau 4 Abschnitte", () => expect([okText, okText.sp
 const multi = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => `${k}:\nWas passiert: ${okText.split(" || ").join("\n**Was passt:** ")}`).join("\n");
 test("14.12.2026: Abschnitte auf mehreren Zeilen, mit Titeln oder einfachem | werden gelesen", () => expect([multi, answer({ e: okText.replace(/ \|\| /g, " | ") })].map((x) => C.parseFazit(x, facts, 12).texts.map((t) => t.length).join()).join(" "), "4,4,4 4,4,4"));
 const lined = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => okText.split(" || ").map((x, i) => `${k} ${i + 1}: ${x}`).join("\n")).join("\n");
-test("15.12.2026: Welle aus market.json hat Vorrang, ohne sie gilt die alte Regel", () => expect([C.detectPhase(40, 50, 20, "W4").code, C.detectPhase(40, 50, 20).code, C.detectPhase(40, 50, 20, "x").code, C.detectPhase(null, 50, 20, "W1").code].join(), "W4,A,A,"));
-test("15.12.2026: Alle 8 Stimmungsphasen (intern) haben Status", () => ["W1", "W2", "W3", "W4", "W5", "A", "B", "C"].filter((k) => !C.detectPhase(50, 50, 20, k).status || !C.PHASES[k]).join());
-test("14.12.2026: Welle C erst ab VIX über 28", () => expect([[24.5, 50, 24.11], [24.5, 50, 28], [24.5, 50, 28.1], [31, 50, 35]].map((x) => C.detectPhase(...x).code).join(), "A,A,C,A"));
+// 23.12.2026: Elliott-Wellen entfernt. Auslöser: "Überhitzt" bei Angst & Gier 49 und Marktbreite 49 (Welle A → B)
+const mood = (fearGreed, breadth, vix, extra = {}) => C.buildModel({ ...market({ fearGreed, breadth, vix }), ...extra }).diag;
+test("23.12.2026: Angst & Gier 49 ist nicht überhitzt, auch wenn market.json noch Welle B oder 5 enthält", () =>
+  ["B", "W5"].map((code) => mood(49, 49, 17.3, { wave: { code } })).filter((d) => d.parts[0].word !== "ruhig" || d.title === "Überhitzt").map((d) => d.title).join());
+test("23.12.2026: Grenzen für Panik, Überhitzt und dünne Basis", () => expect(
+  [[29, 50, 28], [29, 50, 28.1], [30, 50, 28.1], [75, 50, 15], [76, 50, 15], [50, 34, 15], [50, 35, 15], [35, 34, 15], [34, 34, 15]].map((x) => mood(...x).parts[0].word).join(),
+  "nervös,Panik,nervös,ruhig,überhitzt,dünn getragen,ruhig,dünn getragen,ruhig"));
+test("23.12.2026: Dünne Basis hat eigenen Titel", () => expect(mood(50, 30, 15).title, "Dünne Basis"));
+test("23.12.2026: Keine Elliott-Welle mehr in Berechnung und Anzeige", () => /detectPhase|PHASE_STATUS|m\.wave|Welle [1-5ABC]\b/.exec(html)?.[0] || "");
 test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[3]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));
 test("14.12.2026: 4 Sätze am Stück werden aufgeteilt, 5 nicht", () => expect([okText.replace(/ \|\| /g, " "), okText.replace(/ \|\| /g, " ") + " Noch ein Satz."].map((e) => parse({ e })).join(), "1,verworfen"));
 test("14.12.2026: Abschnitte bleiben getrennt", () => expect(C.parseFazit(answer(), facts, 12).texts[1].length, 4));
