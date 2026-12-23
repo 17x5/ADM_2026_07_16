@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-23T01:29+00:00",
+  "updated": "2026-12-23T07:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 44.1,
-      "prev": 40.1,
-      "week": 24.0,
+      "value": 44.0,
+      "prev": 44.1,
+      "week": 28.2,
       "rating": "fear"
     },
     "vix": {
@@ -18,7 +18,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-12-09": 27.9,
         "2026-12-10": 24.5,
         "2026-12-11": 27.8,
         "2026-12-14": 25.8,
@@ -27,7 +26,8 @@
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
         "2026-12-21": 43.3,
-        "2026-12-22": 44.1
+        "2026-12-22": 44.0,
+        "2026-12-23": 44.0
       },
       "vix": {
         "2026-12-09": 20.73,
@@ -76,7 +76,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 12.4,
+        "score": 11.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -85,7 +85,6 @@
       }
     },
     "fearGreedHistory": [
-      43.2,
       41.9,
       33.7,
       31.3,
@@ -99,7 +98,8 @@
       37.4,
       44.5,
       43.3,
-      44.1
+      44.0,
+      44.0
     ],
     "chart": {
       "vix": [
@@ -2107,7 +2107,11 @@
         ],
         [
           "2026-12-22",
-          44.1
+          44.0
+        ],
+        [
+          "2026-12-23",
+          44.0
         ]
       ]
     }
@@ -2128,30 +2132,30 @@
       "date": "2026-12-22"
     },
     "gold": {
-      "value": 3613.7,
+      "value": 3607.8,
       "prev": 3607.3,
-      "changePct": 0.18,
+      "changePct": 0.01,
       "date": "2026-12-23",
-      "sma50": 3858.96,
-      "diffPct": -6.36
+      "sma50": 3858.85,
+      "diffPct": -6.51
     },
     "oil": {
-      "value": 84.21,
+      "value": 83.48,
       "prev": 84.34,
-      "changePct": -0.15,
+      "changePct": -1.02,
       "date": "2026-12-23",
-      "avg1y": 84.29
+      "avg1y": 84.39
     },
     "bitcoin": {
-      "value": 47275.98,
+      "value": 47263.35,
       "prev": 47973.51,
-      "changePct": -1.45,
+      "changePct": -1.48,
       "date": "2026-12-23",
-      "pct7d": 7.47,
-      "pct30d": -22.77
+      "pct7d": 7.44,
+      "pct30d": -22.79
     },
     "goldOil": {
-      "avg1y": 54.1
+      "avg1y": 54.01
     }
   },
   "rates": {
@@ -5725,9 +5729,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47275.98,
-      "sma20": 46349.17,
-      "diffPct": 2.0,
+      "price": 47263.35,
+      "sma20": 46348.54,
+      "diffPct": 1.97,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7556,7 +7560,7 @@
         ],
         [
           "2026-12-23",
-          47276.0,
+          47263.0,
           46349.0
         ]
       ]
@@ -7575,9 +7579,9 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 44.1,
+      "value": 44.0,
       "min10": 24.0,
-      "green": true
+      "green": false
     },
     "vixCurve": {
       "vix": 17.35,
@@ -15506,6 +15510,27 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "23.12. 05:34",
+      "source": "Yahoo Finance",
+      "title": "Dow, S&P 500, Nasdaq Futures Slip Overnight Amid Chip Selloff, All Eyes On Inflation Data — SPCX, AGLT, KODK, COHR, KBH In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVkJfQ0V5M2x5MEtzZm1qNFV6dkE3eHFOOWZvUUhHLWNoYVR3c2JoVUREN1RMT1dYRVNra3VpZ3R5eXhaRjNFWm5qcU5HXzFheXhfazEyZkYyRmxRNmNhQTU0bDMzTWFZMEVzd1VHbEFEYlIyWFJXbTdLQ1RMMHpCN0gzd1dKeG5WOFAyX29SWWpDWEE?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "23.12. 04:48",
+      "source": "MarketWatch",
+      "title": "World Markets",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1WSk1SMEVJUWVGN1RIVTEtSThObVFxbkFHTE9ySmdyRUx4NjJMNWsta3lOaFBOVFF5eUEtN0lVaXc5QlFiTEdiQVZYSQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "23.12. 01:30",
+      "source": "Yahoo Finance",
+      "title": "S&P 500, Nasdaq Drop On Chip Export Jitters, While Futures Gain Ahead Of PCE Data — NVDA, SPCX, BAC, INFQ, COHR In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdnBpS1pCNF9zcnQ5aU1GeHlrdTNOZlg3M2RXLTZDcEFSdmRpQkdDaGxJVWFCLVhmU1A4VXVUSmFyaWhtdU1lT00yTWNqajRlWHlmbmczcXQwV28zZVFlWWY1TWZqT3kxNEtMY3BNRTVoQ0lqT1pnV0dlTERncG9wVDhFVjhobXFlVWtoZVpvM24?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "23.12. 01:22",
       "source": "Reuters",
       "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
@@ -15513,31 +15538,17 @@
     },
     {
       "topic": "aktien",
-      "published": "22.12. 22:57",
-      "source": "MarketWatch",
-      "title": "World Markets",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1WSk1SMEVJUWVGN1RIVTEtSThObVFxbkFHTE9ySmdyRUx4NjJMNWsta3lOaFBOVFF5eUEtN0lVaXc5QlFiTEdiQVZYSQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "22.12. 20:04",
+      "published": "22.12. 23:18",
       "source": "Yahoo Finance",
-      "title": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmZSM2RGNHRRdnJ0VFVnQ1lQY1ZpXzgxYjBPdkdoR1NrWGNDQXNuTzdKdUJUNjZJN19ZTktTNHVXRHFWdVdUZ2plRzFUZ0JoZjAtdXFTeWw4QjN5UkpLa3FZWE92a0ZuSDJNRUR3SGEyTnZueFFTTWhfcUlmSUMtZGstdFItU1NNeGZvNTVYaXBVdU1FNUE?oc=5"
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "22.12. 19:44",
-      "source": "Yahoo Finance Singapore",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAwR3dOYjE3WFNiWHJyVlFBM0NSRklETno5Mjh3YjFQbEhXVDNuU2FQWURiX2pPWjhXUjhkLURpSWE2X0hNZFVSb1RyNUxoX09HZ3c?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "22.12. 19:31",
-      "source": "Yahoo! Finance Canada",
-      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+      "topic": "zinsen",
+      "published": "22.12. 20:42",
+      "source": "Reuters",
+      "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15545,13 +15556,6 @@
       "source": "Bloomberg.com",
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "21.12. 16:01",
-      "source": "Yahoo Finance",
-      "title": "Dollar dips as improving risk appetite lifts stocks",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLVlJUkNvTjE5TVhXZHRoQ1YtZXJoNnpJdU5HRTlKQmJBWDJ3dWZCd0FEUk1rRGpCX3ZraEJ0dXIzUVB3am5WWXo4dTE0RTB2NG82c05BSktLMnd3OU1hbHJ6NXFRaGRBUmxveGliSkVrZjF5eG93N3JXVm1wUzZGbjBBZXZJbzNyVTJLUjdoM3BOWWRHNVdFcExyc3BOX1NTWkhxRkhB?oc=5"
     },
     {
       "topic": "zinsen",
