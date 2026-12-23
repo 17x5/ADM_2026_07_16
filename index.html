@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-23 | 15:32";</script>
+<script>const APP_VERSION = "2026-12-23 | 17:01";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -305,15 +305,18 @@ button.etf { font: inherit; }
 /* Kaufhinweis: "Action" und Rahmen der ETF-Kachel pulsieren, grün = kaufen, gelb = halten */
 body[data-alert="buy"]  { --alert: #3FC95A; }
 body[data-alert="hold"] { --alert: var(--yellow); }
-body[data-alert] #etfs .etf:first-child { animation: alertBorder 1.6s ease-in-out infinite; }
-body[data-alert] .tab[data-tab="action"] { animation: alertText 1.6s ease-in-out infinite; font-weight: 700; }
+body[data-alert] #etfs .etf:first-child { animation: alertBorder 3s ease-in-out infinite; }
+body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out infinite; font-weight: 700; }
 @keyframes alertBorder { 50% { border-color: var(--alert); box-shadow: 0 0 0 1px var(--alert); } }
 @keyframes alertText { 50% { color: var(--alert); } }
 @media (prefers-reduced-motion: reduce) {
   body[data-alert] #etfs .etf:first-child { animation: none; border-color: var(--alert); }
   body[data-alert] .tab[data-tab="action"] { animation: none; color: var(--alert); }
 }
-.wm[data-word] .wm__top, .wm[data-word] .wm__claim { visibility: hidden; }   /* MARKT und Claim im gleichen Takt wie COCKPIT */
+/* Kaufhinweis im Logo (23.12.2026): eine ruhige Meldung statt drei grosser Wörter */
+.wm[data-word] .wm__top { visibility: hidden; }
+.wm[data-word] .wm__main { font-size: 19.6px; line-height: 1.15; white-space: nowrap; }   /* 28 px − 30 % */
+.wm[data-word] .wm__claim { margin-top: 2px; font-size: 13px; letter-spacing: 0.01em; text-transform: none; opacity: 0.9; text-align: left; text-align-last: left; }
 .wm[data-word="buy"]  .wm__main { --lv: #3FC95A !important; }
 .wm[data-word="hold"] .wm__main { --lv: var(--yellow) !important; }
 
@@ -979,8 +982,9 @@ function buyPlan(a, ack, today, ctx = {}) {
     title: hold ? "HALTEN" : extra ? "HEUTE ZUKAUFEN" : due ? `${when} KAUFEN`
       : ctx.basis === "solide" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
     amount: hold ? "0 Tranchen" : count === 2 ? "2 Tranchen" : extra ? "1 Tranche extra" : due ? "1 Tranche" : "Heute: nichts tun",
-    words: extra ? ["ZUSÄTZLICHER", "KAUF", "EMPFOHLEN"] : due ? [when, hold ? "HALTEN" : "KAUFEN"]
-      : inDays <= BUY.countdownDays ? ["KAUF", "IN", inDays === 1 ? "1 TAG" : `${inDays} TAGEN`] : null,
+    // Meldung im Logo: [Zeile gross, Zeile klein]
+    words: extra ? ["ZUKAUFEN", count === 2 ? "2 Tranchen" : "1 Tranche extra"] : due ? [`${when} ${hold ? "HALTEN" : "KAUFEN"}`, "1 Tranche"]
+      : inDays <= BUY.countdownDays ? ["NÄCHSTER KAUF", inDays === 1 ? "in 1 Tag" : `in ${inDays} Tagen`] : null,
     wordKind: due && hold ? "hold" : "buy",
     pulse: due || Boolean(extra),
     button: due || extra ? (hold ? "Verstanden" : "Gekauft") : "",
@@ -2321,28 +2325,26 @@ function undoBuy() {
   ui.buyUndo = null;
 }
 
-// Logo wechselt: MARKT COCKPIT 3 s, dann jedes Wort 0,9 s, dazwischen 0,3 s Pause
+// Logo wechselt ruhig: MARKT COCKPIT 6 s, dann die ganze Meldung 4 s
 let logoRun = 0, logoKey = "";
 async function runLogo(words, kind) {
   const key = words ? `${kind}|${words.join("|")}` : "";
   if (key === logoKey) return;
   logoKey = key;
-  const me = ++logoRun, wm = document.querySelector(".wm"), main = wm.querySelector(".wm__main"), box = wm.querySelector(".wm__text");
+  const me = ++logoRun, wm = document.querySelector(".wm"), main = wm.querySelector(".wm__main"), claim = wm.querySelector(".wm__claim"), box = wm.querySelector(".wm__text");
   const wait = async (ms) => { await new Promise((r) => setTimeout(r, ms)); return me === logoRun; };
-  const show = (text, word) => { main.textContent = text; if (word) wm.dataset.word = word; else delete wm.dataset.word; wm.style.opacity = 1; };
+  const show = (text, word, sub = "ohne Bullshit") => { main.textContent = text; claim.textContent = sub; if (word) wm.dataset.word = word; else delete wm.dataset.word; wm.style.opacity = 1; };
   box.style.width = "";
   show("COCKPIT", "");
   if (!words) return;
   await document.fonts?.ready;
   if (me !== logoRun) return;
   box.style.width = `${box.offsetWidth}px`;       // Breite festhalten, damit nichts springt
-  while (await wait(3000)) {
-    for (const w of words) {
-      wm.style.opacity = 0;
-      if (!await wait(300)) return;
-      show(w, kind);
-      if (!await wait(900)) return;
-    }
+  while (await wait(6000)) {
+    wm.style.opacity = 0;
+    if (!await wait(300)) return;
+    show(words[0], kind, words[1]);
+    if (!await wait(4000)) return;
     wm.style.opacity = 0;
     if (!await wait(300)) return;
     show("COCKPIT", "");

@@ -94,19 +94,19 @@ const plan = (phase, today, ack, ctx = OK) => { const p = C.buyPlan(act(phase, t
 test("Ostern 2027 und 2030", () => expect([C.easterSunday(2027), C.easterSunday(2030)].join(), "2027-03-28,2030-04-21"));
 test("Kauftag: 5., Wochenende und Auffahrt/Ostermontag verschieben", () => expect(["2027-01", "2027-06", "2027-12", "2026-12", "2032-05", "2021-04"].map(C.buyDay).join(), "2027-01-05,2027-06-07,2027-12-06,2026-12-07,2032-05-05,2021-04-06"));
 test("Vor dem Start (Dezember 2026) ist alles ruhig", () => expect(plan("ABSTIEG", "2026-12-07", null, SICK), "PLAN LÄUFT|Heute: nichts tun|-|ruhig|-"));
-test("3 Tage vorher: Countdown ohne Pulsieren", () => expect(plan("HOCH", "2027-01-02", null), "PLAN LÄUFT|Heute: nichts tun|KAUF IN 3 TAGEN|ruhig|-"));
-test("1 Tag vorher: Einzahl", () => expect(plan("HOCH", "2027-01-04", null).split("|")[2], "KAUF IN 1 TAG"));
-test("Kauftag: grün", () => expect(plan("HOCH", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN|buy|Gekauft"));
-test("Kauftag verpasst: blinkt weiter", () => expect(plan("HOCH", "2027-01-20", null), "JETZT KAUFEN|1 Tranche|JETZT KAUFEN|buy|Gekauft"));
-test("22.12.2026: Kauftag in der Krise: Monatstranche kaufen, grün", () => expect(plan("CRASH", "2027-01-05", null, SICK), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN|buy|Gekauft"));
+test("3 Tage vorher: Countdown ohne Pulsieren", () => expect(plan("HOCH", "2027-01-02", null), "PLAN LÄUFT|Heute: nichts tun|NÄCHSTER KAUF in 3 Tagen|ruhig|-"));
+test("1 Tag vorher: Einzahl", () => expect(plan("HOCH", "2027-01-04", null).split("|")[2], "NÄCHSTER KAUF in 1 Tag"));
+test("Kauftag: grün", () => expect(plan("HOCH", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|Gekauft"));
+test("Kauftag verpasst: blinkt weiter", () => expect(plan("HOCH", "2027-01-20", null), "JETZT KAUFEN|1 Tranche|JETZT KAUFEN 1 Tranche|buy|Gekauft"));
+test("22.12.2026: Kauftag in der Krise: Monatstranche kaufen, grün", () => expect(plan("CRASH", "2027-01-05", null, SICK), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|Gekauft"));
 test("22.12.2026: Krise ohne Kauftag: gelber Rahmen, nichts tun", () => { const p = C.buyPlan(act("CRASH", "2027-01-20"), { month: "2027-01" }, "2027-01-20", SICK); return expect(`${p.title}|${p.amount}|${p.kind}|${p.pulse}`, "PLAN LÄUFT|Heute: nichts tun|hold|false"); });
 test("22.12.2026: Krise oder angespannt + Erholungs-Radar grün: Zusatztranche", () => expect([{ ...SICK, er: "green" }, { ...OK, er: "green" }, { ...SICK, er: "yellow" }]
   .map((c) => plan("CRASH", "2027-01-20", { month: "2027-01" }, c).split("|")[0]).join(), "HEUTE ZUKAUFEN,HEUTE ZUKAUFEN,PLAN LÄUFT"));
 test("22.12.2026: Nie HALTEN, auch nicht in der Krise", () => ["2027-01-05", "2027-01-20"].some((d) => /HALTEN/.test(plan("CRASH", d, null, SICK))) ? "HALTEN" : "");
-test("15.12.2026: Kauftag im Abstieg, Fundament angeschlagen: Plan läuft", () => expect(plan("ABSTIEG", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN|buy|Gekauft"));
+test("15.12.2026: Kauftag im Abstieg, Fundament angeschlagen: Plan läuft", () => expect(plan("ABSTIEG", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|Gekauft"));
 test("Quittiert: ruhig bis zum nächsten Termin", () => expect(plan("HOCH", "2027-01-05", { month: "2027-01" }), "PLAN LÄUFT|Heute: nichts tun|-|ruhig|-"));
-test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-02-05", { month: "2027-01" }).split("|")[2], "HEUTE KAUFEN"));
-test("Zusatzsignal: grün, 1 Tranche extra", () => expect(plan("ABSTIEG", "2027-01-20", { month: "2027-01" }, EXTRA), "HEUTE ZUKAUFEN|1 Tranche extra|ZUSÄTZLICHER KAUF EMPFOHLEN|buy|Gekauft"));
+test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-02-05", { month: "2027-01" }).split("|")[2], "HEUTE KAUFEN 1 Tranche"));
+test("Zusatzsignal: grün, 1 Tranche extra", () => expect(plan("ABSTIEG", "2027-01-20", { month: "2027-01" }, EXTRA), "HEUTE ZUKAUFEN|1 Tranche extra|ZUKAUFEN 1 Tranche extra|buy|Gekauft"));
 test("Zusatzsignal am Kauftag: 2 Tranchen", () => expect(plan("CRASH", "2027-01-05", null, EXTRA).split("|")[1], "2 Tranchen"));
 test("Zusatz quittiert: höchstens einer pro Monat, nächster Monat wieder möglich", () => expect([plan("ABSTIEG", "2027-01-20", { month: "2027-01", extra: "2027-01" }, EXTRA), plan("ABSTIEG", "2027-02-20", { month: "2027-02", extra: "2027-01" }, EXTRA)].map((x) => x.split("|")[0]).join(), "KAUFLAGE GUT,HEUTE ZUKAUFEN"));
 test("Kein Zusatz bei angespanntem Fundament ohne Erholung, ruhiger Börse oder ohne Rückkehr ins Band", () => expect([{ ...EXTRA, basis: "angespannt" }, { ...EXTRA, mood: "ruhig" }, { ...EXTRA, turn: false }]
