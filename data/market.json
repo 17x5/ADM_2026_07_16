@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T07:05+00:00",
+  "updated": "2026-12-23T07:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 44.0,
@@ -2132,30 +2132,30 @@
       "date": "2026-12-22"
     },
     "gold": {
-      "value": 3607.8,
+      "value": 3616.8,
       "prev": 3607.3,
-      "changePct": 0.01,
+      "changePct": 0.26,
       "date": "2026-12-23",
-      "sma50": 3858.85,
-      "diffPct": -6.51
+      "sma50": 3859.03,
+      "diffPct": -6.28
     },
     "oil": {
-      "value": 83.48,
+      "value": 83.1,
       "prev": 84.34,
-      "changePct": -1.02,
+      "changePct": -1.47,
       "date": "2026-12-23",
       "avg1y": 84.39
     },
     "bitcoin": {
-      "value": 47263.35,
-      "prev": 47973.51,
-      "changePct": -1.48,
+      "value": 47224.3,
+      "prev": 47983.52,
+      "changePct": -1.58,
       "date": "2026-12-23",
-      "pct7d": 7.44,
-      "pct30d": -22.79
+      "pct7d": 7.36,
+      "pct30d": -22.85
     },
     "goldOil": {
-      "avg1y": 54.01
+      "avg1y": 54.02
     }
   },
   "rates": {
@@ -5729,9 +5729,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47263.35,
-      "sma20": 46348.54,
-      "diffPct": 1.97,
+      "price": 47226.06,
+      "sma20": 46347.18,
+      "diffPct": 1.9,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7555,13 +7555,13 @@
         ],
         [
           "2026-12-22",
-          47974.0,
-          46623.0
+          47984.0,
+          46624.0
         ],
         [
           "2026-12-23",
-          47263.0,
-          46349.0
+          47226.0,
+          46347.0
         ]
       ]
     }
@@ -15524,6 +15524,13 @@
     },
     {
       "topic": "aktien",
+      "published": "23.12. 02:40",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hN2Yzb21HQm9hUndUdmt6elg0aGpLMXRNYjhwbDhtWnU4OWxNZmx3MXlzQWpia25GcENPa3lRcC1nVGhDdmxIamhuUHhrWUVoTFU2Q1prajgwYUQ4WkNzX2F2alZZeG81?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "23.12. 01:30",
       "source": "Yahoo Finance",
       "title": "S&P 500, Nasdaq Drop On Chip Export Jitters, While Futures Gain Ahead Of PCE Data — NVDA, SPCX, BAC, INFQ, COHR In Focus",
@@ -15535,13 +15542,6 @@
       "source": "Reuters",
       "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "22.12. 23:18",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15563,6 +15563,13 @@
       "source": "Yahoo Finance",
       "title": "Dow Jones Today: What Investors Should Watch Ahead of the Opening Bell",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMXh2aUFrYUlPTEFiTllRQmRyaDhDdWxpd1BuaHJRUC03bmN0MmpiWTBySk1HTlhWZjBzRXpRTzgxcUNCbGt0cXM3aklzdmtUa2hyQ3pFMll1dzBhcUc4T3lLdXBIREV5YnBGNTVsSGFfV1JKT2UzdDdJRnlaQVo3V2ZtRDlxa2tWakNteWp1MDFSV0liZVN2dzJKVEM?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "23.12. 08:05",
+      "source": "Reuters",
+      "title": "COMMENTARY: How credit investors can navigate three key scenarios for 2027: Danielle Poli",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWFozWC1JWk52MWhHcGxaUXFnb2U5bXF5VmNCUFdCNE1XNHV2T0NlbzQzcWhoZWtuRWhRZ3FNTTQ3LWozVVFjdTY5cVkzSkFtVGdCV0FIeEZlVVE0WnphOGdmRWVWLVprQ09Gam0zMlE4WHozMmZ5UjB0UmJyVXZuMk1NUzFlSm1XaUJYRXZCeWpXNjFrT1ZnMkFkbHFBZjBZNF9kQlllcGl5ZEV3YmVDTXJ6bmtYRml1dkdNQVhCWm84dlhfZndiLURtUmt3eFp1S1dLMzkwOFc?oc=5"
     },
     {
       "topic": "kredit",
