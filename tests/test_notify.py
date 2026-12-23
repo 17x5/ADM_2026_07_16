@@ -18,7 +18,7 @@ def chart(closes, sma=100.0, last_day=17):
              c, sma] for i, c in enumerate(closes)]
 
 
-def market(phase="aufwaerts", symbol=None, fw_reds=1, er_greens=1, price=101.0, prev=100.0, dd=-5.0, closes=None, sma=100.0):
+def market(phase="aufwaerts", symbol=None, fw_reds=1, er_greens=1, price=101.0, prev=100.0, dd=-3.0, closes=None, sma=100.0):
     fw = {k: {"red": i < fw_reds} for i, k in enumerate(["smallCaps", "breadth", "credit", "bitcoin"])}
     er = {k: {"green": i < er_greens} for i, k in enumerate(["fearTurn", "vixCurve", "credit"])}
     closes = closes or [100.0] * 8 + [prev, price]
@@ -118,7 +118,7 @@ assert run(market(price=94.5, prev=96.0, closes=slide), s) == []   # bleibt: kei
 
 # ── Verlust vom Hoch und neues Hoch ───────────────────────────
 s = {}
-run(market(dd=-5), s)
+run(market(dd=-4), s)
 assert run(market(dd=-10.5), s) == []
 assert "Stufe −10 %" in run(market(dd=-10.5), s)[0]
 assert run(market(dd=-12), s) == []                       # Stufe 10 schon gemeldet
@@ -129,6 +129,21 @@ assert "neuem Hoch" in run(market(dd=0), s)[0]
 assert run(market(dd=-10.5), s) == []                     # nach neuem Hoch wieder scharf
 assert "Stufe −10 %" in run(market(dd=-10.5), s)[0]
 s = {}
+run(market(dd=-5), s)
+assert "Stufe −5 %" in run(market(dd=-5), s)[0]            # 23.12.2026: ab −5 %, alle 5 %, ohne Untergrenze
+assert run(market(dd=-4), s) == [] and run(market(dd=-5.5), s) == [] and run(market(dd=-5.5), s) == []   # jede Stufe 1×
+assert run(market(dd=-41), s) == []
+assert "Stufe −40 %" in run(market(dd=-41), s)[0]
+m = market(price=154.26, prev=154.0, closes=[154.0] * 10, sma=150.0)
+m["etfs"]["world"].update(high=162.38, drawdownPct=-5.0)
+s = {}
+assert run(m, s) == []
+assert "Kaufgrenze 154,26 CHF" in run(m, s)[0]
+m["etfs"]["world"]["price"] = 154.27                       # ein Rappen darüber: keine Stufe
+s = {}
+assert run(m, s) == [] and not any("Stufe" in t for t in run(m, s))
+s = {}
+run(market(dd=-5), s)
 run(market(dd=-5), s)
 assert run(market(dd=0), s) == []                          # neues Hoch ohne Korrektur: keine Meldung
 

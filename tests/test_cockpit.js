@@ -11,7 +11,7 @@ const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_V
 try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
+;({ T, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -87,31 +87,57 @@ test("Extreme Gier ist gelb, extreme Angst rot", () => expect([80, 20].map((v) =
 
 // Kaufplan
 const act = (phase, date, extra = null) => ({ phase, date, extra, drawdownPct: -8 });
-// ctx = Pyramide (15.12.2026, Begriffe 22.12.2026): basis solide | angespannt | Krise, mood, er = Erholungs-Radar, turn = Rückkehr ins Bollinger-Band
-const OK = { basis: "angespannt", mood: "nervös" }, SICK = { basis: "Krise", mood: "Panik" }, EXTRA = { basis: "solide", mood: "nervös", turn: true };
-const EXTRA_OFF = { basis: "solide", mood: "ruhig" };
-const plan = (phase, today, ack, ctx = OK) => { const p = C.buyPlan(act(phase, today), ack, today, ctx); return [p.title, p.amount, p.words?.join(" ") || "-", p.pulse ? p.wordKind : "ruhig", p.button || "-"].join("|"); };
+// ctx = Pyramide (15.12.2026, Begriffe 22.12.2026): basis solide | angespannt | Krise, mood, er = Erholungs-Radar, etf = VWRA (Zusatztranchen ab 23.12.2026)
+const etf = (drop, date = "2027-01-20", o = {}) => ({ price: 200 * (1 - drop / 100), high: 200, highDate: "2026-10-06", date, chart: [], ...o });
+const OK = { basis: "angespannt", mood: "nervös" }, SICK = { basis: "Krise", mood: "Panik" };
+const CALM = { basis: "solide", mood: "ruhig" };
+const plan = (phase, today, ack, ctx = OK) => { const p = C.buyPlan(act(phase, today), ack, today, ctx); return [p.title, p.amount, p.words?.join(" ") || "-", p.pulse ? p.wordKind : "ruhig", p.pulse ? C.buyButtons(p, ack, today).join("+") : "-"].join("|"); };
 test("Ostern 2027 und 2030", () => expect([C.easterSunday(2027), C.easterSunday(2030)].join(), "2027-03-28,2030-04-21"));
 test("Kauftag: 5., Wochenende und Auffahrt/Ostermontag verschieben", () => expect(["2027-01", "2027-06", "2027-12", "2026-12", "2032-05", "2021-04"].map(C.buyDay).join(), "2027-01-05,2027-06-07,2027-12-06,2026-12-07,2032-05-05,2021-04-06"));
 test("Vor dem Start (Dezember 2026) ist alles ruhig", () => expect(plan("ABSTIEG", "2026-12-07", null, SICK), "PLAN LÄUFT|Heute: nichts tun|-|ruhig|-"));
 test("3 Tage vorher: Countdown ohne Pulsieren", () => expect(plan("HOCH", "2027-01-02", null), "PLAN LÄUFT|Heute: nichts tun|NÄCHSTER KAUF in 3 Tagen|ruhig|-"));
 test("1 Tag vorher: Einzahl", () => expect(plan("HOCH", "2027-01-04", null).split("|")[2], "NÄCHSTER KAUF in 1 Tag"));
-test("Kauftag: grün", () => expect(plan("HOCH", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|Gekauft"));
-test("Kauftag verpasst: blinkt weiter", () => expect(plan("HOCH", "2027-01-20", null), "JETZT KAUFEN|1 Tranche|JETZT KAUFEN 1 Tranche|buy|Gekauft"));
-test("22.12.2026: Kauftag in der Krise: Monatstranche kaufen, grün", () => expect(plan("CRASH", "2027-01-05", null, SICK), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|Gekauft"));
+test("Kauftag: grün", () => expect(plan("HOCH", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|yes+no"));
+test("Kauftag verpasst: blinkt weiter", () => expect(plan("HOCH", "2027-01-20", null), "JETZT KAUFEN|1 Tranche|JETZT KAUFEN 1 Tranche|buy|yes+no"));
+test("22.12.2026: Kauftag in der Krise: Monatstranche kaufen, grün", () => expect(plan("CRASH", "2027-01-05", null, SICK), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|yes+no"));
 test("22.12.2026: Krise ohne Kauftag: gelber Rahmen, nichts tun", () => { const p = C.buyPlan(act("CRASH", "2027-01-20"), { month: "2027-01" }, "2027-01-20", SICK); return expect(`${p.title}|${p.amount}|${p.kind}|${p.pulse}`, "PLAN LÄUFT|Heute: nichts tun|hold|false"); });
-test("22.12.2026: Krise oder angespannt + Erholungs-Radar grün: Zusatztranche", () => expect([{ ...SICK, er: "green" }, { ...OK, er: "green" }, { ...SICK, er: "yellow" }]
-  .map((c) => plan("CRASH", "2027-01-20", { month: "2027-01" }, c).split("|")[0]).join(), "HEUTE ZUKAUFEN,HEUTE ZUKAUFEN,PLAN LÄUFT"));
 test("22.12.2026: Nie HALTEN, auch nicht in der Krise", () => ["2027-01-05", "2027-01-20"].some((d) => /HALTEN/.test(plan("CRASH", d, null, SICK))) ? "HALTEN" : "");
-test("15.12.2026: Kauftag im Abstieg, Fundament angeschlagen: Plan läuft", () => expect(plan("ABSTIEG", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|Gekauft"));
+test("15.12.2026: Kauftag im Abstieg, Fundament angeschlagen: Plan läuft", () => expect(plan("ABSTIEG", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|yes+no"));
 test("Quittiert: ruhig bis zum nächsten Termin", () => expect(plan("HOCH", "2027-01-05", { month: "2027-01" }), "PLAN LÄUFT|Heute: nichts tun|-|ruhig|-"));
 test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-02-05", { month: "2027-01" }).split("|")[2], "HEUTE KAUFEN 1 Tranche"));
-test("Zusatzsignal: grün, 1 Tranche extra", () => expect(plan("ABSTIEG", "2027-01-20", { month: "2027-01" }, EXTRA), "HEUTE ZUKAUFEN|1 Tranche extra|ZUKAUFEN 1 Tranche extra|buy|Gekauft"));
-test("Zusatzsignal am Kauftag: 2 Tranchen", () => expect(plan("CRASH", "2027-01-05", null, EXTRA).split("|")[1], "2 Tranchen"));
-test("Zusatz quittiert: höchstens einer pro Monat, nächster Monat wieder möglich", () => expect([plan("ABSTIEG", "2027-01-20", { month: "2027-01", extra: "2027-01" }, EXTRA), plan("ABSTIEG", "2027-02-20", { month: "2027-02", extra: "2027-01" }, EXTRA)].map((x) => x.split("|")[0]).join(), "KAUFLAGE GUT,HEUTE ZUKAUFEN"));
-test("Kein Zusatz bei angespanntem Fundament ohne Erholung, ruhiger Börse oder ohne Rückkehr ins Band", () => expect([{ ...EXTRA, basis: "angespannt" }, { ...EXTRA, mood: "ruhig" }, { ...EXTRA, turn: false }]
-  .map((c) => plan("ABSTIEG", "2027-01-20", { month: "2027-01" }, c).split("|")[0]).join(), "PLAN LÄUFT,KAUFLAGE GUT,KAUFLAGE GUT"));
-test("15.12.2026: Ohne fälligen Kauf nie \"KAUFEN\" und nichts gefüllt", () => { const p = C.buyPlan(act("HOCH", "2026-12-15"), { month: "2026-12" }, "2026-12-15", EXTRA_OFF); return p.pulse || /KAUFEN/.test(p.title) ? `${p.title} ${p.pulse}` : expect(`${p.title}|${p.amount}`, "KAUFLAGE GUT|Heute: nichts tun"); });
+// 23.12.2026: Zusatztranchen in 5-%-Stufen unter dem Hoch
+const J = { month: "2027-01" }, D = "2027-01-20";
+const dip = (drop, ack = J, day = D, o = {}, c = OK) => C.buyPlan(act("ABSTIEG", day), ack, day, { ...c, etf: etf(drop, day, o) });
+const say = (p) => `${p.title}|${p.amount}`;
+const ans = (drop, ack, yes, day = D, o) => C.buyAnswer(dip(drop, ack, day, o), ack, yes, day);
+test("Stufen: Anzahl Tranchen je Rückgang, ohne Untergrenze", () => expect([0, 3, 4.99, 5, 9.99, 10, 15, 57].map((x) => dip(x).extra).join(), "0,0,0,1,1,2,3,11"));
+test("Stufe −5 %: grün, 1 Tranche extra", () => expect(`${say(dip(6.5))}|${dip(6.5).words.join(" ")}|${dip(6.5).pulse}`, "HEUTE ZUKAUFEN|1 Tranche extra|ZUKAUFEN 1 Tranche extra|true"));
+test("Auslöser 23.12.2026: Erholungs-Radar grün, Nervosität oder Bollinger lösen nichts mehr aus", () => expect(
+  [{ ...OK, er: "green" }, { ...SICK, er: "green" }, { basis: "solide", mood: "Panik", turn: true }].map((c) => dip(3, J, D, {}, c).extra).join(), "0,0,0"));
+test("Stufe gilt bei jedem Fundament", () => expect([OK, SICK, CALM].map((c) => dip(6, J, D, {}, c).extra).join(), "1,1,1"));
+test("Gekauft: ruhig bis zur nächsten Stufe", () => { const k = ans(6, J, true); return expect([6, 9, 3, 6, 10.5, 16].map((x) => dip(x, k).extra).join(), "0,0,0,0,1,2"); });
+test("Nicht gekauft: ruhig, bei der nächsten Stufe 2 Tranchen", () => { const k = ans(6, J, false); return expect([6, 9, 10.5].map((x) => dip(x, k).extra).join(), "0,0,2"); });
+test("Nicht gekauft: Kurs erholt sich und fällt wieder: Meldung kommt erneut", () => { const k = ans(6, J, false);
+  return expect([[["2027-01-21", 192]], [["2027-01-21", 189]], []].map((chart) => dip(6, k, "2027-01-22", { chart }).extra).join(), "1,0,0"); });
+test("Nicht gekauft bei −11 %, Erholung auf −6 %: ruhig, erst unter −10 % wieder", () => { const k = ans(11, J, false), o = { chart: [["2027-01-21", 188]] };
+  return expect([dip(6, k, "2027-01-22", o).extra, dip(11, k, "2027-01-22", o).extra].join(), "0,2"); });
+test("Neues Hoch setzt die Stufen zurück", () => { const k = ans(11, J, true); return expect([dip(6, k).extra, dip(6, k, D, { highDate: "2027-01-10" }).extra].join(), "0,1"); });
+test("Vertippt: Gekauft → Nicht gekauft holt die Meldung zurück", () => { const k = ans(6, J, true), z = C.buyAnswer(dip(6, k), k, false, D);
+  return expect([C.buyButtons(dip(6, k), k, D).join(), dip(6, z).extra, C.buyButtons(dip(6, z), z, D).join("+")].join("|"), "no|1|yes+no"); });
+test("Vertippt: Nicht gekauft → Gekauft", () => { const k = ans(6, J, false), z = C.buyAnswer(dip(6, k), k, true, D);
+  return expect([C.buyButtons(dip(6, k), k, D).join(), z.steps.bought, dip(6, z).extra, dip(10.5, z).extra].join("|"), "yes|1|0|1"); });
+test("Ausgelassene Stufe lässt sich Tage später noch als gekauft melden", () => { const k = ans(6, J, false), d = "2027-01-25", z = C.buyAnswer(dip(7, k, d), k, true, d);
+  return expect([C.buyButtons(dip(7, k, d), k, d).join(), z.steps.bought, C.buyButtons(dip(7, z, "2027-01-26"), z, "2027-01-26").join()].join("|"), "yes|1|"); });
+test("Kauftag mit Stufe: Tranchen zusammengezählt, eine Antwort für beides", () => { const d = "2027-01-05", p = dip(6, null, d), k = C.buyAnswer(p, null, true, d);
+  return expect(`${say(p)}|${k.month}|${k.steps.bought}`, "HEUTE ZUKAUFEN|2 Tranchen|2027-01|1"); });
+test("Kauftag Nicht gekauft: Monat ausgelassen, nächster Monat meldet sich", () => { const d = "2027-01-05", k = C.buyAnswer(dip(1, null, d), null, false, d);
+  return expect([dip(1, k, d).due, C.buyButtons(dip(1, k, d), k, d).join(), dip(1, k, "2027-02-05").due].join(), "false,yes,true"); });
+test("Alte Quittung (extra pro Monat) stört nicht", () => expect(dip(6, { month: "2027-01", extra: "2027-01" }).extra, 1));
+test("ETF-Kurs fehlt, veraltet oder alt: keine Zusatztranche und ehrlicher Text", () => [{ stale: true }, { date: "2027-01-01" }, { high: null }].some((o) => { const p = dip(20, J, D, o); return p.extra || !/nicht geprüft/.test(C.actionReason(p, p.ctx)); }) ? "Signal" : "");
+test("Börse zu: ohne HEUTE", () => expect(dip(6, J, "2027-01-23").title, "ZUKAUFEN"));
+test("Texte: Kaufgrenze auf den Rappen, wie im echten Fall", () => { const o = { price: 157.56, high: 162.38 }, p = dip(0, J, D, o);
+  return expect([/Keine Zusatztranche: ETF 3,0 % unter dem Hoch\. Nächste Stufe: 154,26 CHF \(−5 %\)/.test(C.actionReason(p, p.ctx)), dip(0, J, D, { ...o, price: 154.26 }).extra, dip(0, J, D, { ...o, price: 154.27 }).extra].join(), "true,1,0"); });
+test("15.12.2026: Ohne fälligen Kauf nie \"KAUFEN\" und nichts gefüllt", () => { const p = C.buyPlan(act("HOCH", "2026-12-15"), { month: "2026-12" }, "2026-12-15", CALM); return p.pulse || /KAUFEN/.test(p.title) ? `${p.title} ${p.pulse}` : expect(`${p.title}|${p.amount}`, "KAUFLAGE GUT|Heute: nichts tun"); });
 test("Fehlende oder veraltete Daten: kein Kaufsignal", () => [C.buyPlan(null, null, "2027-01-05"), C.buyPlan(act("HOCH", "2026-12-20"), null, "2027-01-05")].some((p) => p.pulse || p.kind !== "none") ? "Signal ohne Daten" : "");
 test("Nie Verkaufen empfehlen", () => ["HOCH", "ABSTIEG", "CRASH", "ERHOLUNG"].some((p) => !C.buyReason(act(p, "2027-01-05")).includes("Nicht verkaufen")) ? "fehlt" : "");
 

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-23 | 17:01";</script>
+<script>const APP_VERSION = "2026-12-23 | 18:06";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -239,7 +239,7 @@ button.etf { font: inherit; }
 .boll { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
 .boll__bar { position: relative; height: 12px; border-radius: 999px; overflow: visible;
   background: linear-gradient(to right,
-    var(--green) 0 25%, var(--neutral) 25% 75%, var(--yellow) 75% 100%); }   /* unter dem Band günstig, darüber teuer (Sicht Zusatztranche) */
+    var(--green) 0 25%, var(--neutral) 25% 75%, var(--yellow) 75% 100%); }   /* unter dem Band günstig, darüber teuer */
 .boll__marker { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: var(--text); box-shadow: 0 0 0 2px var(--bg); }
 .boll__labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .button-link { font-size: 14px; font-weight: 600; text-align: center; border: 1px solid #2E3640; border-radius: 10px; padding: 12px; text-decoration: none; display: block; }
@@ -337,6 +337,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .phases span[aria-current] { color: var(--text); font-weight: 700; }
 .phases span[aria-current]::before { opacity: 1; }
 .buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
+.buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
 .buy__details summary { color: var(--accent); font-size: 13px; min-height: 32px; display: flex; align-items: center; }
 .buy__details .kv > :nth-child(2) { flex-grow: 0; }
 .buy__details .kv { justify-content: space-between; padding: 3px 0; }
@@ -435,7 +436,7 @@ const CONFIG = {
 };
 
 // Kaufplan: Kauftag ist der 5., sonst der nächste Börsentag der SIX
-const BUY = { day: 5, firstMonth: "2027-01", countdownDays: 3, extraValidDays: 30, maxDataAgeDays: 5 };
+const BUY = { day: 5, firstMonth: "2027-01", countdownDays: 3, stepPct: 5, maxDataAgeDays: 5 };
 
 // Gemini-Tasten: off = Stop, nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
 const AI_MODES = ["off", "once", "on"];
@@ -806,14 +807,14 @@ function diagnose(x) {
   else if (x.erLevel === "green" && b.word !== "ruhig")
     d = { level: "yellow", title: "Beruhigung", text: f.word === "stabil" ? "Die Panik lässt nach und das Fundament hält. Ein Boden ist wahrscheinlich, aber noch nicht bestätigt." : "Die Panik lässt nach, aber das Fundament wackelt noch. Nach solchen Phasen fielen die Kurse oft nochmals." };
   else if (b.word === "überhitzt")
-    d = { level: "yellow", title: "Überhitzt", text: "Die Stimmung ist zu gut. Das Risiko für einen Rückschlag ist erhöht. Plan beibehalten, nichts zusätzlich." };
+    d = { level: "yellow", title: "Überhitzt", text: "Die Stimmung ist zu gut. Das Risiko für einen Rückschlag ist erhöht. Plan beibehalten." };
   else if (b.word === "dünn getragen")
-    d = { level: "yellow", title: "Dünne Basis", text: "Nur wenige Aktien tragen den Markt. Eine Erholung kann schnell enden. Plan beibehalten, nichts zusätzlich." };
+    d = { level: "yellow", title: "Dünne Basis", text: "Nur wenige Aktien tragen den Markt. Eine Erholung kann schnell enden. Plan beibehalten." };
   else if (b.word === "ruhig")
     d = warn ? { level: "yellow", title: "Ruhe mit Rissen", text: `An der Börse ist es ruhig, aber ${f.word === "wackelt" ? "das Finanzsystem zeigt erste Risse" : "die Wirtschaft schwächelt"}. Genau hinschauen.` }
       : { level: "green", title: "Normal", text: "Ruhige Börse, stabiles Finanzsystem, intakte Wirtschaft. Nichts zu tun, der Plan läuft." };
   else
-    d = warn ? { level: "yellow", title: "Nervosität mit Rissen", text: `${b.word === "Panik" ? "Panik" : "Nervosität"} an der Börse, dazu ${f.word === "wackelt" ? "erste Risse im Finanzsystem" : "eine schwächelnde Wirtschaft"}. Halten, nichts zusätzlich.` }
+    d = warn ? { level: "yellow", title: "Nervosität mit Rissen", text: `${b.word === "Panik" ? "Panik" : "Nervosität"} an der Börse, dazu ${f.word === "wackelt" ? "erste Risse im Finanzsystem" : "eine schwächelnde Wirtschaft"}. Aussitzen, Plan beibehalten.` }
       : { level: "yellow", title: "Nervosität", text: `${b.word === "Panik" ? "Panik" : "Angst"} an der Börse, aber ohne Ansteckung: Finanzsystem und Wirtschaft halten. Aussitzen, Plan beibehalten.` };
   // Nie freundlicher oder strenger als die Gesamtampel
   if (d.level === "green" && x.overall !== "green") d = { ...d, level: "yellow", text: `${d.text} Gesamt ist aber ${x.overall === "red" ? "rot" : "gelb"}.` };
@@ -954,7 +955,22 @@ const MARKET_PHASES = {
   ERHOLUNG: { label: "Erholung", color: "var(--green)" },
 };
 
-// a = market.json "action", ack = { month, extra } (quittiert), today = "JJJJ-MM-TT"
+// Zusatztranchen (23.12.2026): alle 5 % unter dem Hoch von VWRA (CHF) eine Tranche, ohne Untergrenze. Ein neues Hoch setzt alles zurück.
+// ack.steps = { high: Datum des Hochs, bought: gekaufte Stufen, skip: Stufe mit "Nicht gekauft", skipDate }
+// "Nicht gekauft" macht still, bis der Kurs tiefer fällt oder über die Stufe steigt und sie erneut erreicht.
+const stepOf = (price, high) => Math.max(0, Math.floor((1 - price / high) * 100 / BUY.stepPct + 1e-9));
+function dipState(etf, steps, today) {
+  if (!etf || etf.stale || !(etf.price > 0) || !(etf.high > 0) || !etf.date || daysBetween(etf.date, today) > BUY.maxDataAgeDays) return null;
+  const mine = steps?.high === etf.highDate ? steps : null;
+  const stage = stepOf(etf.price, etf.high), bought = mine?.bought || 0;
+  let skip = mine?.skip || 0;
+  if (skip) skip = Math.min(skip, stage, ...(etf.chart || []).filter((x) => x[0] > mine.skipDate && x[1] > 0).map((x) => stepOf(x[1], etf.high)));
+  const next = Math.max(stage, bought) + 1;
+  return { stage, bought, skip, open: stage > bought && stage > skip ? stage - bought : 0, silent: stage > bought && stage <= skip,
+    dropPct: Math.max(0, (1 - etf.price / etf.high) * 100), next, nextPrice: etf.high * (1 - next * BUY.stepPct / 100), highDate: etf.highDate };
+}
+
+// a = market.json "action", ack = { month, steps, undo } (quittiert), today = "JJJJ-MM-TT", ctx.etf = VWRA aus market.json
 function buyPlan(a, ack, today, ctx = {}) {
   const month = today.slice(0, 7);
   const latest = buyDay(month) <= today ? month : shiftMonth(month, -1);           // letzter erreichter Kauftag
@@ -963,32 +979,53 @@ function buyPlan(a, ack, today, ctx = {}) {
   const next = buyDay(upcoming), inDays = daysBetween(today, next);
   const valid = Boolean(a && a.phase in MARKET_PHASES && a.date && daysBetween(a.date, today) <= BUY.maxDataAgeDays);
   const base = { due, dueMonth: latest, next, inDays, phase: valid ? a.phase : null, ctx };
-  if (!valid) return { ...base, kind: "none", title: "KEINE DATEN", amount: "", words: null, pulse: false, button: "" };
+  if (!valid) return { ...base, kind: "none", title: "KEINE DATEN", amount: "", words: null, pulse: false };
 
   // Pyramide (15.12.2026): Fundament → Stimmung → Kurs. Seit 22.12.2026 setzt die Monatstranche nie aus.
   // 22.12.2026: Monatstranche läuft immer, auch in der Krise (buy the dip, kein Market-Timing). Begriffe solide · angespannt · Krise.
-  // Zusatztranche: solide + nervöse/panische Börse + Rückkehr ins Bollinger-Band, oder angespannt/Krise + Erholungs-Radar grün; höchstens eine pro Monat.
-  const extraOk = (ctx.basis === "solide" && ["nervös", "Panik"].includes(ctx.mood) && ctx.turn)
-    || (["angespannt", "Krise"].includes(ctx.basis) && ctx.er === "green");
-  const extra = extraOk && ack?.extra !== month ? month : null;
+  const dip = dipState(ctx.etf, ack?.steps, today), extra = dip?.open || 0;   // Anzahl Zusatztranchen
   const hold = false;                // HALTEN gibt es nicht mehr (22.12.2026)
   const crisis = ctx.basis === "Krise";
-  const count = (due && !hold ? 1 : 0) + (extra ? 1 : 0);
+  const count = (due && !hold ? 1 : 0) + extra, tr = (n) => `${n} ${n === 1 ? "Tranche" : "Tranchen"}`;
   const when = buyDay(latest) === today ? "HEUTE" : "JETZT";
   return {
-    ...base, extra,
+    ...base, extra, dip,
     kind: crisis && !due && !extra ? "hold" : "buy",   // Krise ohne Kauf heute: gelber Rahmen
     // 15.12.2026: Handlung immer mit Zeitpunkt. Ohne fälligen Kauf kein "KAUFEN", sondern die Lage + "Heute: nichts tun"
-    title: hold ? "HALTEN" : extra ? "HEUTE ZUKAUFEN" : due ? `${when} KAUFEN`
+    title: hold ? "HALTEN" : extra ? (isTradingDay(today) ? "HEUTE ZUKAUFEN" : "ZUKAUFEN") : due ? `${when} KAUFEN`
       : ctx.basis === "solide" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
-    amount: hold ? "0 Tranchen" : count === 2 ? "2 Tranchen" : extra ? "1 Tranche extra" : due ? "1 Tranche" : "Heute: nichts tun",
+    amount: hold ? "0 Tranchen" : extra ? (due ? tr(count) : `${tr(extra)} extra`) : due ? "1 Tranche" : "Heute: nichts tun",
     // Meldung im Logo: [Zeile gross, Zeile klein]
-    words: extra ? ["ZUKAUFEN", count === 2 ? "2 Tranchen" : "1 Tranche extra"] : due ? [`${when} ${hold ? "HALTEN" : "KAUFEN"}`, "1 Tranche"]
+    words: extra ? ["ZUKAUFEN", due ? tr(count) : `${tr(extra)} extra`] : due ? [`${when} ${hold ? "HALTEN" : "KAUFEN"}`, "1 Tranche"]
       : inDays <= BUY.countdownDays ? ["NÄCHSTER KAUF", inDays === 1 ? "in 1 Tag" : `in ${inDays} Tagen`] : null,
     wordKind: due && hold ? "hold" : "buy",
     pulse: due || Boolean(extra),
-    button: due || extra ? (hold ? "Verstanden" : "Gekauft") : "",
   };
+}
+
+// Quittung. "Gekauft" und "Nicht gekauft" gelten für alles, was gerade offen ist (Monats- und Zusatztranche).
+// Danach bleibt am selben Tag der andere Knopf sichtbar, falls man sich vertippt hat.
+function buyAnswer(p, ack, bought, today) {
+  const { undo, ...prev } = ack || {};
+  if (p.due || p.extra) {
+    const next = { ...prev };
+    if (p.due) next.month = p.dueMonth;
+    if (p.extra) next.steps = bought ? { high: p.dip.highDate, bought: p.dip.stage, skip: 0 }
+      : { high: p.dip.highDate, bought: p.dip.bought, skip: p.dip.stage, skipDate: today };
+    return { ...next, undo: { date: today, bought, prev, stage: p.extra ? p.dip.stage : 0, high: p.dip?.highDate } };
+  }
+  if (!bought) return undo?.date === today && undo.bought ? undo.prev : ack;          // doch nicht gekauft: Meldung kommt wieder
+  if (undo?.date === today && !undo.bought)                                           // doch gekauft
+    return { ...prev, ...(undo.stage ? { steps: { high: undo.high, bought: undo.stage, skip: 0 } } : {}), undo: { ...undo, bought: true } };
+  if (p.dip?.silent) return { ...prev, steps: { high: p.dip.highDate, bought: p.dip.stage, skip: 0 }, undo: { date: today, bought: true, prev, stage: p.dip.stage, high: p.dip.highDate } };
+  return ack;
+}
+// Welche Knöpfe sind sichtbar?
+function buyButtons(p, ack, today) {
+  if (p.kind === "none") return [];
+  if (p.due || p.extra) return ["yes", "no"];
+  const u = ack?.undo?.date === today ? ack.undo : null;
+  return u?.bought ? ["no"] : u || p.dip?.silent ? ["yes"] : [];
 }
 
 // Grundlage für den Tab Action: Fundament (solide · angespannt · Krise), Stimmung (Lagebild Börse), Kurs (Bollinger VWRA)
@@ -999,19 +1036,22 @@ function actionContext(model) {
     : model.fwLevel === "red" || (isNum(x.stress) && x.stress > 0) || wirt === "schwächelt" ? "angespannt" : "solide";
   const mood = (d.parts || []).find((p) => p.q === LAGE_Q.boerse)?.word || null;
   const pb = b?.ticker === "VWRA.SW" ? b.percentB : null;
-  return { basis, mood, er: model.erLevel, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand) };
+  return { basis, mood, er: model.erLevel, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand),
+    etf: model.raw.etfs?.world || null };
 }
 // Begründung in einem Satz, passend zur Entscheidung
 function actionReason(p, ctx) {
   if (!p.phase) return "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten.";
   const plan = ctx.basis === "Krise" ? "Fundament: Krise – Gefahr eines Bärenmarkts, die Kurse können weiter fallen. Monatstranche trotzdem kaufen. Nicht verkaufen."
     : ctx.basis === "solide" ? "Das Fundament hält, der Plan läuft." : "Das Fundament ist angespannt: Der Plan läuft weiter.";
-  const extra = p.extra && ctx.basis !== "solide" ? "Zusatztranche: Die Panik lässt nach, ein Boden wird wahrscheinlicher."
-    : p.extra ? `Zusatztranche: Die Börse ist ${ctx.mood}, und der Kurs kehrt ins Bollinger-Band zurück.`
-    : ctx.basis !== "solide" ? "Nichts zusätzlich, bis der Erholungs-Radar grün ist."
-    : !["nervös", "Panik"].includes(ctx.mood) ? `Keine Zusatztranche: Die Börse ist ${ctx.mood || "ohne Daten"}.`
-    : ctx.price === "günstig" ? "Zusatztranche erst, wenn der Kurs ins Bollinger-Band zurückkehrt."
-    : "Keine Zusatztranche: Der Kurs ist nicht günstig.";
+  const d = p.dip, pc = (k) => `−${k * BUY.stepPct} %`;
+  if (!d) return `${plan} Der ETF-Kurs fehlt oder ist veraltet: Zusatztranchen nicht geprüft.`;
+  const next = `Nächste Stufe: ${fmt(Math.floor(d.nextPrice * 100 + 1e-6) / 100)} CHF (${pc(d.next)}).`;
+  const now = `ETF ${fmt(d.dropPct, 1)} % unter dem Hoch`;
+  const extra = p.extra ? `Zusatztranche: ${now}, ${p.extra === 1 ? `Stufe ${pc(d.stage)}` : `Stufen ${pc(d.bought + 1)} bis ${pc(d.stage)}`} offen. ${next}`
+    : d.silent ? `${now}. Stufe ${pc(d.stage)} nicht gekauft, sie bleibt offen. ${next}`
+    : d.bought ? `${now}. Bis Stufe ${pc(d.bought)} gekauft. ${next}`
+    : `Keine Zusatztranche: ${now}. ${next}`;
   return `${plan} ${extra}`;
 }
 
@@ -1445,7 +1485,7 @@ function geminiErrorText(err) {
 async function askQuestion(model, question, styleIdx, job) {
   const d = geminiData(model), p = currentPlan(model);
   const rows = model.groups.flatMap((g) => g.rows).map((r) => `${r.name}: ${r.value} (${LEVEL_TEXT[r.level]}). ${descText(r.desc, 1)}`).join("\n");
-  d.cockpit += `\nFrühwarner: ${LEVEL_TEXT[model.fwLevel]}. Lagebild: ${model.diag.title} (${(model.diag.parts || []).map((p) => `${p.q} ${p.word}`).join("; ")}).\nTab Action: ${p.title} ${p.amount}. Nächster Kauftag ${isoToDayMonth(p.next)}\n${rows}`;
+  d.cockpit += `\nFrühwarner: ${LEVEL_TEXT[model.fwLevel]}. Lagebild: ${model.diag.title} (${(model.diag.parts || []).map((p) => `${p.q} ${p.word}`).join("; ")}).\nTab Action: ${p.title} ${p.amount}. ${actionReason(p, p.ctx)} Nächster Kauftag ${isoToDayMonth(p.next)}\n${rows}`;
   const prompt = `Du beantwortest Fragen zur Börse. Sprachniveau: ${STYLE_LEVELS[styleIdx].ask}.
 
 COCKPIT (geprüfte Zahlen):
@@ -2231,8 +2271,7 @@ const PANELS = {
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
-      ${p.button ? `<button type="button" class="buy__btn" data-action="buy-ack">${p.button}</button>` : ""}
-      ${ui.buyUndo ? `<button type="button" class="buy__btn" data-action="buy-undo">Rückgängig</button>` : ""}`;
+      ${buyButtonRow(p)}`;
   },
 
   ind(model) {
@@ -2260,7 +2299,7 @@ function bollDetail(model) {
   const swingLevel = !isNum(bw) ? "none" : bw > 8 ? "red" : bw > 6 ? "yellow" : "green";
   const swing = { red: "hoch", yellow: "erhöht", green: "normal", none: "keine Daten" }[swingLevel];
   return `
-    <p class="muted fs12">Vanguard All-World (VWRA, CHF), letzte 20 Tage. Bestimmt nur den Zeitpunkt einer Zusatztranche.</p>
+    <p class="muted fs12">Vanguard All-World (VWRA, CHF), letzte 20 Tage. Nur zur Information, zählt nicht für Zusatztranchen.</p>
     <div class="boll">
     <div class="boll__bar"><span class="boll__marker" style="left:${marker}%"></span></div>
     <div class="boll__labels"><span>stark gefallen</span><span>mittlerer Bereich</span><span>stark gestiegen</span></div>
@@ -2303,26 +2342,34 @@ function renderPanel(model) {
 const focusTarget = () => ui.focus ? $("tabPanel").querySelector(`[data-focus-id="${CSS.escape(ui.focus)}"]`) : null;
 
 /* ── Kaufhinweis: Logo, Tab und ETF-Rahmen ─────────────────── */
+function buyButtonRow(p) {
+  const ack = currentAck(), today = p.today, b = buyButtons(p, ack, today), u = ack?.undo?.date === today && !p.due && !p.extra ? ack.undo : null;
+  if (!b.length) return "";
+  return `${u ? `<p class="muted fs13">Notiert: ${u.bought ? "gekauft" : "nicht gekauft"}. Vertippt?</p>` : ""}
+      <div class="buy__btns">${b.map((k) => `<button type="button" class="buy__btn" data-action="buy-${k}">${k === "yes" ? "Gekauft" : "Nicht gekauft"}</button>`).join("")}</div>`;
+}
+const currentAck = () => TEST_MODE ? ui.testAck || (["zukauf", "krise"].includes(TEST_MODE) ? { month: "2027-01" } : null) : store.get(CONFIG.storage.buy);
 function currentPlan(model) {
-  if (!TEST_MODE) return buyPlan(model.raw.action, store.get(CONFIG.storage.buy), zurichToday(), actionContext(model));
-  const today = TEST_MODE === "countdown" ? addDays(buyDay("2027-01"), -3) : TEST_MODE === "zukauf" ? "2027-01-20" : buyDay("2027-01");
-  const phase = { kauf: "HOCH", zukauf: "ERHOLUNG", krise: "CRASH", countdown: "HOCH" }[TEST_MODE];
-  const a = model.raw.action;
-  if (a) Object.assign(a, { phase, date: today, extra: TEST_MODE === "zukauf" ? "2027-01-19" : null });
+  if (!TEST_MODE) { const t = zurichToday(); return { ...buyPlan(model.raw.action, currentAck(), t, actionContext(model)), today: t }; }
+  const today = TEST_MODE === "countdown" ? addDays(buyDay("2027-01"), -3) : TEST_MODE === "kauf" ? buyDay("2027-01") : "2027-01-20";
+  const phase = { kauf: "HOCH", zukauf: "ABSTIEG", krise: "CRASH", countdown: "HOCH" }[TEST_MODE];
+  const a = model.raw.action ? { ...model.raw.action, phase, date: today } : null;
+  const drop = { zukauf: 6.5, krise: 11 }[TEST_MODE] || 1;
+  const etf = { price: 162.38 * (1 - drop / 100), high: 162.38, highDate: "2026-10-06", date: today };
   const ctx = { kauf: { basis: "solide", mood: "ruhig", price: "normal" }, countdown: { basis: "solide", mood: "ruhig", price: "normal" },
-    zukauf: { basis: "solide", mood: "nervös", price: "normal", turn: true }, krise: { basis: "Krise", mood: "Panik", price: "günstig" } }[TEST_MODE];
-  return buyPlan(a, ui.testAck || (TEST_MODE === "zukauf" ? { month: "2027-01" } : null), today, ctx);
+    zukauf: { basis: "solide", mood: "nervös", price: "normal" }, krise: { basis: "Krise", mood: "Panik", price: "günstig" } }[TEST_MODE];
+  return { ...buyPlan(a, currentAck(), today, { ...ctx, etf }), today };
 }
 
-function ackBuy(model) {
-  const p = currentPlan(model), old = TEST_MODE ? ui.testAck : store.get(CONFIG.storage.buy);
-  const ack = { month: p.due ? p.dueMonth : old?.month || (TEST_MODE ? "2027-01" : ""), extra: p.extra || old?.extra || "" };
-  ui.buyUndo = { old: old || null };
-  if (TEST_MODE) ui.testAck = ack; else store.set(CONFIG.storage.buy, ack);
+function saveAck(ack) { if (TEST_MODE) ui.testAck = ack; else store.set(CONFIG.storage.buy, ack); }
+function answerBuy(model, bought) {
+  const p = currentPlan(model);
+  saveAck(buyAnswer(p, currentAck(), bought, p.today));
 }
-function undoBuy() {
-  if (TEST_MODE) ui.testAck = ui.buyUndo.old; else store.set(CONFIG.storage.buy, ui.buyUndo.old);
-  ui.buyUndo = null;
+// Steigt der Kurs über eine ausgelassene Stufe, gilt sie beim nächsten Rückfall wieder als neu (auch untertags)
+function rememberRise(p) {
+  const ack = currentAck(), st = ack?.steps;
+  if (p.dip && st?.skip > p.dip.skip && st.high === p.dip.highDate) saveAck({ ...ack, steps: { ...st, skip: p.dip.skip } });
 }
 
 // Logo wechselt ruhig: MARKT COCKPIT 6 s, dann die ganze Meldung 4 s
@@ -2353,6 +2400,7 @@ async function runLogo(words, kind) {
 
 function renderAlert(model) {
   const p = currentPlan(model), title = $("appTitle");
+  rememberRise(p);
   if (p.pulse) document.body.dataset.alert = p.wordKind; else delete document.body.dataset.alert;
   if (p.words) title.dataset.tab = "action"; else delete title.dataset.tab;       // Tipp aufs Logo öffnet Action
   title.setAttribute("aria-label", p.words ? `Markt-Cockpit: ${p.words.join(" ").toLowerCase()}` : "Markt-Cockpit");
@@ -2413,9 +2461,9 @@ function bindEvents() {
     if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
-    const buy = ev.target.closest("[data-action='buy-ack'], [data-action='buy-undo']");
+    const buy = ev.target.closest("[data-action='buy-yes'], [data-action='buy-no']");
     if (buy && model) {
-      if (buy.dataset.action === "buy-ack") ackBuy(model); else undoBuy();
+      answerBuy(model, buy.dataset.action === "buy-yes");
       renderPanel(model); renderAlert(model);
       return;
     }
@@ -2502,12 +2550,11 @@ const ui = {
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
   focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
-  buyUndo: null,             // Quittung rückgängig machen
   testAck: null,
   geminiError: null,         // letzter Fehler: { at, summary, code, detail }
 };
 
-// Testansicht: ?test=kauf | zukauf | halten | countdown
+// Testansicht: ?test=kauf | zukauf | krise | countdown
 const TEST_MODE = ((t) => ["kauf", "zukauf", "krise", "countdown"].includes(t) ? t : null)(new URLSearchParams(location.search).get("test"));
 
 // Wann Gemini gefragt wird:

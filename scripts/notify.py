@@ -6,7 +6,7 @@ Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
   3. Erholungs-Radar wird grün / ist nicht mehr grün
   4. Schock: VWRA ±3 % zum Vortagesschluss (höchstens 1× pro Kurstag)
   5. Serie: VWRA ±5 % innert 5 Handelstagen (erst wieder, wenn die Bedingung einmal weg war)
-  6. Verlust vom Hoch: −10 / −15 / −20 % (jede Stufe 1×, bis zum neuen Hoch)
+  6. Zukauf-Stufen: VWRA alle 5 % unter dem Hoch, ohne Untergrenze (jede Stufe 1×, bis zum neuen Hoch)
   7. Neues Hoch nach einer Korrektur von mindestens 10 %
   8. 200-Tage-Linie: Seitenwechsel, bestätigt durch 2 Schlusskurse
   9. Kursschub: S&P 500 +6 % in 10 Handelstagen nach einem Rücksetzer (1× pro Signal, nur Schlusskurse)
@@ -34,7 +34,8 @@ CONFIRM_RUNS = 2            # so viele Läufe muss ein neuer Zustand halten
 SHOCK_PCT = 3.0             # Regel 4
 SERIE_PCT = 5.0             # Regel 5
 SERIE_DAYS = 5              # Regel 5: Handelstage
-DD_STAGES = (10, 15, 20)    # Regel 6: Prozent unter dem Hoch
+DD_STEP = 5                 # Regel 6: Stufen in Prozent unter dem Hoch, wie BUY.stepPct im Cockpit
+CORRECTION_PCT = 10         # Regel 7: ab dann gilt es als Korrektur
 SIX_CLOSE = (17, 35)        # ab dann gilt der heutige Kurs als Schlusskurs (Regel 8)
 
 PHASE_NAMES = {"aufwaerts": "Aufwärtstrend", "ruecksetzer": "Rücksetzer", "abwaerts": "Abwärtstrend", "erholung": "Erholung"}
@@ -106,10 +107,12 @@ def observe(m: dict, now: datetime) -> dict:
         obs["serie"] = "up" if s >= SERIE_PCT else "down" if s <= -SERIE_PCT else "no"
         obs["seriePct"] = s
 
-    dd = w.get("drawdownPct")
+    high, dd = w.get("high"), w.get("drawdownPct")
+    if high:                                               # ungerundet rechnen, gleich wie das Cockpit
+        dd, obs["high"] = (price / high - 1) * 100, high
     if dd is not None:
         obs["dd"] = dd
-        obs["ddStage"] = max([st for st in DD_STAGES if dd <= -st], default=0)
+        obs["ddStage"] = int((-dd) / DD_STEP + 1e-9) * DD_STEP if dd < 0 else 0
 
     # Regel 8: nur Schlusskurse. Der heutige Kurs zählt erst nach Börsenschluss SIX.
     closed = day < now.strftime("%Y-%m-%d") or (now.hour, now.minute) >= SIX_CLOSE
@@ -217,8 +220,10 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
             runs = p["runs"] + 1 if p and p["value"] == stage else 1
             if runs >= CONFIRM_RUNS:
                 state["pending"].pop("dd", None)
-                state["ddDone"], state["correction"] = stage, True
-                lines.append((f"📉 VWRA {pct(obs['dd'])} unter dem Hoch (Stufe −{stage} %)", 5 if stage >= 15 else 4))
+                state["ddDone"] = stage
+                state["correction"] = bool(state.get("correction")) or stage >= CORRECTION_PCT
+                limit = f", Kaufgrenze {fmt(int(obs['high'] * (100 - stage) + 1e-6) / 100, 2)} CHF" if "high" in obs else ""
+                lines.append((f"🛒 Zukauf-Stufe −{stage} % erreicht: VWRA {fmt(-obs['dd'])} % unter dem Hoch ({fmt(obs['price'], 2)} CHF{limit})", 5 if stage >= 15 else 4))
             else:
                 state["pending"]["dd"] = {"value": stage, "runs": runs}
         else:
