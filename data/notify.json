@@ -1,7 +1,7 @@
 {
   "confirmed": {
     "blitz": "off",
-    "er": "no",
+    "er": "green",
     "fw": "red",
     "gewitter": "off",
     "phase": "ruecksetzer",
@@ -10,11 +10,6 @@
     "us10y": "above",
     "wave": "A"
   },
-  "pending": {
-    "er": {
-      "runs": 1,
-      "value": "green"
-    }
-  },
+  "pending": {},
   "sent": {}
 }
