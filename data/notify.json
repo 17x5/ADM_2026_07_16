@@ -7,14 +7,9 @@
     "phase": "ruecksetzer",
     "serie": "no",
     "trend": "above",
-    "us10y": "below",
+    "us10y": "above",
     "wave": "A"
   },
-  "pending": {
-    "us10y": {
-      "runs": 1,
-      "value": "above"
-    }
-  },
+  "pending": {},
   "sent": {}
 }

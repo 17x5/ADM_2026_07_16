@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T21:35+00:00",
+  "updated": "2026-12-23T01:29+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 44.1,
@@ -14,7 +14,7 @@
     "putCall": {
       "value": 0.771,
       "prev": 0.804,
-      "avg1y": 0.7678
+      "avg1y": 0.7681
     },
     "days": {
       "fearGreed": {
@@ -103,10 +103,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-22",
-          14.08
-        ],
         [
           "2025-12-23",
           14.0
@@ -1109,10 +1105,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-22",
-          54.9
-        ],
         [
           "2025-12-23",
           58.6
@@ -2136,30 +2128,30 @@
       "date": "2026-12-22"
     },
     "gold": {
-      "value": 3614.9,
-      "prev": 3635.9,
-      "changePct": -0.58,
-      "date": "2026-12-22",
-      "sma50": 3870.39,
-      "diffPct": -6.6
+      "value": 3613.7,
+      "prev": 3607.3,
+      "changePct": 0.18,
+      "date": "2026-12-23",
+      "sma50": 3858.96,
+      "diffPct": -6.36
     },
     "oil": {
-      "value": 84.53,
-      "prev": 81.94,
-      "changePct": 3.16,
-      "date": "2026-12-22",
+      "value": 84.21,
+      "prev": 84.34,
+      "changePct": -0.15,
+      "date": "2026-12-23",
       "avg1y": 84.29
     },
     "bitcoin": {
-      "value": 47730.66,
-      "prev": 44984.32,
-      "changePct": 6.11,
-      "date": "2026-12-22",
-      "pct7d": 7.9,
-      "pct30d": -21.96
+      "value": 47275.98,
+      "prev": 47973.51,
+      "changePct": -1.45,
+      "date": "2026-12-23",
+      "pct7d": 7.47,
+      "pct30d": -22.77
     },
     "goldOil": {
-      "avg1y": 54.15
+      "avg1y": 54.1
     }
   },
   "rates": {
@@ -3159,9 +3151,9 @@
       ]
     },
     "yieldCurve": {
-      "value": 0.16,
-      "prev": 0.17,
-      "date": "2026-12-21"
+      "value": 0.17,
+      "prev": 0.16,
+      "date": "2026-12-22"
     },
     "hySpread": {
       "value": 3.57,
@@ -5733,20 +5725,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47730.66,
-      "sma20": 46611.28,
-      "diffPct": 2.4,
+      "price": 47275.98,
+      "sma20": 46349.17,
+      "diffPct": 2.0,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
       "confirms": 0,
       "red": false,
       "chart": [
-        [
-          "2025-12-23",
-          87414.0,
-          89233.0
-        ],
         [
           "2025-12-24",
           87612.0,
@@ -7564,8 +7551,13 @@
         ],
         [
           "2026-12-22",
-          47731.0,
-          46611.0
+          47974.0,
+          46623.0
+        ],
+        [
+          "2026-12-23",
+          47276.0,
+          46349.0
         ]
       ]
     }
@@ -9940,11 +9932,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-21",
-    "price": 7349.16,
+    "date": "2026-12-22",
+    "price": 7318.07,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -6.01,
+    "fromPeakPct": -6.41,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer",
@@ -10109,9 +10101,9 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-21",
-      "pct": 1.75,
-      "target": 7693.0,
+      "date": "2026-12-22",
+      "pct": 0.84,
+      "target": 7694.0,
       "active": false,
       "signalDate": "2026-04-13"
     },
@@ -14932,6 +14924,10 @@
       [
         "2026-12-21",
         7349
+      ],
+      [
+        "2026-12-22",
+        7318
       ]
     ]
   },
@@ -15510,17 +15506,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "22.12. 22:00",
-      "source": "Yahoo Finance",
+      "published": "23.12. 01:22",
+      "source": "Reuters",
       "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQ2hRWG1FWndSeHA1R0RFUVVOeTRmMF96YXgzSnFSZWJNTEt2ZE9KcGFsYjltcGRnSWhieXd1ajlib09xU1NhZGo4c1NBcFNSMnJ1ZXdOeWVUVFZxQWJuZEM5dFFGNXVHdEU2UWpqc1lZdmtsQ1Z1NktFY1RpVjRFT3NFNkVRMlJjeG1ibXhVTE81eFk?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "22.12. 21:08",
-      "source": "Bloomberg.com",
-      "title": "US Stocks Set to Snap Four-Day Advance on Stricter Chip Rules",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlV1VHdpeGF1ZWhxR2hvRUVpRG8zMTNDTWgxQlEyN2pBM0NxSDEzMFdSUnlzQkM1SjlzLXlkV3hiUmJUZW4welczR3NvTkVwVEFJV2thVFNaWEJSZ2dNMkR4LUVrY2tXcTZUakh6VmJNSG1SelZGdmctX2NDYlBIUklyUlhyZTlMSWVzZXpDOERGNjBpNlZqTl9IbnFfOG55dFlMVlpLaktQcm1PbWkwaE9R?oc=5"
+      "published": "22.12. 22:57",
+      "source": "MarketWatch",
+      "title": "World Markets",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1WSk1SMEVJUWVGN1RIVTEtSThObVFxbkFHTE9ySmdyRUx4NjJMNWsta3lOaFBOVFF5eUEtN0lVaXc5QlFiTEdiQVZYSQ?oc=5"
     },
     {
       "topic": "aktien",
@@ -15531,17 +15527,17 @@
     },
     {
       "topic": "aktien",
-      "published": "22.12. 19:22",
-      "source": "Reuters",
-      "title": "Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5"
+      "published": "22.12. 19:44",
+      "source": "Yahoo Finance Singapore",
+      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAwR3dOYjE3WFNiWHJyVlFBM0NSRklETno5Mjh3YjFQbEhXVDNuU2FQWURiX2pPWjhXUjhkLURpSWE2X0hNZFVSb1RyNUxoX09HZ3c?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "22.12. 19:02",
-      "source": "Yahoo Finance",
-      "title": "The Best Stock in the S&P 500 This Year Is Up 733%, and It Isn’t an AI Stock",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxON1FsWlBHOG5FWEVIcGtsVHB0WUUyeTI2X2FFbXZMb0JST0xzS1RLMGdkTWNCeFVIdVpCSGF2Z3pLZ19PWnUtdUQtcUU4QXJ3c21fRkM0QmFydWtzMzhoaVVrR3dHbXRIT0FTWjFSRGdpaV9LNTlWdGgxRzRTbVdLMGh0a1RSbkNNWnhPN253?oc=5"
+      "published": "22.12. 19:31",
+      "source": "Yahoo! Finance Canada",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15570,6 +15566,13 @@
       "source": "Bloomberg.com",
       "title": "Chile Local Corporate Bond Issuance Climbs to Highest Since 2019",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMlRSNDlqdGRSSDlibFdCM21ndEI5M202amt6NHllRmlSQzQtTUk3Tm4tczVHb0tNeWRpTXZCakFTNldYSXNzbENqTVhLR0JYQzlUYmZYZzZEYldwTUpRUHEzemxUMTQzZnQ3TEg5bElsUEZyUEtRTDBXTEE4WXp5YkRtOFJTSVQyNDZMNTZScDlyMk94TmM5R1FuZUxNZHR4R2NIOGRJal9qd2c2dUF6aGVWTU9idw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "21.12. 11:30",
+      "source": "WSJ",
+      "title": "Warning Signs in AI Debt Are Making Stock Investors Nervous",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLXdKMkxSSXRnQ0NrOUxteF83RmlBSERzSy1Pc2E4NW4tWm9GcmJKOHJSZ2VOOEQzWmhIM1E5bFNjN3E0QjdsOFhNcU5SQjUxalVkNkhwU1NUM2pjNUlTWk53UWN2MnBIZ2xhdDNjLUR2Uk9SeEdoMHJMRjZyeENKT21DT0IyVEpRaGs4V19TSlhRdW5ZdmlJeVdYNm5yWXJqaS1FOXhLR0FBUQ?oc=5"
     },
     {
       "topic": "kredit",
