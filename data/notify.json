@@ -2,7 +2,7 @@
   "confirmed": {
     "blitz": "off",
     "er": "no",
-    "fw": "red",
+    "fw": "ok",
     "gewitter": "off",
     "phase": "ruecksetzer",
     "serie": "no",
@@ -11,9 +11,9 @@
     "wave": "A"
   },
   "pending": {
-    "fw": {
+    "er": {
       "runs": 1,
-      "value": "ok"
+      "value": "green"
     }
   },
   "sent": {}

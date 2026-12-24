@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-24T14:35+00:00",
+  "updated": "2026-12-24T14:46+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 51.6,
+      "value": 52.0,
       "prev": 48.7,
       "week": 37.4,
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.41,
+      "value": 15.4,
       "prev": 15.68
     },
     "putCall": {
-      "value": 0.669,
+      "value": 0.666,
       "prev": 0.747,
       "avg1y": 0.7682
     },
@@ -26,8 +26,8 @@
         "2026-12-18": 44.5,
         "2026-12-21": 43.3,
         "2026-12-22": 48.9,
-        "2026-12-23": 51.6,
-        "2026-12-24": 51.6
+        "2026-12-23": 51.7,
+        "2026-12-24": 52.0
       },
       "vix": {
         "2026-12-11": 23.25,
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.41
+        "2026-12-24": 15.4
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -51,12 +51,12 @@
         "2026-12-21": 0.804,
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
-        "2026-12-24": 0.669
+        "2026-12-24": 0.666
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 17.2,
+        "score": 17.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -80,7 +80,7 @@
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 79.0,
+        "score": 81.2,
         "rating": "extreme greed"
       }
     },
@@ -98,8 +98,8 @@
       44.5,
       43.3,
       48.9,
-      51.6,
-      51.6
+      51.7,
+      52.0
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.41
+          15.4
         ]
       ],
       "fearGreed": [
@@ -2111,22 +2111,22 @@
         ],
         [
           "2026-12-23",
-          51.6
+          51.7
         ],
         [
           "2026-12-24",
-          51.6
+          52.0
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7404.76,
+      "value": 7413.6,
       "prev": 7378.44,
-      "changePct": 0.36,
+      "changePct": 0.48,
       "date": "2026-12-24",
-      "sma200": 7391.2,
+      "sma200": 7391.24,
       "below200": false
     },
     "move": {
@@ -2136,27 +2136,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3652.0,
+      "value": 3649.1,
       "prev": 3618.6,
-      "changePct": 0.92,
+      "changePct": 0.84,
       "date": "2026-12-24",
-      "sma50": 3849.94,
-      "diffPct": -5.14
+      "sma50": 3849.89,
+      "diffPct": -5.22
     },
     "oil": {
-      "value": 80.32,
+      "value": 80.62,
       "prev": 81.29,
-      "changePct": -1.19,
+      "changePct": -0.82,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48323.12,
+      "value": 48576.02,
       "prev": 46998.79,
-      "changePct": 2.82,
+      "changePct": 3.36,
       "date": "2026-12-24",
-      "pct7d": 7.93,
-      "pct30d": -19.12
+      "pct7d": 8.5,
+      "pct30d": -18.7
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5716,15 +5716,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 267.56,
-      "sma50": 272.34,
-      "diffPct": -1.76,
+      "price": 268.2,
+      "sma50": 272.36,
+      "diffPct": -1.53,
       "red": true
     },
     "breadth": {
-      "price": 216.78,
+      "price": 217.04,
       "sma50": 216.45,
-      "diffPct": 0.15,
+      "diffPct": 0.27,
       "red": false
     },
     "credit": {
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48302.85,
-      "sma20": 46483.04,
-      "diffPct": 3.91,
+      "price": 48576.02,
+      "sma20": 46496.7,
+      "diffPct": 4.47,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48303.0,
-          46483.0
+          48576.0,
+          46497.0
         ]
       ]
     }
@@ -7583,20 +7583,16 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 51.6,
+      "value": 52.0,
       "min10": 24.0,
-      "green": false
+      "green": true
     },
     "vixCurve": {
-      "vix": 15.39,
-      "vix3m": 19.16,
-      "limit": 18.2,
+      "vix": 15.38,
+      "vix3m": 18.91,
+      "limit": 17.96,
       "green": true,
       "chart": [
-        [
-          "2025-12-23",
-          0.785
-        ],
         [
           "2025-12-24",
           0.758
@@ -8600,6 +8596,10 @@
         [
           "2026-12-23",
           0.818
+        ],
+        [
+          "2026-12-24",
+          0.813
         ]
       ]
     },
@@ -8638,7 +8638,7 @@
     },
     {
       "date": "2026-12-23",
-      "fearGreed": 51.6,
+      "fearGreed": 51.7,
       "vix": 15.68,
       "putCall": 0.747,
       "breadth": 57.4,
@@ -8666,11 +8666,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-24",
-    "price": 7404.65,
+    "price": 7413.72,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -5.3,
-    "sma200": 7391.2,
+    "drawdownPct": -5.18,
+    "sma200": 7391.25,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -9930,7 +9930,7 @@
       ],
       [
         "2026-12-24",
-        7405.0,
+        7414.0,
         7391.0
       ]
     ]
@@ -15526,6 +15526,13 @@
     },
     {
       "topic": "aktien",
+      "published": "24.12. 13:22",
+      "source": "Yahoo Finance",
+      "title": "The S&P 500’s Best Stock Rarely Repeats. Here’s What History Says About Moderna in 2027.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZmJUODVVb3pPS292WkpIWEFpNmxEa193SEtwMGJ0ZEtjc0ZZTWFJcHVGemFLVWxUbENGVzBJRDcyRHF0cmZQX1d4XzR0M2VrN1FnSDhiT3BQMk5xd2R3SWFhRXh2X0xMM1loMVE4LXp3b1AyWmN6dUVqYmx0SF9kQ2J0cmx5clVkd0hkZS1iZElKQQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "24.12. 13:06",
       "source": "MarketWatch",
       "title": "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
@@ -15533,17 +15540,10 @@
     },
     {
       "topic": "aktien",
-      "published": "24.12. 11:39",
+      "published": "23.12. 23:19",
       "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1DYW5FanYtOGxnVVViYVhrbDVGeVdoa0xpN3dpRXR1dWo4ZmcxNjdqSWNTaEo3VGpjRDV2ZzI5M3piemhEWF92QWZMWDFaUDJKLTY1TURpcDlOWkRwc2FwSVI1VQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 05:48",
-      "source": "Yahoo! Finance Canada",
-      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+      "title": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMUNLWlVCaEdwNG02VWFaeEpxUlRyaGdTVWphS0RGeDNpMkJlUkt6NWZpSEUzTGZUSUJWVEV2cGdlYkRRWUtnejhKNHB1eEJnNHVnc2MtUy1VTkstYmZnRzdEay12MHRycWlQelB5UzdmOHhaS2lna0VZaG9KZW95RzAyX0sxSlFEY3FvUWQyUVUzZjR6?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15558,13 +15558,6 @@
       "source": "Yahoo Finance",
       "title": "AHMAD FX Announces Its Gold-Market Analysis",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaHRyUkxHRXZ0bXk2LXItYkR6OFRTeXY4QkpqY2M0WlZpXzRidTNSdEJuN1RVUlVzQWt3TzJLQzJUa2kyN0lJTUtaWkhGN0lRVzM3emctcGdqdHlvSEMzeHllVHBaS2E1b2FPNDBFeVp0YzI3c1hIRnpoTEZ5YXEycnUtRmI3dUZOc0NfRjY5ZmlQempPYVphZHpKQm1wUnB5aHc?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "23.12. 16:42",
-      "source": "Yahoo Finance",
-      "title": "Fed’s preferred inflation gauge hits 3-year high: ‘Doesn’t appear to be improving’",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTWdrWm5YamRnS1B4Mkh4emo1RkZiTVc2QmpTUURrSGtMaGZNNDhNU2U0Z2hqLWk2dFJRTTZTZlhGR0NvUjNsblJNaTdkQ0xjT0pPSkR0ZnNfcjRESGxiQnFaMFNKdDExcC14b3FhdUppZjZKenA3NURiQ3hSUWUzeUsyMU01dFp4cHp5bVd2QlpQRllpNk42SGxzWElaTFdx?oc=5"
     },
     {
       "topic": "zinsen",
