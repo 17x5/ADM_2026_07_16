@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:05+00:00",
+  "updated": "2026-12-24T07:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -2132,27 +2132,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3668.4,
+      "value": 3669.0,
       "prev": 3618.6,
-      "changePct": 1.38,
+      "changePct": 1.39,
       "date": "2026-12-24",
-      "sma50": 3850.27,
-      "diffPct": -4.72
+      "sma50": 3850.28,
+      "diffPct": -4.71
     },
     "oil": {
-      "value": 80.79,
+      "value": 80.87,
       "prev": 81.29,
-      "changePct": -0.62,
+      "changePct": -0.52,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 47640.12,
-      "prev": 47000.47,
-      "changePct": 1.36,
+      "value": 47738.33,
+      "prev": 46998.79,
+      "changePct": 1.57,
       "date": "2026-12-24",
-      "pct7d": 6.4,
-      "pct30d": -20.26
+      "pct7d": 6.62,
+      "pct30d": -20.1
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5729,9 +5729,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47640.12,
-      "sma20": 46449.99,
-      "diffPct": 2.56,
+      "price": 47738.33,
+      "sma20": 46454.82,
+      "diffPct": 2.76,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7555,13 +7555,13 @@
         ],
         [
           "2026-12-23",
-          47000.0,
+          46999.0,
           46336.0
         ],
         [
           "2026-12-24",
-          47640.0,
-          46450.0
+          47738.0,
+          46455.0
         ]
       ]
     }
@@ -15508,13 +15508,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "23.12. 23:19",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMUNLWlVCaEdwNG02VWFaeEpxUlRyaGdTVWphS0RGeDNpMkJlUkt6NWZpSEUzTGZUSUJWVEV2cGdlYkRRWUtnejhKNHB1eEJnNHVnc2MtUy1VTkstYmZnRzdEay12MHRycWlQelB5UzdmOHhaS2lna0VZaG9KZW95RzAyX0sxSlFEY3FvUWQyUVUzZjR6?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "23.12. 22:40",
       "source": "Bloomberg.com",
       "title": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
@@ -15540,6 +15533,13 @@
       "source": "Yahoo Finance",
       "title": "Is Fiserv Stock Underperforming the S&P 500?",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ253ai00b0QweXVzeHNtZVhUX0U1NDJSRHcteGwzSU5KaEJ2RERJQ0Q5a2pSUEVkZ1ViZ3VaODZ2SDIyVjd6QTJaVVRSd3haVF9CM2ViZExhX21Xb0hHLVkxSmg5aUM3VlA1OGJSZkhHcVo1TG1rRmxTYTh4eEItekh3QjhDdXdVZldxTTZlV29hVFR0WkZKbkxLSGFzUlBW?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "23.12. 13:14",
+      "source": "Yahoo Finance",
+      "title": "Is Illumina Stock Outperforming the S&P 500?",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNb1VubXFGMkRqbHhhSjFBWWIyOWFIQXlteG92N0pmQy1qbUViSmFNaWFfbTMyd2FSRzk2dHljc084LVJhMmllc3R1WHBTdTNXNTlWekNuekRjUFVFUnh1MnlnZC1Hb2lBQ2tvRlZQUXVJdDdlbmtxNHU3QmtyOU8xTkMteGJrTUhPbF9qdDBjRW0tRV8tUlJzQ3k4bmxTanVY?oc=5"
     },
     {
       "topic": "zinsen",
