@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T11:05+00:00",
+  "updated": "2026-12-24T11:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.59,
+      "value": 15.56,
       "prev": 15.68
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.59
+        "2026-12-24": 15.56
       },
       "putCall": {
         "2026-12-10": 0.862,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.59
+          15.56
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3662.9,
+      "value": 3660.0,
       "prev": 3618.6,
-      "changePct": 1.22,
+      "changePct": 1.14,
       "date": "2026-12-24",
-      "sma50": 3850.16,
-      "diffPct": -4.86
+      "sma50": 3850.1,
+      "diffPct": -4.94
     },
     "oil": {
-      "value": 81.0,
+      "value": 81.14,
       "prev": 81.29,
-      "changePct": -0.36,
+      "changePct": -0.18,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48147.91,
+      "value": 48345.6,
       "prev": 46998.79,
-      "changePct": 2.45,
+      "changePct": 2.87,
       "date": "2026-12-24",
-      "pct7d": 7.54,
-      "pct30d": -19.41
+      "pct7d": 8.14,
+      "pct30d": -18.96
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48147.91,
-      "sma20": 46475.3,
-      "diffPct": 3.6,
+      "price": 48418.37,
+      "sma20": 46488.82,
+      "diffPct": 4.15,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48148.0,
-          46475.0
+          48418.0,
+          46489.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.58,
+      "vix": 15.57,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15512,10 +15512,24 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "24.12. 10:42",
+      "published": "24.12. 12:11",
       "source": "Bloomberg.com",
       "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "24.12. 11:05",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "24.12. 05:48",
+      "source": "Yahoo! Finance Canada",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
     },
     {
       "topic": "aktien",
@@ -15526,24 +15540,10 @@
     },
     {
       "topic": "aktien",
-      "published": "23.12. 19:04",
-      "source": "Yahoo Finance Singapore",
+      "published": "23.12. 19:21",
+      "source": "Yahoo Finance UK",
       "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAwR3dOYjE3WFNiWHJyVlFBM0NSRklETno5Mjh3YjFQbEhXVDNuU2FQWURiX2pPWjhXUjhkLURpSWE2X0hNZFVSb1RyNUxoX09HZ3c?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "23.12. 15:59",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOFhpQkJnenhvVjl1Tm12dzNCQzZpbVlPdF9pcUtBaFBFSVhvVkE0c1lKUTJVZWY3S3l5OXctVF9ybmlna3ZRczdjQWNlZWMzUmdhMVlrRmhsaGN2MEZxYzI3WkpjdGpzY3RKOXZsaV96ZXM0SDBVUHFPMEhPVjFRd1dLYTdUaXg0UnpmQzBGR3BESEVCQnc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "23.12. 14:35",
-      "source": "Yahoo Finance",
-      "title": "Is Fiserv Stock Underperforming the S&P 500?",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ253ai00b0QweXVzeHNtZVhUX0U1NDJSRHcteGwzSU5KaEJ2RERJQ0Q5a2pSUEVkZ1ViZ3VaODZ2SDIyVjd6QTJaVVRSd3haVF9CM2ViZExhX21Xb0hHLVkxSmg5aUM3VlA1OGJSZkhHcVo1TG1rRmxTYTh4eEItekh3QjhDdXdVZldxTTZlV29hVFR0WkZKbkxLSGFzUlBW?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
     },
     {
       "topic": "zinsen",
