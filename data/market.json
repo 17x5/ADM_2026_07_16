@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:36+00:00",
+  "updated": "2026-12-24T08:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -2132,27 +2132,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3669.0,
+      "value": 3672.0,
       "prev": 3618.6,
-      "changePct": 1.39,
+      "changePct": 1.48,
       "date": "2026-12-24",
-      "sma50": 3850.28,
-      "diffPct": -4.71
+      "sma50": 3850.34,
+      "diffPct": -4.63
     },
     "oil": {
-      "value": 80.87,
+      "value": 80.81,
       "prev": 81.29,
-      "changePct": -0.52,
+      "changePct": -0.59,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 47738.33,
+      "value": 47924.53,
       "prev": 46998.79,
-      "changePct": 1.57,
+      "changePct": 1.97,
       "date": "2026-12-24",
-      "pct7d": 6.62,
-      "pct30d": -20.1
+      "pct7d": 7.04,
+      "pct30d": -19.79
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5729,9 +5729,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47738.33,
-      "sma20": 46454.82,
-      "diffPct": 2.76,
+      "price": 47924.53,
+      "sma20": 46464.13,
+      "diffPct": 3.14,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7560,8 +7560,8 @@
         ],
         [
           "2026-12-24",
-          47738.0,
-          46455.0
+          47925.0,
+          46464.0
         ]
       ]
     }
@@ -15508,17 +15508,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "24.12. 06:33",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1DYW5FanYtOGxnVVViYVhrbDVGeVdoa0xpN3dpRXR1dWo4ZmcxNjdqSWNTaEo3VGpjRDV2ZzI5M3piemhEWF92QWZMWDFaUDJKLTY1TURpcDlOWkRwc2FwSVI1VQ?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "23.12. 22:40",
       "source": "Bloomberg.com",
       "title": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "23.12. 18:53",
-      "source": "Yahoo Finance UK",
-      "title": "Anthropic, PBC (ANT) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9OVVM4T2NUcXA1MDZwV2hCX1kzd3c2dGZUVlBBNDZfdGdVZXY2NnFNOXRTYXpEWXBZTm13dldsSFhkeksxelFEN1lnQlJabl9x?oc=5"
     },
     {
       "topic": "aktien",
