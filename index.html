@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-24 | 21:28";</script>
+<script>const APP_VERSION = "2026-12-24 | 21:40";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -364,24 +364,33 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .wcheck__weeks { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; }
 .wcheck__weeks i { height: 12px; border-radius: 2px; background: var(--lc); }
 .wcheck__ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
-.app { position: relative; }
 .weekbar { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; width: 100%; background: none; border: 0; padding: 7px 12px 5px; }
 .weekbar[hidden] { display: none; }
 .weekbar i { height: 10px; border-radius: 2px; background: var(--lc); }
-.isheet { position: absolute; z-index: 5; display: flex; flex-direction: column; border-color: var(--lc); }
-.isheet[hidden] { display: none; }
-.isheet__head { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 0 12px; font-weight: 700; font-size: 15px; }
-.isheet__head button { background: none; border: 0; color: var(--text); font-size: 18px; width: 44px; height: 40px; }
-.isheet__list { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; flex: 1; min-height: 0; overflow-y: auto; }
-.irow { display: grid; grid-template-columns: 116px minmax(0, 1fr); flex: 0 0 auto; min-height: 54px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card-inset); color: var(--text); font: inherit; text-align: left; }
-.irow b { grid-row: 1 / 3; background: var(--lc); color: #0B0E13; font-size: 14px; display: flex; align-items: center; padding: 0 8px; }
-.isheet__list[data-dense] { gap: 5px; }
-.isheet__list[data-dense] .irow { min-height: 47px; }
-.isheet__list[data-dense] .irow__v { padding-top: 3px; }
-.isheet__list[data-dense] .irow__t { padding-bottom: 3px; }
-.irow__v { font-size: 15px; font-weight: 700; padding: 6px 10px 0; display: flex; justify-content: space-between; }
+/* Umblättern (24.12.2026): Vorderseite dreht um die linke Kante, darunter liegt die Seite mit den Indikatoren. Nur die Kopfzeile bleibt. */
+.header { position: relative; z-index: 2; }
+.book { position: relative; perspective: 1500px; perspective-origin: 50% 320px; }
+.book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
+.front { display: flex; flex-direction: column; gap: var(--gap); }
+.front[hidden], .isheet[hidden] { display: none; }
+.book[data-turn] .front { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
+.book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
+.book[data-turn="on"] .front { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
+.book[data-turn="on"]::after { animation: shade .6s linear both; }
+.book[data-turn="back"] .front { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
+.book[data-turn="back"]::after { animation: shade .6s linear reverse both; }
+@keyframes turn { from { transform: rotateY(0); filter: brightness(1); } to { transform: rotateY(-100deg); filter: brightness(.45); } }
+@keyframes shade { from { opacity: .6; } to { opacity: 0; } }
+.isheet { display: flex; flex-direction: column; border-color: var(--lc); min-height: calc(100svh - 116px); }
+.isheet__head { display: flex; align-items: center; gap: 10px; padding: 8px 4px 8px 12px; font-weight: 700; font-size: 18px; }
+.isheet__head span { flex: 1; }
+.isheet__head button { background: none; border: 0; color: var(--text); font-size: 22px; width: 48px; height: 48px; }
+.isheet__list { display: flex; flex-direction: column; gap: 8px; padding: 0 10px 10px; flex: 1; }
+.irow { display: grid; grid-template-columns: 122px minmax(0, 1fr); align-content: center; flex: 0 1 84px; min-height: 66px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card-inset); color: var(--text); font: inherit; text-align: left; position: relative; }
+.irow b { position: absolute; inset: 0 auto 0 0; width: 122px; background: var(--lc); color: #0B0E13; font-size: 15px; display: flex; align-items: center; padding: 0 10px; line-height: 1.15; }
+.irow__v { grid-column: 2; font-size: 17px; font-weight: 700; padding: 0 12px; display: flex; justify-content: space-between; }
 .irow__v i { font-style: normal; color: var(--accent); }
-.irow__t { font-size: 12px; line-height: 1.3; color: var(--muted); padding: 1px 10px 6px; }
+.irow__t { grid-column: 2; font-size: 13px; line-height: 1.3; color: var(--muted); padding: 2px 12px 0; }
 </style>
 </head>
 <body>
@@ -406,6 +415,8 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
   <section class="ai-error" id="aiErrorBox" role="alert" hidden></section>
 
+  <div class="book" id="book">
+  <div class="front" id="front">
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
     <div class="status-bar" id="overallBar" role="status" data-tab="lage" data-focus="lage">Gesamt: –</div>
     <button type="button" class="weekbar" id="weekBar" data-tab="ind" data-open="weitere" data-focus="Wochencheck" aria-label="Verlauf 26 Wochen, öffnet die Indikatoren"></button>
@@ -419,7 +430,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   </section>
 
   <section class="etfs" id="etfs" aria-label="ETFs"></section>
-  <section class="card isheet" id="indSheet" aria-label="Indikatoren zum Smiley" hidden></section>
 
   <section class="card" id="tabsCard" aria-label="Details">
     <div class="tablist" role="tablist" id="tablist"></div>
@@ -431,6 +441,9 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
     <span>© 2026 Leonardo Curcuruto</span>
     <span class="footer__note">Private, non-commercial project. Not financial or investment advice. Any use or reproduction without prior written permission is prohibited.</span>
   </footer>
+  </div>
+  <section class="card isheet" id="indSheet" aria-label="Indikatoren zum Smiley" hidden></section>
+  </div>
 
 </main>
 
@@ -1626,16 +1639,31 @@ const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? 
 function openSheet(model, key) {
   const s = model.signals.find((x) => x.key === key), rows = model.groups.flatMap((g) => g.rows), el = $("indSheet"), w = model.raw.fruehwarner || {};
   const fwLevel = key === "Fruehwarner" ? { "Small Caps": fwSig(w.smallCaps), "Breiter Markt": fwSig(w.breadth), "Credit Spreads": redGreen(w.credit), "Bitcoin 7 / 30 Tage": btcLight(w.bitcoin) } : {};
-  const a = $("phaseCard"), b = $("etfs");
   el.dataset.level = s.level; el.dataset.key = key;
-  el.style.left = `${a.offsetLeft}px`; el.style.width = `${a.offsetWidth}px`; el.style.top = `${a.offsetTop}px`; el.style.height = `${b.offsetTop + b.offsetHeight - a.offsetTop}px`;
-  el.innerHTML = `<div class="isheet__head"><span>${key === "Stimmung" && isNum(model.raw.sentiment?.fearGreed?.value) ? `Angst & Gier: ${fmt(model.raw.sentiment.fearGreed.value, 0)} · ${moodWord(Math.round(model.raw.sentiment.fearGreed.value))}` : s.name.replace("&shy;", "")}</span><button type="button" data-sheet-close aria-label="Schliessen">✕</button></div>
-    <div class="isheet__list"${SHEET[key].length > 6 ? " data-dense" : ""}>${SHEET[key].map(([n, label, text]) => { const pv = model.raw.sentiment?.parts?.[n]?.score;   // Stimmung: Teil von Angst & Gier, gleiche Ampelregel wie der Gesamtwert
+  el.innerHTML = `<div class="isheet__head">${smiley(s.level, 32)}<span>${key === "Stimmung" && isNum(model.raw.sentiment?.fearGreed?.value) ? `Angst & Gier: ${fmt(model.raw.sentiment.fearGreed.value, 0)} · ${moodWord(Math.round(model.raw.sentiment.fearGreed.value))}` : s.name.replace("&shy;", "")}</span><button type="button" data-sheet-close aria-label="Zurückblättern">✕</button></div>
+    <div class="isheet__list">${SHEET[key].map(([n, label, text]) => { const pv = model.raw.sentiment?.parts?.[n]?.score;   // Stimmung: Teil von Angst & Gier, gleiche Ampelregel wie der Gesamtwert
       const x = key === "Stimmung" ? { value: isNum(pv) ? `${Math.round(pv)} · ${moodWord(Math.round(pv))}` : "–", level: isNum(pv) ? fearGreedLevel(Math.round(pv)) : "none" } : rows.find((r) => r.name === n); if (!x) return "";
       const val = key === "Fruehwarner" && n.startsWith("Bitcoin") && isNum(w.bitcoin?.price) ? `${fmt(w.bitcoin.price, 0)} USD` : x.value.replace(/ \(.*/, "");
       const tag = x.chart ? `button type="button" data-action="chart" data-chart="${x.chart}"` : "div";
       return `<${tag} class="irow" data-level="${fwLevel[n] || x.level}"><b>${esc(label)}</b><span class="irow__v num">${esc(val)}${x.chart ? '<i aria-hidden="true">›</i>' : ""}</span><span class="irow__t">${esc(text)}</span></${tag.split(" ")[0]}>`; }).join("")}</div>`;
-  el.hidden = false;
+}
+
+// Umblättern: hin mit Antippen des Smileys, zurück mit ✕ oder der Zurück-Taste des Handys
+let frontScroll = 0;
+function turnPage(open, model) {
+  const book = $("book"), front = $("front"), page = $("indSheet");
+  if (book.dataset.turn || open !== page.hidden) return;
+  if (open) { frontScroll = scrollY; scrollTo(0, 0); }
+  page.hidden = front.hidden = false;
+  book.dataset.turn = open ? "on" : "back";
+  const done = () => {
+    if (!book.dataset.turn) return;
+    delete book.dataset.turn;
+    if (open) front.hidden = true;
+    else { page.hidden = true; if (model) renderAll(model); scrollTo(0, frontScroll); }
+  };
+  front.addEventListener("animationend", (e) => { if (e.target === front) done(); }, { once: true });
+  setTimeout(done, 900);   // Sicherheit, falls das Handy keine Animation meldet
 }
 
 function renderSignals(model) {
@@ -2476,7 +2504,7 @@ function renderAll(model) {
   renderTabs();
   renderPanel(model);
   renderAlert(model);
-  fitPhaseHeight(model);
+  if (!$("front").hidden) fitPhaseHeight(model);   // umgeblättert lässt sich die Höhe nicht messen
   if (!$("indSheet").hidden) openSheet(model, $("indSheet").dataset.key);   // offenes Smiley-Fenster mit neuen Daten füllen
 }
 
@@ -2485,9 +2513,14 @@ function renderAll(model) {
    ════════════════════════════════════════════════════════════ */
 function bindEvents() {
   let lastW = innerWidth;
+  addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
+    if ($("indSheet").hidden) return;
+    if (!$("chartSheet").hidden) { closeChart(); history.pushState({ page: "ind" }, ""); return; }
+    turnPage(false, model);
+  });
   addEventListener("resize", () => {   // nur bei neuer Breite (Drehen); Ein-/Ausblenden der Adresszeile ändert nur die Höhe
     if (innerWidth === lastW || !model) return;
-    lastW = innerWidth; renderPhase(model); fitPhaseHeight(model);
+    lastW = innerWidth; if ($("front").hidden) return; renderPhase(model); fitPhaseHeight(model);
   });
   // "toggle" steigt nicht auf: deshalb in der Capture-Phase abhören
   document.addEventListener("toggle", (ev) => {
@@ -2496,8 +2529,13 @@ function bindEvents() {
   }, true);
   document.addEventListener("click", (ev) => {
     const sh = ev.target.closest("[data-sheet]");
-    if (sh && model) { const el = $("indSheet"); if (!el.hidden && el.dataset.key === sh.dataset.sheet) el.hidden = true; else openSheet(model, sh.dataset.sheet); return; }
-    if (ev.target.closest("[data-sheet-close]")) { $("indSheet").hidden = true; return; }
+    if (sh && model) {
+      if ($("book").dataset.turn) return;
+      openSheet(model, sh.dataset.sheet); turnPage(true, model);
+      try { history.pushState({ page: "ind" }, ""); } catch { /* Vorschau ohne Verlauf */ }
+      return;
+    }
+    if (ev.target.closest("[data-sheet-close]")) { if (history.state?.page === "ind") history.back(); else turnPage(false, model); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
