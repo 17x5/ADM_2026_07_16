@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T08:35+00:00",
+  "updated": "2026-12-24T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.69,
+      "value": 15.61,
       "prev": 15.68
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.69
+        "2026-12-24": 15.61
       },
       "putCall": {
         "2026-12-10": 0.862,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.69
+          15.61
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3670.4,
+      "value": 3671.1,
       "prev": 3618.6,
-      "changePct": 1.43,
+      "changePct": 1.45,
       "date": "2026-12-24",
-      "sma50": 3850.28,
-      "diffPct": -4.71
+      "sma50": 3850.33,
+      "diffPct": -4.65
     },
     "oil": {
-      "value": 80.78,
+      "value": 81.04,
       "prev": 81.29,
-      "changePct": -0.63,
+      "changePct": -0.31,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48171.57,
+      "value": 48037.02,
       "prev": 46998.79,
-      "changePct": 2.5,
+      "changePct": 2.21,
       "date": "2026-12-24",
-      "pct7d": 7.59,
-      "pct30d": -19.38
+      "pct7d": 7.29,
+      "pct30d": -19.6
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48171.57,
-      "sma20": 46476.48,
-      "diffPct": 3.65,
+      "price": 48042.89,
+      "sma20": 46470.04,
+      "diffPct": 3.38,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48172.0,
-          46476.0
+          48043.0,
+          46470.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.68,
+      "vix": 15.61,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15512,6 +15512,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "24.12. 09:42",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "23.12. 22:40",
       "source": "Bloomberg.com",
       "title": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
@@ -15539,18 +15546,18 @@
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOFhpQkJnenhvVjl1Tm12dzNCQzZpbVlPdF9pcUtBaFBFSVhvVkE0c1lKUTJVZWY3S3l5OXctVF9ybmlna3ZRczdjQWNlZWMzUmdhMVlrRmhsaGN2MEZxYzI3WkpjdGpzY3RKOXZsaV96ZXM0SDBVUHFPMEhPVjFRd1dLYTdUaXg0UnpmQzBGR3BESEVCQnc?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "23.12. 14:35",
-      "source": "Yahoo Finance",
-      "title": "Is Fiserv Stock Underperforming the S&P 500?",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ253ai00b0QweXVzeHNtZVhUX0U1NDJSRHcteGwzSU5KaEJ2RERJQ0Q5a2pSUEVkZ1ViZ3VaODZ2SDIyVjd6QTJaVVRSd3haVF9CM2ViZExhX21Xb0hHLVkxSmg5aUM3VlA1OGJSZkhHcVo1TG1rRmxTYTh4eEItekh3QjhDdXdVZldxTTZlV29hVFR0WkZKbkxLSGFzUlBW?oc=5"
-    },
-    {
       "topic": "zinsen",
       "published": "23.12. 01:30",
       "source": "Yahoo Finance",
       "title": "S&P 500, Nasdaq Drop On Chip Export Jitters, While Futures Gain Ahead Of PCE Data — NVDA, SPCX, BAC, INFQ, COHR In Focus",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdnBpS1pCNF9zcnQ5aU1GeHlrdTNOZlg3M2RXLTZDcEFSdmRpQkdDaGxJVWFCLVhmU1A4VXVUSmFyaWhtdU1lT00yTWNqajRlWHlmbmczcXQwV28zZVFlWWY1TWZqT3kxNEtMY3BNRTVoQ0lqT1pnV0dlTERncG9wVDhFVjhobXFlVWtoZVpvM24?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "22.12. 16:26",
+      "source": "Reuters",
+      "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5"
     },
     {
       "topic": "kredit",
