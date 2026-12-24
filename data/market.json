@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T09:35+00:00",
+  "updated": "2026-12-24T10:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.59,
+      "value": 15.62,
       "prev": 15.68
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.59
+        "2026-12-24": 15.62
       },
       "putCall": {
         "2026-12-10": 0.862,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.59
+          15.62
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3673.6,
+      "value": 3668.1,
       "prev": 3618.6,
-      "changePct": 1.52,
+      "changePct": 1.37,
       "date": "2026-12-24",
-      "sma50": 3850.38,
-      "diffPct": -4.59
+      "sma50": 3850.27,
+      "diffPct": -4.73
     },
     "oil": {
-      "value": 80.68,
+      "value": 80.84,
       "prev": 81.29,
-      "changePct": -0.75,
+      "changePct": -0.55,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48182.05,
+      "value": 48242.46,
       "prev": 46998.79,
-      "changePct": 2.52,
+      "changePct": 2.65,
       "date": "2026-12-24",
-      "pct7d": 7.62,
-      "pct30d": -19.36
+      "pct7d": 7.72,
+      "pct30d": -19.28
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48182.05,
-      "sma20": 46477.0,
-      "diffPct": 3.67,
+      "price": 48230.57,
+      "sma20": 46479.43,
+      "diffPct": 3.77,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48182.0,
-          46477.0
+          48231.0,
+          46479.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.58,
+      "vix": 15.62,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15544,6 +15544,13 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOFhpQkJnenhvVjl1Tm12dzNCQzZpbVlPdF9pcUtBaFBFSVhvVkE0c1lKUTJVZWY3S3l5OXctVF9ybmlna3ZRczdjQWNlZWMzUmdhMVlrRmhsaGN2MEZxYzI3WkpjdGpzY3RKOXZsaV96ZXM0SDBVUHFPMEhPVjFRd1dLYTdUaXg0UnpmQzBGR3BESEVCQnc?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "23.12. 19:53",
+      "source": "Yahoo Finance",
+      "title": "AHMAD FX Announces Its Gold-Market Analysis",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaHRyUkxHRXZ0bXk2LXItYkR6OFRTeXY4QkpqY2M0WlZpXzRidTNSdEJuN1RVUlVzQWt3TzJLQzJUa2kyN0lJTUtaWkhGN0lRVzM3emctcGdqdHlvSEMzeHllVHBaS2E1b2FPNDBFeVp0YzI3c1hIRnpoTEZ5YXEycnUtRmI3dUZOc0NfRjY5ZmlQempPYVphZHpKQm1wUnB5aHc?oc=5"
     },
     {
       "topic": "zinsen",
