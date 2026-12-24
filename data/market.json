@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T10:35+00:00",
+  "updated": "2026-12-24T11:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.6,
+      "value": 15.59,
       "prev": 15.68
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.6
+        "2026-12-24": 15.59
       },
       "putCall": {
         "2026-12-10": 0.862,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.6
+          15.59
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3665.6,
+      "value": 3662.9,
       "prev": 3618.6,
-      "changePct": 1.3,
+      "changePct": 1.22,
       "date": "2026-12-24",
-      "sma50": 3850.22,
-      "diffPct": -4.79
+      "sma50": 3850.16,
+      "diffPct": -4.86
     },
     "oil": {
-      "value": 80.98,
+      "value": 81.0,
       "prev": 81.29,
-      "changePct": -0.38,
+      "changePct": -0.36,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48250.37,
+      "value": 48147.91,
       "prev": 46998.79,
-      "changePct": 2.66,
+      "changePct": 2.45,
       "date": "2026-12-24",
-      "pct7d": 7.77,
-      "pct30d": -19.24
+      "pct7d": 7.54,
+      "pct30d": -19.41
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48250.37,
-      "sma20": 46480.42,
-      "diffPct": 3.81,
+      "price": 48147.91,
+      "sma20": 46475.3,
+      "diffPct": 3.6,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48250.0,
-          46480.0
+          48148.0,
+          46475.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.59,
+      "vix": 15.58,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15512,17 +15512,10 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "24.12. 02:57",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "23.12. 22:40",
+      "published": "24.12. 10:42",
       "source": "Bloomberg.com",
-      "title": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5"
+      "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
     },
     {
       "topic": "aktien",
@@ -15544,6 +15537,13 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOFhpQkJnenhvVjl1Tm12dzNCQzZpbVlPdF9pcUtBaFBFSVhvVkE0c1lKUTJVZWY3S3l5OXctVF9ybmlna3ZRczdjQWNlZWMzUmdhMVlrRmhsaGN2MEZxYzI3WkpjdGpzY3RKOXZsaV96ZXM0SDBVUHFPMEhPVjFRd1dLYTdUaXg0UnpmQzBGR3BESEVCQnc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "23.12. 14:35",
+      "source": "Yahoo Finance",
+      "title": "Is Fiserv Stock Underperforming the S&P 500?",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ253ai00b0QweXVzeHNtZVhUX0U1NDJSRHcteGwzSU5KaEJ2RERJQ0Q5a2pSUEVkZ1ViZ3VaODZ2SDIyVjd6QTJaVVRSd3haVF9CM2ViZExhX21Xb0hHLVkxSmg5aUM3VlA1OGJSZkhHcVo1TG1rRmxTYTh4eEItekh3QjhDdXdVZldxTTZlV29hVFR0WkZKbkxLSGFzUlBW?oc=5"
     },
     {
       "topic": "zinsen",
