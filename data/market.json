@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-24T17:05+00:00",
+  "updated": "2026-12-24T17:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 54.3,
+      "value": 54.5,
       "prev": 48.7,
       "week": 37.4,
       "rating": "neutral"
     },
     "vix": {
-      "value": 14.98,
+      "value": 14.96,
       "prev": 15.68
     },
     "putCall": {
-      "value": 0.684,
+      "value": 0.686,
       "prev": 0.747,
       "avg1y": 0.7682
     },
@@ -27,7 +27,7 @@
         "2026-12-21": 43.3,
         "2026-12-22": 48.9,
         "2026-12-23": 51.7,
-        "2026-12-24": 54.3
+        "2026-12-24": 54.5
       },
       "vix": {
         "2026-12-11": 23.25,
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 14.98
+        "2026-12-24": 14.96
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -51,7 +51,7 @@
         "2026-12-21": 0.804,
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
-        "2026-12-24": 0.684
+        "2026-12-24": 0.686
       }
     },
     "parts": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 14.2,
+        "score": 15.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 82.6,
+        "score": 83.0,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       43.3,
       48.9,
       51.7,
-      54.3
+      54.5
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          14.98
+          14.96
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-24",
-          54.3
+          54.5
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7435.03,
+      "value": 7429.74,
       "prev": 7378.44,
-      "changePct": 0.77,
+      "changePct": 0.7,
       "date": "2026-12-24",
-      "sma200": 7391.35,
+      "sma200": 7391.33,
       "below200": false
     },
     "move": {
-      "value": 82.74,
+      "value": 82.75,
       "prev": 85.05,
-      "changePct": -2.72,
+      "changePct": -2.7,
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3646.7,
+      "value": 3645.6,
       "prev": 3618.6,
-      "changePct": 0.78,
+      "changePct": 0.75,
       "date": "2026-12-24",
-      "sma50": 3849.84,
-      "diffPct": -5.28
+      "sma50": 3849.81,
+      "diffPct": -5.31
     },
     "oil": {
-      "value": 80.76,
+      "value": 81.16,
       "prev": 81.29,
-      "changePct": -0.65,
+      "changePct": -0.16,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 49734.11,
+      "value": 49700.85,
       "prev": 46998.79,
-      "changePct": 5.82,
+      "changePct": 5.75,
       "date": "2026-12-24",
-      "pct7d": 11.15,
-      "pct30d": -16.71
+      "pct7d": 11.01,
+      "pct30d": -16.82
     },
     "goldOil": {
       "avg1y": 53.89
@@ -3164,20 +3164,15 @@
       "date": "2026-12-23"
     },
     "hySpread": {
-      "value": 3.58,
-      "prev": 3.57,
-      "date": "2026-12-22",
-      "sma50": 3.49,
+      "value": 3.55,
+      "prev": 3.58,
+      "date": "2026-12-23",
+      "sma50": 3.496,
       "chart": [
-        [
-          "2026-01-08",
-          2.76,
-          null
-        ],
         [
           "2026-01-09",
           2.74,
-          2.96
+          null
         ],
         [
           "2026-01-12",
@@ -4428,6 +4423,11 @@
           "2026-12-22",
           3.58,
           3.49
+        ],
+        [
+          "2026-12-23",
+          3.55,
+          3.5
         ]
       ]
     }
@@ -5716,26 +5716,26 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 268.68,
-      "sma50": 272.37,
-      "diffPct": -1.35,
+      "price": 268.52,
+      "sma50": 272.36,
+      "diffPct": -1.41,
       "red": true
     },
     "breadth": {
-      "price": 218.01,
+      "price": 217.98,
       "sma50": 216.47,
-      "diffPct": 0.71,
+      "diffPct": 0.7,
       "red": false
     },
     "credit": {
-      "value": 3.58,
-      "sma50": 3.49,
+      "value": 3.55,
+      "sma50": 3.496,
       "red": true
     },
     "bitcoin": {
-      "price": 49766.01,
-      "sma20": 46556.2,
-      "diffPct": 6.89,
+      "price": 49711.0,
+      "sma20": 46553.45,
+      "diffPct": 6.78,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          49766.0,
-          46556.0
+          49711.0,
+          46553.0
         ]
       ]
     }
@@ -7583,14 +7583,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 54.3,
+      "value": 54.5,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 14.98,
-      "vix3m": 18.73,
-      "limit": 17.79,
+      "vix": 14.94,
+      "vix3m": 18.74,
+      "limit": 17.8,
       "green": true,
       "chart": [
         [
@@ -8599,13 +8599,13 @@
         ],
         [
           "2026-12-24",
-          0.8
+          0.797
         ]
       ]
     },
     "credit": {
-      "value": 3.58,
-      "sma10": 3.737,
+      "value": 3.55,
+      "sma10": 3.727,
       "green": true
     }
   },
@@ -8666,11 +8666,11 @@
   "action": {
     "phase": "HOCH",
     "date": "2026-12-24",
-    "price": 7435.02,
+    "price": 7429.79,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -4.91,
-    "sma200": 7391.35,
+    "drawdownPct": -4.98,
+    "sma200": 7391.33,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -9930,7 +9930,7 @@
       ],
       [
         "2026-12-24",
-        7435.0,
+        7430.0,
         7391.0
       ]
     ]
@@ -15625,10 +15625,10 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "24.12. 17:17",
+      "published": "24.12. 17:33",
       "source": "Bloomberg.com",
-      "title": "S&P 500 Set for Second Weekly Gain on AI Recovery: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
+      "title": "S&P 500 Eyes Back-to-Back Weekly Gains After China Truce Extends",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5"
     },
     {
       "topic": "aktien",
