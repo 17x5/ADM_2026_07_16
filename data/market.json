@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:36+00:00",
+  "updated": "2026-12-24T00:43+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -14,7 +14,7 @@
     "putCall": {
       "value": 0.747,
       "prev": 0.771,
-      "avg1y": 0.7681
+      "avg1y": 0.7683
     },
     "days": {
       "fearGreed": {
@@ -103,10 +103,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-23",
-          14.0
-        ],
         [
           "2025-12-24",
           13.47
@@ -1109,10 +1105,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-23",
-          58.6
-        ],
         [
           "2025-12-24",
           58.0
@@ -2136,30 +2128,30 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3638.8,
-      "prev": 3607.3,
-      "changePct": 0.87,
-      "date": "2026-12-23",
-      "sma50": 3859.47,
-      "diffPct": -5.72
+      "value": 3631.6,
+      "prev": 3618.6,
+      "changePct": 0.36,
+      "date": "2026-12-24",
+      "sma50": 3849.54,
+      "diffPct": -5.66
     },
     "oil": {
-      "value": 81.16,
-      "prev": 84.34,
-      "changePct": -3.77,
-      "date": "2026-12-23",
-      "avg1y": 84.38
+      "value": 81.18,
+      "prev": 81.29,
+      "changePct": -0.14,
+      "date": "2026-12-24",
+      "avg1y": 84.37
     },
     "bitcoin": {
-      "value": 46960.8,
-      "prev": 47983.52,
-      "changePct": -2.13,
-      "date": "2026-12-23",
-      "pct7d": 6.76,
-      "pct30d": -23.28
+      "value": 47061.27,
+      "prev": 47000.47,
+      "changePct": 0.13,
+      "date": "2026-12-24",
+      "pct7d": 5.11,
+      "pct30d": -21.23
     },
     "goldOil": {
-      "avg1y": 54.02
+      "avg1y": 53.98
     }
   },
   "rates": {
@@ -3160,8 +3152,8 @@
     },
     "yieldCurve": {
       "value": 0.17,
-      "prev": 0.16,
-      "date": "2026-12-22"
+      "prev": 0.17,
+      "date": "2026-12-23"
     },
     "hySpread": {
       "value": 3.58,
@@ -5733,20 +5725,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46960.8,
-      "sma20": 46333.92,
-      "diffPct": 1.35,
+      "price": 47061.27,
+      "sma20": 46421.05,
+      "diffPct": 1.38,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
       "confirms": 0,
       "red": false,
       "chart": [
-        [
-          "2025-12-24",
-          87612.0,
-          89006.0
-        ],
         [
           "2025-12-25",
           87235.0,
@@ -7564,8 +7551,13 @@
         ],
         [
           "2026-12-23",
-          46961.0,
-          46334.0
+          47000.0,
+          46336.0
+        ],
+        [
+          "2026-12-24",
+          47061.0,
+          46421.0
         ]
       ]
     }
@@ -9938,11 +9930,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-22",
-    "price": 7318.07,
+    "date": "2026-12-23",
+    "price": 7378.44,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -6.41,
+    "fromPeakPct": -5.63,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer",
@@ -10107,9 +10099,9 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-22",
-      "pct": 0.84,
-      "target": 7694.0,
+      "date": "2026-12-23",
+      "pct": 1.66,
+      "target": 7469.0,
       "active": false,
       "signalDate": "2026-04-13"
     },
@@ -14930,6 +14922,10 @@
       [
         "2026-12-22",
         7318
+      ],
+      [
+        "2026-12-23",
+        7378
       ]
     ]
   },
@@ -15508,10 +15504,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "23.12. 21:20",
+      "published": "23.12. 22:40",
       "source": "Bloomberg.com",
       "title": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "23.12. 19:14",
+      "source": "Yahoo Finance UK",
+      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
     },
     {
       "topic": "aktien",
@@ -15529,17 +15532,10 @@
     },
     {
       "topic": "aktien",
-      "published": "23.12. 13:07",
+      "published": "23.12. 13:14",
       "source": "Yahoo Finance",
-      "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkt5c1o5T2Fsazl4SnlmVFVITWczNThBOGotOUlFRDRwV0xWOE5ISE9xeFpKclRyRmp6cEVfS1BuN0dJaGI1ZU54QW5DY3VOeWczb2pBbUJMbEZ6RjhPX3ZYUVNWSzgxQm12enpGNFU0VEhyLTd3dThJUXUxY2QyTHR1dV9fekhQODF5cEhR?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "23.12. 12:03",
-      "source": "Yahoo Finance",
-      "title": "Stocks: S&P 500 clings to Santa Rally despite tech stocks like Nvidia ruining the party",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQklDZWFQQ0hwbEI1SF9zeGc5YmNrWUNPb3FvU1h2LXZ6cjJfS0RJY0o3eE95cFUtM3ZjdEQ3ZlBmYTBDVGlYSkZ3T1BLRG9VWVFOU0F0a2EtLTg2eUk1c1hnS1JnTkNfUV9XYmlUaHZoZ3A1SGZHWi00NFlxanowVldZTU1KenFCRkJ2Tm5qcHBrN0g1?oc=5"
+      "title": "Is Illumina Stock Outperforming the S&P 500?",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNb1VubXFGMkRqbHhhSjFBWWIyOWFIQXlteG92N0pmQy1qbUViSmFNaWFfbTMyd2FSRzk2dHljc084LVJhMmllc3R1WHBTdTNXNTlWekNuekRjUFVFUnh1MnlnZC1Hb2lBQ2tvRlZQUXVJdDdlbmtxNHU3QmtyOU8xTkMteGJrTUhPbF9qdDBjRW0tRV8tUlJzQ3k4bmxTanVY?oc=5"
     },
     {
       "topic": "zinsen",
