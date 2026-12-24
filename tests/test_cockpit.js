@@ -92,6 +92,11 @@ test("Pfeil: VIX sinkt = grün runter, steigt = rot hoch, kaum = gelb", () => ex
 test("Pfeil: ohne Wochenwert keiner", () => PG.rowTrend(PG.ROWS.VIX, vixDay(14)) === null ? "" : "Pfeil trotz fehlender Daten");
 test("Balken: nur wenn die Farbe zur Ampel passt", () => expect([PG.rowScale(PG.ROWS.VIX, vixDay(14), "green") !== "", PG.rowScale(PG.ROWS.VIX, vixDay(14), "red") === ""].join(), "true,true"));
 test("Wischen: Ring mit Hauptseite", () => /function closePage/.test(html) && /to === keys\.length/.test(html) ? "" : "Ring fehlt");
+// 24.12.2026: Wochencheck beschreibt die Lage
+const WT = vm.runInNewContext("const isNum = Number.isFinite;" + html.match(/^const andList = .*$/m)[0] + html.slice(html.indexOf("const weekLevel ="), html.indexOf("function weekCheckRow")) + "weekText", {});
+const wk = (trend, curve, rates, before) => { const score = trend + curve + rates; return WT({ trend: !!trend, curve: !!curve, rates: !!rates, score, weeks: [...before, score].map((n) => ["d", n]) }); };
+test("Wochencheck: 1 von 3, seit 3 Wochen gelb", () => expect(wk(0, 1, 0, [3, 2, 1]), "Wenig Rückenwind. Die Börse lag unter ihrem langfristigen Trend und die Zinsen bremsten die Aktien. Positiv: Akute Angst gab es nicht. Seit 3 Wochen gelb."));
+test("Wochencheck: Kein Verkaufssignal nur bei 0 von 3", () => expect([wk(0, 0, 0, [1]), wk(1, 0, 0, [1]), wk(1, 1, 1, [1])].map((s) => s.includes("Kein Verkaufssignal")).join(), "true,false,false"));
 test("Umblättern: Kopfzeile bleibt, Indikatorenseite liegt neben der Vorderseite im Buch", () => {
   const i = (s) => html.indexOf(s), ok = i('<header class="header">') < i('id="book"') && i('id="book"') < i('id="front"') && i('id="front"') < i('id="tabsCard"') && i('id="tabsCard"') < i('id="indSheet"');
   return ok ? "" : "Reihenfolge falsch";

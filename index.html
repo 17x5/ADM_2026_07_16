@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-24 | 22:36";</script>
+<script>const APP_VERSION = "2026-12-24 | 22:41";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -2538,6 +2538,22 @@ function bollDetail(model) {
 
 // Wochencheck (24.12.2026): nur Information, zählt nicht für Smileys, Lagebild und Action
 const weekLevel = (n) => !isNum(n) ? "none" : n >= 3 ? "green" : n >= 1 ? "yellow" : "red";
+// Beschreibt die Lage am letzten Wochenschluss statt die Rechenregeln (24.12.2026)
+function weekText(w) {
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const say = [[w.trend, "die Börse lag über ihrem langfristigen Trend", "die Börse lag unter ihrem langfristigen Trend"],
+    [w.rates, "die Zinsen halfen den Aktien", "die Zinsen bremsten die Aktien"],
+    [w.curve, "akute Angst gab es nicht", "die Anleger hatten akute Angst"]];
+  const good = say.filter((x) => x[0]).map((x) => x[1]), bad = say.filter((x) => !x[0]).map((x) => x[2]);
+  const head = ["Gegenwind", "Wenig Rückenwind", "Etwas Rückenwind", "Viel Rückenwind"][w.score];
+  const lv = (w.weeks || []).map((x) => weekLevel(x[1])), now = lv[lv.length - 1];
+  let n = 0;
+  while (n < lv.length && lv[lv.length - 1 - n] === now) n++;
+  const word = { green: "grün", yellow: "gelb", red: "rot" }[now];
+  const since = !word ? "" : n >= lv.length ? ` Seit mindestens ${n} Wochen ${word}.` : n > 1 ? ` Seit ${n} Wochen ${word}.` : ` Neu ${word}.`;
+  const text = !bad.length ? `${cap(andList(good))}.` : `${cap(andList(bad))}.${good.length ? ` Positiv: ${cap(andList(good))}.` : " Kein Verkaufssignal: Früher stand die Börse ein halbes Jahr später meist höher."}`;
+  return `${head}. ${text}${since}`;
+}
 function weekCheckRow(w) {
   const head = (lvl, value) => `<div class="ind-row" data-focus-id="Wochencheck">${dot(lvl)}<span class="ind-row__name">Wochencheck</span><span class="ind-row__val num">${value}</span><span class="arrow-gap"></span>`;
   if (!isNum(w?.score)) return `${head("none", "Keine Daten")}<span class="ind-row__desc">Werte fehlen, nächster Versuch beim nächsten Daten-Update.</span></div>`;
@@ -2546,8 +2562,7 @@ function weekCheckRow(w) {
         <div class="wcheck"><div class="wcheck__parts">${part(w.trend, "Trend")}${part(w.curve, "VIX-Kurve")}${part(w.rates, "Zinsumfeld")}</div>
           <div class="wcheck__weeks" aria-hidden="true">${(w.weeks || []).map((x) => `<i data-level="${weekLevel(x[1])}"></i>`).join("")}</div>
           <div class="wcheck__ends"><span>vor ${(w.weeks || []).length} Wochen</span><span>${isoToDayMonth(w.date)}</span></div></div>
-        <span class="ind-row__desc">Trend: S&P 500 über seinem 200-Tage-Schnitt. VIX-Kurve: VIX unter dem 3-Monats-VIX. Zinsumfeld: inflationsgeschützte US-Anleihen im Plus.
-Es zählt nur der Wochenschluss. 3 = grün, 1-2 = gelb, 0 = rot. Nur zur Information, kein Verkaufssignal: Nach 0 von 3 stand die Börse ein halbes Jahr später meist höher (Test 2007-2026).</span></div>`;
+        <span class="ind-row__desc">${esc(weekText(w))}</span></div>`;
 }
 
 function renderGroupDetail(model, id) {
