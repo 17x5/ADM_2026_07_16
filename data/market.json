@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T19:35+00:00",
+  "updated": "2026-12-24T20:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2151,12 +2151,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 48431.64,
+      "value": 48344.46,
       "prev": 46998.79,
-      "changePct": 3.05,
+      "changePct": 2.86,
       "date": "2026-12-24",
-      "pct7d": 8.17,
-      "pct30d": -18.94
+      "pct7d": 7.98,
+      "pct30d": -19.09
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48430.42,
-      "sma20": 46489.42,
-      "diffPct": 4.18,
+      "price": 48344.46,
+      "sma20": 46485.12,
+      "diffPct": 4.0,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48430.0,
-          46489.0
+          48344.0,
+          46485.0
         ]
       ]
     }
@@ -15627,7 +15627,7 @@
       "topic": "aktien",
       "published": "24.12. 19:35",
       "source": "Bloomberg.com",
-      "title": "S&P 500 Eyes Back-to-Back Weekly Gains After China Truce Extends",
+      "title": "S&P 500 Notches Back-to-Back Weekly Gains as China Truce Extends",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5"
     },
     {
@@ -15706,13 +15706,6 @@
       "source": "Bloomberg.com",
       "title": "From Pimco to BlackRock, the Top Emerging-Market Trades for 2027",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQY2RrSUR2R25VZEVNTEN6Y3JNSExUMkdJNXduMWZFZzJvNE1DOV9Wd05QUDUzUUp6VnlvSzNQUlk3WDRIVzNQb0JuTDAyakp6OFRRMWcxSHVPMlJrZEs0MmJxdHdUWnREaTk3VFVFTHctRzlLSVc0T2g3VFN4QmJLc2VTWjVXZDZPeFVEeUZyNmsySDlVZmtkREdmQlNTbDhhRi1iM1RycFVGclI5OHJqcU9jYmk?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "19.12. 21:00",
-      "source": "Bloomberg.com",
-      "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5"
     }
   ],
   "errors": [],
