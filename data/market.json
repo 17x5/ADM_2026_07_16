@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-24T16:46+00:00",
+  "updated": "2026-12-24T17:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 54.2,
+      "value": 54.3,
       "prev": 48.7,
       "week": 37.4,
       "rating": "neutral"
     },
     "vix": {
-      "value": 14.97,
+      "value": 14.98,
       "prev": 15.68
     },
     "putCall": {
-      "value": 0.682,
+      "value": 0.684,
       "prev": 0.747,
       "avg1y": 0.7682
     },
@@ -27,7 +27,7 @@
         "2026-12-21": 43.3,
         "2026-12-22": 48.9,
         "2026-12-23": 51.7,
-        "2026-12-24": 54.2
+        "2026-12-24": 54.3
       },
       "vix": {
         "2026-12-11": 23.25,
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 14.97
+        "2026-12-24": 14.98
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -51,12 +51,12 @@
         "2026-12-21": 0.804,
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
-        "2026-12-24": 0.682
+        "2026-12-24": 0.684
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 18.6,
+        "score": 18.4,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 14.0,
+        "score": 14.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 82.2,
+        "score": 82.6,
         "rating": "extreme greed"
       }
     },
@@ -99,7 +99,7 @@
       43.3,
       48.9,
       51.7,
-      54.2
+      54.3
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          14.97
+          14.98
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-24",
-          54.2
+          54.3
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7423.59,
+      "value": 7435.03,
       "prev": 7378.44,
-      "changePct": 0.61,
+      "changePct": 0.77,
       "date": "2026-12-24",
-      "sma200": 7391.29,
+      "sma200": 7391.35,
       "below200": false
     },
     "move": {
-      "value": 82.77,
+      "value": 82.74,
       "prev": 85.05,
-      "changePct": -2.68,
+      "changePct": -2.72,
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3648.6,
+      "value": 3646.7,
       "prev": 3618.6,
-      "changePct": 0.83,
+      "changePct": 0.78,
       "date": "2026-12-24",
-      "sma50": 3849.88,
-      "diffPct": -5.23
+      "sma50": 3849.84,
+      "diffPct": -5.28
     },
     "oil": {
-      "value": 80.9,
+      "value": 80.76,
       "prev": 81.29,
-      "changePct": -0.48,
+      "changePct": -0.65,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 49851.55,
+      "value": 49734.11,
       "prev": 46998.79,
-      "changePct": 6.07,
+      "changePct": 5.82,
       "date": "2026-12-24",
-      "pct7d": 11.39,
-      "pct30d": -16.53
+      "pct7d": 11.15,
+      "pct30d": -16.71
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5716,15 +5716,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 268.3,
-      "sma50": 272.36,
-      "diffPct": -1.49,
+      "price": 268.68,
+      "sma50": 272.37,
+      "diffPct": -1.35,
       "red": true
     },
     "breadth": {
-      "price": 217.67,
-      "sma50": 216.46,
-      "diffPct": 0.56,
+      "price": 218.01,
+      "sma50": 216.47,
+      "diffPct": 0.71,
       "red": false
     },
     "credit": {
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49872.32,
-      "sma20": 46561.52,
-      "diffPct": 7.11,
+      "price": 49766.01,
+      "sma20": 46556.2,
+      "diffPct": 6.89,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          49872.0,
-          46562.0
+          49766.0,
+          46556.0
         ]
       ]
     }
@@ -7583,14 +7583,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 54.2,
+      "value": 54.3,
       "min10": 24.0,
       "green": true
     },
     "vixCurve": {
-      "vix": 14.96,
-      "vix3m": 18.69,
-      "limit": 17.76,
+      "vix": 14.98,
+      "vix3m": 18.73,
+      "limit": 17.79,
       "green": true,
       "chart": [
         [
@@ -8664,13 +8664,13 @@
     }
   ],
   "action": {
-    "phase": "ABSTIEG",
+    "phase": "HOCH",
     "date": "2026-12-24",
-    "price": 7423.8,
+    "price": 7435.02,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -5.05,
-    "sma200": 7391.3,
+    "drawdownPct": -4.91,
+    "sma200": 7391.35,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -9930,7 +9930,7 @@
       ],
       [
         "2026-12-24",
-        7424.0,
+        7435.0,
         7391.0
       ]
     ]
@@ -15646,17 +15646,17 @@
     },
     {
       "topic": "aktien",
+      "published": "24.12. 14:00",
+      "source": "Yahoo Finance",
+      "title": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNbGpWQkVvNkxGSHhkT1Z6YnZCMlRHb0QwSDFMNmprQ09qRG1MZ0xGOVluU0lLc19YdWtrUHZMakF1ZDUxOEZ6a2RiZ0Q0c3hzWjc1aEFMVjk5cDF5bkhRRVRveUVhN3E4WWRCdVI1MTM1WnFWb2pwUVp4YUxRcmppU1BSNkFHUEtVUDdJM1F3SnFVRHZiWWR6WEVYWVg3MHBWZ0tzOGNBZkc2SERSQ1RmRlZKcEhCdG9XUFRWM3MtZ1JBZ2Zlb2Y3SENveXVSSEt4cTZ2akw2dVZ6TjlUR3FxcE9iLWozUFVjSk5QcXhLZUVLSkkxcmdYNFZ1dHI?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "24.12. 13:22",
       "source": "Yahoo Finance",
       "title": "The S&P 500’s Best Stock Rarely Repeats. Here’s What History Says About Moderna in 2027.",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZmJUODVVb3pPS292WkpIWEFpNmxEa193SEtwMGJ0ZEtjc0ZZTWFJcHVGemFLVWxUbENGVzBJRDcyRHF0cmZQX1d4XzR0M2VrN1FnSDhiT3BQMk5xd2R3SWFhRXh2X0xMM1loMVE4LXp3b1AyWmN6dUVqYmx0SF9kQ2J0cmx5clVkd0hkZS1iZElKQQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 13:06",
-      "source": "MarketWatch",
-      "title": "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQc1Q4SWVHUW9fOWhCYlhRdlFKUDdJN2NiUWYyTXpLOGpISUpPQjZXR2hrdVNPdHAwZlVITm9fWHBZMS0tbndSWG55MEkzYVE2NWJJWWZtWlhiSTNEeVppRENWdWtPcmxKQVBKWDZTMkJwWjhhZjZONzNOZ1F2cTVvZVZPY0NvMERuWmlMMGRBTnFXUDBIb1ZWc3hMY2l3MVpZZ180WkVTbHpuWmtEQjR5MTdlVUp5Q2E0dmZlWnlGQU5sZFFQVWw1R0ln?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15667,24 +15667,10 @@
     },
     {
       "topic": "zinsen",
-      "published": "23.12. 19:53",
-      "source": "Yahoo Finance",
-      "title": "AHMAD FX Announces Its Gold-Market Analysis",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaHRyUkxHRXZ0bXk2LXItYkR6OFRTeXY4QkpqY2M0WlZpXzRidTNSdEJuN1RVUlVzQWt3TzJLQzJUa2kyN0lJTUtaWkhGN0lRVzM3emctcGdqdHlvSEMzeHllVHBaS2E1b2FPNDBFeVp0YzI3c1hIRnpoTEZ5YXEycnUtRmI3dUZOc0NfRjY5ZmlQempPYVphZHpKQm1wUnB5aHc?oc=5"
-    },
-    {
-      "topic": "zinsen",
       "published": "23.12. 16:42",
       "source": "Yahoo Finance",
       "title": "Fed’s preferred inflation gauge hits 3-year high: ‘Doesn’t appear to be improving’",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTWdrWm5YamRnS1B4Mkh4emo1RkZiTVc2QmpTUURrSGtMaGZNNDhNU2U0Z2hqLWk2dFJRTTZTZlhGR0NvUjNsblJNaTdkQ0xjT0pPSkR0ZnNfcjRESGxiQnFaMFNKdDExcC14b3FhdUppZjZKenA3NURiQ3hSUWUzeUsyMU01dFp4cHp5bVd2QlpQRllpNk42SGxzWElaTFdx?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "23.12. 10:31",
-      "source": "Yahoo! Finance Canada",
-      "title": "US Treasury Bonds: prices, changes, trading volume & daily charts - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9yek1XSXRUOXZiZzBmM0JzQUJEdVZ5R2pOMWFyR3ZGSGdyY2RLNG9IOU5IQnl2VWVCbkRBaXpoM2pDMXRXNjlEUW15UkYwSE94dkNEdC1n?oc=5"
     },
     {
       "topic": "zinsen",
