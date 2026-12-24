@@ -81,6 +81,8 @@ test("07.12.2026: Bitcoin nie grün nach Absturz trotz Tagesplus", () => expect(
 test("Bitcoin ohne 7-Tage-Wert ist grau", () => expect(C.bitcoinLevel({ changePct: 2.1, pct30d: 5 }), "none"));
 // 24.12.2026: Smiley-Fenster und Shiller-KGV
 test("Shiller-KGV: 26 grün, 30 gelb, 35 rot", () => expect([26, 30, 35].map((value) => row(C.buildModel({ ...market(), valuation: { value } }), "Shiller").level).join(), "green,yellow,red"));
+test("MOVE: 82 grün, 90 gelb, 120 rot", () => expect([82, 90, 120].map((value) => row(C.buildModel(market({ quotes: { move: { value, prev: value } } })), "MOVE").level).join(), "green,yellow,red"));
+test("Indikatorseiten: Zeilen wachsen mit dem Text (Gold war abgeschnitten)", () => /\.irow \{[^}]*flex: 0 0 auto/.test(html) ? "" : "feste Zeilenhöhe");
 test("Umblättern: Kopfzeile bleibt, Indikatorenseite liegt neben der Vorderseite im Buch", () => {
   const i = (s) => html.indexOf(s), ok = i('<header class="header">') < i('id="book"') && i('id="book"') < i('id="front"') && i('id="front"') < i('id="tabsCard"') && i('id="tabsCard"') < i('id="indSheet"');
   return ok ? "" : "Reihenfolge falsch";
