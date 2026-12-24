@@ -10,6 +10,11 @@
     "us10y": "above",
     "wave": "A"
   },
-  "pending": {},
+  "pending": {
+    "fw": {
+      "runs": 1,
+      "value": "ok"
+    }
+  },
   "sent": {}
 }
