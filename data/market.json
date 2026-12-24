@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T13:35+00:00",
+  "updated": "2026-12-24T14:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 52.9,
@@ -8,11 +8,11 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.56,
+      "value": 15.43,
       "prev": 15.68
     },
     "putCall": {
-      "value": 0.674,
+      "value": 0.673,
       "prev": 0.747,
       "avg1y": 0.7682
     },
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.56
+        "2026-12-24": 15.43
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -51,7 +51,7 @@
         "2026-12-21": 0.804,
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
-        "2026-12-24": 0.674
+        "2026-12-24": 0.673
       }
     },
     "parts": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.56
+          15.43
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3653.9,
+      "value": 3659.7,
       "prev": 3618.6,
-      "changePct": 0.98,
+      "changePct": 1.14,
       "date": "2026-12-24",
-      "sma50": 3849.98,
-      "diffPct": -5.09
+      "sma50": 3850.1,
+      "diffPct": -4.95
     },
     "oil": {
-      "value": 80.65,
+      "value": 80.54,
       "prev": 81.29,
-      "changePct": -0.79,
+      "changePct": -0.92,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48510.3,
+      "value": 48480.19,
       "prev": 46998.79,
-      "changePct": 3.22,
+      "changePct": 3.15,
       "date": "2026-12-24",
-      "pct7d": 8.35,
-      "pct30d": -18.81
+      "pct7d": 8.28,
+      "pct30d": -18.86
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48507.09,
-      "sma20": 46493.25,
-      "diffPct": 4.33,
+      "price": 48480.19,
+      "sma20": 46491.91,
+      "diffPct": 4.28,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48507.0,
-          46493.0
+          48480.0,
+          46492.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.57,
+      "vix": 15.44,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15512,17 +15512,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "24.12. 14:30",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "24.12. 14:08",
       "source": "Yahoo! Finance Canada",
       "title": "US Stock Market Today: S&P 500 Futures Edge Up On Steady Core PCE And Fed Path",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE51cWRaVmRBX0FPc3BlblNXTzN3eWo3TFFCaVFlYm1NNXJuRXcxaHZnYnV0WEZleVdGd2kyQkRKOWFrZmhVNDNRM0hBeWZieWwtbWo0Um5VY29tRk9FUER1Xzl0eVQ2ZUtXZnlPZnNOVkRWbkhjeFBDUzROX1I?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 13:24",
-      "source": "Bloomberg.com",
-      "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
     },
     {
       "topic": "aktien",
@@ -15558,6 +15558,13 @@
       "source": "Yahoo Finance",
       "title": "AHMAD FX Announces Its Gold-Market Analysis",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaHRyUkxHRXZ0bXk2LXItYkR6OFRTeXY4QkpqY2M0WlZpXzRidTNSdEJuN1RVUlVzQWt3TzJLQzJUa2kyN0lJTUtaWkhGN0lRVzM3emctcGdqdHlvSEMzeHllVHBaS2E1b2FPNDBFeVp0YzI3c1hIRnpoTEZ5YXEycnUtRmI3dUZOc0NfRjY5ZmlQempPYVphZHpKQm1wUnB5aHc?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "23.12. 16:42",
+      "source": "Yahoo Finance",
+      "title": "Fed’s preferred inflation gauge hits 3-year high: ‘Doesn’t appear to be improving’",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTWdrWm5YamRnS1B4Mkh4emo1RkZiTVc2QmpTUURrSGtMaGZNNDhNU2U0Z2hqLWk2dFJRTTZTZlhGR0NvUjNsblJNaTdkQ0xjT0pPSkR0ZnNfcjRESGxiQnFaMFNKdDExcC14b3FhdUppZjZKenA3NURiQ3hSUWUzeUsyMU01dFp4cHp5bVd2QlpQRllpNk42SGxzWElaTFdx?oc=5"
     },
     {
       "topic": "zinsen",
