@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-24 | 22:41";</script>
+<script>const APP_VERSION = "2026-12-24 | 22:51";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -346,7 +346,14 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; }   /* hohes Fenster scrollt (18.12.2026) */
 @keyframes sheetUp { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .sheet__box { animation: none; } }
+.sheet__box { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
 .sheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
+/* Schmales Handy: Titel und ✕ oben, Zeitraum-Knöpfe in eigener Zeile, damit nichts breiter als das Fenster ist (24.12.2026) */
+@media (max-width: 380px) {
+  .sheet__head { flex-wrap: wrap; row-gap: 4px; }
+  .sheet__head > span { flex: 1; min-width: 0; }
+  .sheet__head .pranges { order: 3; flex: 0 0 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .sheet__close { background: none; border: none; color: var(--muted); font-size: 22px; min-width: 44px; min-height: 44px; margin-right: -10px; }
 .sheet__box > * { flex-shrink: 0; }   /* sonst staucht die Maximalhöhe die Kurve (18.12.2026) */
 .sheet svg { display: block; width: 100%; height: auto; }
