@@ -79,7 +79,15 @@ test("Ganz ohne Daten: keine Ampel grün", () => {
 
 test("07.12.2026: Bitcoin nie grün nach Absturz trotz Tagesplus", () => expect(C.bitcoinLevel({ changePct: 2.1, pct7d: -20, pct30d: -37 }), "red"));
 test("Bitcoin ohne 7-Tage-Wert ist grau", () => expect(C.bitcoinLevel({ changePct: 2.1, pct30d: 5 }), "none"));
-test("07.12.2026: Gold-Öl-Ratio nicht dauerrot", () => expect(row(C.buildModel(market({ quotes: { gold: { value: 3776, diffPct: 0 }, oil: { value: 82, avg1y: 70 }, goldOil: { avg1y: 55 } } })), "Gold-Öl").level, "green"));
+// 24.12.2026: Smiley-Fenster und Shiller-KGV
+test("Shiller-KGV: 26 grün, 30 gelb, 35 rot", () => expect([26, 30, 35].map((value) => row(C.buildModel({ ...market(), valuation: { value } }), "Shiller").level).join(), "green,yellow,red"));
+test("Smiley-Fenster: jede Zeile hat einen Indikator", () => {
+  const src = html.slice(html.indexOf("const SHEET = {"), html.indexOf("};", html.indexOf("const SHEET = {")) + 2);
+  const SHEET = vm.runInNewContext(src.replace("const SHEET =", "SHEET =") + "SHEET", {}), m = C.buildModel(market());
+  const names = [...m.groups.flatMap((g) => g.rows).map((r) => r.name), "S&P 500"];   // S&P 500 braucht Kursverlauf, fehlt in den Testdaten
+  return expect([Object.keys(SHEET).join(), SHEET.Stimmung.length, Object.entries(SHEET).filter(([k]) => k !== "Stimmung").flatMap(([, v]) => v).filter(([n]) => !names.includes(n)).map(([n]) => n).join()].join("|"),
+    m.signals.map((s) => s.key).join() + "|7|");
+});
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
 test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0,80 red"); });
 test("Angezeigte Zahl und Farbe passen (Angst & Gier 44,6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });
@@ -288,6 +296,7 @@ test("Lagebild: nervös, Frühwarner rot → Nervosität mit Rissen", () => expe
 const fwCredit = (value) => ({ ...fw(0), credit: { red: true, value, sma50: 3.5 } });
 test("Lagebild: Kredit knapp über Schnitt → stabil, ab 5 % → wackelt", () => expect([3.6, 3.75].map((v) =>
   C.buildModel(market({ fruehwarner: fwCredit(v) })).diag.parts[1].word).join(), "stabil,wackelt"));
+test("Credit Spreads: über 50-Tage-Schnitt rot wie im Frühwarner", () => expect(row(C.buildModel(market({ fruehwarner: fwCredit(3.6) })), "Credit").level, "red"));
 test("Lage und Action: gleiche Antwort zum Fundament", () => expect([3.6, 3.75].map((v) =>
   C.actionContext(C.buildModel(market({ fruehwarner: fwCredit(v) }))).basis).join(), "solide,angespannt"));
 const erSmiley = (code, pct) => { const m = market({ erholung: er(1) }); m.phase = { code, since: "2026-12-01", fromPeakPct: pct, history: [["2026-12-01", code]] };

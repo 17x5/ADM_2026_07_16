@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-24 | 17:45";</script>
+<script>const APP_VERSION = "2026-12-24 | 21:28";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -118,11 +118,6 @@ button:disabled { cursor: default; }
 
 /* Smiley-Reihe */
 .signals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3px; padding: 4px 3px 6px; }
-/* Gesamt-Score-Balken unter der Kopfzeile */
-.score-bar { position: relative; height: 8px; margin: 6px 12px 0; border-radius: 999px;
-  background: linear-gradient(to right, var(--red) 0 34%, var(--yellow) 34% 67%, var(--green) 67% 100%); }
-.score-bar__marker { position: absolute; top: -3px; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px;
-  background: #fff; box-shadow: 0 0 0 3px var(--card); }
 .signal { background: none; border: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; min-height: 44px; min-width: 0; }
 /* Name darf nur an &shy; umbrechen (Früh-warner); feste Höhe hält die Zeilen darunter auf einer Linie */
 .signal__name { font-size: clamp(10px, 2.7vw, 11.5px); font-weight: 600; line-height: 13px; height: 26px; display: flex; align-items: center; text-align: center; hyphens: manual; }
@@ -369,6 +364,24 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .wcheck__weeks { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; }
 .wcheck__weeks i { height: 12px; border-radius: 2px; background: var(--lc); }
 .wcheck__ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.app { position: relative; }
+.weekbar { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; width: 100%; background: none; border: 0; padding: 7px 12px 5px; }
+.weekbar[hidden] { display: none; }
+.weekbar i { height: 10px; border-radius: 2px; background: var(--lc); }
+.isheet { position: absolute; z-index: 5; display: flex; flex-direction: column; border-color: var(--lc); }
+.isheet[hidden] { display: none; }
+.isheet__head { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 0 12px; font-weight: 700; font-size: 15px; }
+.isheet__head button { background: none; border: 0; color: var(--text); font-size: 18px; width: 44px; height: 40px; }
+.isheet__list { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; flex: 1; min-height: 0; overflow-y: auto; }
+.irow { display: grid; grid-template-columns: 116px minmax(0, 1fr); flex: 0 0 auto; min-height: 54px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card-inset); color: var(--text); font: inherit; text-align: left; }
+.irow b { grid-row: 1 / 3; background: var(--lc); color: #0B0E13; font-size: 14px; display: flex; align-items: center; padding: 0 8px; }
+.isheet__list[data-dense] { gap: 5px; }
+.isheet__list[data-dense] .irow { min-height: 47px; }
+.isheet__list[data-dense] .irow__v { padding-top: 3px; }
+.isheet__list[data-dense] .irow__t { padding-bottom: 3px; }
+.irow__v { font-size: 15px; font-weight: 700; padding: 6px 10px 0; display: flex; justify-content: space-between; }
+.irow__v i { font-style: normal; color: var(--accent); }
+.irow__t { font-size: 12px; line-height: 1.3; color: var(--muted); padding: 1px 10px 6px; }
 </style>
 </head>
 <body>
@@ -395,7 +408,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
     <div class="status-bar" id="overallBar" role="status" data-tab="lage" data-focus="lage">Gesamt: –</div>
-    <div class="score-bar" id="scoreBar" aria-hidden="true"><span class="score-bar__marker" id="scoreMarker"></span></div>
+    <button type="button" class="weekbar" id="weekBar" data-tab="ind" data-open="weitere" data-focus="Wochencheck" aria-label="Verlauf 26 Wochen, öffnet die Indikatoren"></button>
     <div class="signals" id="signals"></div>
   </section>
 
@@ -406,6 +419,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   </section>
 
   <section class="etfs" id="etfs" aria-label="ETFs"></section>
+  <section class="card isheet" id="indSheet" aria-label="Indikatoren zum Smiley" hidden></section>
 
   <section class="card" id="tabsCard" aria-label="Details">
     <div class="tablist" role="tablist" id="tablist"></div>
@@ -464,9 +478,9 @@ const T = {
   strength:     { yellow: 75, red: 35, lowerIsWorse: true },
   hySpread:     { yellow: 3.5, red: 5 },                  // High-Yield-Aufschlag in Prozentpunkten
   move:         { yellow: 70,  red: 110 },
+  cape:         { yellow: 30, red: 35 },
   us10y:        { yellow: 4.75, red: 5 },   // US-Rendite 10 J (22.12.2026): nur Anzeige, zählt nicht
   yieldCurve:   { yellow: 0.5, red: 0, lowerIsWorse: true },
-  goldOilRatio: { yellow: 15,  red: 30 },                  // Abstand zum eigenen 1-Jahres-Schnitt in %
   oil:          { yellow: 20,  red: 35 },                 // Abstand zum 1-Jahres-Schnitt in %, beidseitig
   gold:         { yellow: 3,   red: 7 },                  // Abstand zum 50-Tage-Schnitt in %, beidseitig (Flucht in Sicherheit ODER Notverkäufe)
   bitcoin7d:    { yellow: -5,  red: -10, lowerIsWorse: true },   // Veränderung in %, der schlechtere der beiden Werte zählt
@@ -1095,8 +1109,6 @@ function buildModel(m) {
   (m.history || []).forEach((h) => { h.mphase = phaseAt(m.phase, h.date); });
   const fwLevel = fruehwarnerLevel(m.fruehwarner);
   const erLevel = erholungLevel(m.erholung);
-  const ratio = isNum(q.gold?.value) && isNum(q.oil?.value) && q.oil.value > 0 ? q.gold.value / q.oil.value : null;
-  const ratioDiff = isNum(ratio) && isNum(q.goldOil?.avg1y) ? rd((ratio / q.goldOil.avg1y - 1) * 100, 1) : null;
   const oilDiff = isNum(q.oil?.value) && isNum(q.oil?.avg1y) ? rd((q.oil.value / q.oil.avg1y - 1) * 100, 1) : null;
   const goldDiff = rd(q.gold?.diffPct, 1);   // Abstand zum 50-Tage-Schnitt in %
   const vixRatio = isNum(m.erholung?.vixCurve?.vix) && m.erholung.vixCurve.vix3m > 0 ? rd(m.erholung.vixCurve.vix / m.erholung.vixCurve.vix3m, 2) : null;
@@ -1115,7 +1127,7 @@ function buildModel(m) {
       row("Marktphase", mp ? MPHASE[mp.code].label : "–", mp ? MPHASE[mp.code].level : "none", PHASE_DESC, null, m.action?.chart ? "sp500" : null),
     ]},
     { id: "finanz", name: "Finanzsystem: Steckt es sich an?", rows: [
-      row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", level(rd(r.hySpread?.value, 2), T.hySpread), "Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
+      row("Credit Spreads", isNum(r.hySpread?.value) ? fmt(r.hySpread.value, 2) + " %" : "–", fw.credit?.red ? "red" : level(rd(r.hySpread?.value, 2), T.hySpread), "Rot über dem 50-Tage-Schnitt (wie im Frühwarner) oder ab 5 %. Aufschlag von Hochzinsanleihen gegenüber Staatsanleihen. Steigt er, wächst der Stress im Kreditmarkt.", trend(r.hySpread?.value, r.hySpread?.prev), "credit"),
       row("Finanzstress", fmt(macro.stress?.value, 2), level(rd(macro.stress?.value, 2), T.stress), "Index der St. Louis Fed aus 18 Werten (Zinsen, Kreditaufschläge, Volatilität). 0 = Durchschnitt. Minuswert = weniger Stress als normal: Kredite fliessen, Risikoaufschläge sind tief, das Finanzsystem ist ruhig (je tiefer, desto entspannter). Über 0 erhöht, über 1 deutlicher Stress. Ein sehr tiefer Wert ist kein Kaufsignal. Wöchentlich.", trend(macro.stress?.value, macro.stress?.prev), "stress"),
       row("Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) : "–", fwSig(fw.smallCaps), "Russell 2000 (kleine US-Firmen) gegen den 50-Tage-Schnitt. Darunter: Frühwarner rot, die Risikobereitschaft sinkt."),
       row("Breiter Markt", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) : "–", fwSig(fw.breadth), "S&P 500 gleichgewichtet (RSP) gegen den 50-Tage-Schnitt. Darunter: Frühwarner rot, nur noch wenige grosse Aktien tragen den Markt."),
@@ -1133,15 +1145,12 @@ function buildModel(m) {
         `S&P 500 in 10 Handelstagen. Grün ab +6 % nach einem Rücksetzer: Es geht kräftig vorwärts.${isNum(m.phase?.thrust?.target) ? ` Nötig am nächsten Handelstag: Schluss ab ${fmt(m.phase.thrust.target, 0)}.` : ""} Bestätigt eine Wende, sagt sie nicht voraus. Zählt nicht für den Smiley, löst aber eine Push-Meldung aus.`),
     ]},
     { id: "weitere", name: "Weitere (zählen nicht fürs Lagebild)", rows: [
-      row("Markt-Schwung", isNum(score("market_momentum_sp500")) ? `${Math.round(score("market_momentum_sp500"))} / 100` : "–", level(score("market_momentum_sp500"), T.momentum), "S&P 500 im Vergleich zu seinem 125-Tage-Schnitt (CNN)."),
-      row("Marktbreite (CNN)", isNum(breadth) ? `${Math.round(breadth)} / 100` : "–", level(breadth, T.breadth), "Fliesst mehr Volumen in steigende oder in fallende Aktien? Bis 50 gelb, bis 35 rot."),
-      row("Aktien-Stärke", isNum(score("stock_price_strength")) ? `${Math.round(score("stock_price_strength"))} / 100` : "–", level(score("stock_price_strength"), T.strength), "Aktien auf 52-Wochen-Hochs im Vergleich zu Tiefs."),
       row("MOVE-Index", fmt(q.move?.value, 1), level(rd(q.move?.value, 1), T.move), "Erwartete Schwankung von US-Staatsanleihen, das Gegenstück zum VIX.", trend(q.move?.value, q.move?.prev)),
+      row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(isNum(goldDiff) ? Math.abs(goldDiff) : null, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt. Starker Anstieg = Flucht in Sicherheit, starker Fall = Notverkäufe. Ab ±3 % gelb, ab ±7 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
+      row("Shiller-KGV", isNum(m.valuation?.value) ? fmt(m.valuation.value, 1) : "–", level(rd(m.valuation?.value, 1), T.cape), "Wie teuer sind US-Aktien, gemessen am Gewinn der letzten 10 Jahre? Mittelwert seit 1990: 26. Ab 30 gelb = teuer, ab 35 rot = sehr teuer. Kein Kauf- oder Verkaufssignal: Teuer kann jahrelang teuer bleiben. Es dämpft aber die Erwartung für die nächsten 10 Jahre."),
       row("US-Rendite 10 J", isNum(r.us10y?.value) ? fmt(r.us10y.value, 2) + " %" : "–", level(rd(r.us10y?.value, 2), T.us10y),
         "Rendite 10-jähriger US-Staatsanleihen. Börsen-Faustregel: ab 5 % werden Anleihen eine echte Alternative zu Aktien. Gelb ab 4,75 %, rot ab 5 %. Zählt nicht, weil ein Test 1962–2026 danach kein erhöhtes Crash-Risiko zeigt.",
         trend(r.us10y?.value, r.us10y?.prev, false, 0.5), "us10y"),
-      row("Gold-Öl-Ratio", isNum(ratio) ? `${fmt(ratio, 1)} : 1 · ${fmtPct(ratioDiff)}` : "–", level(ratioDiff, T.goldOilRatio), "So viele Fass Öl kostet eine Unze Gold. Prozent = Abstand zum 1-Jahres-Schnitt. Starker Anstieg = Krisenstimmung. Ab +15 % gelb, ab +30 % rot."),
-      row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(isNum(goldDiff) ? Math.abs(goldDiff) : null, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt. Starker Anstieg = Flucht in Sicherheit, starker Fall = Notverkäufe. Ab ±3 % gelb, ab ±7 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
       row("Öl (WTI)", isNum(q.oil?.value) ? `${fmt(q.oil.value, 2)} USD · ${fmtPct(oilDiff)}` : "–", level(isNum(oilDiff) ? Math.abs(oilDiff) : null, T.oil), "Spiegel der globalen Energienachfrage. Prozent = Abstand zum 1-Jahres-Schnitt. Ab ±20 % gelb, ab ±35 % rot.", trend(q.oil?.value, q.oil?.prev, oilDiff < 0)),
     ]},
   ];
@@ -1604,12 +1613,37 @@ function renderHeader(model) {
 }
 
 
+// Fenster je Smiley: Name = Ampel, daneben Wert und Kurztext. Farben im Frühwarner und in der Erholung wie die Punkte unter dem Smiley.
+const SHEET = {
+  Puls: [["VIX", "VIX", "Angst-Index. Unter 20 ruhig, über 25 Stress."], ["VIX-Kurve", "VIX-Kurve", "Bis 0,95 entspannt, über 1 akute Angst."], ["MOVE-Index", "MOVE", "Wie der VIX, aber für US-Staatsanleihen."]],
+  Schutz: [["Put/Call", "Put/Call", "Absicherung. Tief = ruhig."], ["Gold", "Gold", "Sicherer Hafen. Prozent zum 50-Tage-Schnitt."]],
+  Stimmung: [["market_momentum_sp500", "Markt-Schwung", "S&P 500 zum 125-Tage-Schnitt"], ["stock_price_strength", "Aktien-Stärke", "52-Wochen-Hochs gegen Tiefs"], ["stock_price_breadth", "Marktbreite", "Volumen in steigenden Aktien"], ["put_call_options", "Put/Call", "Absicherung mit Optionen"], ["market_volatility_vix", "VIX", "Erwartete Schwankung"], ["junk_bond_demand", "Junk Bonds", "Nachfrage nach Risikoanleihen"], ["safe_haven_demand", "Safe Haven", "Aktien gegen Staatsanleihen"]],
+  Fruehwarner: [["Small Caps", "Small Caps", "Kleine US-Firmen gegen den 50-Tage-Schnitt."], ["Breiter Markt", "Breiter Markt", "Durchschnittsaktie gegen den 50-Tage-Schnitt."], ["Credit Spreads", "Kredit", "Risikoaufschlag. Rot = über dem 50-Tage-Schnitt."], ["Bitcoin 7 / 30 Tage", "Bitcoin", "Risikolust. Rot = unter 20-Tage-Schnitt und Angst."]],
+  Phase: [["S&P 500", "S&P 500", "Grün bis 5 % unter dem Hoch."], ["Finanzstress", "Finanzstress", "Unter 0 = weniger Stress als normal."], ["Rezessionssignal", "Rezession", "Ab 0,5 Rezession wahrscheinlich."], ["Zinskurve 10J–2J", "Zinskurve", "Unter 0 = Rezessionswarnung."], ["US-Rendite 10 J", "US-Rendite", "Ab 5 % Konkurrenz für Aktien."], ["Öl (WTI)", "Öl", "Prozent zum 1-Jahres-Schnitt."], ["Shiller-KGV", "Shiller-KGV", "Ab 30 teuer, ab 35 sehr teuer."]],
+  Erholung: [["Angst dreht", "Angst dreht", "Angst & Gier steigt wieder aus der Angstzone."], ["Kredit beruhigt", "Kredit", "Aufschlag unter dem 10-Tage-Schnitt."], ["VIX entspannt", "VIX", "Klar unter dem 3-Monats-VIX."], ["Kursschub", "Kursschub", "S&P 500 in 10 Tagen. Ziel +6 %."]],
+};
+const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? "neutral" : v <= 75 ? "Gier" : "extreme Gier";   // Stufen wie CNN
+function openSheet(model, key) {
+  const s = model.signals.find((x) => x.key === key), rows = model.groups.flatMap((g) => g.rows), el = $("indSheet"), w = model.raw.fruehwarner || {};
+  const fwLevel = key === "Fruehwarner" ? { "Small Caps": fwSig(w.smallCaps), "Breiter Markt": fwSig(w.breadth), "Credit Spreads": redGreen(w.credit), "Bitcoin 7 / 30 Tage": btcLight(w.bitcoin) } : {};
+  const a = $("phaseCard"), b = $("etfs");
+  el.dataset.level = s.level; el.dataset.key = key;
+  el.style.left = `${a.offsetLeft}px`; el.style.width = `${a.offsetWidth}px`; el.style.top = `${a.offsetTop}px`; el.style.height = `${b.offsetTop + b.offsetHeight - a.offsetTop}px`;
+  el.innerHTML = `<div class="isheet__head"><span>${key === "Stimmung" && isNum(model.raw.sentiment?.fearGreed?.value) ? `Angst & Gier: ${fmt(model.raw.sentiment.fearGreed.value, 0)} · ${moodWord(Math.round(model.raw.sentiment.fearGreed.value))}` : s.name.replace("&shy;", "")}</span><button type="button" data-sheet-close aria-label="Schliessen">✕</button></div>
+    <div class="isheet__list"${SHEET[key].length > 6 ? " data-dense" : ""}>${SHEET[key].map(([n, label, text]) => { const pv = model.raw.sentiment?.parts?.[n]?.score;   // Stimmung: Teil von Angst & Gier, gleiche Ampelregel wie der Gesamtwert
+      const x = key === "Stimmung" ? { value: isNum(pv) ? `${Math.round(pv)} · ${moodWord(Math.round(pv))}` : "–", level: isNum(pv) ? fearGreedLevel(Math.round(pv)) : "none" } : rows.find((r) => r.name === n); if (!x) return "";
+      const val = key === "Fruehwarner" && n.startsWith("Bitcoin") && isNum(w.bitcoin?.price) ? `${fmt(w.bitcoin.price, 0)} USD` : x.value.replace(/ \(.*/, "");
+      const tag = x.chart ? `button type="button" data-action="chart" data-chart="${x.chart}"` : "div";
+      return `<${tag} class="irow" data-level="${fwLevel[n] || x.level}"><b>${esc(label)}</b><span class="irow__v num">${esc(val)}${x.chart ? '<i aria-hidden="true">›</i>' : ""}</span><span class="irow__t">${esc(text)}</span></${tag.split(" ")[0]}>`; }).join("")}</div>`;
+  el.hidden = false;
+}
+
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
   // Kopfzeile zeigt das Lagebild statt nur der Farbe; Farbe und Prozent bleiben
   $("overallBar").textContent = `${model.diag.level !== "none" ? model.diag.title : `Gesamt: ${LEVEL_TEXT[model.overall]}`}${isNum(model.score.pct) ? ` · ${model.score.pct} %` : ""}`;
-  $("scoreBar").hidden = !isNum(model.score.pct);
-  $("scoreMarker").style.left = `${Math.max(3, Math.min(97, model.score.pct ?? 0))}%`;
+  $("weekBar").hidden = !model.raw.weekcheck?.weeks?.length;
+  $("weekBar").innerHTML = (model.raw.weekcheck?.weeks || []).map((x) => `<i data-level="${weekLevel(x[1])}"></i>`).join("");
   $("signalsCard").dataset.level = model.overall;
   $("appTitle").dataset.level = model.overall;
   const pos = (k) => erLight(k, model.raw);   // Erholung: grün = erfüllt, gelb = auf dem Weg, rot = läuft weg
@@ -1622,7 +1656,7 @@ function renderSignals(model) {
       : s.recovery
       ? `<span class="signal__value num" style="color:${COLOR[pos("thrust")] || COLOR.none}">${isNum(model.raw.phase?.thrust?.pct) ? fmtPct(model.raw.phase.thrust.pct, 1).replace(/\s%$/, "%") : ""}</span>`   // Kursschub; Erholungs-Punkte stehen eine Zeile tiefer, auf Höhe der Frühwarner-Punkte
       : `<span class="signal__value num">${esc(s.value)}</span>`;
-    return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
+    return `<button type="button" class="signal" data-sheet="${s.key}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
       ${value}${s.lights && s.btcValue ? fwDots : s.calm ? `<span class="signal__range">kein Rück&shy;schlag</span>` : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("credit"), "Kredit beruhigt")}${dot(pos("vixCurve"), "VIX entspannt")}</span>` : `<span class="signal__range num"${/\d - \d/.test(s.range || "") ? ' data-nowrap' : ""}>${s.range || ""}</span>`}${arrowFor(s)}</button>`;
   }).join("");
@@ -2443,6 +2477,7 @@ function renderAll(model) {
   renderPanel(model);
   renderAlert(model);
   fitPhaseHeight(model);
+  if (!$("indSheet").hidden) openSheet(model, $("indSheet").dataset.key);   // offenes Smiley-Fenster mit neuen Daten füllen
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -2460,6 +2495,9 @@ function bindEvents() {
     if (id) ev.target.open ? openKeeps.add(id) : openKeeps.delete(id);
   }, true);
   document.addEventListener("click", (ev) => {
+    const sh = ev.target.closest("[data-sheet]");
+    if (sh && model) { const el = $("indSheet"); if (!el.hidden && el.dataset.key === sh.dataset.sheet) el.hidden = true; else openSheet(model, sh.dataset.sheet); return; }
+    if (ev.target.closest("[data-sheet-close]")) { $("indSheet").hidden = true; return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);

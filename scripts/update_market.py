@@ -798,6 +798,34 @@ def load_week_check() -> dict:
                       yahoo_adjusted("TIP"), datetime.now(timezone.utc))
 
 
+# ── Shiller-KGV (24.12.2026) ── nur Information, 1-mal pro Tag, Quelle: Datei von Robert Shiller
+SHILLER_PAGE = "https://shillerdata.com/"
+
+
+def parse_shiller(rows: list[list]) -> dict:
+    """Letzte Zeile mit Wert. Datum steht als 2026.1 für Oktober, 2026.01 für Januar; Spalte 13 = CAPE."""
+    good = [r for r in rows if isinstance(r[0], float) and isinstance(r[12], float)]
+    year, month = f"{good[-1][0]:.2f}".split(".")
+    value = good[-1][12]
+    if not 5 < value < 80 or not 1 <= int(month) <= 12:
+        raise ValueError(f"unplausibel: {good[-1][0]} / {value}")
+    return {"value": rnd(value), "date": f"{year}-{month}-01"}
+
+
+def load_valuation(old: dict | None) -> dict:
+    today = datetime.now(timezone.utc).date().isoformat()
+    if old and old.get("checked") == today:
+        return old
+    import xlrd   # nur hier nötig, installiert im Workflow
+    page = get(SHILLER_PAGE).decode("utf-8", "ignore")
+    link = re.search(r'(?:https?:)?//[^"\s]+/ie_data\.xls[^"\s]*', page)
+    if not link:
+        raise ValueError("Link zur Datei fehlt")
+    url = link.group(0).replace("&amp;", "&")
+    sheet = xlrd.open_workbook(file_contents=get(url if url.startswith("http") else "https:" + url)).sheet_by_name("Data")
+    return {**parse_shiller([sheet.row_values(i) for i in range(sheet.nrows)]), "checked": today}
+
+
 def check_data(result: dict) -> list[str]:
     """Meldet veraltete Werte und auffällige Sprünge. Der Text vor dem Doppelpunkt erscheint im Cockpit."""
     today, found = datetime.now(timezone.utc).date(), []
@@ -813,6 +841,8 @@ def check_data(result: dict) -> list[str]:
     for key, q in (result["etfs"] or {}).items():
         if q.get("stale") or age(q["date"]) > MAX_AGE_DAYS:
             found.append(f"ETF {key} veraltet: {q['date']}")
+    if result.get("valuation") and age(result["valuation"]["date"]) > 100:
+        found.append(f"Shiller-KGV veraltet: {result['valuation']['date']}")
     if result["sentiment"] and age(max(result["sentiment"]["days"]["vix"])) > MAX_AGE_DAYS:
         found.append("CNN veraltet: " + max(result["sentiment"]["days"]["vix"]))
     return found
@@ -841,6 +871,7 @@ def main() -> int:
         "phase": safe(lambda: load_phase(rates, sentiment), "Marktphase", errors),
         "macro": safe(load_macro, "Konjunktur", errors),
         "weekcheck": safe(load_week_check, "Wochencheck", errors) or old.get("weekcheck"),   # bei Ausfall letzter Stand
+        "valuation": safe(lambda: load_valuation(old.get("valuation")), "Shiller-KGV", errors) or old.get("valuation"),
         "news": safe(lambda: load_news(errors), "News", errors),
         "errors": errors,
     }

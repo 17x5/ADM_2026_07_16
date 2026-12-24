@@ -120,3 +120,13 @@ assert wc("2026-12-18", "2026-12-19T08:00", lambda i: 900 - i, lambda i: 30, lam
 assert um.month_momentum(weekdays("2025-01-01", "2026-12-24", lambda i: 100 + i))[-1][0] == "2026-11-30"   # Dezember läuft noch
 assert um.month_momentum(weekdays("2025-01-01", "2026-12-31", lambda i: 100 + i))[-1][0] == "2026-12-31"
 print("Wochencheck: alle Tests bestanden")
+
+# 24.12.2026: Shiller-KGV
+pad = lambda d, v: [d] + [""] * 11 + [v]
+assert um.parse_shiller([["Date"] + [""] * 12, pad(2026.09, 40.3), pad(2026.1, 40.27)]) == {"value": 40.27, "date": "2026-10-01"}
+assert um.parse_shiller([pad(2026.01, 39.0), pad(2026.02, "NA")])["date"] == "2026-01-01"
+try:
+    um.parse_shiller([pad(2026.12, 383.0)])
+    raise SystemExit("unplausibler Wert nicht erkannt")
+except ValueError:
+    print("Shiller-KGV ok")

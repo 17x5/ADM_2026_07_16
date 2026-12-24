@@ -25,6 +25,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Excel-Leser für das Shiller-KGV
+        continue-on-error: true            # fehlt er, bleibt nur das Shiller-KGV auf dem letzten Stand
+        run: pip install -q xlrd==2.0.1
+
       - name: Werte holen
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # optional, sonst CSV-Export
