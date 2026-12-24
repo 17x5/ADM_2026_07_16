@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:05+00:00",
+  "updated": "2026-12-24T12:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.55,
+      "value": 15.57,
       "prev": 15.68
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.55
+        "2026-12-24": 15.57
       },
       "putCall": {
         "2026-12-10": 0.862,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.55
+          15.57
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3658.8,
+      "value": 3654.7,
       "prev": 3618.6,
-      "changePct": 1.11,
+      "changePct": 1.0,
       "date": "2026-12-24",
-      "sma50": 3850.08,
-      "diffPct": -4.97
+      "sma50": 3850.0,
+      "diffPct": -5.07
     },
     "oil": {
-      "value": 81.14,
+      "value": 80.57,
       "prev": 81.29,
-      "changePct": -0.18,
+      "changePct": -0.89,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48253.94,
+      "value": 48352.1,
       "prev": 46998.79,
-      "changePct": 2.67,
+      "changePct": 2.88,
       "date": "2026-12-24",
-      "pct7d": 7.78,
-      "pct30d": -19.24
+      "pct7d": 8.0,
+      "pct30d": -19.07
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48253.94,
-      "sma20": 46480.6,
-      "diffPct": 3.82,
+      "price": 48352.1,
+      "sma20": 46485.51,
+      "diffPct": 4.02,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48254.0,
-          46481.0
+          48352.0,
+          46486.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.54,
+      "vix": 15.57,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15512,6 +15512,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "24.12. 13:06",
+      "source": "MarketWatch",
+      "title": "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQc1Q4SWVHUW9fOWhCYlhRdlFKUDdJN2NiUWYyTXpLOGpISUpPQjZXR2hrdVNPdHAwZlVITm9fWHBZMS0tbndSWG55MEkzYVE2NWJJWWZtWlhiSTNEeVppRENWdWtPcmxKQVBKWDZTMkJwWjhhZjZONzNOZ1F2cTVvZVZPY0NvMERuWmlMMGRBTnFXUDBIb1ZWc3hMY2l3MVpZZ180WkVTbHpuWmtEQjR5MTdlVUp5Q2E0dmZlWnlGQU5sZFFQVWw1R0ln?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "24.12. 12:25",
       "source": "Bloomberg.com",
       "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
@@ -15533,17 +15540,10 @@
     },
     {
       "topic": "aktien",
-      "published": "24.12. 05:48",
-      "source": "Yahoo! Finance Canada",
-      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "23.12. 19:21",
-      "source": "Yahoo Finance UK",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
+      "published": "23.12. 23:19",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMUNLWlVCaEdwNG02VWFaeEpxUlRyaGdTVWphS0RGeDNpMkJlUkt6NWZpSEUzTGZUSUJWVEV2cGdlYkRRWUtnejhKNHB1eEJnNHVnc2MtUy1VTkstYmZnRzdEay12MHRycWlQelB5UzdmOHhaS2lna0VZaG9KZW95RzAyX0sxSlFEY3FvUWQyUVUzZjR6?oc=5"
     },
     {
       "topic": "zinsen",
