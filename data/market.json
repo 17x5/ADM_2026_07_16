@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T18:35+00:00",
+  "updated": "2026-12-24T19:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2130,33 +2130,33 @@
       "below200": false
     },
     "move": {
-      "value": 82.73,
+      "value": 82.74,
       "prev": 85.05,
-      "changePct": -2.73,
+      "changePct": -2.72,
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3651.4,
+      "value": 3646.7,
       "prev": 3618.6,
-      "changePct": 0.91,
+      "changePct": 0.78,
       "date": "2026-12-24",
-      "sma50": 3849.93,
-      "diffPct": -5.16
+      "sma50": 3849.84,
+      "diffPct": -5.28
     },
     "oil": {
-      "value": 80.91,
+      "value": 80.93,
       "prev": 81.29,
-      "changePct": -0.47,
+      "changePct": -0.44,
       "date": "2026-12-24",
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 48648.8,
+      "value": 48450.95,
       "prev": 46998.79,
-      "changePct": 3.51,
+      "changePct": 3.09,
       "date": "2026-12-24",
-      "pct7d": 8.45,
-      "pct30d": -18.73
+      "pct7d": 8.22,
+      "pct30d": -18.91
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5722,9 +5722,9 @@
       "red": true
     },
     "breadth": {
-      "price": 217.87,
+      "price": 217.85,
       "sma50": 216.47,
-      "diffPct": 0.65,
+      "diffPct": 0.64,
       "red": false
     },
     "credit": {
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48557.56,
-      "sma20": 46495.78,
-      "diffPct": 4.43,
+      "price": 48450.95,
+      "sma20": 46490.45,
+      "diffPct": 4.22,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48558.0,
-          46496.0
+          48451.0,
+          46490.0
         ]
       ]
     }
@@ -15625,7 +15625,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "24.12. 17:33",
+      "published": "24.12. 19:35",
       "source": "Bloomberg.com",
       "title": "S&P 500 Eyes Back-to-Back Weekly Gains After China Truce Extends",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5"
