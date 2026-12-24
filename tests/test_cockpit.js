@@ -83,6 +83,15 @@ test("Bitcoin ohne 7-Tage-Wert ist grau", () => expect(C.bitcoinLevel({ changePc
 test("Shiller-KGV: 26 grün, 30 gelb, 35 rot", () => expect([26, 30, 35].map((value) => row(C.buildModel({ ...market(), valuation: { value } }), "Shiller").level).join(), "green,yellow,red"));
 test("MOVE: 82 grün, 90 gelb, 120 rot", () => expect([82, 90, 120].map((value) => row(C.buildModel(market({ quotes: { move: { value, prev: value } } })), "MOVE").level).join(), "green,yellow,red"));
 test("Indikatorseiten: Zeilen wachsen mit dem Text (Gold war abgeschnitten)", () => /\.irow \{[^}]*flex: 0 0 auto/.test(html) ? "" : "feste Zeilenhöhe");
+// 24.12.2026: Pfeil, Lagetext und Balken je Zeile
+const pageCode = html.slice(html.indexOf("const SHEET = {"), html.indexOf("const ROW_ARROW"));
+const PG = vm.runInNewContext(`const isNum = Number.isFinite, FW_BAND = 1, T = ${JSON.stringify(C.T)}, rd = (v, d = 0) => Number(v.toFixed(d)), fmt = (v, d = 0) => v.toFixed(d), fmtPct = (v, d = 0) => v.toFixed(d) + " %", putCallLimits = () => ({ yellow: 0.77, red: 0.85 }), moodWord = (v) => v < 25 ? "extreme Angst" : "neutral";` + pageCode + "({ SHEET, ROWS, rowTrend, rowScale })", {});
+test("Indikatorseiten: jede Zeile hat Regeln", () => Object.values(PG.SHEET).flat().filter(([n]) => !PG.ROWS[n]).map(([n]) => n).join());
+const vixDay = (v) => ({ sentiment: { vix: { value: v } } });
+test("Pfeil: VIX sinkt = grün runter, steigt = rot hoch, kaum = gelb", () => expect([14, 26, 20.5].map((v) => { const x = PG.rowTrend(PG.ROWS.VIX, { ...vixDay(v), week: vixDay(20) }); return x.dir + x.level; }).join(), "runtergreen,hochred,gleichyellow"));
+test("Pfeil: ohne Wochenwert keiner", () => PG.rowTrend(PG.ROWS.VIX, vixDay(14)) === null ? "" : "Pfeil trotz fehlender Daten");
+test("Balken: nur wenn die Farbe zur Ampel passt", () => expect([PG.rowScale(PG.ROWS.VIX, vixDay(14), "green") !== "", PG.rowScale(PG.ROWS.VIX, vixDay(14), "red") === ""].join(), "true,true"));
+test("Wischen: Ring mit Hauptseite", () => /function closePage/.test(html) && /to === keys\.length/.test(html) ? "" : "Ring fehlt");
 test("Umblättern: Kopfzeile bleibt, Indikatorenseite liegt neben der Vorderseite im Buch", () => {
   const i = (s) => html.indexOf(s), ok = i('<header class="header">') < i('id="book"') && i('id="book"') < i('id="front"') && i('id="front"') < i('id="tabsCard"') && i('id="tabsCard"') < i('id="indSheet"');
   return ok ? "" : "Reihenfolge falsch";

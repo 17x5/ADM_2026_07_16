@@ -123,10 +123,25 @@ print("Wochencheck: alle Tests bestanden")
 
 # 24.12.2026: Shiller-KGV
 pad = lambda d, v: [d] + [""] * 11 + [v]
-assert um.parse_shiller([["Date"] + [""] * 12, pad(2026.09, 40.3), pad(2026.1, 40.27)]) == {"value": 40.27, "date": "2026-10-01"}
+assert um.parse_shiller([["Date"] + [""] * 12, pad(2026.09, 40.3), pad(2026.1, 40.27)]) == {"value": 40.27, "prev": 40.3, "date": "2026-10-01"}
 assert um.parse_shiller([pad(2026.01, 39.0), pad(2026.02, "NA")])["date"] == "2026-01-01"
 try:
     um.parse_shiller([pad(2026.12, 383.0)])
     raise SystemExit("unplausibler Wert nicht erkannt")
 except ValueError:
     print("Shiller-KGV ok")
+
+# 24.12.2026: Tagesauszug für die Tendenzpfeile
+import tempfile  # noqa: E402
+dd = {"2026-12-16": {"a": 1}, "2026-12-17": {"a": 2}, "2026-12-18": {"a": 3}}
+assert um.week_ago(dd, "2026-12-24") == {"date": "2026-12-17", "a": 2}
+assert um.week_ago(dd, "2026-12-30") == {"date": "2026-12-18", "a": 3}
+assert um.week_ago(dd, "2027-01-15") is None                       # zu alt: lieber kein Pfeil
+m = {"quotes": {"sp500": {"value": 7431, "date": "2026-12-24", "chart": [1]}}, "sentiment": {"parts": {"x": {"score": 18, "rating": "f"}}}, "rates": None}
+x = um.daily_extract(m)
+assert x["quotes"]["sp500"] == {"value": 7431} and x["sentiment"]["parts"] == {"x": {"score": 18}} and "rates" not in x, x
+um.DAILY_FILE = Path(tempfile.mkdtemp()) / "daily.json"
+um.DAILY_FILE.write_text(json.dumps(dd), encoding="utf-8")
+assert um.update_daily(m)["a"] == 2 and list(json.loads(um.DAILY_FILE.read_text(encoding="utf-8")))[-1] == "2026-12-24"
+assert um.update_daily({"quotes": None}) is None
+print("Tagesauszug ok")

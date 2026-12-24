@@ -30,6 +30,7 @@ from urllib.request import Request, urlopen
 
 # ── Konfiguration ─────────────────────────────────────────────
 OUT_FILE = Path("data/market.json")
+DAILY_FILE = Path("data/daily.json")     # ein kleiner Auszug pro Handelstag (24.12.2026), Grundlage für die Tendenzpfeile
 CHARTS_FILE = Path("data/charts.json")   # lange Verläufe für die Chart-Fenster (22.12.2026), lädt das Cockpit erst beim Öffnen
 LONG_YEARS = 10
 DAILY_DAYS = 400      # jüngster Teil Tag für Tag, älter: 1 Punkt pro Woche
@@ -809,12 +810,12 @@ def parse_shiller(rows: list[list]) -> dict:
     value = good[-1][12]
     if not 5 < value < 80 or not 1 <= int(month) <= 12:
         raise ValueError(f"unplausibel: {good[-1][0]} / {value}")
-    return {"value": rnd(value), "date": f"{year}-{month}-01"}
+    return {"value": rnd(value), "prev": rnd(good[-2][12]) if len(good) > 1 else None, "date": f"{year}-{month}-01"}
 
 
 def load_valuation(old: dict | None) -> dict:
     today = datetime.now(timezone.utc).date().isoformat()
-    if old and old.get("checked") == today:
+    if old and old.get("checked") == today and "prev" in old:
         return old
     import xlrd   # nur hier nötig, installiert im Workflow
     page = get(SHILLER_PAGE).decode("utf-8", "ignore")
@@ -824,6 +825,51 @@ def load_valuation(old: dict | None) -> dict:
     url = link.group(0).replace("&amp;", "&")
     sheet = xlrd.open_workbook(file_contents=get(url if url.startswith("http") else "https:" + url)).sheet_by_name("Data")
     return {**parse_shiller([sheet.row_values(i) for i in range(sheet.nrows)]), "checked": today}
+
+
+# ── Tagesauszug (24.12.2026) ── gleicher Aufbau wie market.json, nur die Zahlen für die Tendenzpfeile
+DAILY_KEEP = {
+    "sentiment": {"fearGreed": ["value"], "vix": ["value"], "putCall": ["value", "avg1y"], "parts": None},
+    "quotes": {"sp500": ["value"], "move": ["value"], "gold": ["value", "diffPct"], "oil": ["value", "avg1y"], "bitcoin": ["value", "pct30d"]},
+    "rates": {"hySpread": ["value"], "yieldCurve": ["value"], "us10y": ["value"]},
+    "fruehwarner": {"smallCaps": ["diffPct"], "breadth": ["diffPct"], "credit": ["value", "sma50"], "bitcoin": ["price", "diffPct"]},
+    "erholung": {"fearTurn": ["value"], "vixCurve": ["vix", "vix3m"], "credit": ["value", "sma10"]},
+    "action": ["drawdownPct"], "macro": {"sahm": ["value"], "stress": ["value"]}, "valuation": ["value"],
+}
+
+
+def daily_extract(m: dict) -> dict:
+    def pick(src, keep):
+        if not isinstance(src, dict):
+            return None
+        if isinstance(keep, list):
+            return {k: src[k] for k in keep if src.get(k) is not None}
+        if keep is None:   # CNN-Teile: nur der Score
+            return {k: {"score": v.get("score")} for k, v in src.items() if isinstance(v, dict)}
+        return {k: x for k, v in keep.items() if (x := pick(src.get(k), v))}
+    out = pick(m, DAILY_KEEP)
+    thrust = ((m.get("phase") or {}).get("thrust") or {}).get("pct")
+    return {**out, **({"phase": {"thrust": {"pct": thrust}}} if thrust is not None else {})}
+
+
+def week_ago(days: dict, today: str) -> dict | None:
+    """Letzter Handelstag, der mindestens 7 Tage zurückliegt (höchstens 12, sonst lieber kein Pfeil)."""
+    gap = lambda d: (date.fromisoformat(today) - date.fromisoformat(d)).days
+    good = [d for d in days if 7 <= gap(d) <= 12]
+    return {"date": max(good), **days[max(good)]} if good else None
+
+
+def update_daily(result: dict) -> dict | None:
+    day = ((result.get("quotes") or {}).get("sp500") or {}).get("date")
+    if not day:
+        return None
+    try:
+        days = json.loads(DAILY_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        days = {}
+    days[day] = daily_extract(result)
+    DAILY_FILE.write_text(json.dumps(dict(sorted(days.items())), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return week_ago(days, day)
 
 
 def check_data(result: dict) -> list[str]:
@@ -877,6 +923,7 @@ def main() -> int:
     }
     if sentiment and (result["quotes"] or {}).get("sp500"):   # Marktbreite von heute, morgen ein Vortag
         result["today"] = {"date": result["quotes"]["sp500"]["date"], "breadth": sentiment["parts"]["stock_price_breadth"]["score"]}
+    result["week"] = safe(lambda: update_daily(result), "Tagesauszug", errors) or old.get("week")
     errors.extend(safe(lambda: check_data(result), "Datenprüfung", errors) or [])
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

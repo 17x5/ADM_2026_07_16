@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-24 | 21:56";</script>
+<script>const APP_VERSION = "2026-12-24 | 22:23";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -45,6 +45,7 @@
    ════════════════════════════════════════════════════════════ */
 * { box-sizing: border-box; }
 html, body { overflow-x: hidden; }
+html { overscroll-behavior-y: contain; }   /* Runterziehen lädt neue Zahlen statt die Seite neu (24.12.2026) */
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-text-size-adjust: 100%; }
 a { color: var(--accent); }
 button, input, select { font-family: inherit; }
@@ -373,14 +374,20 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
-.book[data-turn] :is(.front, .leaf) { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
+.front { touch-action: pan-y; }
+.book[data-turn]:not([data-leaf]) .front, .book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
 .book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
-.book[data-turn="on"] :is(.front, .leaf) { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
+.book[data-turn="on"]:not([data-leaf]) .front, .book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
 .book[data-turn="on"]::after { animation: shade .6s linear both; }
-.book[data-turn="back"] :is(.front, .leaf) { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
+.book[data-turn="back"]:not([data-leaf]) .front, .book[data-turn="back"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
 .book[data-turn="back"]::after { animation: shade .6s linear reverse both; }
 @keyframes turn { from { transform: rotateY(0); filter: brightness(1); } to { transform: rotateY(-100deg); filter: brightness(.45); } }
 @keyframes shade { from { opacity: .6; } to { opacity: 0; } }
+.pull { height: 0; margin-bottom: calc(-1 * var(--gap)); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.pull[data-ready] { color: var(--green-text); }
+.pull i { font-style: normal; transition: transform .2s; }
+.pull[data-ready] i { transform: rotate(180deg); }
+.pull:not([data-drag]) { transition: height .25s; }
 .isheet { --chip: clamp(104px, 31vw, 122px); touch-action: pan-y; display: flex; flex-direction: column; border-color: var(--lc); min-height: calc(100svh - 116px); }
 .isheet__head { display: flex; align-items: center; gap: 10px; padding: 8px 4px 8px 12px; font-weight: 700; font-size: 18px; }
 .isheet__head span { flex: 1; }
@@ -388,9 +395,14 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .isheet__list { display: flex; flex-direction: column; gap: 8px; padding: 0 10px 10px; flex: 1; }
 .irow { display: grid; grid-template-columns: var(--chip) minmax(0, 1fr); align-content: center; flex: 0 0 auto; min-height: 60px; padding: 7px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card-inset); color: var(--text); font: inherit; text-align: left; position: relative; }
 .irow b { position: absolute; inset: 0 auto 0 0; width: var(--chip); background: var(--lc); color: #0B0E13; font-size: 15px; display: flex; align-items: center; padding: 0 10px; line-height: 1.15; }
-.irow__v { grid-column: 2; font-size: 17px; font-weight: 700; padding: 0 10px; display: flex; justify-content: space-between; }
-.irow__v i { font-style: normal; color: var(--accent); }
-.irow__t { grid-column: 2; font-size: 13px; line-height: 1.3; color: var(--muted); padding: 2px 10px 0; }
+.irow__v { grid-column: 2; font-size: 17px; font-weight: 700; padding: 0 10px; display: flex; align-items: center; gap: 8px; }
+.irow__v i { font-style: normal; color: var(--accent); margin-left: auto; }
+.irow__a { flex: none; color: var(--lc); }
+.irow__t { grid-column: 2; font-size: 13px; line-height: 1.3; color: var(--text-2); padding: 1px 10px 0; }
+.irow__bar { grid-column: 2; position: relative; height: 5px; margin: 8px 10px 3px; }
+.irow__bar i { position: absolute; top: 0; bottom: 0; background: var(--lc); opacity: .55; border-radius: 1px; }
+.irow__bar em { position: absolute; top: -3px; width: 5px; height: 11px; margin-left: -2.5px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px var(--card-inset); }
+.isheet__foot { margin: 0; padding: 0 12px 10px; font-size: 12px; color: var(--muted); text-align: center; }
 .isheet__dots { display: flex; justify-content: center; gap: 7px; padding: 0 0 10px; }
 .isheet__dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--line); }
 .isheet__dots i[data-on] { background: var(--text); }
@@ -419,6 +431,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
   <section class="ai-error" id="aiErrorBox" role="alert" hidden></section>
 
+  <div class="pull" id="pull" aria-hidden="true"><i>↓</i><span id="pullText"></span></div>
   <div class="book" id="book">
   <div class="front" id="front">
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
@@ -1632,21 +1645,86 @@ function renderHeader(model) {
 
 // Fenster je Smiley: Name = Ampel, daneben Wert und Kurztext. Farben im Frühwarner und in der Erholung wie die Punkte unter dem Smiley.
 const SHEET = {
-  Puls: [["VIX", "VIX", "Angst-Index. Gelb ab 20, rot ab 25."], ["VIX-Kurve", "VIX-Kurve", "VIX zu 3-Monats-VIX. Gelb ab 0,95, rot ab 1."], ["MOVE-Index", "MOVE", "Schwankung der US-Anleihen. Gelb ab 90, rot ab 120."]],
-  Schutz: [["Put/Call", "Put/Call", "Absicherung. Tief = ruhig."], ["Gold", "Gold", "Abstand zum 50-Tage-Schnitt. Gelb ab ±3 %, rot ab ±7 %."]],
-  Stimmung: [["market_momentum_sp500", "Markt-Schwung", "S&P 500 zum 125-Tage-Schnitt"], ["stock_price_strength", "Aktien-Stärke", "52-Wochen-Hochs gegen Tiefs"], ["stock_price_breadth", "Marktbreite", "Volumen in steigenden Aktien"], ["put_call_options", "Put/Call", "Gier = wenig Absicherung"], ["market_volatility_vix", "VIX", "Zum 50-Tage-Schnitt"], ["junk_bond_demand", "Junk Bonds", "Nachfrage nach Risikoanleihen"], ["safe_haven_demand", "Safe Haven", "Aktien gegen Staatsanleihen"]],
-  Fruehwarner: [["Small Caps", "Small Caps", "Kleine Firmen zum 50-Tage-Schnitt. Gelb bis ±1 %, darunter rot."], ["Breiter Markt", "Breiter Markt", "Durchschnittsaktie zum 50-Tage-Schnitt. Gelb bis ±1 %, darunter rot."], ["Credit Spreads", "Kredit", "Risikoaufschlag. Rot über dem 50-Tage-Schnitt."], ["Bitcoin 7 / 30 Tage", "Bitcoin", ""]],
-  Phase: [["S&P 500", "S&P 500", "Grün bis 5 % unter dem Hoch."], ["Finanzstress", "Finanz\u00adstress", "0 = normal. Gelb ab 0, rot ab 1."], ["Rezessionssignal", "Rezession", "Gelb ab 0,3, rot ab 0,5."], ["Zinskurve 10J–2J", "Zinskurve", "Gelb bis 0,5, rot bis 0."], ["US-Rendite 10 J", "US-Rendite", "Gelb ab 4,75 %, rot ab 5 %."], ["Öl (WTI)", "Öl", "Zum 1-Jahres-Schnitt. Gelb ab ±20 %, rot ab ±35 %."], ["Shiller-KGV", "Shiller-KGV", "Bewertung. Gelb ab 30, rot ab 35."]],
-  Erholung: [["Angst dreht", "Angst dreht", "Angst & Gier war unter 25 und steigt wieder."], ["Kredit beruhigt", "Kredit", "Grün unter dem 10-Tage-Schnitt."], ["VIX entspannt", "VIX", "Grün 5 % unter dem 3-Monats-VIX."], ["Kursschub", "Kursschub", "S&P 500 in 10 Tagen. Grün ab +6 %."]],
+  Puls: [["VIX", "VIX"], ["VIX-Kurve", "VIX-Kurve"], ["MOVE-Index", "MOVE"]],
+  Schutz: [["Put/Call", "Put/Call"], ["Gold", "Gold"]],
+  Stimmung: [["market_momentum_sp500", "Markt-Schwung"], ["stock_price_strength", "Aktien-Stärke"], ["stock_price_breadth", "Marktbreite"], ["put_call_options", "Put/Call"], ["market_volatility_vix", "VIX"], ["junk_bond_demand", "Junk Bonds"], ["safe_haven_demand", "Safe Haven"]],
+  Fruehwarner: [["Small Caps", "Small Caps"], ["Breiter Markt", "Breiter Markt"], ["Credit Spreads", "Kredit"], ["Bitcoin 7 / 30 Tage", "Bitcoin"]],
+  Phase: [["S&P 500", "S&P 500"], ["Finanzstress", "Finanz\u00adstress"], ["Rezessionssignal", "Rezession"], ["Zinskurve 10J–2J", "Zinskurve"], ["US-Rendite 10 J", "US-Rendite"], ["Öl (WTI)", "Öl"], ["Shiller-KGV", "Shiller-KGV"]],
+  Erholung: [["Angst dreht", "Angst dreht"], ["Kredit beruhigt", "Kredit"], ["VIX entspannt", "VIX"], ["Kursschub", "Kursschub"]],
 };
-// Texte, die vom Tageswert abhängen (24.12.2026)
-const sheetText = (n, text, model) => {
-  const b = model.raw.fruehwarner?.bitcoin, lim = model.pcLim;
-  if (n === "Bitcoin 7 / 30 Tage") return b ? `${b.below ? "Unter" : "Über"} dem 20-Tage-Schnitt. In 30 Tagen ${fmtPct(model.raw.quotes?.bitcoin?.pct30d, 0)}.` : "";
-  if (n === "Put/Call" && lim) return `Absicherung. Gelb ab ${fmt(lim.yellow, 2)}, rot ab ${fmt(lim.red, 2)}.`;
-  if (n === "S&P 500" && isNum(model.raw.action?.drawdownPct)) return `${fmt(Math.abs(model.raw.action.drawdownPct), 1)} % unter dem Hoch. Grün bis 5 % oder klar über dem 200-Tage-Schnitt.`;
-  return text;
+
+// Indikatorseiten (24.12.2026): je Zeile Wert, Pfeil (Veränderung in 1 Woche), ein Satz zur Lage und ein Balken mit den Ampelgrenzen.
+//   pos  = Zahl auf dem Balken       move = Zahl für den Pfeil (sonst pos)      flat = so wenig gilt als stabil
+//   good = "tief", "hoch" oder die Mitte, zu der es gut ist                     say  = [grün, gelb, rot] oder Funktion
+//   zones = [Anfang, [Ende, Farbe], …]
+const G = "green", Y = "yellow", R = "red";
+const pctOf = (a, b) => isNum(a) && isNum(b) && b !== 0 ? (a / b - 1) * 100 : null;
+const up = (t, from, to) => [from, [t.yellow, G], [t.red, Y], [to, R]];
+const both = (t, to) => [-to, [-t.red, R], [-t.yellow, Y], [t.yellow, G], [t.red, Y], [to, R]];
+const side = (x, word) => `${word}, ${fmt(Math.abs(x), 0)} % ${x >= 0 ? "über" : "unter"} Schnitt`;
+const cnn = (key, low, mid, high) => ({ pos: (m) => m.sentiment?.parts?.[key]?.score, flat: 5, good: 50, zones: () => [0, [25, R], [45, Y], [55, G], [100, Y]],
+  say: (x) => { const v = Math.round(x), w = moodWord(v); return `${w[0].toUpperCase()}${w.slice(1)}: ${v < 45 ? low : v <= 55 ? mid : high}`; } });
+const ROWS = {
+  "VIX": { pos: (m) => m.sentiment?.vix?.value, flat: 1, good: "tief", zones: () => up(T.vix, 10, 40), say: ["Ruhig, wenig Angst", "Nervös, mehr Schwankung", "Stress an der Börse"] },
+  "VIX-Kurve": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.vix3m) / 100 + 1 || null, flat: 0.03, good: "tief", zones: () => up(T.vixCurve, 0.7, 1.2), say: ["Keine akute Angst", "Kurzfristig angespannt", "Akute Angst"] },
+  "MOVE-Index": { pos: (m) => m.quotes?.move?.value, flat: 4, good: "tief", zones: () => up(T.move, 50, 160), say: ["Anleihen sind ruhig", "Anleihen sind unruhig", "Stress bei Anleihen"] },
+  "Put/Call": { pos: (m) => m.sentiment?.putCall?.value, flat: 0.03, good: "tief", zones: (m) => up(putCallLimits(m.sentiment?.putCall?.avg1y), 0.5, 1.1), say: ["Kaum Absicherung gefragt", "Mehr Absicherung als sonst", "Viele sichern sich ab"] },
+  "Gold": { pos: (m) => m.quotes?.gold?.diffPct, move: (m) => m.quotes?.gold?.value, flatPct: 1, good: 0, zones: () => both(T.gold, 12), show: (m) => `${fmt(m.quotes.gold.value, 0)} $`,
+    say: (x) => Math.abs(x) < T.gold.yellow ? "Ruhig, nahe am Schnitt" : side(x, x > 0 ? "Gesucht" : "Schwach") },
+  market_momentum_sp500: cnn("market_momentum_sp500", "schwacher Schwung", "normaler Schwung", "starker Schwung"),
+  stock_price_strength: cnn("stock_price_strength", "wenige neue Hochs", "Hochs und Tiefs ausgeglichen", "viele neue Hochs"),
+  stock_price_breadth: cnn("stock_price_breadth", "wenige Aktien steigen", "ausgeglichen", "viele Aktien steigen"),
+  put_call_options: cnn("put_call_options", "viel Absicherung", "normale Absicherung", "kaum Absicherung"),
+  market_volatility_vix: cnn("market_volatility_vix", "hohe Schwankung", "normale Schwankung", "tiefe Schwankung"),
+  junk_bond_demand: cnn("junk_bond_demand", "Risiko wird gemieden", "normale Nachfrage", "Risiko ist gesucht"),
+  safe_haven_demand: cnn("safe_haven_demand", "Flucht in Anleihen", "ausgeglichen", "Aktien bevorzugt"),
+  "Small Caps": { pos: (m) => m.fruehwarner?.smallCaps?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Kleine Firmen sind stark", "Nahe am Durchschnitt", "Kleine Firmen sind schwach"] },
+  "Breiter Markt": { pos: (m) => m.fruehwarner?.breadth?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Viele Aktien ziehen mit", "Nahe am Durchschnitt", "Nur wenige Aktien tragen"] },
+  "Credit Spreads": { pos: (m) => pctOf(m.fruehwarner?.credit?.value, m.fruehwarner?.credit?.sma50), move: (m) => m.fruehwarner?.credit?.value, flat: 0.08, good: "tief", zones: () => [-20, [0, G], [20, R]],
+    say: (x, lvl) => lvl === G ? "Kein Stress bei Krediten" : x <= 5 ? "Risiko leicht teurer als üblich" : "Risiko deutlich teurer" },
+  "Bitcoin 7 / 30 Tage": { pos: (m) => m.fruehwarner?.bitcoin?.diffPct, move: (m) => m.fruehwarner?.bitcoin?.price, flatPct: 3, good: "hoch", zones: (m, lvl) => [-20, [0, lvl], [20, G]], show: (m) => `${fmt(m.fruehwarner.bitcoin.price / 1000, 1)}k $`,
+    say: (x, lvl, m) => lvl === R ? "Flucht aus dem Risiko" : lvl === Y ? "Risikolust sinkt" : x < 0 ? "Schwach, aber ohne Warnung" : (m.quotes?.bitcoin?.pct30d ?? 0) <= -10 ? `Fängt sich, 30 Tage ${fmtPct(m.quotes.bitcoin.pct30d, 0)}` : "Risikolust ist da" },
+  "S&P 500": { pos: (m) => m.action?.drawdownPct, move: (m) => m.quotes?.sp500?.value, flatPct: 1, good: "hoch", zones: () => [-30, [-20, R], [-5, Y], [0, G]], say: (x) => x > -0.5 ? "Am Höchststand" : `${fmt(-x, 1)} % unter dem Hoch` },
+  "Finanzstress": { pos: (m) => m.macro?.stress?.value, last: (m) => m.macro?.stress?.prev, flat: 0.05, good: "tief", zones: () => up(T.stress, -1.5, 3), say: ["Weniger Stress als normal", "Mehr Stress als normal", "Finanzsystem unter Druck"] },
+  "Rezessionssignal": { pos: (m) => m.macro?.sahm?.value, last: (m) => m.macro?.sahm?.prev, flat: 0.05, good: "tief", zones: () => up(T.sahm, -0.3, 1), say: ["Kein Rezessionssignal", "Arbeitsmarkt schwächelt", "Rezession wahrscheinlich"] },
+  "Zinskurve 10J–2J": { pos: (m) => m.rates?.yieldCurve?.value, flat: 0.05, good: "hoch", zones: () => [-1, [0, R], [0.5, Y], [2, G]], say: ["Normal, keine Warnung", "Flach, leicht auffällig", "Verkehrt: Rezessionswarnung"] },
+  "US-Rendite 10 J": { pos: (m) => m.rates?.us10y?.value, flat: 0.05, good: "tief", zones: () => up(T.us10y, 3.5, 6), say: ["Kaum Konkurrenz für Aktien", "Anleihen werden attraktiv", "Starke Konkurrenz für Aktien"] },
+  "Öl (WTI)": { pos: (m) => pctOf(m.quotes?.oil?.value, m.quotes?.oil?.avg1y), move: (m) => m.quotes?.oil?.value, flatPct: 2, good: 0, zones: () => both(T.oil, 50), show: (m) => `${fmt(m.quotes.oil.value, 0)} $`,
+    say: (x) => Math.abs(x) < T.oil.yellow ? "Preis ist normal" : side(x, x > 0 ? "Teuer" : "Billig") },
+  "Shiller-KGV": { pos: (m) => m.valuation?.value, last: (m) => m.valuation?.prev, flat: 0.3, good: "tief", zones: () => up(T.cape, 15, 45), say: ["Normal bewertet", "Aktien sind teuer", "Aktien sind sehr teuer"] },
+  "Angst dreht": { pos: (m) => m.erholung?.fearTurn?.value, flat: 5, good: "hoch", zones: () => [0, [25, R], [100, G]], say: ["Die Angst lässt nach", "Erste Besserung", "Noch keine Wende"] },
+  "Kredit beruhigt": { pos: (m) => pctOf(m.erholung?.credit?.value, m.erholung?.credit?.sma10), move: (m) => m.erholung?.credit?.value, flat: 0.08, good: "tief", zones: () => [-15, [0, G], [15, R]], show: (m) => `${fmt(m.erholung.credit.value, 2)} %`, say: ["Kredite entspannen sich", "Noch nicht entspannt", "Kredite werden teurer"] },
+  "VIX entspannt": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.limit), move: (m) => m.erholung?.vixCurve?.vix, flat: 1, good: "tief", zones: (m, lvl) => [-30, [0, G], [30, lvl === R ? R : Y]], say: ["Klar entspannt", "Noch nicht entspannt", "Die Angst nimmt zu"] },
+  "Kursschub": { pos: (m) => m.phase?.thrust?.pct, flat: 1, good: "hoch", zones: () => [-10, [0, R], [6, Y], [12, G]], say: ["Kräftiger Schub nach oben", "Leichtes Plus, noch kein Schub", "Kein Schub, Kurse fallen"] },
 };
+// Pfeil: Richtung des Werts; Farbe: grün = gut für die Lage, rot = schlecht, gelb = stabil
+function rowTrend(c, m) {
+  const num = c.move || c.pos, now = num(m), old = c.last ? c.last(m) : m.week ? num(m.week) : null;
+  if (!isNum(now) || !isNum(old)) return null;
+  const d = c.flatPct ? pctOf(now, old) : now - old;
+  if (Math.abs(d) < (c.flatPct || c.flat)) return { dir: "gleich", level: Y };
+  let good = c.good === "tief" ? d < 0 : d > 0;
+  if (isNum(c.good)) {
+    const a = c.pos(m), b = m.week ? c.pos(m.week) : null;
+    if (!isNum(a) || !isNum(b)) return { dir: d > 0 ? "hoch" : "runter", level: Y };
+    const nearer = Math.abs(b - c.good) - Math.abs(a - c.good);
+    if (Math.abs(nearer) < (c.flat || 1)) return { dir: d > 0 ? "hoch" : "runter", level: Y };   // gleich weit von der Mitte: weder besser noch schlechter
+    good = nearer > 0;
+  }
+  return { dir: d > 0 ? "hoch" : "runter", level: good ? G : R };
+}
+// Balken nur, wenn seine Farbe an der Marke zur Ampel passt (manche Ampeln haben eine Zusatzregel)
+function rowScale(c, m, lvl) {
+  const x = c.pos(m), z = c.zones(m, lvl);
+  if (!isNum(x)) return "";
+  const from = z[0], to = z[z.length - 1][0], v = Math.min(to, Math.max(from, x)), pc = (n) => Math.round((n - from) / (to - from) * 1000) / 10;
+  const near = z.slice(1).filter(([end, col], i) => col === lvl && v <= end + 1e-9 && v >= (i ? z[i][0] : from) - 1e-9);
+  if (!near.length) return "";
+  const parts = z.slice(1).map(([end, col], i) => `<i style="left:${pc(i ? z[i][0] : from)}%;right:${rd(100 - pc(end), 1)}%" data-level="${col}"></i>`).join("");
+  return `<span class="irow__bar" aria-hidden="true">${parts}<em style="left:${Math.min(98, Math.max(2, pc(v)))}%"></em></span>`;
+}
+const ROW_ARROW = { hoch: ["M4 16 16 4M7 4h9v9", "steigt"], gleich: ["M2 10h16M12 4l6 6-6 6", "stabil"], runter: ["M4 4 16 16M16 7v9H7", "sinkt"] };
+const rowArrow = (tr) => tr ? `<svg class="irow__a" data-level="${tr.level}" viewBox="0 0 20 20" width="17" height="17" role="img" aria-label="${ROW_ARROW[tr.dir][1]}"><path d="${ROW_ARROW[tr.dir][0]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
 const glue = (s) => String(s).replace(/ %/g, "\u00a0%");   // Zahl und % nie trennen
 const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? "neutral" : v <= 75 ? "Gier" : "extreme Gier";   // Stufen wie CNN
 function openSheet(model, key) {
@@ -1655,13 +1733,17 @@ function openSheet(model, key) {
   el.dataset.level = s.level; el.dataset.key = key;
   el.innerHTML = `<div class="isheet__head">${smiley(s.level, 32)}<span>${key === "Stimmung" && isNum(model.raw.sentiment?.fearGreed?.value) ? `Angst & Gier: ${fmt(model.raw.sentiment.fearGreed.value, 0)} · ${moodWord(Math.round(model.raw.sentiment.fearGreed.value))}` : s.name.replace("&shy;", "")}</span><button type="button" data-sheet-close aria-label="Zurückblättern">✕</button></div>
     <div class="isheet__dots" aria-hidden="true">${Object.keys(SHEET).map((k) => `<i${k === key ? " data-on" : ""}></i>`).join("")}</div>
-    ${key === "Stimmung" ? '<p class="isheet__note muted fs13">Grün = neutral, rot = extreme Angst, gelb = dazwischen oder Gier.</p>' : ""}
     ${s.calm ? '<p class="isheet__note">Kein Rückschlag: Der Markt steht nahe am Hoch, es gibt nichts zu erholen. Die Signale erscheinen wieder nach einem Rücksetzer.</p>' : ""}
-    <div class="isheet__list">${(s.calm ? [] : SHEET[key]).map(([n, label, text]) => { const pv = model.raw.sentiment?.parts?.[n]?.score;   // Stimmung: Teil von Angst & Gier, gleiche Ampelregel wie der Gesamtwert
-      const x = key === "Stimmung" ? { value: isNum(pv) ? `${Math.round(pv)} · ${moodWord(Math.round(pv))}` : "–", level: isNum(pv) ? fearGreedLevel(Math.round(pv)) : "none" } : rows.find((r) => r.name === n); if (!x) return "";
-      const val = key === "Fruehwarner" && n.startsWith("Bitcoin") && isNum(w.bitcoin?.price) ? `${fmt(w.bitcoin.price, 0)} USD` : x.value.replace(/ \(.*/, "");
+    <div class="isheet__list">${(s.calm ? [] : SHEET[key]).map(([n, label]) => {
+      const c = ROWS[n], pv = model.raw.sentiment?.parts?.[n]?.score;   // Stimmung: Teil von Angst & Gier, gleiche Ampelregel wie der Gesamtwert
+      const x = key === "Stimmung" ? { value: isNum(pv) ? `${Math.round(pv)}` : "–", level: isNum(pv) ? fearGreedLevel(Math.round(pv)) : "none" } : rows.find((r) => r.name === n);
+      if (!x) return "";
+      const lvl = fwLevel[n] || x.level, pos = c.pos(model.raw), known = isNum(pos) && lvl !== "none";
+      const val = known && c.show ? c.show(model.raw) : x.value.replace(/ \(.*/, "");
+      const say = !known ? "Keine Daten" : typeof c.say === "function" ? c.say(pos, lvl, model.raw) : c.say[[G, Y, R].indexOf(lvl)];
       const tag = x.chart ? `button type="button" data-action="chart" data-chart="${x.chart}"` : "div";
-      return `<${tag} class="irow" data-level="${fwLevel[n] || x.level}"><b>${esc(label)}</b><span class="irow__v num">${esc(glue(val))}${x.chart ? '<i aria-hidden="true">›</i>' : ""}</span><span class="irow__t">${esc(glue(sheetText(n, text, model)))}</span></${tag.split(" ")[0]}>`; }).join("")}</div>`;
+      return `<${tag} class="irow" data-level="${lvl}"><b>${esc(label)}</b><span class="irow__v num"><span>${esc(glue(val))}</span>${rowArrow(rowTrend(c, model.raw))}${x.chart ? '<i aria-hidden="true">›</i>' : ""}</span><span class="irow__t">${esc(glue(say))}</span>${known ? rowScale(c, model.raw, lvl) : ""}</${tag.split(" ")[0]}>`; }).join("")}</div>
+    ${s.calm ? "" : `<p class="isheet__foot">Pfeil: Veränderung in 1 Woche${key === "Phase" ? ", bei Rezession und Shiller-KGV in 1 Monat" : ""}.<br>Grün = besser, rot = schlechter, gelb = kaum verändert.</p>`}`;
 }
 
 // Umblättern: hin mit Antippen des Smileys, zurück mit ✕ oder der Zurück-Taste des Handys
@@ -1686,19 +1768,48 @@ function turnPage(open, model) {
 
 // Wischen: nach links die nächste, nach rechts die vorherige Seite; vor der ersten liegt die Vorderseite
 function swipePage(step, model) {
-  const book = $("book"), page = $("indSheet"), keys = Object.keys(SHEET), old = page.dataset.key, i = keys.indexOf(old) + step;
-  if (book.dataset.turn || page.hidden || i >= keys.length) return;
-  if (i < 0) { if (history.state?.page === "ind") history.back(); else turnPage(false, model); return; }
+  const book = $("book"), front = $("front"), page = $("indSheet"), keys = Object.keys(SHEET), onFront = page.hidden;
+  if (book.dataset.turn) return;
+  const from = onFront ? -1 : keys.indexOf(page.dataset.key), to = from + step;
+  if (onFront && step > 0) { openSheet(model, keys[0]); turnPage(true, model); pushPage(); return; }   // Hauptseite → erste Seite
+  if (to === -1 && !onFront) { leavePage(false); return; }                                             // erste Seite → Hauptseite
+  if (to === keys.length) { leavePage(true); return; }                                                 // letzte Seite → Hauptseite
+  if (onFront) { frontScroll = scrollY; pushPage(); }
   scrollTo(0, 0);
-  if (step < 0) openSheet(model, keys[i]);
-  const leaf = page.cloneNode(true);
-  leaf.removeAttribute("id"); leaf.classList.add("leaf"); leaf.setAttribute("aria-hidden", "true");
-  openSheet(model, step > 0 ? keys[i] : old);   // unten liegt beim Vorblättern die neue, beim Zurückblättern die alte Seite
+  const next = onFront ? keys.length - 1 : to, old = page.dataset.key;                                 // Hauptseite nach rechts → letzte Seite
+  if (step < 0) openSheet(model, keys[next]);
+  const leaf = makeLeaf();
+  if (!onFront) openSheet(model, step > 0 ? keys[next] : old);   // unten liegt beim Vorblättern die neue, beim Zurückblättern die alte Seite
+  turnLeaf(leaf, step > 0 ? "on" : "back", () => { openSheet(model, keys[next]); page.hidden = false; front.hidden = true; });
+}
+function makeLeaf() {
+  const leaf = $("indSheet").cloneNode(true);
+  leaf.removeAttribute("id"); leaf.hidden = false; leaf.classList.add("leaf"); leaf.setAttribute("aria-hidden", "true");
+  return leaf;
+}
+function turnLeaf(leaf, dir, after) {
+  const book = $("book");
   book.append(leaf);
-  book.dataset.turn = step > 0 ? "on" : "back";
-  const done = () => { if (!leaf.isConnected) return; openSheet(model, keys[i]); leaf.remove(); delete book.dataset.turn; };
+  book.dataset.leaf = "";
+  book.dataset.turn = dir;
+  const done = () => { if (!leaf.isConnected) return; after(); leaf.remove(); delete book.dataset.turn; delete book.dataset.leaf; };
   leaf.addEventListener("animationend", (e) => { if (e.target === leaf) done(); });
   setTimeout(done, 900);
+}
+// Ring: Nach der letzten Seite kommt wieder die Hauptseite. forward = letzte Seite blättert nach links weg
+let leaveForward = false;
+const pushPage = () => { try { history.pushState({ page: "ind" }, ""); } catch { /* Vorschau ohne Verlauf */ } };
+function leavePage(forward) {
+  leaveForward = forward;
+  if (history.state?.page === "ind") history.back(); else closePage(model);
+}
+function closePage(model) {
+  if (!leaveForward) { turnPage(false, model); return; }
+  leaveForward = false;
+  const leaf = makeLeaf();
+  $("indSheet").hidden = true; $("front").hidden = false;
+  renderAll(model); scrollTo(0, 0);
+  turnLeaf(leaf, "on", () => {});
 }
 
 function renderSignals(model) {
@@ -1866,7 +1977,7 @@ function renderEtfs(model) {
     const dir = e.changePct > 0 ? "up" : e.changePct < 0 ? "down" : "flat";
     const ticker = e.ticker || ETF.ticker;
     return `<a class="etf" href="${etfUrl(ticker)}" target="_blank" rel="noopener" aria-label="${esc(e.name)} auf Yahoo Finance öffnen (${esc(ticker)})">
-      <span class="etf__name">${icon(ic)}${w} % · ${esc(e.name)}</span>
+      <span class="etf__name">${w === 100 ? "" : `${icon(ic)}${w} % · `}${esc(e.name)}</span>
       <span class="etf__price num">${fmt(e.price, 2)}<span class="etf__cur"> ${esc(e.currency)}</span></span>
       <span class="etf__chg num" data-dir="${dir}">${isNum(e.changePct) ? arrow(dir === "up" ? "better" : dir === "down" ? "worse" : "same") : ""}${fmtPct(e.changePct)}</span>
       ${e.date ? `<span class="etf__date num"${e.stale ? ' data-stale="true" title="Neuerer Schlusskurs fehlt"' : ""}>Kurs ${isoToDayMonth(e.date)}${e.stale ? " · veraltet" : ""}</span>` : ""}
@@ -2548,18 +2659,38 @@ function renderAll(model) {
    ════════════════════════════════════════════════════════════ */
 function bindEvents() {
   let lastW = innerWidth;
+  // Wischen: links/rechts blättert, auf der Hauptseite ganz oben nach unten ziehen holt neue Zahlen (wie die Refresh-Taste)
+  const PULL = 70, pull = $("pull");
   let touch = null;
-  $("book").addEventListener("touchstart", (e) => { touch = e.touches.length === 1 && !$("indSheet").hidden ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
-  $("book").addEventListener("touchend", (e) => {
-    if (!touch || !model) return;
-    const dx = e.changedTouches[0].clientX - touch[0], dy = e.changedTouches[0].clientY - touch[1];
-    touch = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) swipePage(dx < 0 ? 1 : -1, model);
+  const setPull = (h) => { pull.style.height = `${h}px`; pull.toggleAttribute("data-drag", h > 0); };
+  const app = $("book").parentElement;
+  app.addEventListener("touchstart", (e) => {
+    const free = e.touches.length === 1 && !e.target.closest("input, textarea, select");
+    touch = free ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: scrollY <= 0 && $("indSheet").hidden, h: 0 } : null;
   }, { passive: true });
+  app.addEventListener("touchmove", (e) => {
+    if (!touch?.top || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
+    touch.h = dy > 12 && dy > 1.5 * Math.abs(dx) && scrollY <= 0 ? Math.min((dy - 12) * 0.6, PULL + 14) : 0;
+    const ready = touch.h >= PULL;
+    pull.toggleAttribute("data-ready", ready);
+    $("pullText").textContent = $("refreshBtn").disabled ? "Zahlen werden schon geholt" : ready ? "Loslassen: neue Zahlen holen" : "Ziehen für neue Zahlen";
+    setPull(touch.h);
+  }, { passive: true });
+  const endTouch = (e) => {
+    const s = touch;
+    touch = null; setPull(0); pull.removeAttribute("data-ready");
+    if (!s || !model || e.type === "touchcancel") return;
+    if (s.h >= PULL) { manualRefresh(); return; }
+    const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) swipePage(dx < 0 ? 1 : -1, model);
+  };
+  app.addEventListener("touchend", endTouch, { passive: true });
+  app.addEventListener("touchcancel", endTouch, { passive: true });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
     if ($("indSheet").hidden) return;
-    if (!$("chartSheet").hidden) { closeChart(); history.pushState({ page: "ind" }, ""); return; }
-    turnPage(false, model);
+    if (!$("chartSheet").hidden) { closeChart(); pushPage(); return; }
+    closePage(model);
   });
   addEventListener("resize", () => {   // nur bei neuer Breite (Drehen); Ein-/Ausblenden der Adresszeile ändert nur die Höhe
     if (innerWidth === lastW || !model) return;
@@ -2574,11 +2705,10 @@ function bindEvents() {
     const sh = ev.target.closest("[data-sheet]");
     if (sh && model) {
       if ($("book").dataset.turn) return;
-      openSheet(model, sh.dataset.sheet); turnPage(true, model);
-      try { history.pushState({ page: "ind" }, ""); } catch { /* Vorschau ohne Verlauf */ }
+      openSheet(model, sh.dataset.sheet); turnPage(true, model); pushPage();
       return;
     }
-    if (ev.target.closest("[data-sheet-close]")) { if (history.state?.page === "ind") history.back(); else turnPage(false, model); return; }
+    if (ev.target.closest("[data-sheet-close]")) { leavePage(false); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
