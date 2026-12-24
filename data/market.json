@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T20:33+00:00",
+  "updated": "2026-12-24T20:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2151,9 +2151,9 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 48323.83,
+      "value": 48321.65,
       "prev": 46998.79,
-      "changePct": 2.82,
+      "changePct": 2.81,
       "date": "2026-12-24",
       "pct7d": 7.93,
       "pct30d": -19.12
@@ -5733,8 +5733,8 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48318.01,
-      "sma20": 46483.8,
+      "price": 48321.65,
+      "sma20": 46483.98,
       "diffPct": 3.95,
       "below": false,
       "vixConfirm": false,
@@ -7564,7 +7564,7 @@
         ],
         [
           "2026-12-24",
-          48318.0,
+          48322.0,
           46484.0
         ]
       ]
@@ -15651,17 +15651,17 @@
     },
     {
       "topic": "aktien",
+      "published": "24.12. 13:43",
+      "source": "Yahoo! Finance Canada",
+      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "24.12. 13:22",
       "source": "Yahoo Finance",
       "title": "The S&P 500’s Best Stock Rarely Repeats. Here’s What History Says About Moderna in 2027.",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZmJUODVVb3pPS292WkpIWEFpNmxEa193SEtwMGJ0ZEtjc0ZZTWFJcHVGemFLVWxUbENGVzBJRDcyRHF0cmZQX1d4XzR0M2VrN1FnSDhiT3BQMk5xd2R3SWFhRXh2X0xMM1loMVE4LXp3b1AyWmN6dUVqYmx0SF9kQ2J0cmx5clVkd0hkZS1iZElKQQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 13:06",
-      "source": "MarketWatch",
-      "title": "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQc1Q4SWVHUW9fOWhCYlhRdlFKUDdJN2NiUWYyTXpLOGpISUpPQjZXR2hrdVNPdHAwZlVITm9fWHBZMS0tbndSWG55MEkzYVE2NWJJWWZtWlhiSTNEeVppRENWdWtPcmxKQVBKWDZTMkJwWjhhZjZONzNOZ1F2cTVvZVZPY0NvMERuWmlMMGRBTnFXUDBIb1ZWc3hMY2l3MVpZZ180WkVTbHpuWmtEQjR5MTdlVUp5Q2E0dmZlWnlGQU5sZFFQVWw1R0ln?oc=5"
     },
     {
       "topic": "zinsen",
