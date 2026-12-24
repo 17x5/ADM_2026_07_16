@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T09:05+00:00",
+  "updated": "2026-12-24T09:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 48.7,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.61,
+      "value": 15.59,
       "prev": 15.68
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 15.61
+        "2026-12-24": 15.59
       },
       "putCall": {
         "2026-12-10": 0.862,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-24",
-          15.61
+          15.59
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-23"
     },
     "gold": {
-      "value": 3671.1,
+      "value": 3673.6,
       "prev": 3618.6,
-      "changePct": 1.45,
+      "changePct": 1.52,
       "date": "2026-12-24",
-      "sma50": 3850.33,
-      "diffPct": -4.65
+      "sma50": 3850.38,
+      "diffPct": -4.59
     },
     "oil": {
-      "value": 81.04,
+      "value": 80.68,
       "prev": 81.29,
-      "changePct": -0.31,
+      "changePct": -0.75,
       "date": "2026-12-24",
       "avg1y": 84.47
     },
     "bitcoin": {
-      "value": 48037.02,
+      "value": 48182.05,
       "prev": 46998.79,
-      "changePct": 2.21,
+      "changePct": 2.52,
       "date": "2026-12-24",
-      "pct7d": 7.29,
-      "pct30d": -19.6
+      "pct7d": 7.62,
+      "pct30d": -19.36
     },
     "goldOil": {
       "avg1y": 53.89
@@ -5733,9 +5733,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48042.89,
-      "sma20": 46470.04,
-      "diffPct": 3.38,
+      "price": 48182.05,
+      "sma20": 46477.0,
+      "diffPct": 3.67,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7564,8 +7564,8 @@
         ],
         [
           "2026-12-24",
-          48043.0,
-          46470.0
+          48182.0,
+          46477.0
         ]
       ]
     }
@@ -7588,7 +7588,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.61,
+      "vix": 15.58,
       "vix3m": 19.16,
       "limit": 18.2,
       "green": true,
@@ -15512,10 +15512,10 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "24.12. 09:42",
-      "source": "Bloomberg.com",
-      "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5"
+      "published": "24.12. 02:57",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "aktien",
