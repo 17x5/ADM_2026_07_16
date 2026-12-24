@@ -11,7 +11,7 @@ const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_V
 try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
+;({ T, actionContext, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -282,7 +282,18 @@ const lage = (o, extra = {}) => C.buildModel({ ...market(o), ...extra }).diag;
 const calm = { vix: 15, fearGreed: 50, putCall: 0.55 };
 test("Lagebild: alles ruhig → Normal", () => expect(lage(calm).title, "Normal"));
 test("Lagebild: nervös, Fundament stabil → Nervosität", () => expect(lage({ vix: 24, fearGreed: 35, putCall: 0.7 }).title, "Nervosität"));
-test("Lagebild: nervös, Frühwarner gelb → Nervosität mit Rissen", () => expect(lage({ vix: 24, fearGreed: 35, fruehwarner: fw(2) }).title, "Nervosität mit Rissen"));
+// 24.12.2026: Risse erst bei deutlichem Signal; Lage und Action mit gleicher Antwort; Erholung ohne Rückschlag grün
+test("Lagebild: nervös, Frühwarner gelb allein → keine Risse", () => expect(lage({ vix: 24, fearGreed: 35, fruehwarner: fw(2) }).title, "Nervosität"));
+test("Lagebild: nervös, Frühwarner rot → Nervosität mit Rissen", () => expect(lage({ vix: 24, fearGreed: 35, fruehwarner: fw(3) }).title, "Nervosität mit Rissen"));
+const fwCredit = (value) => ({ ...fw(0), credit: { red: true, value, sma50: 3.5 } });
+test("Lagebild: Kredit knapp über Schnitt → stabil, ab 5 % → wackelt", () => expect([3.6, 3.75].map((v) =>
+  C.buildModel(market({ fruehwarner: fwCredit(v) })).diag.parts[1].word).join(), "stabil,wackelt"));
+test("Lage und Action: gleiche Antwort zum Fundament", () => expect([3.6, 3.75].map((v) =>
+  C.actionContext(C.buildModel(market({ fruehwarner: fwCredit(v) }))).basis).join(), "solide,angespannt"));
+const erSmiley = (code, pct) => { const m = market({ erholung: er(1) }); m.phase = { code, since: "2026-12-01", fromPeakPct: pct, history: [["2026-12-01", code]] };
+  return C.buildModel(m).signals.find((x) => x.key === "Erholung").level; };
+test("Erholung: Aufwärtstrend nahe Hoch → grün, sonst Radar", () => expect([erSmiley("aufwaerts", -1), erSmiley("aufwaerts", -6), erSmiley("ruecksetzer", -1)].join(), "green,red,red"));
+test("Lagebild: nie Normal in Gelb", () => { const d = lage({ fruehwarner: fw(2), below200: true }); return d.level === "yellow" && d.title === "Normal" ? "Normal in Gelb" : ""; });
 test("Lagebild: Rezessionssignal → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { sahm: { value: 0.6 } } }).title, "Bärenmarkt-Gefahr"));
 test("Lagebild: Finanzstress über 1 → Bärenmarkt-Gefahr", () => expect(lage({ vix: 24, fearGreed: 35 }, { macro: { stress: { value: 1.2 } } }).title, "Bärenmarkt-Gefahr"));
 test("Lagebild: ruhige Börse, Zinskurve invertiert → Ruhe mit Rissen", () => expect(lage(calm, { rates: { yieldCurve: { value: -0.3 }, hySpread: { value: 3, prev: 3 } } }).title, "Ruhe mit Rissen"));

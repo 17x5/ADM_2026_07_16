@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-23 | 18:06";</script>
+<script>const APP_VERSION = "2026-12-24 | 17:05";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -512,7 +512,7 @@ function phaseView(mp) {
 }
 const PHASE_DESC = "Zeigt, in welcher Phase der S&P 500 steckt: Aufwärtstrend (über dem letzten Hoch), Rücksetzer (mindestens 8 % gefallen), "
   + "Abwärtstrend (unter das letzte Tief gefallen) oder Erholung (mindestens 8 % vom Tief gestiegen). "
-  + "Das Wetter-Symbol zeigt, wie viele der 4 Frühwarnsignale anschlagen: Sonne keines, Wolke einige, Gewitter viele. "
+  + "Das Wetter-Symbol zählt 4 eigene Signale (VIX, kleine Firmen, Durchschnittsaktie, Kredite): Sonne keines, Wolke einige, Gewitter viele. Es ist nicht dasselbe wie der Smiley Frühwarner. "
   + "Gewitter beschreibt die Lage und ist keine Verkaufsempfehlung.";
 
 const TABS = [
@@ -754,6 +754,8 @@ function erLight(key, m) {
   if (key === "vixCurve") return x.vix > ER_VIX_PANIC || (isNum(prev) && x.vix > prev * ER_VIX_JUMP) ? "red" : "yellow";
   return isNum(prev) && x.value > prev ? "red" : "yellow";
 }
+// Ohne Rückschlag gibt es keinen Boden zu suchen (24.12.2026): Aufwärtstrend und weniger als 5 % unter dem Hoch
+const noSetback = (mp) => mp?.code === "aufwaerts" && isNum(mp.fromPeakPct) && mp.fromPeakPct > -5;
 const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
 
 // Lagebild (14.12.2026): Das Cockpit vergleicht und deutet die Werte selbst, in drei Fragen.
@@ -775,6 +777,7 @@ function lageBoerse({ breadth, vix, vixRatio, fg, putCall, pcLim = T.putCall }) 
     : { word: "ruhig", level: "green", why: "VIX unter 20, keine extreme Angst, wenig Absicherung." };
 }
 
+const CREDIT_TOL = 1.05;   // Credit Spreads: ab 5 % über dem 50-Tage-Schnitt deutlich erhöht
 function lageFundament({ fwLevel, fw, stress, hy }) {
   if (fwLevel === "none") return null;
   const reds = FW_KEYS.filter((k) => fw?.[k]?.red).length;
@@ -783,7 +786,9 @@ function lageFundament({ fwLevel, fw, stress, hy }) {
     isNum(stress) ? `Finanzstress ${fmt(stress, 2)} (${stress > 0 ? "über" : "unter"} 0)` : ""].filter(Boolean).join(", ") + ".";
   if ((isNum(stress) && stress > T.stress.red) || (isNum(hy) && hy >= T.hySpread.red) || (fwLevel === "red" && isNum(stress) && stress > 0))
     return { word: "bricht", level: "red", why };
-  if (fwLevel !== "green" || fw?.credit?.red || (isNum(stress) && stress > 0)) return { word: "wackelt", level: "yellow", why };
+  // 24.12.2026: erst bei deutlichem Signal. Knapp erhöhte Kreditaufschläge oder schwache Small Caps allein sind keine Risse.
+  const creditFar = fw?.credit?.red && !(fw.credit.value <= fw.credit.sma50 * CREDIT_TOL);
+  if (fwLevel === "red" || creditFar || (isNum(stress) && stress > 0)) return { word: "wackelt", level: "yellow", why };
   return { word: "stabil", level: "green", why };
 }
 
@@ -817,7 +822,7 @@ function diagnose(x) {
     d = warn ? { level: "yellow", title: "Nervosität mit Rissen", text: `${b.word === "Panik" ? "Panik" : "Nervosität"} an der Börse, dazu ${f.word === "wackelt" ? "erste Risse im Finanzsystem" : "eine schwächelnde Wirtschaft"}. Aussitzen, Plan beibehalten.` }
       : { level: "yellow", title: "Nervosität", text: `${b.word === "Panik" ? "Panik" : "Angst"} an der Börse, aber ohne Ansteckung: Finanzsystem und Wirtschaft halten. Aussitzen, Plan beibehalten.` };
   // Nie freundlicher oder strenger als die Gesamtampel
-  if (d.level === "green" && x.overall !== "green") d = { ...d, level: "yellow", text: `${d.text} Gesamt ist aber ${x.overall === "red" ? "rot" : "gelb"}.` };
+  if (d.level === "green" && x.overall !== "green") d = { ...d, level: "yellow", title: "Ruhig, aber wachsam", text: `Börse, Finanzsystem und Wirtschaft sind ruhig. Gesamt ist aber noch ${x.overall === "red" ? "rot" : "gelb"}. Plan beibehalten.` };
   if (d.level === "red" && x.overall === "green") d = { ...d, level: "yellow" };
   return { ...d, parts, facts: x };
 }
@@ -843,7 +848,7 @@ function lageItems(model, style) {
     : mp?.symbol === "sonne" ? S(" Wetter: Sonne, keine Warnsignale.", " Wetter: Sonne, kein Frühindikator schlägt an.", " Sonne: 0 Signale.") : "";
   const PH = mp ? {
     aufwaerts: S("Der S&P 500 ist im Aufwärtstrend.", `Aufwärtstrend seit ${longDate(mp.since)} (${mpDays} Tage): Der S&P 500 liegt über seinem letzten Hoch.`, `Aufwärtstrend seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}.`),
-    ruecksetzer: S("Der S&P 500 ist deutlich gefallen, liegt aber noch über seinem letzten Tief.", `Rücksetzer seit ${longDate(mp.since)} (${mpDays} Tage): mindestens 8 % unter dem Hoch, aber über dem letzten Tief.`, `Rücksetzer seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}, letztes Tief ${fmt(mp.low, 0)}.`),
+    ruecksetzer: S("Der S&P 500 war deutlich gefallen und hat sein altes Hoch noch nicht wieder erreicht.", `Rücksetzer seit ${longDate(mp.since)} (${mpDays} Tage): Der S&P 500 war mindestens 8 % gefallen, aktuell liegt er ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch.`, `Rücksetzer seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}, letztes Tief ${fmt(mp.low, 0)}.`),
     abwaerts: S("Der S&P 500 ist unter sein letztes Tief gefallen.", `Abwärtstrend seit ${longDate(mp.since)} (${mpDays} Tage): Der S&P 500 hat das letzte Tief unterschritten.`, `Abwärtstrend seit ${longDate(mp.since)}, unter dem Tief ${fmt(mp.low, 0)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch.`),
     erholung: S("Der S&P 500 erholt sich, liegt aber noch unter seinem letzten Hoch.", `Erholung seit ${longDate(mp.since)} (${mpDays} Tage): mindestens 8 % vom Tief gestiegen, aber unter dem Hoch.`, `Erholung seit ${longDate(mp.since)}, ${fmtPct(mp.fromPeakPct, 1)} vom Hoch ${fmt(mp.peak, 0)}.`),
   }[mp.code] + sym : "";
@@ -874,7 +879,7 @@ function lageItems(model, style) {
     return TEXT[g.key]?.[g.level] ? [{ head, text: TEXT[g.key][g.level] }] : [];
   });
   // Erholung: nur Hoffnungszeichen erwähnen
-  if (["yellow", "green"].includes(model.erLevel)) {
+  if (["yellow", "green"].includes(model.erLevel) && !noSetback(model.mphase)) {
     const ok = [er.fearTurn?.green && "die Angst dreht", er.vixCurve?.green && "der VIX entspannt sich", er.credit?.green && "der Kredit beruhigt sich"].filter(Boolean);
     items.push({ head: "Erholung", text: model.erLevel === "green"
       ? S("Die Panik lässt nach, ein Boden wird wahrscheinlicher.", `Alle drei Erholungszeichen sind erfüllt: ${andList(ok)}. Ein Boden wird wahrscheinlicher.`, `Erholungs-Radar 3 von 3: ${andList(ok)}.`)
@@ -1032,8 +1037,9 @@ function buyButtons(p, ack, today) {
 function actionContext(model) {
   const d = model.diag, x = d.facts || {}, b = model.raw.bollinger;
   const wirt = (d.parts || []).find((p) => p.q === LAGE_Q.wirtschaft)?.word;
+  const fund = (d.parts || []).find((p) => p.q === LAGE_Q.fundament)?.word;   // gleiche Antwort wie im Tab Lage (24.12.2026)
   const basis = d.level === "none" ? null : d.title === "Bärenmarkt-Gefahr" ? "Krise"
-    : model.fwLevel === "red" || (isNum(x.stress) && x.stress > 0) || wirt === "schwächelt" ? "angespannt" : "solide";
+    : fund === "wackelt" || wirt === "schwächelt" ? "angespannt" : "solide";
   const mood = (d.parts || []).find((p) => p.q === LAGE_Q.boerse)?.word || null;
   const pb = b?.ticker === "VWRA.SW" ? b.percentB : null;
   return { basis, mood, er: model.erLevel, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand),
@@ -1106,7 +1112,7 @@ function buildModel(m) {
       row("Finanzstress", fmt(macro.stress?.value, 2), level(rd(macro.stress?.value, 2), T.stress), "Index der St. Louis Fed aus 18 Werten (Zinsen, Kreditaufschläge, Volatilität). 0 = Durchschnitt. Minuswert = weniger Stress als normal: Kredite fliessen, Risikoaufschläge sind tief, das Finanzsystem ist ruhig (je tiefer, desto entspannter). Über 0 erhöht, über 1 deutlicher Stress. Ein sehr tiefer Wert ist kein Kaufsignal. Wöchentlich.", trend(macro.stress?.value, macro.stress?.prev), "stress"),
       row("Small Caps", fw.smallCaps ? fmtPct(fw.smallCaps.diffPct, 2) : "–", fwSig(fw.smallCaps), "Russell 2000 (kleine US-Firmen) gegen den 50-Tage-Schnitt. Darunter: Frühwarner rot, die Risikobereitschaft sinkt."),
       row("Breiter Markt", fw.breadth ? fmtPct(fw.breadth.diffPct, 2) : "–", fwSig(fw.breadth), "S&P 500 gleichgewichtet (RSP) gegen den 50-Tage-Schnitt. Darunter: Frühwarner rot, nur noch wenige grosse Aktien tragen den Markt."),
-      row("Bitcoin 7 Tage", fmtPct(q.bitcoin?.pct7d), bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. 30 Tage: ${fmtPct(q.bitcoin?.pct30d)}, seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true), "bitcoin"),
+      row("Bitcoin 7 / 30 Tage", `${fmtPct(q.bitcoin?.pct7d, 0)} / ${fmtPct(q.bitcoin?.pct30d, 0)}`, bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. Der schlechtere der beiden Werte bestimmt die Farbe. Seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true), "bitcoin"),
     ]},
     { id: "wirtschaft", name: "Wirtschaft: Hält sie?", rows: [
       row("Rezessionssignal", fmt(macro.sahm?.value, 2), level(rd(macro.sahm?.value, 2), T.sahm), "Sahm-Regel: Anstieg der US-Arbeitslosigkeit gegenüber dem Tief der letzten 12 Monate. Ab 0,5 Rezession wahrscheinlich. Monatlich.", trend(macro.sahm?.value, macro.sahm?.prev), "sahm"),
@@ -1133,7 +1139,7 @@ function buildModel(m) {
     ]},
   ];
   groups.forEach((g) => { g.level = groupLevel(g.rows.map((x) => x.level)); });
-  groups.find((g) => g.id === "erholung").level = erLevel;   // wie der Smiley: rot heisst "noch kein Boden"
+  groups.find((g) => g.id === "erholung").level = noSetback(mp) && erLevel !== "none" ? "green" : erLevel;   // wie der Smiley: rot heisst "noch kein Boden"
 
   const btcPrice = q.bitcoin?.value ?? m.fruehwarner?.bitcoin?.price;
   const signals = [
@@ -1144,7 +1150,7 @@ function buildModel(m) {
       btcValue: btcK(btcPrice), btcLevel: btcK(btcPrice) ? btcLight(m.fruehwarner?.bitcoin) : null, tab: "ind", group: "finanz", focus: "", lights: m.fruehwarner || {}, level: fwLevel, trend: null },
     { key: "Phase", name: "Phase", src: "S&P 500", tab: "ind", group: "boerse", focus: "Marktphase", value: mp ? MPHASE[mp.code].short : "–",
       range: mp ? `seit ${isoToDayMonth(phaseView(mp).since)}` : "", level: mp ? MPHASE[mp.code].level : "none", trend: null },
-    { key: "Erholung", name: "Erholung", src: isNum(m.phase?.thrust?.pct) ? "10 Tage" : "3 Signale", tab: "ind", group: "erholung", focus: "", recovery: m.erholung || {}, level: erLevel, trend: null },
+    { key: "Erholung", name: "Erholung", src: isNum(m.phase?.thrust?.pct) ? "10 Tage" : "3 Signale", tab: "ind", group: "erholung", focus: "", recovery: m.erholung || {}, calm: noSetback(mp) && erLevel !== "none", level: noSetback(mp) && erLevel !== "none" ? "green" : erLevel, trend: null },
   ];
 
   // Blinken = jetzt beachten: rot UND (heute neu rot ODER heute weiter verschlechtert).
@@ -1611,7 +1617,7 @@ function renderSignals(model) {
       : `<span class="signal__value num">${esc(s.value)}</span>`;
     return `<button type="button" class="signal" data-tab="${s.tab}" data-open="${s.group || ""}" data-focus="${s.focus || ""}"${s.alert ? ' data-alert="true"' : ""} aria-label="${s.name.replace("&shy;", "")}: ${LEVEL_TEXT[s.level]}${s.alert ? ", jetzt beachten" : ""}">
       ${smiley(s.level, 32)}<span class="signal__name">${s.name}</span><span class="signal__src">${s.src}</span>
-      ${value}${s.lights && s.btcValue ? fwDots : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("credit"), "Kredit beruhigt")}${dot(pos("vixCurve"), "VIX entspannt")}</span>` : `<span class="signal__range num"${/\d - \d/.test(s.range || "") ? ' data-nowrap' : ""}>${s.range || ""}</span>`}${arrowFor(s)}</button>`;
+      ${value}${s.lights && s.btcValue ? fwDots : s.calm ? `<span class="signal__range">kein Rück&shy;schlag</span>` : s.recovery ? `<span class="lights">${dot(pos("fearTurn"), "Angst dreht")}${dot(pos("credit"), "Kredit beruhigt")}${dot(pos("vixCurve"), "VIX entspannt")}</span>` : `<span class="signal__range num"${/\d - \d/.test(s.range || "") ? ' data-nowrap' : ""}>${s.range || ""}</span>`}${arrowFor(s)}</button>`;
   }).join("");
 }
 
