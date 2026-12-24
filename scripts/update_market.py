@@ -58,6 +58,7 @@ CNN_PARTS = [  # CNN-Teilindikatoren (Score 0–100)
 ]
 BOLLINGER_TICKER = "VWRA.SW"
 SMA_DAYS = 50
+WEEKS = 26            # Verlauf im Wochencheck
 CONFIRM_DAYS = 5      # so viele Schlusskurse muss CRASH oder ERHOLUNG halten, bis eine Zusatztranche empfohlen wird
 HISTORY_DAYS = 2      # Vortage für die 3-Tage-Regel der Gesamtampel
 MAX_AGE_DAYS = 5      # ältere Kurse gelten als veraltet (Feiertage und Wochenende eingerechnet)
@@ -739,6 +740,64 @@ def load_news(errors: list) -> list[dict]:
     return out
 
 
+# ── Wochencheck (24.12.2026) ── nur Information, zählt für keine Ampel und keine Kaufregel
+def yahoo_adjusted(ticker: str, rng: str = "2y") -> list[tuple[str, float]]:
+    """Schlusskurse inkl. Ausschüttungen. Nötig für TIP: Ohne sie wäre das Momentum zu tief."""
+    res = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range={rng}&interval=1d&events=div"))["chart"]["result"][0]
+    return [(datetime.fromtimestamp(ts, timezone.utc).date().isoformat(), float(c))
+            for ts, c in zip(res["timestamp"], res["indicators"]["adjclose"][0]["adjclose"]) if c is not None]
+
+
+def month_momentum(rows: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    """[(letzter Handelstag des Monats, Schnitt der Renditen über 1, 3, 6 und 12 Monate)], nur fertige Monate."""
+    ends: dict[str, tuple[str, float]] = {}
+    for d, v in rows:
+        ends[d[:7]] = (d, v)
+    m = [ends[k] for k in sorted(ends)]
+    if m:   # laufender Monat zählt erst an seinem letzten Werktag
+        nxt = date.fromisoformat(m[-1][0]) + timedelta(days=1)
+        while nxt.weekday() > 4:
+            nxt += timedelta(days=1)
+        if nxt.isoformat()[:7] == m[-1][0][:7]:
+            m.pop()
+    return [(m[i][0], sum(m[i][1] / m[i - n][1] - 1 for n in (1, 3, 6, 12)) / 4) for i in range(12, len(m))]
+
+
+def week_check(sp: list, vix: list, vix3m: list, tip: list, now: datetime) -> dict:
+    """Wochenschluss: Trend (S&P 500 über 200-Tage-Schnitt), VIX-Kurve (VIX unter VIX3M), Zinsumfeld (TIP-Momentum über 0).
+    Eine Woche zählt erst ab Freitag 16:20 New York, auch wenn der Freitag ein Feiertag ist."""
+    ny = now.astimezone(ZoneInfo("America/New_York"))
+    friday = ny.date() - timedelta(days=(ny.weekday() - 4) % 7)
+    if friday == ny.date() and (ny.hour, ny.minute) < (16, 20):
+        friday -= timedelta(days=7)
+    week = lambda d: date.fromisoformat(d).isocalendar()[:2]
+    v3, mom = dict(vix3m), month_momentum(tip)
+    prices, trend, curve = [], {}, {}
+    for d, p in sp:
+        prices.append(p)
+        if len(prices) >= TREND_DAYS and d <= friday.isoformat():
+            trend[week(d)] = (d, p > sma(prices, TREND_DAYS))
+    for d, v in vix:
+        if v3.get(d) and d <= friday.isoformat():
+            curve[week(d)] = v < v3[d]
+    weeks, last = [], None
+    for k in sorted(trend)[-WEEKS:]:
+        d, up = trend[k]
+        rate = next((x > 0 for e, x in reversed(mom) if e <= d), None)
+        parts = {"trend": up, "curve": curve.get(k), "rates": rate}
+        score = None if None in parts.values() else sum(parts.values())
+        weeks.append([d, score])
+        last = {"date": d, "score": score, **parts}
+    if not last or last["score"] is None:
+        raise ValueError("Werte der letzten Woche fehlen")
+    return {**last, "weeks": weeks}
+
+
+def load_week_check() -> dict:
+    return week_check(yahoo_closes(QUOTES["sp500"], "2y"), yahoo_closes("^VIX", "2y"), yahoo_closes("^VIX3M", "2y"),
+                      yahoo_adjusted("TIP"), datetime.now(timezone.utc))
+
+
 def check_data(result: dict) -> list[str]:
     """Meldet veraltete Werte und auffällige Sprünge. Der Text vor dem Doppelpunkt erscheint im Cockpit."""
     today, found = datetime.now(timezone.utc).date(), []
@@ -781,6 +840,7 @@ def main() -> int:
         "action": safe(load_action, "Action", errors),
         "phase": safe(lambda: load_phase(rates, sentiment), "Marktphase", errors),
         "macro": safe(load_macro, "Konjunktur", errors),
+        "weekcheck": safe(load_week_check, "Wochencheck", errors) or old.get("weekcheck"),   # bei Ausfall letzter Stand
         "news": safe(lambda: load_news(errors), "News", errors),
         "errors": errors,
     }

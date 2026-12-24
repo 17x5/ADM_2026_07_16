@@ -91,3 +91,32 @@ assert T(*[100] * 12, 90, *[90] * 10, 95, 96)["signalDate"] == "t24"
 assert T(*[100] * 12, 90, *[90] * 10, 95)["active"] is False      # erst +5,6 %
 assert T(*[100] * 12, 110)["active"] is False                     # neues Hoch statt Rücksetzer
 print("Kursschub ok")
+
+# 24.12.2026: Wochencheck
+from datetime import date, datetime, timedelta, timezone  # noqa: E402
+
+
+def weekdays(first, last, price):
+    d, out = date.fromisoformat(first), []
+    while d.isoformat() <= last:
+        if d.weekday() < 5 and d.isoformat() != "2026-12-25":
+            out.append((d.isoformat(), price(len(out))))
+        d += timedelta(days=1)
+    return out
+
+
+def wc(last, now, sp=lambda i: 100 + i, vix=lambda i: 15, tip=lambda i: 100 + i / 10):
+    a = "2025-01-01"
+    return um.week_check(weekdays(a, last, sp), weekdays(a, last, vix), weekdays(a, last, lambda i: 18), weekdays(a, last, tip),
+                         datetime.fromisoformat(now).replace(tzinfo=timezone.utc))
+
+
+w = wc("2026-12-24", "2026-12-24T18:00")
+assert (w["date"], w["score"], len(w["weeks"])) == ("2026-12-18", 3, 26), w          # laufende Woche zählt noch nicht
+assert wc("2026-12-24", "2026-12-26T08:00")["date"] == "2026-12-24"                    # Freitag Feiertag: Donnerstag ist Wochenschluss
+assert wc("2026-12-18", "2026-12-18T21:00")["date"] == "2026-12-11"                    # Freitag 16:00 New York: noch nicht
+assert wc("2026-12-18", "2026-12-18T21:25")["date"] == "2026-12-18"
+assert wc("2026-12-18", "2026-12-19T08:00", lambda i: 900 - i, lambda i: 30, lambda i: 200 - i / 10)["score"] == 0
+assert um.month_momentum(weekdays("2025-01-01", "2026-12-24", lambda i: 100 + i))[-1][0] == "2026-11-30"   # Dezember läuft noch
+assert um.month_momentum(weekdays("2025-01-01", "2026-12-31", lambda i: 100 + i))[-1][0] == "2026-12-31"
+print("Wochencheck: alle Tests bestanden")

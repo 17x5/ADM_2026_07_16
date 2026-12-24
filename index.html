@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-24 | 17:05";</script>
+<script>const APP_VERSION = "2026-12-24 | 17:45";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -362,6 +362,13 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 /* Fusszeile */
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); padding: 0 4px; }
 .footer__note { flex-basis: 100%; font-size: 10px; line-height: 1.4; opacity: 0.8; }
+/* Wochencheck (24.12.2026): drei Signale und Verlauf über 26 Wochen */
+.wcheck { grid-column: 2 / 5; }
+.wcheck__parts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin: 2px 0 8px; }
+.wcheck__parts span { display: flex; align-items: center; gap: 5px; }
+.wcheck__weeks { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; }
+.wcheck__weeks i { height: 12px; border-radius: 2px; background: var(--lc); }
+.wcheck__ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -2321,6 +2328,20 @@ function bollDetail(model) {
     <a class="button-link" href="${CONFIG.tradingViewUrl}" target="_blank" rel="noopener">Chart in TradingView öffnen ↗</a>`;
 }
 
+// Wochencheck (24.12.2026): nur Information, zählt nicht für Smileys, Lagebild und Action
+const weekLevel = (n) => !isNum(n) ? "none" : n >= 3 ? "green" : n >= 1 ? "yellow" : "red";
+function weekCheckRow(w) {
+  const head = (lvl, value) => `<div class="ind-row" data-focus-id="Wochencheck">${dot(lvl)}<span class="ind-row__name">Wochencheck</span><span class="ind-row__val num">${value}</span><span class="arrow-gap"></span>`;
+  if (!isNum(w?.score)) return `${head("none", "Keine Daten")}<span class="ind-row__desc">Werte fehlen, nächster Versuch beim nächsten Daten-Update.</span></div>`;
+  const part = (ok, name) => `<span>${dot(ok ? "green" : "red")}${name}</span>`;
+  return `${head(weekLevel(w.score), `${w.score} von 3`)}
+        <div class="wcheck"><div class="wcheck__parts">${part(w.trend, "Trend")}${part(w.curve, "VIX-Kurve")}${part(w.rates, "Zinsumfeld")}</div>
+          <div class="wcheck__weeks" aria-hidden="true">${(w.weeks || []).map((x) => `<i data-level="${weekLevel(x[1])}"></i>`).join("")}</div>
+          <div class="wcheck__ends"><span>vor ${(w.weeks || []).length} Wochen</span><span>${isoToDayMonth(w.date)}</span></div></div>
+        <span class="ind-row__desc">Trend: S&P 500 über seinem 200-Tage-Schnitt. VIX-Kurve: VIX unter dem 3-Monats-VIX. Zinsumfeld: inflationsgeschützte US-Anleihen im Plus.
+Es zählt nur der Wochenschluss. 3 = grün, 1-2 = gelb, 0 = rot. Nur zur Information, kein Verkaufssignal: Nach 0 von 3 stand die Börse ein halbes Jahr später meist höher (Test 2007-2026).</span></div>`;
+}
+
 function renderGroupDetail(model, id) {
   const back = `<button type="button" class="back-btn" data-action="back">${icon("left", 14)}Alle Indikatoren</button>`;
   if (id === "bottom") {
@@ -2337,7 +2358,7 @@ function renderGroupDetail(model, id) {
     <div>${g.rows.map((r) => `
       <div class="ind-row" data-focus-id="${esc(r.name)}"${r.alert ? ' data-alert="true"' : ""}${r.chart ? ` data-action="chart" data-chart="${r.chart}" role="button" aria-label="${esc(r.name)}: Chart öffnen"` : ""}>${dot(r.level)}<span class="ind-row__name">${esc(r.name)}${r.chart ? ` ${icon("trend", 12)}` : ""}</span>
         <span class="ind-row__val num">${esc(r.level === "none" ? "Keine Daten" : r.value)}</span>${arrowFor(r)}
-        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>`).join("")}</div>`;
+        <span class="ind-row__desc">${esc(r.level === "none" ? "Werte fehlen, nächster Versuch beim nächsten Daten-Update." : descText(r.desc, ui.style))}</span></div>`).join("")}${id === "weitere" ? weekCheckRow(model.raw.weekcheck) : ""}</div>`;
 }
 
 function renderPanel(model) {
