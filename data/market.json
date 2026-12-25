@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:36+00:00",
+  "updated": "2026-12-25T20:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49455.36,
+      "value": 49446.49,
       "prev": 49187.5,
-      "changePct": 0.54,
+      "changePct": 0.53,
       "date": "2026-12-25",
-      "pct7d": 8.21,
-      "pct30d": -18.09
+      "pct7d": 8.19,
+      "pct30d": -18.11
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49455.36,
-      "sma20": 46849.13,
-      "diffPct": 5.56,
+      "price": 49446.49,
+      "sma20": 46848.68,
+      "diffPct": 5.55,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,7 +7556,7 @@
         ],
         [
           "2026-12-25",
-          49455.0,
+          49446.0,
           46849.0
         ]
       ]
@@ -15641,6 +15641,13 @@
     },
     {
       "topic": "aktien",
+      "published": "25.12. 13:05",
+      "source": "Yahoo! Finance Canada",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 08:42",
       "source": "Yahoo! Finance Canada",
       "title": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
@@ -15652,13 +15659,6 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally — SPCX, MRNA, ANT, BE, VKTX In Focus",
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRFFIUFhyQ3RRUnpkbTNIYWNYMDlMbEVKZDF3UUxkdVJ2MHBRakdtMnVlQlBxaU9obmhLb2hVNFdMaGdwdTFDbDR6NlRLOU9wR1Z6b1oyVzk5eHBCZFAtTzgwbTRxbFUwNkNlMGp6c0phQ3RLcjdUd0tTSGNnTHlOSTF0MFVFSzgxWXBVa0o2eWpiSHNGbHJR?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "25.12. 00:03",
-      "source": "Yahoo Finance UK",
-      "title": "VDAX AUGUST 2015 (28333905.DE) latest stock news and headlines",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tWU1mUEpfeTFaSFRhejA2Y3dEalIzTTJSaTVJWEF1bTBNaE5yWkd3RlhrcTBXQjYxc3NRUF9xVU1kTE53Z0JHeE5HZ0ZGSllDVVdTekZlZ3ZFaVNFRk55OTln?oc=5"
     },
     {
       "topic": "zinsen",
