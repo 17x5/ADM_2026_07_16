@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T08:35+00:00",
+  "updated": "2026-12-25T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49800.27,
+      "value": 49960.38,
       "prev": 49187.5,
-      "changePct": 1.25,
+      "changePct": 1.57,
       "date": "2026-12-25",
-      "pct7d": 8.97,
-      "pct30d": -17.52
+      "pct7d": 9.32,
+      "pct30d": -17.25
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49800.27,
-      "sma20": 46866.37,
-      "diffPct": 6.26,
+      "price": 49960.38,
+      "sma20": 46874.38,
+      "diffPct": 6.58,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49800.0,
-          46866.0
+          49960.0,
+          46874.0
         ]
       ]
     }
@@ -15627,24 +15627,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "25.12. 09:00",
+      "source": "Yahoo! Finance Canada",
+      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 02:23",
       "source": "Yahoo Finance",
       "title": "META_TITLE_QUOTE",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "25.12. 00:48",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally — SPCX, MRNA, ANT, BE, VKTX In Focus",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRFFIUFhyQ3RRUnpkbTNIYWNYMDlMbEVKZDF3UUxkdVJ2MHBRakdtMnVlQlBxaU9obmhLb2hVNFdMaGdwdTFDbDR6NlRLOU9wR1Z6b1oyVzk5eHBCZFAtTzgwbTRxbFUwNkNlMGp6c0phQ3RLcjdUd0tTSGNnTHlOSTF0MFVFSzgxWXBVa0o2eWpiSHNGbHJR?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 18:37",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Extends Winning Streak as Tech Stocks Fuel Year-End Rally",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTFRKazI3NzYwSHF0LXZEQ1FEVnB5SkFuR2NzUXdneDhFUDRJYzJfcVNZWjRWTWRjRkxTY3dJaVlteGZET1pBRUhEajgxTklsSGk4bzhZTWFjNEt3TGVSTExkTGkxVnFTVUloSFhFc1hQejh3TjBldnBvS19pY2t2ZjQtdFJQWXBJUThROHNfU08tY2ZGNUhEcw?oc=5"
     },
     {
       "topic": "aktien",
@@ -15659,6 +15652,13 @@
       "source": "Yahoo Finance",
       "title": "Stock Market Today: Futures Point to Higher Open as Week’s Close Nears",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaC1YNTRmWDVPM1hwdjktaHdKQ3lJMDhRT1VRa3BVVjBDV0lfNllTRTNaX0ZEdFNGd3VRTmxYVU9fUHZtVGMybEwxM01HSnRlbUN2UHFSSEdkazNqRGpfcXF5Zm1rV0JvUFlXY21iSVZETWRBakE4UTd6VlRqcjdFZHBucjVmWkplQzQ1YjZPQ0xfTWlpd0NVeW1hWm1GZw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "24.12. 14:00",
+      "source": "Yahoo Finance",
+      "title": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNbGpWQkVvNkxGSHhkT1Z6YnZCMlRHb0QwSDFMNmprQ09qRG1MZ0xGOVluU0lLc19YdWtrUHZMakF1ZDUxOEZ6a2RiZ0Q0c3hzWjc1aEFMVjk5cDF5bkhRRVRveUVhN3E4WWRCdVI1MTM1WnFWb2pwUVp4YUxRcmppU1BSNkFHUEtVUDdJM1F3SnFVRHZiWWR6WEVYWVg3MHBWZ0tzOGNBZkc2SERSQ1RmRlZKcEhCdG9XUFRWM3MtZ1JBZ2Zlb2Y3SENveXVSSEt4cTZ2akw2dVZ6TjlUR3FxcE9iLWozUFVjSk5QcXhLZUVLSkkxcmdYNFZ1dHI?oc=5"
     },
     {
       "topic": "zinsen",
