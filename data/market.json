@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T16:05+00:00",
+  "updated": "2026-12-25T16:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49374.82,
+      "value": 49344.57,
       "prev": 49187.5,
-      "changePct": 0.38,
+      "changePct": 0.32,
       "date": "2026-12-25",
-      "pct7d": 8.03,
-      "pct30d": -18.22
+      "pct7d": 7.97,
+      "pct30d": -18.27
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49374.82,
-      "sma20": 46845.1,
-      "diffPct": 5.4,
+      "price": 49344.57,
+      "sma20": 46843.59,
+      "diffPct": 5.34,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49375.0,
-          46845.0
+          49345.0,
+          46844.0
         ]
       ]
     }
@@ -15634,17 +15634,17 @@
     },
     {
       "topic": "aktien",
+      "published": "25.12. 10:26",
+      "source": "Yahoo! Finance Canada",
+      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 09:00",
       "source": "Yahoo Finance",
       "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "25.12. 00:03",
-      "source": "Yahoo Finance UK",
-      "title": "VDAX AUGUST 2015 (28333905.DE) latest stock news and headlines",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tWU1mUEpfeTFaSFRhejA2Y3dEalIzTTJSaTVJWEF1bTBNaE5yWkd3RlhrcTBXQjYxc3NRUF9xVU1kTE53Z0JHeE5HZ0ZGSllDVVdTekZlZ3ZFaVNFRk55OTln?oc=5"
     },
     {
       "topic": "aktien",
