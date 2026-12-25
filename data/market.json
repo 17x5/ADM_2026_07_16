@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:29+00:00",
+  "updated": "2026-12-25T20:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49328.07,
+      "value": 49271.32,
       "prev": 49187.5,
-      "changePct": 0.29,
+      "changePct": 0.17,
       "date": "2026-12-25",
-      "pct7d": 7.93,
-      "pct30d": -18.3
+      "pct7d": 7.81,
+      "pct30d": -18.4
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49324.39,
-      "sma20": 46842.58,
-      "diffPct": 5.3,
+      "price": 49271.32,
+      "sma20": 46839.92,
+      "diffPct": 5.19,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49324.0,
-          46843.0
+          49271.0,
+          46840.0
         ]
       ]
     }
@@ -15627,13 +15627,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "25.12. 14:33",
-      "source": "Yahoo! Finance Canada",
-      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 13:47",
       "source": "Yahoo Finance",
       "title": "Visa and Mastercard Stocks Just Hit Records in a Quarter When the S&P 500 Is Down",
@@ -15648,17 +15641,24 @@
     },
     {
       "topic": "aktien",
-      "published": "25.12. 13:05",
-      "source": "Yahoo! Finance Canada",
-      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 08:42",
       "source": "Yahoo! Finance Canada",
       "title": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5mRHFBcDFldmxyZHp2LTB2Z0hUM0R6Y0l2akcyU1NjVXN2YW9wYVVTRFUtdnRIM1JTd1llcDVKcFhobkowNUZxNVlYSE1NZ2Z6OUE?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 00:48",
+      "source": "Yahoo Finance",
+      "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally — SPCX, MRNA, ANT, BE, VKTX In Focus",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRFFIUFhyQ3RRUnpkbTNIYWNYMDlMbEVKZDF3UUxkdVJ2MHBRakdtMnVlQlBxaU9obmhLb2hVNFdMaGdwdTFDbDR6NlRLOU9wR1Z6b1oyVzk5eHBCZFAtTzgwbTRxbFUwNkNlMGp6c0phQ3RLcjdUd0tTSGNnTHlOSTF0MFVFSzgxWXBVa0o2eWpiSHNGbHJR?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 00:03",
+      "source": "Yahoo Finance UK",
+      "title": "VDAX AUGUST 2015 (28333905.DE) latest stock news and headlines",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tWU1mUEpfeTFaSFRhejA2Y3dEalIzTTJSaTVJWEF1bTBNaE5yWkd3RlhrcTBXQjYxc3NRUF9xVU1kTE53Z0JHeE5HZ0ZGSllDVVdTekZlZ3ZFaVNFRk55OTln?oc=5"
     },
     {
       "topic": "zinsen",
