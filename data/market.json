@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:05+00:00",
+  "updated": "2026-12-25T12:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 50320.57,
+      "value": 50352.52,
       "prev": 49187.5,
-      "changePct": 2.3,
+      "changePct": 2.37,
       "date": "2026-12-25",
-      "pct7d": 10.1,
-      "pct30d": -16.66
+      "pct7d": 10.17,
+      "pct30d": -16.6
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 50316.48,
-      "sma20": 46892.18,
-      "diffPct": 7.3,
+      "price": 50352.52,
+      "sma20": 46893.98,
+      "diffPct": 7.38,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          50316.0,
-          46892.0
+          50353.0,
+          46894.0
         ]
       ]
     }
@@ -15627,17 +15627,24 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "25.12. 05:47",
-      "source": "Yahoo Finance UK",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
+      "published": "25.12. 09:00",
+      "source": "Yahoo Finance",
+      "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "25.12. 05:25",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+      "published": "24.12. 22:39",
+      "source": "Reuters",
+      "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "24.12. 20:26",
+      "source": "Yahoo Finance UK",
+      "title": "North American Psychedelics Index PR (DE000SL0B7H2.SG) latest stock news and headlines",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Dd1VWQkhpczJmVXhra0lWUHdFYVBBVlB3OVVuNzdWWkRSajhjZDk0MEhVOFNWQ3VHS1l0VVFWXzhHYXh3dUcxbVNPQXh5ZUhNWEhwUk15MGJSU2xHNlE5dHNTNTcycHc?oc=5"
     },
     {
       "topic": "aktien",
@@ -15648,17 +15655,10 @@
     },
     {
       "topic": "aktien",
-      "published": "24.12. 14:08",
+      "published": "24.12. 18:37",
       "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Edge Up On Steady Core PCE And Fed Path",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaDhWcVBFLXd2bWhIN3ItYzdBTWxaS0V2eHJnVFZWdzdTUW42ZXFXc3lHeFBiSDVIUkNiZGNHZEJIZ2hIZ3p3WFhrc2tzUGw4enBxZWNPQnQ0emE1MkE3Tms2MVdUX2JsMVVoNkZvdFdWSUxxTExuQ2VKc3pPY3dwbWZ5b2QyMVJuakpOT19id2Y5dw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 14:07",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Futures Point to Higher Open as Week’s Close Nears",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaC1YNTRmWDVPM1hwdjktaHdKQ3lJMDhRT1VRa3BVVjBDV0lfNllTRTNaX0ZEdFNGd3VRTmxYVU9fUHZtVGMybEwxM01HSnRlbUN2UHFSSEdkazNqRGpfcXF5Zm1rV0JvUFlXY21iSVZETWRBakE4UTd6VlRqcjdFZHBucjVmWkplQzQ1YjZPQ0xfTWlpd0NVeW1hWm1GZw?oc=5"
+      "title": "S&P 500 Extends Winning Streak as Tech Stocks Fuel Year-End Rally",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTFRKazI3NzYwSHF0LXZEQ1FEVnB5SkFuR2NzUXdneDhFUDRJYzJfcVNZWjRWTWRjRkxTY3dJaVlteGZET1pBRUhEajgxTklsSGk4bzhZTWFjNEt3TGVSTExkTGkxVnFTVUloSFhFc1hQejh3TjBldnBvS19pY2t2ZjQtdFJQWXBJUThROHNfU08tY2ZGNUhEcw?oc=5"
     },
     {
       "topic": "zinsen",
