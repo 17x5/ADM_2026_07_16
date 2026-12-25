@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:05+00:00",
+  "updated": "2026-12-25T15:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49382.07,
+      "value": 49280.4,
       "prev": 49187.5,
-      "changePct": 0.4,
+      "changePct": 0.19,
       "date": "2026-12-25",
-      "pct7d": 8.05,
-      "pct30d": -18.21
+      "pct7d": 7.85,
+      "pct30d": -18.36
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49382.07,
-      "sma20": 46845.46,
-      "diffPct": 5.41,
+      "price": 49290.01,
+      "sma20": 46840.86,
+      "diffPct": 5.23,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49382.0,
-          46845.0
+          49290.0,
+          46841.0
         ]
       ]
     }
@@ -15627,6 +15627,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "25.12. 13:47",
+      "source": "Yahoo Finance",
+      "title": "Visa and Mastercard Stocks Just Hit Records in a Quarter When the S&P 500 Is Down",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQaTNRbEdISS1fZlFQbGxUUklvQ1lHblYzN2p5OThEQmRZM0hCVWttdUZpZlg4UENqRGlfQXQ0WmRHWnZsOVkzbUVWS2psLXpiTzI4QTBINGliei10QnRwV2ZzM0xLUW5ZaE5lRUFacUNDeTBnUnBTT3hSZk1MRGtmejU0aWc4UWRoSkVGam1nYVZwN3pQMUZfcUV2Ul8?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 10:26",
       "source": "Yahoo! Finance Canada",
       "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
@@ -15638,13 +15645,6 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "25.12. 01:49",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1KOFBhX0cwcURCekpUS0tkVExiSFRVeXdtWF9qWnNuN1ZUU3A0eE80VGd0cVdDS2pNN0lpU1JncU1kSkp2UFd6R1JqYzJ5NjY3M2syZkphVQ?oc=5"
     },
     {
       "topic": "aktien",
