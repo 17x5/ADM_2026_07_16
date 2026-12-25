@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T14:05+00:00",
+  "updated": "2026-12-25T14:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49750.0,
+      "value": 49553.44,
       "prev": 49187.5,
-      "changePct": 1.14,
+      "changePct": 0.74,
       "date": "2026-12-25",
-      "pct7d": 8.89,
-      "pct30d": -17.57
+      "pct7d": 8.43,
+      "pct30d": -17.93
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49767.56,
-      "sma20": 46864.74,
-      "diffPct": 6.19,
+      "price": 49552.58,
+      "sma20": 46853.99,
+      "diffPct": 5.76,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49768.0,
-          46865.0
+          49553.0,
+          46854.0
         ]
       ]
     }
@@ -15627,6 +15627,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "25.12. 10:26",
+      "source": "Yahoo! Finance Canada",
+      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 09:00",
       "source": "Yahoo Finance",
       "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
@@ -15652,13 +15659,6 @@
       "source": "Yahoo Finance UK",
       "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 20:26",
-      "source": "Yahoo Finance UK",
-      "title": "North American Psychedelics Index PR (DE000SL0B7H2.SG) latest stock news and headlines",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Dd1VWQkhpczJmVXhra0lWUHdFYVBBVlB3OVVuNzdWWkRSajhjZDk0MEhVOFNWQ3VHS1l0VVFWXzhHYXh3dUcxbVNPQXh5ZUhNWEhwUk15MGJSU2xHNlE5dHNTNTcycHc?oc=5"
     },
     {
       "topic": "zinsen",
