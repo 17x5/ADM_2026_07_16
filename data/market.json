@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T18:35+00:00",
+  "updated": "2026-12-25T19:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49464.91,
+      "value": 49409.45,
       "prev": 49187.5,
-      "changePct": 0.56,
+      "changePct": 0.45,
       "date": "2026-12-25",
-      "pct7d": 8.23,
-      "pct30d": -18.07
+      "pct7d": 8.11,
+      "pct30d": -18.17
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49464.91,
-      "sma20": 46849.6,
-      "diffPct": 5.58,
+      "price": 49409.45,
+      "sma20": 46846.83,
+      "diffPct": 5.47,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49465.0,
-          46850.0
+          49409.0,
+          46847.0
         ]
       ]
     }
@@ -15648,17 +15648,17 @@
     },
     {
       "topic": "aktien",
+      "published": "25.12. 00:48",
+      "source": "Yahoo Finance",
+      "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally — SPCX, MRNA, ANT, BE, VKTX In Focus",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRFFIUFhyQ3RRUnpkbTNIYWNYMDlMbEVKZDF3UUxkdVJ2MHBRakdtMnVlQlBxaU9obmhLb2hVNFdMaGdwdTFDbDR6NlRLOU9wR1Z6b1oyVzk5eHBCZFAtTzgwbTRxbFUwNkNlMGp6c0phQ3RLcjdUd0tTSGNnTHlOSTF0MFVFSzgxWXBVa0o2eWpiSHNGbHJR?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 00:03",
       "source": "Yahoo Finance UK",
       "title": "VDAX AUGUST 2015 (28333905.DE) latest stock news and headlines",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tWU1mUEpfeTFaSFRhejA2Y3dEalIzTTJSaTVJWEF1bTBNaE5yWkd3RlhrcTBXQjYxc3NRUF9xVU1kTE53Z0JHeE5HZ0ZGSllDVVdTekZlZ3ZFaVNFRk55OTln?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 23:15",
-      "source": "Yahoo! Finance Canada",
-      "title": "Why SolarEdge Technologies (SEDG) Outpaced the Stock Market Today",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZFdHY3Eya3A4UGktTGJxb1Fzd2FyU0JBWDl2N2JWYWd2WUNrT01RdGk0OUtab1JLSkdESzJMLUdLZEtyWUc4cHZhLVBPTndxXzU0QzdJeVoxS2FicFVDVXBCcDMyTWI5S0FhTHNMMWxkRDBraml1ZFpGaUFERDdjTWV3Szd5cEhOZzhkN1JGN0hKRFk?oc=5"
     },
     {
       "topic": "zinsen",
