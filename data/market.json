@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:36+00:00",
+  "updated": "2026-12-25T16:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49280.4,
+      "value": 49374.82,
       "prev": 49187.5,
-      "changePct": 0.19,
+      "changePct": 0.38,
       "date": "2026-12-25",
-      "pct7d": 7.85,
-      "pct30d": -18.36
+      "pct7d": 8.03,
+      "pct30d": -18.22
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49290.01,
-      "sma20": 46840.86,
-      "diffPct": 5.23,
+      "price": 49374.82,
+      "sma20": 46845.1,
+      "diffPct": 5.4,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49290.0,
-          46841.0
+          49375.0,
+          46845.0
         ]
       ]
     }
@@ -15634,17 +15634,17 @@
     },
     {
       "topic": "aktien",
-      "published": "25.12. 10:26",
-      "source": "Yahoo! Finance Canada",
-      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 09:00",
       "source": "Yahoo Finance",
       "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 00:03",
+      "source": "Yahoo Finance UK",
+      "title": "VDAX AUGUST 2015 (28333905.DE) latest stock news and headlines",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tWU1mUEpfeTFaSFRhejA2Y3dEalIzTTJSaTVJWEF1bTBNaE5yWkd3RlhrcTBXQjYxc3NRUF9xVU1kTE53Z0JHeE5HZ0ZGSllDVVdTekZlZ3ZFaVNFRk55OTln?oc=5"
     },
     {
       "topic": "aktien",
@@ -15666,13 +15666,6 @@
       "source": "WSJ",
       "title": "U.S. Treasury Yields Decline Following Mixed Wholesale Price Data",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "23.12. 16:42",
-      "source": "Yahoo Finance",
-      "title": "Fed’s preferred inflation gauge hits 3-year high: ‘Doesn’t appear to be improving’",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTWdrWm5YamRnS1B4Mkh4emo1RkZiTVc2QmpTUURrSGtMaGZNNDhNU2U0Z2hqLWk2dFJRTTZTZlhGR0NvUjNsblJNaTdkQ0xjT0pPSkR0ZnNfcjRESGxiQnFaMFNKdDExcC14b3FhdUppZjZKenA3NURiQ3hSUWUzeUsyMU01dFp4cHp5bVd2QlpQRllpNk42SGxzWElaTFdx?oc=5"
     },
     {
       "topic": "kredit",
