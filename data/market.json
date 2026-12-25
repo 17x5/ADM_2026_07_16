@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T17:35+00:00",
+  "updated": "2026-12-25T18:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49331.67,
+      "value": 49341.65,
       "prev": 49187.5,
-      "changePct": 0.29,
+      "changePct": 0.31,
       "date": "2026-12-25",
-      "pct7d": 7.94,
-      "pct30d": -18.3
+      "pct7d": 7.96,
+      "pct30d": -18.28
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49331.67,
-      "sma20": 46842.94,
-      "diffPct": 5.31,
+      "price": 49338.36,
+      "sma20": 46843.28,
+      "diffPct": 5.33,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,7 +7556,7 @@
         ],
         [
           "2026-12-25",
-          49332.0,
+          49338.0,
           46843.0
         ]
       ]
@@ -15627,13 +15627,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "25.12. 17:32",
-      "source": "Yahoo Finance",
-      "title": "5 Stocks That Historically Rally After Christmas",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaDZTbFhHNkNVRG5Ec1J3ZmZVNXZ5UmttemhUaW5Oai1GYjVHVEFmaHpzRURKYzNHdVBjSWRwZW5PX0FLcjFFcG90ZkpyeVpSVEExdk1hbFdOUjhZVlowT1AzeFdzWFJYMlBDckkzeHZnaW0xTWhiVkxwRmM1VzY2QS1qYkJ4VDNZQ1JDV2Qyejd2RENlWUY1MWYwYTA3dkU0bk1GQQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 13:47",
       "source": "Yahoo Finance",
       "title": "Visa and Mastercard Stocks Just Hit Records in a Quarter When the S&P 500 Is Down",
@@ -15645,6 +15638,13 @@
       "source": "Yahoo Finance",
       "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 08:42",
+      "source": "Yahoo! Finance Canada",
+      "title": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5mRHFBcDFldmxyZHp2LTB2Z0hUM0R6Y0l2akcyU1NjVXN2YW9wYVVTRFUtdnRIM1JTd1llcDVKcFhobkowNUZxNVlYSE1NZ2Z6OUE?oc=5"
     },
     {
       "topic": "aktien",
