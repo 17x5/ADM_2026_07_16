@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T13:05+00:00",
+  "updated": "2026-12-25T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49870.21,
+      "value": 49614.44,
       "prev": 49187.5,
-      "changePct": 1.39,
+      "changePct": 0.87,
       "date": "2026-12-25",
-      "pct7d": 9.12,
-      "pct30d": -17.4
+      "pct7d": 8.56,
+      "pct30d": -17.83
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49870.21,
-      "sma20": 46869.87,
-      "diffPct": 6.4,
+      "price": 49602.92,
+      "sma20": 46856.5,
+      "diffPct": 5.86,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49870.0,
-          46870.0
+          49603.0,
+          46857.0
         ]
       ]
     }
@@ -15627,10 +15627,24 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "25.12. 12:21",
+      "source": "Yahoo! Finance Canada",
+      "title": "Anthropic, PBC (ANT) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5UUFyQWdybG9hRVd3Tk4wejYtcFVkdXBXOWxDWnZRNVJZZFk5bDFjQ1VFUGxpd3lIZmZtQ0JsOTBXTHZTcUdLSjJHSW9JS012?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 09:00",
       "source": "Yahoo Finance",
       "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 01:49",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1KOFBhX0cwcURCekpUS0tkVExiSFRVeXdtWF9qWnNuN1ZUU3A0eE80VGd0cVdDS2pNN0lpU1JncU1kSkp2UFd6R1JqYzJ5NjY3M2syZkphVQ?oc=5"
     },
     {
       "topic": "aktien",
@@ -15641,24 +15655,10 @@
     },
     {
       "topic": "aktien",
-      "published": "24.12. 20:26",
+      "published": "24.12. 20:27",
       "source": "Yahoo Finance UK",
-      "title": "North American Psychedelics Index PR (DE000SL0B7H2.SG) latest stock news and headlines",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Dd1VWQkhpczJmVXhra0lWUHdFYVBBVlB3OVVuNzdWWkRSajhjZDk0MEhVOFNWQ3VHS1l0VVFWXzhHYXh3dUcxbVNPQXh5ZUhNWEhwUk15MGJSU2xHNlE5dHNTNTcycHc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 19:35",
-      "source": "Yahoo Finance",
-      "title": "S&P 500, chip stocks slip as Trump says he will sign chip export bill",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPS3FyVjN3VXFjcmNJR3VRTXZycFdMOHN3WVVxZERnZzhuQUFtcVlwMnVwVmxaWWpkNUVhb25DZVZLV3JiZ0Rwc2FyN1BHeWt1bk9Ob1lTVnFTQ1IwNHhwc1haUEdxdWNSRGVtMUlJS0ZHdGtqeTdkYkx5WExGd3g3QnZyZ2VVVmJRcTZnN0FlQTE?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "24.12. 18:37",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Extends Winning Streak as Tech Stocks Fuel Year-End Rally",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTFRKazI3NzYwSHF0LXZEQ1FEVnB5SkFuR2NzUXdneDhFUDRJYzJfcVNZWjRWTWRjRkxTY3dJaVlteGZET1pBRUhEajgxTklsSGk4bzhZTWFjNEt3TGVSTExkTGkxVnFTVUloSFhFc1hQejh3TjBldnBvS19pY2t2ZjQtdFJQWXBJUThROHNfU08tY2ZGNUhEcw?oc=5"
+      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
     },
     {
       "topic": "zinsen",
