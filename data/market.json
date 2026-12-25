@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T18:05+00:00",
+  "updated": "2026-12-25T18:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49341.65,
+      "value": 49464.91,
       "prev": 49187.5,
-      "changePct": 0.31,
+      "changePct": 0.56,
       "date": "2026-12-25",
-      "pct7d": 7.96,
-      "pct30d": -18.28
+      "pct7d": 8.23,
+      "pct30d": -18.07
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49338.36,
-      "sma20": 46843.28,
-      "diffPct": 5.33,
+      "price": 49464.91,
+      "sma20": 46849.6,
+      "diffPct": 5.58,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-25",
-          49338.0,
-          46843.0
+          49465.0,
+          46850.0
         ]
       ]
     }
@@ -15634,10 +15634,10 @@
     },
     {
       "topic": "aktien",
-      "published": "25.12. 09:00",
+      "published": "25.12. 13:06",
       "source": "Yahoo Finance",
-      "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkxhOFdjOC1LNGM1cEZoNHFSMGtRZ0hlX3JnYUNLNVFHX1BUR2JhazJZNG1XSTZjTDhPdk9FOU1SQkpOQ3BYdXVBcHVmRWl2aTBOTlRHWkhMUngxbmotazlXTFNLMklydFhvWlNtQXcyQVQyaHRSWnZwd1VUWDI2QnQ5VFpTN2g0QUFkVA?oc=5"
+      "title": "AI’s Build-Out Reaches “at Least 60% of the S&P 500,” per Steve Eisman. Index Holders Own the AI Trade Regardless",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSjhFcGVHbkZudElPaTdRYjBDRmRXbnVxUDhvV2ZOd0ZOS2VReUZZZjdGdjRSYm9wNTg2dXZKbFNMc0tEcjBjNmtCWHJwRGNrRk0xS3dqZ1psVkpYSEZUVGhQN1pacXVtcFBIQVZBSVpSVkNYWHBBYnZPZG9KVzZ1Y3FWNjBMTTR0cDRoZnRHWV9TN2xO?oc=5"
     },
     {
       "topic": "aktien",
@@ -15648,17 +15648,17 @@
     },
     {
       "topic": "aktien",
-      "published": "24.12. 22:39",
-      "source": "Reuters",
-      "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5"
+      "published": "25.12. 00:03",
+      "source": "Yahoo Finance UK",
+      "title": "VDAX AUGUST 2015 (28333905.DE) latest stock news and headlines",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tWU1mUEpfeTFaSFRhejA2Y3dEalIzTTJSaTVJWEF1bTBNaE5yWkd3RlhrcTBXQjYxc3NRUF9xVU1kTE53Z0JHeE5HZ0ZGSllDVVdTekZlZ3ZFaVNFRk55OTln?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "24.12. 20:27",
-      "source": "Yahoo Finance UK",
-      "title": "NVIDIA Corporation (NVDA) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81OEFKQTktenlhclpBTlVtWEJqNVpKOVNWNlRaNlRDRnR0dHRielpfZXdtR0pXcUcyNDN1WTlzOWVrWXZTNVhTbEVIOUxEaklxVWc?oc=5"
+      "published": "24.12. 23:15",
+      "source": "Yahoo! Finance Canada",
+      "title": "Why SolarEdge Technologies (SEDG) Outpaced the Stock Market Today",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZFdHY3Eya3A4UGktTGJxb1Fzd2FyU0JBWDl2N2JWYWd2WUNrT01RdGk0OUtab1JLSkdESzJMLUdLZEtyWUc4cHZhLVBPTndxXzU0QzdJeVoxS2FicFVDVXBCcDMyTWI5S0FhTHNMMWxkRDBraml1ZFpGaUFERDdjTWV3Szd5cEhOZzhkN1JGN0hKRFk?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15673,13 +15673,6 @@
       "source": "Bloomberg.com",
       "title": "Deep-Junk Bond Spreads at Recession Levels Seen as a False Alarm",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "23.12. 08:20",
-      "source": "Reuters",
-      "title": "COMMENTARY: How credit investors can navigate three key scenarios for 2027",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWFozWC1JWk52MWhHcGxaUXFnb2U5bXF5VmNCUFdCNE1XNHV2T0NlbzQzcWhoZWtuRWhRZ3FNTTQ3LWozVVFjdTY5cVkzSkFtVGdCV0FIeEZlVVE0WnphOGdmRWVWLVprQ09Gam0zMlE4WHozMmZ5UjB0UmJyVXZuMk1NUzFlSm1XaUJYRXZCeWpXNjFrT1ZnMkFkbHFBZjBZNF9kQlllcGl5ZEV3YmVDTXJ6bmtYRml1dkdNQVhCWm84dlhfZndiLURtUmt3eFp1S1dLMzkwOFc?oc=5"
     },
     {
       "topic": "kredit",
