@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T01:23+00:00",
+  "updated": "2026-12-26T07:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49970.62,
+      "value": 48899.07,
       "prev": 49857.88,
-      "changePct": 0.23,
+      "changePct": -1.92,
       "date": "2026-12-26",
-      "pct7d": 6.21,
-      "pct30d": -17.4
+      "pct7d": 3.94,
+      "pct30d": -19.17
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49970.62,
-      "sma20": 47047.34,
-      "diffPct": 6.21,
+      "price": 48899.07,
+      "sma20": 46993.76,
+      "diffPct": 4.05,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          49971.0,
-          47047.0
+          48899.0,
+          46994.0
         ]
       ]
     }
@@ -15648,17 +15648,17 @@
     },
     {
       "topic": "aktien",
-      "published": "25.12. 13:47",
-      "source": "Yahoo Finance",
-      "title": "Visa and Mastercard Stocks Just Hit Records in a Quarter When the S&P 500 Is Down",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQaTNRbEdISS1fZlFQbGxUUklvQ1lHblYzN2p5OThEQmRZM0hCVWttdUZpZlg4UENqRGlfQXQ0WmRHWnZsOVkzbUVWS2psLXpiTzI4QTBINGliei10QnRwV2ZzM0xLUW5ZaE5lRUFacUNDeTBnUnBTT3hSZk1MRGtmejU0aWc4UWRoSkVGam1nYVZwN3pQMUZfcUV2Ul8?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 13:06",
       "source": "Yahoo Finance",
       "title": "AI’s Build-Out Reaches “at Least 60% of the S&P 500,” per Steve Eisman. Index Holders Own the AI Trade Regardless",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSjhFcGVHbkZudElPaTdRYjBDRmRXbnVxUDhvV2ZOd0ZOS2VReUZZZjdGdjRSYm9wNTg2dXZKbFNMc0tEcjBjNmtCWHJwRGNrRk0xS3dqZ1psVkpYSEZUVGhQN1pacXVtcFBIQVZBSVpSVkNYWHBBYnZPZG9KVzZ1Y3FWNjBMTTR0cDRoZnRHWV9TN2xO?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 11:32",
+      "source": "Yahoo Finance",
+      "title": "4 Stocks With Over 50% Upside to Buy Before 2027, According to Wall Street",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQd2xvdEdJYWxhYU5xZEk3QUNkTm9fbzNaUDRtZmhiMDdiRzhxVlM2Q3FqSDEzeTkwZXJxVDlLbVB3NHRFcmxlTDRGV0R4WURhWUZrS0VncU9nbE1MTTFmNGpOZHRpVDZ3Qk9ZQjdhVlp5bDJGcE9iTDRtSDU2RnNHR0VZeGZUcEp5VnI5SzNpU3NFUQ?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15694,13 +15694,6 @@
       "source": "WSJ",
       "title": "Warning Signs in AI Debt Are Making Stock Investors Nervous",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLXdKMkxSSXRnQ0NrOUxteF83RmlBSERzSy1Pc2E4NW4tWm9GcmJKOHJSZ2VOOEQzWmhIM1E5bFNjN3E0QjdsOFhNcU5SQjUxalVkNkhwU1NUM2pjNUlTWk53UWN2MnBIZ2xhdDNjLUR2Uk9SeEdoMHJMRjZyeENKT21DT0IyVEpRaGs4V19TSlhRdW5ZdmlJeVdYNm5yWXJqaS1FOXhLR0FBUQ?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "21.12. 07:53",
-      "source": "Bloomberg.com",
-      "title": "From Pimco to BlackRock, the Top Emerging-Market Trades for 2027",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQY2RrSUR2R25VZEVNTEN6Y3JNSExUMkdJNXduMWZFZzJvNE1DOV9Wd05QUDUzUUp6VnlvSzNQUlk3WDRIVzNQb0JuTDAyakp6OFRRMWcxSHVPMlJrZEs0MmJxdHdUWnREaTk3VFVFTHctRzlLSVc0T2g3VFN4QmJLc2VTWjVXZDZPeFVEeUZyNmsySDlVZmtkREdmQlNTbDhhRi1iM1RycFVGclI5OHJqcU9jYmk?oc=5"
     }
   ],
   "errors": [],
