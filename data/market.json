@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T09:35+00:00",
+  "updated": "2026-12-26T10:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49081.15,
+      "value": 48736.11,
       "prev": 49856.13,
-      "changePct": -1.55,
+      "changePct": -2.25,
       "date": "2026-12-26",
-      "pct7d": 4.32,
-      "pct30d": -18.87
+      "pct7d": 3.59,
+      "pct30d": -19.44
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49081.15,
-      "sma20": 47002.77,
-      "diffPct": 4.42,
+      "price": 48738.1,
+      "sma20": 46985.62,
+      "diffPct": 3.73,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          49081.0,
-          47003.0
+          48738.0,
+          46986.0
         ]
       ]
     }
@@ -15630,7 +15630,21 @@
       "published": "26.12. 09:32",
       "source": "Yahoo Finance",
       "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oRWFDOUk5RnFwTHd2QWxnZnYwNXZRTEtYaDRVUXZZVEJrSW5aWGdPZ1BwSFJtQ2RXWGY2OGJiTzU5MGZrbjZhUlNQdGZmUQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 09:16",
+      "source": "Yahoo! Finance Canada",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 21:45",
+      "source": "Yahoo! Finance Canada",
+      "title": "STX Europe AC Universal I (Q4A6.Z) Interactive Stock Chart - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1YWnBKblRRcGtscEpQRnF0dXRxdWo5b3JtSWpXSEVhcUswSDcwa0NzRWpCcjZWc0lUOWs5bXFwY0FzczVPcjNLLV9la0dodnlDVWpLSkdZYWhENTV2?oc=5"
     },
     {
       "topic": "aktien",
@@ -15641,24 +15655,10 @@
     },
     {
       "topic": "aktien",
-      "published": "25.12. 14:20",
-      "source": "Yahoo Finance UK",
-      "title": "HSBC S&P 500 UCITS ETF (HSPX.L) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKeVQxVmNFUkxic3pVLVczUk8tNDZvVGlRVHNJZ3NqdWJHQXd4N1p5SURDd3pETmpSR3liZGZYanhYQ3VVVUdpZWttOGRRTnZNTGdyYw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 13:06",
       "source": "Yahoo Finance",
       "title": "AI’s Build-Out Reaches “at Least 60% of the S&P 500,” per Steve Eisman. Index Holders Own the AI Trade Regardless",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSjhFcGVHbkZudElPaTdRYjBDRmRXbnVxUDhvV2ZOd0ZOS2VReUZZZjdGdjRSYm9wNTg2dXZKbFNMc0tEcjBjNmtCWHJwRGNrRk0xS3dqZ1psVkpYSEZUVGhQN1pacXVtcFBIQVZBSVpSVkNYWHBBYnZPZG9KVzZ1Y3FWNjBMTTR0cDRoZnRHWV9TN2xO?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "25.12. 11:32",
-      "source": "Yahoo Finance",
-      "title": "4 Stocks With Over 50% Upside to Buy Before 2027, According to Wall Street",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQd2xvdEdJYWxhYU5xZEk3QUNkTm9fbzNaUDRtZmhiMDdiRzhxVlM2Q3FqSDEzeTkwZXJxVDlLbVB3NHRFcmxlTDRGV0R4WURhWUZrS0VncU9nbE1MTTFmNGpOZHRpVDZ3Qk9ZQjdhVlp5bDJGcE9iTDRtSDU2RnNHR0VZeGZUcEp5VnI5SzNpU3NFUQ?oc=5"
     },
     {
       "topic": "zinsen",
