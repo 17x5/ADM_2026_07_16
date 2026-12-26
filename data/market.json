@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T12:06+00:00",
+  "updated": "2026-12-26T12:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49282.86,
+      "value": 49225.14,
       "prev": 49856.13,
-      "changePct": -1.15,
+      "changePct": -1.27,
       "date": "2026-12-26",
-      "pct7d": 4.75,
-      "pct30d": -18.53
+      "pct7d": 4.63,
+      "pct30d": -18.63
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49298.15,
-      "sma20": 47013.62,
-      "diffPct": 4.86,
+      "price": 49225.14,
+      "sma20": 47009.97,
+      "diffPct": 4.71,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          49298.0,
-          47014.0
+          49225.0,
+          47010.0
         ]
       ]
     }
@@ -15624,13 +15624,86 @@
     "date": "2026-12-01",
     "checked": "2026-12-26"
   },
-  "news": [],
-  "errors": [
-    "News aktien: HTTP Error 503: Service Unavailable",
-    "News breite: HTTP Error 503: Service Unavailable",
-    "News zinsen: HTTP Error 503: Service Unavailable",
-    "News kredit: HTTP Error 503: Service Unavailable"
+  "news": [
+    {
+      "topic": "aktien",
+      "published": "26.12. 11:37",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oRWFDOUk5RnFwTHd2QWxnZnYwNXZRTEtYaDRVUXZZVEJrSW5aWGdPZ1BwSFJtQ2RXWGY2OGJiTzU5MGZrbjZhUlNQdGZmUQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 10:45",
+      "source": "Yahoo Finance UK",
+      "title": "3 reasons why Nvidia stock could rise 63.7% and beat the S&P 500 in 2027",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZzNVNlV1TUc0Sm5mSWRUbnVpQnpObnpZWnBWeTczVnhENldCZXZlM1I4Y250b2gxajFNVldYZUhCU2xITDB4VEhmV0ROUkZxWDRqaFV3VHdhclloWTBhMVdiMzZjdTBXVm9rR0FyQjFFTUNReFdJaHgxdExqMy1ZQw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 09:16",
+      "source": "Yahoo! Finance Canada",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 00:50",
+      "source": "Yahoo Finance",
+      "title": "This Equal-Weight S&P 500 ETF Received $16.5 Billion of New Investor Money in 2026. Should You Buy It in 2027?",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc2ZYSU14OUVZalBQNDFncVJOdDg5eFNZN2R3WVZHU19ROFFkU3JxTEhXVWduYy1mWlNvNmJ4b1ZqMXExSWctSG9EMWpUT0xnZWE4SndZcDM3WnVyV2RISThUZFRUZFNpd0MwTWdWYWNOdjloWldieXI1R2RJblVBOGJ6cGw2czgzQXhzdFZzQXk?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 18:20",
+      "source": "Yahoo Finance",
+      "title": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUXpzNzRLTVNpNTdoNzN1RHpLa0ZuSmxCZnpWVDlvV2hVcklaX3MzdnFQYUpDSEtGdFNCTGs2bHRhLTN6VzZpeG5rTmc1SkNGMFduRVhmVTU3aWJSV0V2MTJ6OTNMeFZfUXRiN3dZLUhPaDJVYVFUYUNKZkZCdDlQbWExTTk2WllnSld2V25FVnFMM3dqQ3c?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "26.12. 12:20",
+      "source": "Yahoo Finance UK",
+      "title": "Precious Metals Could Extend Recovery as Dollar and Real Yields Lose Momentum, BTIG Says",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZlhITlp4R2x6T2YxWGNXTFNGZHA0cUUxOGtUTjJFUlNKUXc0d090OGZ6Q1JRd1dVVkpYMTFOZ2FRcS01eEdLT29lM0lqSUszY2pLN3B3ZUs0d1dnR1Rrcm5icTFsMU9ybHM0eEIxMU5pMzBVaGhQR0JjRXdSMm5TV3hkemZjbmsyV0tjWkR5aw?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "24.12. 22:58",
+      "source": "WSJ",
+      "title": "U.S. Treasury Yields Decline Following Mixed Wholesale Price Data",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "24.12. 19:36",
+      "source": "Yahoo Finance",
+      "title": "US weekly economic data: growth holds, housing and sentiment weaken",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWHZWR0ZTRkhvdm41Y3BISVh5UW13UGwzbU02Q1FkelhyVmRrejc1dnF6dERaTUxiQ0ZPaTZ2VEVhWWhwaVNkb2RkOTJkb0puRjV2b3NDZlY3a0NQeGc4RWgwdUdHWmdyMTJXVmdZMXpyQnRTeklnM1BZdTQ5Z3FMRVloVTVwdEU1N3QzR3FTX0k0dw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "24.12. 14:00",
+      "source": "Bloomberg.com",
+      "title": "Deep-Junk Bond Spreads at Recession Levels Seen as a False Alarm",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "23.12. 08:20",
+      "source": "Reuters",
+      "title": "COMMENTARY: How credit investors can navigate three key scenarios for 2027",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWFozWC1JWk52MWhHcGxaUXFnb2U5bXF5VmNCUFdCNE1XNHV2T0NlbzQzcWhoZWtuRWhRZ3FNTTQ3LWozVVFjdTY5cVkzSkFtVGdCV0FIeEZlVVE0WnphOGdmRWVWLVprQ09Gam0zMlE4WHozMmZ5UjB0UmJyVXZuMk1NUzFlSm1XaUJYRXZCeWpXNjFrT1ZnMkFkbHFBZjBZNF9kQlllcGl5ZEV3YmVDTXJ6bmtYRml1dkdNQVhCWm84dlhfZndiLURtUmt3eFp1S1dLMzkwOFc?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "22.12. 12:00",
+      "source": "Bloomberg.com",
+      "title": "Chile Local Corporate Bond Issuance Climbs to Highest Since 2019",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMlRSNDlqdGRSSDlibFdCM21ndEI5M202amt6NHllRmlSQzQtTUk3Tm4tczVHb0tNeWRpTXZCakFTNldYSXNzbENqTVhLR0JYQzlUYmZYZzZEYldwTUpRUHEzemxUMTQzZnQ3TEg5bElsUEZyUEtRTDBXTEE4WXp5YkRtOFJTSVQyNDZMNTZScDlyMk94TmM5R1FuZUxNZHR4R2NIOGRJal9qd2c2dUF6aGVWTU9idw?oc=5"
+    }
   ],
+  "errors": [],
   "today": {
     "date": "2026-12-24",
     "breadth": 63.4
