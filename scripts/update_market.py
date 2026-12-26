@@ -130,8 +130,13 @@ def yahoo_rows(ticker: str, rng: str = "6mo") -> list[tuple[str, float | None]]:
     return rows
 
 
+# Falsche Schlusskurse bei Yahoo (26.12.2026): VWRA.SW steht an diesen Tagen auf 131–133 statt rund 108 CHF
+BAD_CLOSES = {"VWRA.SW": {"2025-04-14", "2025-04-15", "2025-04-16"}}
+
+
 def yahoo_closes(ticker: str, rng: str = "6mo") -> list[tuple[str, float]]:
-    return [(d, v) for d, v in yahoo_rows(ticker, rng) if v is not None]
+    bad = BAD_CLOSES.get(ticker, ())
+    return [(d, v) for d, v in yahoo_rows(ticker, rng) if v is not None and d not in bad]
 
 
 def last_prev(ticker: str, digits: int = 2) -> dict:
