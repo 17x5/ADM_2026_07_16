@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:05+00:00",
+  "updated": "2026-12-26T10:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 48736.11,
+      "value": 49004.68,
       "prev": 49856.13,
-      "changePct": -2.25,
+      "changePct": -1.71,
       "date": "2026-12-26",
-      "pct7d": 3.59,
-      "pct30d": -19.44
+      "pct7d": 4.16,
+      "pct30d": -18.99
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48738.1,
-      "sma20": 46985.62,
-      "diffPct": 3.73,
+      "price": 49004.68,
+      "sma20": 46998.95,
+      "diffPct": 4.27,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          48738.0,
-          46986.0
+          49005.0,
+          46999.0
         ]
       ]
     }
@@ -15627,10 +15627,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "26.12. 09:32",
+      "published": "26.12. 10:45",
+      "source": "Yahoo Finance UK",
+      "title": "3 reasons why Nvidia stock could rise 63.7% and beat the S&P 500 in 2027",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZzNVNlV1TUc0Sm5mSWRUbnVpQnpObnpZWnBWeTczVnhENldCZXZlM1I4Y250b2gxajFNVldYZUhCU2xITDB4VEhmV0ROUkZxWDRqaFV3VHdhclloWTBhMVdiMzZjdTBXVm9rR0FyQjFFTUNReFdJaHgxdExqMy1ZQw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 10:33",
       "source": "Yahoo Finance",
       "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oRWFDOUk5RnFwTHd2QWxnZnYwNXZRTEtYaDRVUXZZVEJrSW5aWGdPZ1BwSFJtQ2RXWGY2OGJiTzU5MGZrbjZhUlNQdGZmUQ?oc=5"
     },
     {
       "topic": "aktien",
@@ -15654,13 +15661,6 @@
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUXpzNzRLTVNpNTdoNzN1RHpLa0ZuSmxCZnpWVDlvV2hVcklaX3MzdnFQYUpDSEtGdFNCTGs2bHRhLTN6VzZpeG5rTmc1SkNGMFduRVhmVTU3aWJSV0V2MTJ6OTNMeFZfUXRiN3dZLUhPaDJVYVFUYUNKZkZCdDlQbWExTTk2WllnSld2V25FVnFMM3dqQ3c?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "25.12. 13:06",
-      "source": "Yahoo Finance",
-      "title": "AI’s Build-Out Reaches “at Least 60% of the S&P 500,” per Steve Eisman. Index Holders Own the AI Trade Regardless",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSjhFcGVHbkZudElPaTdRYjBDRmRXbnVxUDhvV2ZOd0ZOS2VReUZZZjdGdjRSYm9wNTg2dXZKbFNMc0tEcjBjNmtCWHJwRGNrRk0xS3dqZ1psVkpYSEZUVGhQN1pacXVtcFBIQVZBSVpSVkNYWHBBYnZPZG9KVzZ1Y3FWNjBMTTR0cDRoZnRHWV9TN2xO?oc=5"
-    },
-    {
       "topic": "zinsen",
       "published": "24.12. 22:58",
       "source": "WSJ",
@@ -15680,13 +15680,6 @@
       "source": "Bloomberg.com",
       "title": "Chile Local Corporate Bond Issuance Climbs to Highest Since 2019",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMlRSNDlqdGRSSDlibFdCM21ndEI5M202amt6NHllRmlSQzQtTUk3Tm4tczVHb0tNeWRpTXZCakFTNldYSXNzbENqTVhLR0JYQzlUYmZYZzZEYldwTUpRUHEzemxUMTQzZnQ3TEg5bElsUEZyUEtRTDBXTEE4WXp5YkRtOFJTSVQyNDZMNTZScDlyMk94TmM5R1FuZUxNZHR4R2NIOGRJal9qd2c2dUF6aGVWTU9idw?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "21.12. 11:30",
-      "source": "WSJ",
-      "title": "Warning Signs in AI Debt Are Making Stock Investors Nervous",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLXdKMkxSSXRnQ0NrOUxteF83RmlBSERzSy1Pc2E4NW4tWm9GcmJKOHJSZ2VOOEQzWmhIM1E5bFNjN3E0QjdsOFhNcU5SQjUxalVkNkhwU1NUM2pjNUlTWk53UWN2MnBIZ2xhdDNjLUR2Uk9SeEdoMHJMRjZyeENKT21DT0IyVEpRaGs4V19TSlhRdW5ZdmlJeVdYNm5yWXJqaS1FOXhLR0FBUQ?oc=5"
     }
   ],
   "errors": [],
