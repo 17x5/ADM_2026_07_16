@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T17:35+00:00",
+  "updated": "2026-12-26T18:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49355.5,
+      "value": 49587.4,
       "prev": 49856.13,
-      "changePct": -1.0,
+      "changePct": -0.54,
       "date": "2026-12-26",
-      "pct7d": 4.91,
-      "pct30d": -18.41
+      "pct7d": 5.4,
+      "pct30d": -18.03
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49355.5,
-      "sma20": 47016.49,
-      "diffPct": 4.97,
+      "price": 49582.83,
+      "sma20": 47027.86,
+      "diffPct": 5.43,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          49356.0,
-          47016.0
+          49583.0,
+          47028.0
         ]
       ]
     }
@@ -15638,20 +15638,6 @@
       "source": "Yahoo Finance UK",
       "title": "3 reasons why Nvidia stock could rise 63.7% and beat the S&P 500 in 2027",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZzNVNlV1TUc0Sm5mSWRUbnVpQnpObnpZWnBWeTczVnhENldCZXZlM1I4Y250b2gxajFNVldYZUhCU2xITDB4VEhmV0ROUkZxWDRqaFV3VHdhclloWTBhMVdiMzZjdTBXVm9rR0FyQjFFTUNReFdJaHgxdExqMy1ZQw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "26.12. 00:50",
-      "source": "Yahoo Finance",
-      "title": "This Equal-Weight S&P 500 ETF Received $16.5 Billion of New Investor Money in 2026. Should You Buy It in 2027?",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc2ZYSU14OUVZalBQNDFncVJOdDg5eFNZN2R3WVZHU19ROFFkU3JxTEhXVWduYy1mWlNvNmJ4b1ZqMXExSWctSG9EMWpUT0xnZWE4SndZcDM3WnVyV2RISThUZFRUZFNpd0MwTWdWYWNOdjloWldieXI1R2RJblVBOGJ6cGw2czgzQXhzdFZzQXk?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "25.12. 22:05",
-      "source": "Yahoo Finance UK",
-      "title": "Euronext EZ Transatlantic GR (ENZTG.AS) interactive stock chart",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBLY1JJbWkwN2s5RFZCazJqXzI2Qk1NaUNZVUxrWnIyQXJQQVAxMUJuS3hkZkZXUVEtUERhMlhidUVqUUEzNnV4YzZZVm1RdU15R2o5SU1tMWpEYm0tcTlB?oc=5"
     },
     {
       "topic": "aktien",
