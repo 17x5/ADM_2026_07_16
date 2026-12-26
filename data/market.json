@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T11:06+00:00",
+  "updated": "2026-12-26T11:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49388.47,
+      "value": 49197.77,
       "prev": 49856.13,
-      "changePct": -0.94,
+      "changePct": -1.32,
       "date": "2026-12-26",
-      "pct7d": 4.98,
-      "pct30d": -18.36
+      "pct7d": 4.57,
+      "pct30d": -18.67
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49388.47,
-      "sma20": 47018.14,
-      "diffPct": 5.04,
+      "price": 49197.76,
+      "sma20": 47008.61,
+      "diffPct": 4.66,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          49388.0,
-          47018.0
+          49198.0,
+          47009.0
         ]
       ]
     }
@@ -15648,17 +15648,17 @@
     },
     {
       "topic": "aktien",
-      "published": "25.12. 21:45",
-      "source": "Yahoo! Finance Canada",
-      "title": "STX Europe AC Universal I (Q4A6.Z) Interactive Stock Chart - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1YWnBKblRRcGtscEpQRnF0dXRxdWo5b3JtSWpXSEVhcUswSDcwa0NzRWpCcjZWc0lUOWs5bXFwY0FzczVPcjNLLV9la0dodnlDVWpLSkdZYWhENTV2?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "25.12. 18:20",
       "source": "Yahoo Finance",
       "title": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUXpzNzRLTVNpNTdoNzN1RHpLa0ZuSmxCZnpWVDlvV2hVcklaX3MzdnFQYUpDSEtGdFNCTGs2bHRhLTN6VzZpeG5rTmc1SkNGMFduRVhmVTU3aWJSV0V2MTJ6OTNMeFZfUXRiN3dZLUhPaDJVYVFUYUNKZkZCdDlQbWExTTk2WllnSld2V25FVnFMM3dqQ3c?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 13:06",
+      "source": "Yahoo Finance",
+      "title": "AI’s Build-Out Reaches “at Least 60% of the S&P 500,” per Steve Eisman. Index Holders Own the AI Trade Regardless",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSjhFcGVHbkZudElPaTdRYjBDRmRXbnVxUDhvV2ZOd0ZOS2VReUZZZjdGdjRSYm9wNTg2dXZKbFNMc0tEcjBjNmtCWHJwRGNrRk0xS3dqZ1psVkpYSEZUVGhQN1pacXVtcFBIQVZBSVpSVkNYWHBBYnZPZG9KVzZ1Y3FWNjBMTTR0cDRoZnRHWV9TN2xO?oc=5"
     },
     {
       "topic": "zinsen",
