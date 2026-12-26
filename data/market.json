@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T13:05+00:00",
+  "updated": "2026-12-26T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49262.42,
+      "value": 49355.96,
       "prev": 49856.13,
-      "changePct": -1.19,
+      "changePct": -1.0,
       "date": "2026-12-26",
-      "pct7d": 4.7,
-      "pct30d": -18.58
+      "pct7d": 4.91,
+      "pct30d": -18.41
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49256.53,
-      "sma20": 47011.54,
-      "diffPct": 4.78,
+      "price": 49355.96,
+      "sma20": 47016.52,
+      "diffPct": 4.98,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,8 +7556,8 @@
         ],
         [
           "2026-12-26",
-          49257.0,
-          47012.0
+          49356.0,
+          47017.0
         ]
       ]
     }
@@ -15627,13 +15627,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "26.12. 12:00",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBEQ3VuZ284TjRfYlhfV0lsejFURmdUdVl3OVByOFJVbDlFOW14V0hOemdRNGNfYW1rV2tRbWtlQTdKcFVhZ0l5NS1pREJNUGtGYkRySTQxUjl5TWRnS0JtQVJnYVYtaDZqeWNV?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "26.12. 11:37",
       "source": "Yahoo Finance",
       "title": "META_TITLE_QUOTE",
@@ -15659,6 +15652,13 @@
       "source": "Yahoo Finance",
       "title": "This Equal-Weight S&P 500 ETF Received $16.5 Billion of New Investor Money in 2026. Should You Buy It in 2027?",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc2ZYSU14OUVZalBQNDFncVJOdDg5eFNZN2R3WVZHU19ROFFkU3JxTEhXVWduYy1mWlNvNmJ4b1ZqMXExSWctSG9EMWpUT0xnZWE4SndZcDM3WnVyV2RISThUZFRUZFNpd0MwTWdWYWNOdjloWldieXI1R2RJblVBOGJ6cGw2czgzQXhzdFZzQXk?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "25.12. 22:38",
+      "source": "Yahoo Finance UK",
+      "title": "STX Hong Kong Univ.All Cap I (Q2DN.Z) interactive stock chart",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mNmplelA1dEF4UzB6bDNoaWN5NEt6UHZKcmF1RGs1QkQ4T2plZjJscWZEdWtYMlFIMTZ5OF90UWE2NC1pQURBdmVkazlRLTZPZ2J1NEpkdGxKWFIx?oc=5"
     },
     {
       "topic": "zinsen",
