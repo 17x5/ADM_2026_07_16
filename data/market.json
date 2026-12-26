@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:05+00:00",
+  "updated": "2026-12-26T18:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2143,12 +2143,12 @@
       "avg1y": 84.57
     },
     "bitcoin": {
-      "value": 49587.4,
+      "value": 49593.33,
       "prev": 49856.13,
-      "changePct": -0.54,
+      "changePct": -0.53,
       "date": "2026-12-26",
-      "pct7d": 5.4,
-      "pct30d": -18.03
+      "pct7d": 5.41,
+      "pct30d": -18.02
     },
     "goldOil": {
       "avg1y": 53.8
@@ -5725,9 +5725,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49582.83,
-      "sma20": 47027.86,
-      "diffPct": 5.43,
+      "price": 49593.33,
+      "sma20": 47028.38,
+      "diffPct": 5.45,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7556,7 +7556,7 @@
         ],
         [
           "2026-12-26",
-          49583.0,
+          49593.0,
           47028.0
         ]
       ]
@@ -15627,6 +15627,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "26.12. 17:21",
+      "source": "Yahoo Finance",
+      "title": "Is Wall Street too bullish for 2027?",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQM1VOTEx3bHhjTWdFWWtSWTRrX05iWnRwVlNVWDRpYk95djQ2ZmFZM1ViRFZpUzBiZkJRQ01EMThlNzJjV1dLeW1GLWRFR3dMTDVObEl4RllvZ3JiSXR0V0JpYzZybEVUSnNhQzRKNWtHTU1tTnpWZmc4cm5uS1k1UjVVcXBiRGZaNXRHdWRHYWppZzJCMVZ4bw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "26.12. 16:08",
       "source": "Yahoo Finance",
       "title": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year",
@@ -15641,10 +15648,24 @@
     },
     {
       "topic": "aktien",
+      "published": "25.12. 21:45",
+      "source": "Yahoo! Finance Canada",
+      "title": "STX Europe AC Universal I (Q4A6.Z) Interactive Stock Chart - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1YWnBKblRRcGtscEpQRnF0dXRxdWo5b3JtSWpXSEVhcUswSDcwa0NzRWpCcjZWc0lUOWs5bXFwY0FzczVPcjNLLV9la0dodnlDVWpLSkdZYWhENTV2?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "25.12. 21:02",
       "source": "Yahoo Finance",
       "title": "Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSE8tYVJwWWxyUVRhMjBPSnFscnRYdndXcnc2UjAtU1luOTQ0eF9XdUV1VmVTa2gzR0hzN1VWTDEyNGZMN2FtdnY4bFRreU1VZXZRMnk4b1o2S2hFSkdoZGVIM3hDcVd6OHNMWGl1dGVBMzRKcW9lOGhBc3hXSWFmbGlLY2VoU3lGMEUxc2dNUQ?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "26.12. 12:20",
+      "source": "Yahoo Finance UK",
+      "title": "Precious Metals Could Extend Recovery as Dollar and Real Yields Lose Momentum, BTIG Says",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZlhITlp4R2x6T2YxWGNXTFNGZHA0cUUxOGtUTjJFUlNKUXc0d090OGZ6Q1JRd1dVVkpYMTFOZ2FRcS01eEdLT29lM0lqSUszY2pLN3B3ZUs0d1dnR1Rrcm5icTFsMU9ybHM0eEIxMU5pMzBVaGhQR0JjRXdSMm5TV3hkemZjbmsyV0tjWkR5aw?oc=5"
     },
     {
       "topic": "zinsen",
