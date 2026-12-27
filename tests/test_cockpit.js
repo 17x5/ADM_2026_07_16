@@ -109,7 +109,7 @@ test("Smiley-Fenster: jede Zeile hat einen Indikator", () => {
     "MeinETF," + m.signals.map((s) => s.key).join() + "|7|");   // MeinETF baut seine Seite selbst
 });
 // 26.12.2026: Seite «Mein ETF»
-const etfCode = html.slice(html.indexOf("const ETF_KEY ="), html.indexOf("function etfForm(") > 0 ? html.indexOf("function etfChart(") : 0);
+const etfCode = html.slice(html.indexOf("const ETF_KEY ="), html.indexOf("// Kurve in zwei Farben"));
 const E = vm.runInNewContext(`const isNum = Number.isFinite; let longCharts = null; const fmt = (v, d = 0) => v.toFixed(d);` + etfCode + "({ etfSum, etfPriceAt, etfTax, etfClean, etfMerge, signed, ETF_TAX })", {});
 const B = [{ d: "2025-05-05", n: 10, p: 100 }, { d: "2025-09-01", n: 5, p: 120 }];
 test("Mein ETF: Plus/Minus mit Gebühr", () => { const s = E.etfSum(B, 110); return expect([s.n, s.paid, s.value, s.gain].join(), "15,1606,1650,44"); });
@@ -119,7 +119,13 @@ test("Mein ETF: ohne amtliche Zahl Schätzung, kein Ertrag bei Kauf nach dem Sti
 test("Mein ETF: Sicherung laden verdoppelt nichts, kaputte Einträge fallen weg", () => expect([E.etfMerge(B, B).length, E.etfMerge([], [...B, { d: "x", n: 1, p: 1 }, null]).length, E.etfMerge(B, [B[0], B[0]]).length, E.etfClean("Quatsch").length].join(), "2,2,3,0"));
 test("Mein ETF: gerundete Null ohne Vorzeichen", () => expect([E.signed(-0.04, 1), E.signed(-0.06, 1), E.signed(3)].join(), "0.0,−0.1,+3"));
 test("Mein ETF: Aussichten ergeben je 100 %", () => { const o = vm.runInNewContext(`(${html.match(/const ETF_ODDS = (\{.*\});/)[1]})`); return expect(Object.values(o).map(([a]) => a.reduce((x, y) => x + y)).join(), "100,100,100,100,100"); });
-test("ETF-Kacheln öffnen Mein ETF mit eigenem Chart", () => expect(["mine", "trend", "high"].filter((v) => html.includes(`data-sheet="MeinETF" data-view="${v}"`)).length, 3));
+const TT = vm.runInNewContext(`const isNum = Number.isFinite;` + html.slice(html.indexOf("function twoTone("), html.indexOf("function etfChart(")) + "({ twoTone, spread })", {});
+test("Zweifarbige Kurve: Wechsel genau am Schnittpunkt", () => expect(JSON.stringify(TT.twoTone([[0, 12, 10], [10, 8, 10], [20, 7, 10]]).map((g) => [g.up, g.pts.map((p) => p.slice(0, 2))])), "[[true,[[0,12],[5,10]]],[false,[[5,10],[10,8],[20,7]]]]"));
+test("Zweifarbige Kurve: ohne Vergleichswert keine Farbe", () => expect(TT.twoTone([[0, 1, null], [1, 2, 1]]).length, 1));
+test("Chart-Beschriftungen überdecken sich nie", () => { const a = TT.spread([{ y: 98 }, { y: 101 }, { y: 103 }, { y: 95 }], 100, 15).map((l) => l.at).concat(100).sort((p, q) => p - q); return expect(a.slice(1).every((v, i) => v - a[i] >= 15), true); });
+const OW = vm.runInNewContext("(" + html.slice(html.indexOf("function oddsWord("), html.indexOf("const ODDS_TEXT")) + ")", {});
+test("Aussicht: gleich, besser oder schlechter", () => expect([OW([35, 49, 16], [34, 50, 16]), OW([45, 45, 10], [34, 50, 16]), OW([39, 33, 28], [34, 50, 16])].join(), "gleich,hoch,runter"));
+test("ETF-Kacheln öffnen die ETF-Seite", () => expect([(html.match(/class="etf" data-sheet="MeinETF"/g) || []).length, html.includes('data-sheet="MeinETF" data-layer="trend"'), html.includes('data-sheet="MeinETF" data-layer="high"')].join(), "3,true,true"));
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
 test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0,80 red"); });
 test("Angezeigte Zahl und Farbe passen (Angst & Gier 44,6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 08:38";</script>
+<script>const APP_VERSION = "2026-12-27 | 09:28";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -419,7 +419,10 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ecards .pranges { padding: 4px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ename small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .eblock { background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; } .eblock h3 { margin: 0 0 4px; font-size: 16px; } .eblock h4 { margin: 10px 0 2px; font-size: 13px; color: var(--text-2); } .eblock p + p { margin-top: 4px; } .eblock table { margin-top: 8px; } .eblock .odds { margin-top: 8px; } .eblock .odds__legend span:nth-child(2) { text-align: center; } .eblock .odds__legend span:last-child { text-align: right; } .eblock .odds__legend { margin: 4px 0 8px; }
-.ecards .eviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ecards .eviews button { padding-left: 2px; padding-right: 2px; }
+.eodds { display: block; width: 100%; font: inherit; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; text-align: left; }
+.eodds__t { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; } .eodds__t { align-items: center; } .oarrow { width: 20px !important; height: 20px !important; flex: none; } .oline { display: flex; align-items: center; gap: 8px; } .eodds .odds__legend { margin-top: 3px; font-size: 12px; }
+.eflash { animation: eflash 1.6s ease-out; } @keyframes eflash { 0%, 40% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } }
+.ename { white-space: nowrap; } .ecards .eviews button { white-space: nowrap; padding-left: 1px; padding-right: 1px; font-size: 13px; } .ecards .eviews button[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; } .ecards .legend { font-size: 13px; }
 .ecards td button { font: inherit; color: var(--accent); background: none; border: 0; padding: 8px 8px 8px 0; min-height: 36px; } .ecards details p { margin-top: 8px; } .ecards details .ebtns { margin-top: 10px; }
 .ecards small a { color: var(--accent); } .elink { background: none; border: 0; padding: 12px 0; text-align: center; font: inherit; font-size: 14px; color: var(--accent); text-decoration: none; }
 .ebtns .edel { grid-column: 1 / 3; border-color: var(--red) !important; color: var(--red-text) !important; }
@@ -1768,8 +1771,13 @@ const ETF_NAME = ["Vanguard FTSE All-World", "IE00BK5BQT80"];
 // Welt-Aktien in CHF, Sept 2003 bis Dez 2026, ohne Dividenden, alle Börsentage der Phase (27.12.2026):
 // [steigt > +5 %, seitwärts, fällt < −5 % nach 3 Monaten], höher nach 12 Monaten in %
 const ETF_ODDS = { aufwaerts: [[33, 53, 14], 69], ruecksetzer: [[30, 54, 16], 63], abwaerts: [[39, 33, 28], 57], erholung: [[35, 49, 16], 80], alle: [[34, 50, 16], 71] };
-const ETF_VIEWS = [["mine", "Mein Stand"], ["trend", "200-Tage"], ["high", "vom Hoch"]];
-const etfUi = { view: "mine", form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
+const ETF_LAYERS = [["buys", "Käufe"], ["trend", "200-Tage"], ["high", "Hoch"], ["crash", "Crashs"]];   // ein- und ausblendbar (27.12.2026)
+const etfUi = { show: etfShow(), form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
+function etfShow(set) {   // sichtbare Ebenen, in diesem Browser gemerkt
+  const all = Object.fromEntries(ETF_LAYERS.map(([k]) => [k, true]));
+  try { if (set) localStorage.setItem("etfShow", JSON.stringify(set)); const s = JSON.parse(localStorage.getItem("etfShow")); for (const k in all) if (typeof s?.[k] === "boolean") all[k] = s[k]; } catch { return set || all; }
+  return all;
+}
 let etfMem = null;   // falls der Browser das Speichern sperrt: Käufe gelten bis zum Neuladen
 const etfLs = {
   get: () => { if (etfMem) return [...etfMem]; try { return etfClean(JSON.parse(localStorage.getItem(ETF_KEY))); } catch { return []; } },
@@ -1790,10 +1798,11 @@ function crashMarks(ph, rows, x, y, right, avoid = [], block = []) {   // rotes 
   if (!ph) return "";
   const segs = [];
   rows.forEach((r, i) => { const code = phaseAt(ph, r[0]) || ""; if (segs.at(-1)?.code === code) segs.at(-1).b = i; else segs.push({ code, a: i, b: i }); });
-  return redMarks(segs, rows, x, y, 16, right, ph.chart, avoid, block);
+  return redMarks(segs, rows, x, y, 18, right, ph.chart, avoid, block, 1.2);
 }
 function etfRows(m) {   // langer Verlauf bis zum Beginn der Tageswerte, danach diese
-  const cur = m.etfs?.world?.chart || [], long = longCharts?.world || [];
+  const long = longCharts?.world || [], avg = Object.fromEntries(long.map((r) => [r[0], r[2]]));
+  const cur = (m.etfs?.world?.chart || []).map((r) => isNum(r[2]) ? r : [r[0], r[1], avg[r[0]] ?? null]);   // 200-Tage-Linie auch am Anfang
   return (cur.length ? long.filter((r) => r[0] < cur[0][0]).concat(cur) : long).filter((r) => isNum(r[1]));
 }
 function etfPriceAt(rows, d) {   // Schlusskurs des Tages, sonst der letzte davor (höchstens 7 Tage)
@@ -1811,33 +1820,66 @@ function etfTax(buys, year, price) {
   return { year, n, end, est: !own, income: n * (own || last).income, value: end * (own ? own.value : price) };
 }
 const signed = (v, d = 0) => { const a = Number(Math.abs(v).toFixed(d)); return `${a === 0 ? "" : v > 0 ? "+" : "−"}${fmt(a, d)}`; };
-function etfChart(rows, buys, avg, ph) {
-  const W = 360, H = 220, PL = 4, PR = 52, PT = 30, PB = 22, from = new Date(Date.parse(rows.at(-1)[0]) - etfUi.range * 864e5).toISOString().slice(0, 10);
+// Kurve in zwei Farben (27.12.2026): grün, solange der Wert mindestens lim erreicht, sonst rot. base = Kante der Fläche.
+// Der Übergang liegt genau am Schnittpunkt. pts: [[x, Wert, lim], ...]
+function twoTone(pts) {
+  const segs = []; let cur = null;
+  pts.forEach((p, i) => {
+    if (!p.every(isNum)) { cur = null; return; }
+    const up = p[1] >= p[2];
+    if (cur && cur.up !== up) {
+      const q = pts[i - 1], a = q[1] - q[2], b = p[1] - p[2], f = a / (a - b), m = p.map((v, k) => q[k] + (v - q[k]) * f);
+      cur.pts.push(m); segs.push(cur = { up, pts: [m] });
+    } else if (!cur) segs.push(cur = { up, pts: [] });
+    cur.pts.push(p);
+  });
+  return segs;
+}
+// Beschriftungen am rechten Rand: Kurs bleibt am Platz, die anderen weichen nach oben oder unten aus
+function spread(labels, fixed, gap) {
+  const up = labels.filter((l) => l.y < fixed).sort((a, b) => b.y - a.y), dn = labels.filter((l) => l.y >= fixed).sort((a, b) => a.y - b.y);
+  let p = fixed; for (const l of up) p = l.at = Math.min(l.y, p - gap);
+  p = fixed; for (const l of dn) p = l.at = Math.max(l.y, p + gap);
+  return labels;
+}
+function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi.show
+  const on = etfUi.show, W = 280, H = 300, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
   if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  const vals = rows.map((r) => r[1]).concat(avg || []), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.08, lo = lo0 - pad, hi = hi0 + pad;
-  const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (W - PL - PR), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
-  const first = buys.length ? buys.map((b) => b.d).sort()[0] : "9999", pts = (a) => a.map((r) => `${X(r[0]).toFixed(1)},${Y(r[1]).toFixed(1)}`).join(" ");
-  const own = rows.filter((r) => r[0] >= first), before = rows.filter((r) => r[0] <= (own[0]?.[0] || "9999")), base = avg ? Y(avg) : 0;
-  const area = own.length > 1 ? `${X(own[0][0])},${base} ${pts(own)} ${X(own.at(-1)[0])},${base}` : "";
-  const years = etfUi.range > 400, decade = etfUi.range > 2000;
-  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : r[0].slice(5, 7) !== rows[i - 1][0].slice(5, 7) && (etfUi.range < 200 ? Number(r[0].slice(5, 7)) % 2 === 1 : ["01", "04", "07", "10"].includes(r[0].slice(5, 7)))) && X(r[0]) < W - PR - 14 && X(r[0]) > 14)
-    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="11.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"][Number(r[0].slice(5, 7)) - 1]}</text>`).join("");
-  const last = rows.at(-1)[1], clip = (id, y, h) => `<clipPath id="${id}"><rect x="0" y="${y}" width="${W}" height="${Math.max(0, h)}"/></clipPath>`;
-  const ly = Y(last), ay = avg && Math.abs(base - ly) < 14 ? ly + (base >= ly ? 14 : -14) : base;
+  if (!on.buys) { avg = null; buys = []; }
+  const PT = buys.length && buys[0].d >= rows[0][0] ? 40 : 14;   // oben Platz für das Fähnchen
+  const top = on.high && isNum(high) ? high : null, trend = on.trend && rows.some((r) => isNum(r[2]));
+  const vals = rows.flatMap((r) => [r[1], trend ? r[2] : null]).concat(avg, top, top && top * 0.9).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
+  const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), R = W - PR, X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (R - PL), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
+  const at = (a) => a.map(([px, v]) => `${px.toFixed(1)},${Y(v).toFixed(1)}`).join(" "), last = rows.at(-1)[1], ly = Y(last);
+  const years = etfUi.range > 400, decade = etfUi.range > 2000, mm = (r) => r[0].slice(5, 7);
+  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
+    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
+  const line = (v, col, dash, w = 1.3) => `<line x1="${PL}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+  const curve = `<polyline points="${at(rows.map((r) => [X(r[0]), r[1]]))}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const tone = !trend ? "" : twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
+    return `<polygon points="${up} ${at([...s.pts].reverse().map((q) => [q[0], q[2]]))}" fill="${col}" opacity=".2"/><polyline points="${up}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linejoin="round"/>`; }).join("")
+    + `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
   const b0 = buys[0]; let flag = "", block = [];
   if (b0 && b0.d >= rows[0][0]) {   // Fähnchen steckt am ersten Kauf; Wimpel nach links, wenn rechts der Platz fehlt
-    const fx = X(b0.d), fy = Y(b0.p), left = fx > W - PR - 70, top = Math.max(6, Math.min(fy - 34, ...rows.filter((r) => Math.abs(X(r[0]) - fx) < 66 && (left ? X(r[0]) <= fx : X(r[0]) >= fx)).map((r) => Y(r[1]) - 26))), s = left ? -1 : 1;
-    block = [{ l: Math.min(fx, fx + s * 60), r: Math.max(fx, fx + s * 60), t: top - 2, b: top + 19 }];
-    flag = `<line x1="${fx}" x2="${fx}" y1="${top}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${top}h${s * 58}l${s * -6} 8l${s * 6} 8h${s * -58}z" fill="var(--text)"/><text x="${fx + s * 27}" y="${top + 12.2}" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text><circle cx="${fx}" cy="${fy}" r="3.6" fill="var(--text)"/>`;
+    const fx = X(b0.d), fy = Y(b0.p), left = fx > R - 78, s = left ? -1 : 1;
+    const ft = Math.max(4, Math.min(fy - 38, ...rows.filter((r) => Math.abs(X(r[0]) - fx) < 76 && (left ? X(r[0]) <= fx : X(r[0]) >= fx)).map((r) => Y(r[1]) - 30), ...(top && Math.abs(Y(top) - fy) < 60 ? [Y(top) - 26] : [])));
+    block = [{ l: Math.min(fx, fx + s * 74), r: Math.max(fx, fx + s * 74), t: ft - 2, b: ft + 23 }];
+    flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text><circle cx="${fx}" cy="${fy}" r="3.6" fill="var(--text)"/>`;
   }
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World mit deinen Käufen">${avg ? `<defs>${clip("ecUp", 0, base)}${clip("ecDn", base, H)}</defs>` : ""}${ticks}
-    <polyline points="${pts(before)}" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linejoin="round"/>
-    ${area ? ["ecUp:--green", "ecDn:--red"].map((s) => { const [id, col] = s.split(":"); return `<g clip-path="url(#${id})"><polygon points="${area}" fill="var(${col})" opacity=".25"/><polyline points="${pts(own)}" fill="none" stroke="var(${col})" stroke-width="2.2" stroke-linejoin="round"/></g>`; }).join("") : ""}
-    ${avg ? `<line x1="${PL}" x2="${W - PR}" y1="${base}" y2="${base}" stroke="var(--text)" stroke-width="1.2" stroke-dasharray="4 4"/><text x="${W - PR + 8}" y="${ay + 4}" font-size="12" fill="var(--muted)">Ø ${fmt(avg, 0)}</text>` : ""}
-    ${crashMarks(ph, rows, (i) => X(rows[i][0]), Y, W - PR, avg ? [base] : [], block)}${flag}${(years ? [] : buys.slice(1)).filter((b) => b.d >= rows[0][0]).map((b) => `<circle cx="${X(b.d)}" cy="${Y(b.p)}" r="4.5" fill="var(--card-inset)" stroke="var(--text)" stroke-width="2"/>`).join("")}
-    <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="var(${!avg || last >= avg ? "--green" : "--red"})"/><text x="${W - PR + 8}" y="${ly + 4}" font-size="13" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text></svg>`;
+  const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
+  const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
+    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${(years ? [] : buys.slice(1)).filter((b) => b.d >= rows[0][0]).map((b) => `<circle cx="${X(b.d)}" cy="${Y(b.p)}" r="4.5" fill="var(--card-inset)" stroke="var(--text)" stroke-width="2"/>`).join("")}
+    <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${trend && isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
+// Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich
+function oddsWord(o, all) {   // Schlüssel für Pfeil und Text
+  if (o.every((v, i) => Math.abs(v - all[i]) <= 3)) return "gleich";
+  return o[0] - o[2] >= all[0] - all[2] ? "hoch" : "runter";
+}
+const ODDS_TEXT = { hoch: ["besser als im Durchschnitt", "var(--green)"], gleich: ["wie im Durchschnitt", "var(--yellow)"], runter: ["schlechter als im Durchschnitt", "var(--red)"] };
+const oddsArrow = (k) => `<svg class="oarrow" viewBox="0 0 20 20" aria-hidden="true"><path d="${ROW_ARROW[k][0]}" fill="none" stroke="${ODDS_TEXT[k][1]}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function etfForm(hit, addBtn) {
   return `${etfUi.form ? `<form class="eform" data-etf-form><label>Kaufdatum<input type="date" name="d" value="${etfUi.d}" min="2019-07-23" max="${zurichToday()}" required></label><label>Stück<input type="number" name="n" inputmode="numeric" min="1" step="1" value="${etfUi.n}" required></label>
       <label>Kurs in CHF<input type="number" name="p" inputmode="decimal" min="1" step="any" value="${etfUi.p || (hit ? hit.price.toFixed(2) : "")}" required></label>
@@ -1851,34 +1893,37 @@ function etfPage(model) {
   const day = (d) => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(2, 4)}`, hit = etfUi.d ? etfPriceAt(rows, etfUi.d) : null;
   const more = (id, q, a, body) => `<details data-keep="etf-${id}"${openKeeps.has(`etf-${id}`) ? " open" : ""}><summary><b>${q}</b><span>${a}</span></summary>${body}</details>`;
   const col = (v) => `<td class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${signed(v, 1)}</td>`;
-  const c = etfUi.view === "mine" ? null : worldChart(m, etfUi.view), year = Number(zurichToday().slice(0, 4));
-  const from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
+  const on = etfUi.show, tp = rd(w.trendPct, 1), dd = rd(w.drawdownPct, 1), year = Number(zurichToday().slice(0, 4));
   const ph = etfPhase(m, rows), up = ph && PHASE_UP[ph.code], P = ph && MPHASE[ph.code], turn = w.phase?.turn, week = (w.moves || []).find((r) => r[0] === "1 Woche")?.[1];
-  if (c) Object.assign(c, { rows: rows.filter((r) => r[0] >= from), phase: ph });
-  const legend = c ? [["Kurs", "var(--text)", "solid"], ["200-Tage-Linie", "var(--blue)", "dashed"], ["Hoch", "var(--red)", "dotted"], ...c.legend] : [];
+  const legend = (on.trend ? [["über der 200-Tage-Linie", "var(--green)", "solid"], ["darunter", "var(--red)", "solid"]] : []).concat(on.buys && s ? [["Ø dein Durchschnittspreis", "var(--text)", "dotted"]] : []);
+  const facts = [on.trend && isNum(tp) ? `${pctWord(tp)} ${tp >= 0 ? "über" : "unter"} der 200-Tage-Linie` : "", on.high && isNum(dd) ? (dd > -0.05 ? "am Hoch" : `${pctWord(dd)} unter dem Hoch vom ${ddmmyy(w.highDate)}`) : ""].filter(Boolean);
   const taxes = [year - 1, year].map((y) => etfTax(buys, y, price)).filter((x) => x.end > 0), tax = taxes.at(-1);
-  const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
+  const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, ow = odds && oddsWord(odds[0], all[0]), addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
   e.dataset.level = s ? (s.gain >= 0 ? "green" : "red") : "none"; e.dataset.key = "MeinETF";
   e.innerHTML = `<div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small>(${ETF_NAME[1]})</small></span><button type="button" data-sheet-close aria-label="Zurückblättern">✕</button></div>
   <div class="isheet__dots" aria-hidden="true">${Object.keys(SHEET).map((k) => `<i${k === "MeinETF" ? " data-on" : ""}></i>`).join("")}</div>
   <div class="ecards">
   ${s ? `<div class="enow" data-up="${s.gain >= 0}"><span>Du bist im ${s.gain >= 0 ? "Plus" : "Minus"}</span><b class="num">${signed(s.gain)} CHF</b><em class="num">${signed(s.pct, 1)}\u00a0%</em></div>
     <div class="erow num"><span>bezahlt ${fmt(s.paid, 0)}</span><span>heute ${fmt(s.value, 0)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
-  <div class="pranges eviews">${ETF_VIEWS.map(([k, l]) => `<button type="button" data-etf="view" data-view="${k}" aria-pressed="${etfUi.view === k}">${l}</button>`).join("")}</div>
-  ${c ? chartSvg(c) : etfChart(rows, buys, s?.avg, ph)}
+  ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen"><span class="eodds__t"><b>Aussicht 3 Monate</b>${oddsArrow(ow)}</span>
+    <span class="odds">${[["--green", "steigt"], ["--neutral", "seitwärts"], ["--red", "fällt"]].map(([c], i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]} %</span>`).join("")}</span>
+    <span class="odds__legend"><span>steigt</span><span>seitwärts</span><span>fällt</span></span></button>` : ""}
+  <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
+  ${etfChart(rows, buys, s?.avg, ph, w.high)}
   <div class="pranges">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
-  ${c ? `<div class="legend">${legend.map(([t, k, l]) => `<span style="--c:${k};--s:${l}">${esc(t)}</span>`).join("")}</div><p>${esc(glue(c.text))}</p>`
-    : s ? `<p class="elegend">${etfUi.range <= 400 && buys.length > 1 ? "○ weitere Käufe &nbsp; " : ""}- - dein Durchschnittspreis</p>` : ""}
+  ${legend.length ? `<div class="legend">${legend.map(([t, k, l]) => `<span style="--c:${k};--s:${l}">${esc(t)}</span>`).join("")}</div>` : ""}
+  ${facts.length ? `<p>${esc(glue(`Der Kurs liegt ${facts.join(" und ")}.`))}</p>` : ""}
   ${s ? "" : etfForm(hit, addBtn)}
   ${ph && turn ? `<section class="eblock"><h3 style="color:${P.color}">${P.label}: ${signed((price / turn[1] - 1) * 100, 1)}\u00a0%</h3>
     <p>Seit dem ${up ? "Tief" : "Hoch"} vom ${longDate(turn[0])} (${fmt(turn[1], 2)} CHF).${isNum(week) ? ` Letzte Woche ${week >= 1 ? "steigend" : week <= -1 ? "sinkend" : "stabil"}.` : ""}</p>
     ${w.moves?.length ? `<table class="num"><tr><th>in %</th><th>ETF</th><th>Börse</th><th>Dollar</th></tr>${w.moves.map((r) => `<tr><td>${esc(r[0])}</td>${col(r[1])}${isNum(r[2]) ? col(r[2]) + col(r[3]) : "<td>–</td><td>–</td>"}</tr>`).join("")}</table>` : ""}
     <h4>Nächster Trendwechsel</h4>${phaseLevels(ph).map((l) => `<p>${esc(glue(l))}</p>`).join("")}
     <small>In Franken gerechnet. Der S&amp;P 500 auf der Startseite kann in einer anderen Phase sein.</small></section>
-  <section class="eblock"><h3>Aussicht für 3 Monate</h3>${oddsBar(ph.code, odds[0])}
-    <p>${odds[0].every((v, i) => Math.abs(v - all[0][i]) <= 3) ? "Das ist fast gleich wie im Durchschnitt aller Tage. Die jetzige Phase sagt für 3 Monate also wenig aus." : `Im Durchschnitt aller Tage: ${all[0][0]}\u00a0% steigt, ${all[0][2]}\u00a0% fällt.`}</p>
-    <p>Nach 12 Monaten stand der Kurs in ${odds[1]}\u00a0% der Fälle höher, üblich sind ${all[1]}\u00a0%.</p>
+  <section class="eblock" id="etfOdds"><h3>Aussicht für 3 Monate</h3>${oddsBar(ph.code, odds[0])}
+    <p class="oline">${oddsArrow(ow)}<b>${ODDS_TEXT[ow][0][0].toUpperCase()}${ODDS_TEXT[ow][0].slice(1)}</b></p>
+    <p>${ow === "gleich" ? "Die jetzige Phase sagt für 3 Monate also wenig aus." : ""} An allen Tagen seit 2003: ${all[0][0]}\u00a0% steigt, ${all[0][1]}\u00a0% seitwärts, ${all[0][2]}\u00a0% fällt.</p>
+    <p>Nach 12 Monaten stand der Kurs in ${odds[1]}\u00a0% der Fälle höher, im Durchschnitt sind es ${all[1]}\u00a0%.</p>
     <small>Welt-Aktien in Franken seit 2003, ohne Dividenden, gezählt in der Phase «${P.label}». Keine Vorhersage.</small></section>` : ""}
   ${s ? etfForm(hit, addBtn) : ""}
   ${s ? more("buys", "Meine Käufe", `${buys.length} ${buys.length === 1 ? "Kauf" : "Käufe"}, ${fmt(s.n, 0)} Stück`, `<table class="num"><tr><th>Datum</th><th>Stück</th><th>Kurs</th><th>+/−</th></tr>${buys.map((b, i) => { const q = (price / b.p - 1) * 100; return `<tr data-etf="edit" data-i="${i}"><td><button type="button" aria-label="Kauf vom ${day(b.d)} ändern">${day(b.d)}</button></td><td>${b.n}</td><td>${fmt(b.p, 2)}</td><td class="${q >= 0 ? "up" : "dn"}">${signed(q, 1)}\u00a0%</td></tr>`; }).join("")}</table>
@@ -1918,9 +1963,13 @@ document.addEventListener("click", (ev) => {
   const a = b.dataset.etf;
   if (a === "save") { etfSave(); return; }
   if (a === "load") { etfLoad(); return; }
+  if (a === "odds") {   // Balken oben springt zur Erklärung
+    const el = $("etfOdds"); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.classList.remove("eflash"); void el.offsetWidth; el.classList.add("eflash"); return;
+  }
   etfKeep();
   if (a === "range") etfUi.range = Number(b.dataset.days);
-  if (a === "view") etfUi.view = b.dataset.view;
+  if (a === "layer") etfUi.show = etfShow({ ...etfUi.show, [b.dataset.layer]: !etfUi.show[b.dataset.layer] });
   if (a === "add") Object.assign(etfUi, { form: true, edit: null, d: "", n: "", p: "" });
   if (a === "edit") { const i = Number(b.dataset.i), x = etfLs.get()[i]; Object.assign(etfUi, { form: true, edit: i, d: x.d, n: String(x.n), p: String(x.p) }); }
   if (a === "cancel") etfUi.form = false;
@@ -2191,7 +2240,7 @@ function renderEtfs(model) {
     const w = e?.weight ?? ETF.weight;
     if (!e) return `<div class="etf"><span class="etf__name">${icon(ic)}${w} % · –</span></div>`;
     const dir = e.changePct > 0 ? "up" : e.changePct < 0 ? "down" : "flat";
-    return `<button type="button" class="etf" data-sheet="MeinETF" data-view="mine" aria-label="Mein ETF öffnen: mein Stand">
+    return `<button type="button" class="etf" data-sheet="MeinETF" aria-label="Mein ETF öffnen: mein Stand">
       <span class="etf__name">${w === 100 ? "" : `${icon(ic)}${w} % · `}${esc(e.name)}</span>
       <span class="etf__price num">${fmt(e.price, 2)}<span class="etf__cur"> ${esc(e.currency)}</span></span>
       <span class="etf__chg num" data-dir="${dir}">${isNum(e.changePct) ? arrow(dir === "up" ? "better" : dir === "down" ? "worse" : "same") : ""}${fmtPct(e.changePct)}</span>
@@ -2203,7 +2252,7 @@ function renderEtfs(model) {
   const tp = rd(w?.trendPct, 1);
   if (isNum(tp)) {
     const tlvl = tp >= 0 ? "green" : "red";
-    tiles.push(`<button type="button" class="etf" data-sheet="MeinETF" data-view="trend" aria-label="Mein ETF öffnen: Kurs und 200-Tage-Linie" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
+    tiles.push(`<button type="button" class="etf" data-sheet="MeinETF" data-layer="trend" aria-label="Mein ETF öffnen: Kurs und 200-Tage-Linie" title="Abstand von VWRA zu seinem 200-Tage-Schnitt. Darüber: langfristiger Aufwärtstrend. Darunter: Trend gebrochen.">
       <span class="etf__name">${icon("trend")}200-Tage</span>
       <span class="etf__price num">${fmtPct(tp, 1)}</span>
       <span class="etf__chg num" data-level="${tlvl}">${dot(tlvl)}${tp >= 0 ? "Trend intakt" : "Trend gebrochen"}</span>
@@ -2219,7 +2268,7 @@ function renderEtfs(model) {
     const lvl = level(dd, T.drawdown);
     const phase = ddPhase(dd);
     const hd = w.highDate ? `${isoToDayMonth(w.highDate)}${w.highDate.slice(2, 4)}` : "";
-    tiles.push(`<button type="button" class="etf" data-sheet="MeinETF" data-view="high" aria-label="Mein ETF öffnen: Abstand zum Hoch" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
+    tiles.push(`<button type="button" class="etf" data-sheet="MeinETF" data-layer="high" aria-label="Mein ETF öffnen: Abstand zum Hoch" title="Abstand von VWRA zum höchsten Schlusskurs${w.high ? ` (${fmt(w.high, 2)} ${esc(w.currency || "")})` : ""}. Ab −10 % Korrektur, ab −20 % Bärenmarkt.">
       <span class="etf__name">${icon("peak")}vom Hoch</span>
       <span class="etf__price num">${fmtPct(dd, 1)}</span>
       <span class="etf__chg num" data-level="${lvl}">${dot(lvl)}${phase}</span>
@@ -2240,8 +2289,6 @@ const pctWord = (v) => fmtPct(v, 1).replace(/^[+−]/, "");   // "2,0 %" ohne Vo
 
 // Je Chart: Titel, Daten, Schnittlinie, Schwellen (Linien) und Zonen (Flächen), Farbe des letzten Punkts, Text
 const CHARTS = {
-  trend: (m) => worldChart(m, "trend"),
-  high:  (m) => worldChart(m, "high"),
   us10y: (m) => {
     const v = m.rates?.us10y?.value, lv = level(rd(v, 2), T.us10y);
     return { title: "US-Rendite 10 J · %", rows: m.rates?.us10y?.chart, digits: 2,
@@ -2335,18 +2382,6 @@ Object.assign(CHARTS, {
 });
 const MONTH_NAME = { "01": "Jan", "02": "Feb", "03": "Mär", "04": "Apr", "05": "Mai", "06": "Jun", "07": "Jul", "08": "Aug", "09": "Sep", "10": "Okt", "11": "Nov", "12": "Dez" };
 
-function worldChart(m, kind) {
-  const w = m.etfs?.world || {};
-  const tp = rd(w.trendPct, 1), dd = rd(w.drawdownPct, 1);
-  return { title: "All-World (VWRA) · 1 Jahr · CHF", rows: w.chart, avg: "200-Tage-Linie", avgBold: kind === "trend", digits: 1,
-    lines: [[w.high, "var(--red)", "dotted", "Hoch", kind === "high"]].concat(kind === "high" && isNum(w.high) ? [[w.high * 0.9, "var(--yellow)", "dashed", "−10 %"]] : []),
-    legend: kind === "high" ? [["Korrektur −10 %", "var(--yellow)", "dashed"]] : [],
-    level: kind === "trend" ? (isNum(tp) ? (tp >= 0 ? "green" : "red") : "none") : level(dd, T.drawdown),
-    text: kind === "trend"
-      ? (!isNum(tp) ? "Keine Daten zur 200-Tage-Linie." : `Der Kurs liegt ${pctWord(tp)} ${tp >= 0 ? "über" : "unter"} der 200-Tage-Linie (${fmt(w.sma200, 2)} CHF). `
-        + (tp >= 0 ? "Der langfristige Aufwärtstrend ist intakt." : "Der langfristige Aufwärtstrend ist gebrochen."))
-      : (!isNum(dd) ? "Keine Daten zum Hoch." : `Der Kurs liegt ${pctWord(dd)} unter dem Hoch vom ${ddmmyy(w.highDate)} (${fmt(w.high, 2)} CHF).`) };
-}
 
 // x-Position nach Datum statt nach Index: Tageswerte und Wochenwerte liegen so richtig auf der Zeitachse (22.12.2026)
 function dateX(rows, left, right) {
@@ -2396,15 +2431,15 @@ const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
 // Stichwort zum Abwärtstrend im Chart-Fenster (22.12.2026): Tiefpunkt im Datumsbereich [von, bis]. Nur belegte Ereignisse, nichts raten.
 // Neue Abwärtstrends bleiben ohne Stichwort, bis es hier nachgetragen wird.
 const CRASH_EVENTS = [
-  ["2018-10-01", "2018-12-31", "Zinsangst & Handelskrieg"],   // Fed erhöht Zinsen, Handelsstreit USA–China
-  ["2020-02-20", "2020-04-30", "Corona-Crash"],
-  ["2022-01-01", "2022-12-31", "Inflation & Zinswende"],      // Fed erhöht die Zinsen so schnell wie seit 1980 nicht mehr
-  ["2025-04-02", "2025-04-30", "US-Zollschock"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
+  ["2018-10-01", "2018-12-31", "Zinsangst & Handelskrieg", "Zinsangst"],   // Fed erhöht Zinsen, Handelsstreit USA–China
+  ["2020-02-20", "2020-04-30", "Corona-Crash", "Corona"],
+  ["2022-01-01", "2022-12-31", "Inflation & Zinswende", "Inflation"],      // Fed erhöht die Zinsen so schnell wie seit 1980 nicht mehr
+  ["2025-04-02", "2025-04-30", "US-Zollschock", "Zollschock"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
 ];
 const crashEvent = (date) => CRASH_EVENTS.find(([a, b]) => date >= a && date <= b)?.[2] || "";
 // Jeder Abwärtstrend bekommt ein rotes Warndreieck mit Linie zum Tiefpunkt, im Fenster dazu den Rückgang vom Hoch (18.12.2026).
 // Zu nahe beieinander: ein Dreieck für den tiefsten Punkt. Prozentzahl nur, wo sie nichts überdeckt.
-function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = []) {   // block: belegte Flächen, z. B. das Fähnchen «Einstieg»
+function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k = 1) {   // block: belegte Flächen, z. B. das Fähnchen «Einstieg». k: Schriftgrösse
   const red = MPHASE.abwaerts.color, boxes = [], hit = (p, q) => p.l < q.r && p.r > q.l && p.t < q.b && p.b > q.t;
   const curve = (l, r) => Math.min(...rows.filter((_, i) => x(i) >= l - 2 && x(i) <= r + 2).map((r) => y(r[1])));
   const marks = segs.filter((g) => g.code === "abwaerts").map(({ a, b }) => {
@@ -2417,11 +2452,11 @@ function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = []) { 
   // bevorzugt im freien Raum über der Kurve (auch über dem Dreieck), nie auf Kurve, Dreiecken, Linien oder anderen Beschriftungen.
   const labels = chart ? marks.map((m) => {
     const [date, low] = rows[m.li], high = Math.max(...chart.filter((r) => r[0] <= date).map((r) => r[1]));
-    const pct = `−${fmt((1 - low / high) * 100, 0)} %`, ev = crashEvent(date);
+    const pct = `−${fmt((1 - low / high) * 100, 0)} %`, ev = k > 1 ? CRASH_EVENTS.find(([a, b]) => date >= a && date <= b)?.[3] || "" : crashEvent(date);   // grosse Schrift: ein Wort
     // Langes Stichwort darf auf zwei Zeilen umbrechen (schmaler Block, näher am Dreieck)
     const cut = ev.length > 14 ? [...ev.matchAll(/ /g)].map((x) => x.index).sort((a, b) => Math.abs(a - ev.length / 2) - Math.abs(b - ev.length / 2))[0] : null;
     const layouts = [ev ? [ev] : []].concat(cut ? [[ev.slice(0, cut), ev.slice(cut + 1)]] : [])
-      .map((ls) => ({ ls, w: Math.max(pct.length * 6.3, ...ls.map((t) => t.length * 5.7)) + 4, h: 14 + ls.length * 12 }));
+      .map((ls) => ({ ls, w: Math.max(pct.length * 6.3, ...ls.map((t) => t.length * 5.7)) * k + 4, h: (14 + ls.length * 12) * k }));
     return { m, pct, layouts, avoid };
   }) : [];
   const pts = rows.map((r, i) => [x(i), y(r[1])]), ys = pts.map((p) => p[1]), bottom = Math.max(...ys);
@@ -2450,8 +2485,8 @@ function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = []) { 
     const near = best.b >= m.t - 6 && best.t <= m.b + 6 || best.b >= m.t - 8 && best.b <= m.t && best.l < m.r && best.r > m.l;
     const ty = best.b < m.t ? best.b + 1 : best.t > m.b ? best.t - 1 : (best.t + best.b) / 2, tx = Math.min(Math.max(m.x, best.l + 4), best.r - 4);
     const lead = near ? "" : `<line x1="${tx}" y1="${ty}" x2="${m.x}" y2="${best.b < m.t ? m.t + 2 : m.b}" stroke="${red}" stroke-width="1" stroke-dasharray="2 2" opacity="0.8"/>`;
-    m.text = lead + `<text x="${cx}" y="${best.t + 11}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red-text)" stroke-width="5" ${halo}>${L.pct}</text>`
-      + best.lay.ls.map((t, i) => `<text x="${cx}" y="${best.t + 23 + i * 12}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--red-text)" stroke-width="4" ${halo}>${esc(t)}</text>`).join("");
+    m.text = lead + `<text x="${cx}" y="${best.t + 11 * k}" text-anchor="middle" font-size="${10.5 * k}" font-weight="700" fill="var(--red-text)" stroke-width="5" ${halo}>${L.pct}</text>`
+      + best.lay.ls.map((t, i) => `<text x="${cx}" y="${best.t + (23 + i * 12) * k}" text-anchor="middle" font-size="${10 * k}" font-weight="600" fill="var(--red-text)" stroke-width="4" ${halo}>${esc(t)}</text>`).join("");
   }
   return marks.map((m) => {
     const text = m.text || "";
@@ -2935,7 +2970,7 @@ function bindEvents() {
     const sh = ev.target.closest("[data-sheet]");
     if (sh && model) {
       if ($("book").dataset.turn) return;
-      if (sh.dataset.view) etfUi.view = sh.dataset.view;   // ETF-Kachel bestimmt den Chart
+      if (sh.dataset.layer) etfUi.show = etfShow({ ...etfUi.show, [sh.dataset.layer]: true });   // Kachel 200-Tage/vom Hoch: ihre Linie einschalten
       openSheet(model, sh.dataset.sheet); turnPage(true, model); pushPage();
       return;
     }
