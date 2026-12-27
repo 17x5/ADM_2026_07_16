@@ -91,6 +91,7 @@ const vixDay = (v) => ({ sentiment: { vix: { value: v } } });
 test("Pfeil: VIX sinkt = grün runter, steigt = rot hoch, kaum = gelb", () => expect([14, 26, 20.5].map((v) => { const x = PG.rowTrend(PG.ROWS.VIX, { ...vixDay(v), week: vixDay(20) }); return x.dir + x.level; }).join(), "runtergreen,hochred,gleichyellow"));
 test("Pfeil: ohne Wochenwert keiner", () => PG.rowTrend(PG.ROWS.VIX, vixDay(14)) === null ? "" : "Pfeil trotz fehlender Daten");
 test("Balken: nur wenn die Farbe zur Ampel passt", () => expect([PG.rowScale(PG.ROWS.VIX, vixDay(14), "green") !== "", PG.rowScale(PG.ROWS.VIX, vixDay(14), "red") === ""].join(), "true,true"));
+test("Wischen in der Tab-Kachel wechselt den Tab, nicht die Seite", () => /tabs: Boolean\(e\.target\.closest\("#tabsCard"\)\)/.test(html) && /\(s\.tabs \? swipeTab : swipePage\)/.test(html) ? "" : "Tab-Wischen fehlt");
 test("Wischen: ETF und Markt wechseln, Smileys blättern unter sich", () => /function swipePage/.test(html) && /function showPage/.test(html) && !/function closePage/.test(html) ? "" : "Wischlogik fehlt");
 // 24.12.2026: Wochencheck beschreibt die Lage
 const WT = vm.runInNewContext("const isNum = Number.isFinite;" + html.match(/^const andList = .*$/m)[0] + html.slice(html.indexOf("const weekLevel ="), html.indexOf("function weekCheckRow")) + "weekText", {});

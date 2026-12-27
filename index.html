@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 15:26";</script>
+<script>const APP_VERSION = "2026-12-27 | 16:59";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -384,7 +384,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
-.front { touch-action: pan-y; }
+.front, #tabsCard { touch-action: pan-y; }
 .book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
 .book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
 .book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
@@ -2083,6 +2083,7 @@ function showPage(next, dir) {
   const book = $("book"), from = $(PAGES[curPage]), to = $(PAGES[next]), leaf = dir === "on" ? from : to, home = curPage === "ind" && next === "markt";
   if (book.dataset.turn || next === curPage) return false;
   if (next === "ind") marketScroll = scrollY;
+  $("tabPanel").style.minHeight = "";
   scrollTo(0, 0);
   curPage = next;
   to.hidden = false; leaf.classList.add("leaf");
@@ -2665,6 +2666,20 @@ function renderTabs() {
     `<button type="button" class="tab" role="tab" data-tab="${t.id}" aria-selected="${t.id === ui.tab}">${t.label}</button>`).join("");
 }
 
+// Wischen in der Tab-Kachel: ein Tab weiter oder zurück, nach dem letzten kommt wieder der erste (27.12.2026)
+function swipeTab(step, model) {
+  const i = TABS.findIndex((t) => t.id === ui.tab), card = $("tabsCard"), panel = $("tabPanel"), top = Math.max(0, card.getBoundingClientRect().top);
+  ui.tab = TABS[(i + step + TABS.length) % TABS.length].id;
+  ui.group = ui.focus = null;
+  panel.style.minHeight = "";
+  renderTabs();
+  renderPanel(model);
+  // Kachel bleibt unter dem Daumen: kurze Tabs bekommen unten so viel Luft, dass nichts verrutscht
+  const want = card.getBoundingClientRect().top + scrollY - top, lack = want - (document.documentElement.scrollHeight - innerHeight);
+  if (lack > 0) panel.style.minHeight = `${Math.ceil(panel.offsetHeight + lack)}px`;
+  scrollTo(0, want);
+}
+
 // Hinweis über dem Gemini-Text. Keine Standardtexte: ohne Gemini-Antwort gibt es kein Fazit.
 const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">Noch keine Marktdaten. Starte auf GitHub unter Actions den Workflow „Marktdaten aktualisieren“.</p>`
@@ -2981,7 +2996,7 @@ function bindEvents() {
   const app = $("book").parentElement;
   app.addEventListener("touchstart", (e) => {
     const free = e.touches.length === 1 && !e.target.closest("input, textarea, select");
-    touch = free ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: scrollY <= 0 && curPage !== "ind", h: 0 } : null;
+    touch = free ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: scrollY <= 0 && curPage !== "ind", h: 0, tabs: Boolean(e.target.closest("#tabsCard")) } : null;
   }, { passive: true });
   app.addEventListener("touchmove", (e) => {
     if (!touch?.top || e.touches.length !== 1) return;
@@ -2998,7 +3013,7 @@ function bindEvents() {
     if (!s || !model || e.type === "touchcancel") return;
     if (s.h >= PULL) { manualRefresh(); return; }
     const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) swipePage(dx < 0 ? 1 : -1, model);
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) (s.tabs ? swipeTab : swipePage)(dx < 0 ? 1 : -1, model);
   };
   app.addEventListener("touchend", endTouch, { passive: true });
   app.addEventListener("touchcancel", endTouch, { passive: true });
@@ -3074,6 +3089,7 @@ function bindEvents() {
     if (el.dataset.tab) {
       ev.preventDefault();
       ui.tab = el.dataset.tab;
+      $("tabPanel").style.minHeight = "";
       ui.group = el.dataset.open || null;      // Smiley: passende Kachel direkt öffnen
       ui.focus = el.dataset.focus || null;     // Wert, der hinterlegt bleibt
       renderTabs();
