@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 09:28";</script>
+<script>const APP_VERSION = "2026-12-27 | 09:33";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -420,7 +420,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ename small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .eblock { background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; } .eblock h3 { margin: 0 0 4px; font-size: 16px; } .eblock h4 { margin: 10px 0 2px; font-size: 13px; color: var(--text-2); } .eblock p + p { margin-top: 4px; } .eblock table { margin-top: 8px; } .eblock .odds { margin-top: 8px; } .eblock .odds__legend span:nth-child(2) { text-align: center; } .eblock .odds__legend span:last-child { text-align: right; } .eblock .odds__legend { margin: 4px 0 8px; }
 .eodds { display: block; width: 100%; font: inherit; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; text-align: left; }
-.eodds__t { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; } .eodds__t { align-items: center; } .oarrow { width: 20px !important; height: 20px !important; flex: none; } .oline { display: flex; align-items: center; gap: 8px; } .eodds .odds__legend { margin-top: 3px; font-size: 12px; }
+.eodds__t { display: flex; gap: 8px; font-size: 14px; margin-bottom: 6px; } .eodds__t { align-items: center; } .eodds__t i { margin-left: auto; font-style: normal; font-size: 18px; line-height: 1; color: var(--accent); } .oarrow { width: 15px !important; height: 15px !important; flex: none; } .oline { display: flex; align-items: center; gap: 8px; } .eodds .odds__legend { margin-top: 3px; font-size: 12px; }
 .eflash { animation: eflash 1.6s ease-out; } @keyframes eflash { 0%, 40% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } }
 .ename { white-space: nowrap; } .ecards .eviews button { white-space: nowrap; padding-left: 1px; padding-right: 1px; font-size: 13px; } .ecards .eviews button[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; } .ecards .legend { font-size: 13px; }
 .ecards td button { font: inherit; color: var(--accent); background: none; border: 0; padding: 8px 8px 8px 0; min-height: 36px; } .ecards details p { margin-top: 8px; } .ecards details .ebtns { margin-top: 10px; }
@@ -1879,7 +1879,7 @@ function oddsWord(o, all) {   // Schlüssel für Pfeil und Text
   return o[0] - o[2] >= all[0] - all[2] ? "hoch" : "runter";
 }
 const ODDS_TEXT = { hoch: ["besser als im Durchschnitt", "var(--green)"], gleich: ["wie im Durchschnitt", "var(--yellow)"], runter: ["schlechter als im Durchschnitt", "var(--red)"] };
-const oddsArrow = (k) => `<svg class="oarrow" viewBox="0 0 20 20" aria-hidden="true"><path d="${ROW_ARROW[k][0]}" fill="none" stroke="${ODDS_TEXT[k][1]}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const oddsArrow = (k) => `<svg class="oarrow" viewBox="0 0 20 20" aria-hidden="true"><path d="${{ hoch: "M10 3 18 17H2z", gleich: "M17 10 3 18V2z", runter: "M10 17 2 3h16z" }[k]}" fill="${ODDS_TEXT[k][1]}" stroke="${ODDS_TEXT[k][1]}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;   // Dreieck in Ampelfarbe wie unter den Smileys
 function etfForm(hit, addBtn) {
   return `${etfUi.form ? `<form class="eform" data-etf-form><label>Kaufdatum<input type="date" name="d" value="${etfUi.d}" min="2019-07-23" max="${zurichToday()}" required></label><label>Stück<input type="number" name="n" inputmode="numeric" min="1" step="1" value="${etfUi.n}" required></label>
       <label>Kurs in CHF<input type="number" name="p" inputmode="decimal" min="1" step="any" value="${etfUi.p || (hit ? hit.price.toFixed(2) : "")}" required></label>
@@ -1905,7 +1905,7 @@ function etfPage(model) {
   <div class="ecards">
   ${s ? `<div class="enow" data-up="${s.gain >= 0}"><span>Du bist im ${s.gain >= 0 ? "Plus" : "Minus"}</span><b class="num">${signed(s.gain)} CHF</b><em class="num">${signed(s.pct, 1)}\u00a0%</em></div>
     <div class="erow num"><span>bezahlt ${fmt(s.paid, 0)}</span><span>heute ${fmt(s.value, 0)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
-  ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen"><span class="eodds__t"><b>Aussicht 3 Monate</b>${oddsArrow(ow)}</span>
+  ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen"><span class="eodds__t">${oddsArrow(ow)}<b>Aussicht 3 Monate</b><i aria-hidden="true">›</i></span>
     <span class="odds">${[["--green", "steigt"], ["--neutral", "seitwärts"], ["--red", "fällt"]].map(([c], i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]} %</span>`).join("")}</span>
     <span class="odds__legend"><span>steigt</span><span>seitwärts</span><span>fällt</span></span></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
