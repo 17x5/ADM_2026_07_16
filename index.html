@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 11:17";</script>
+<script>const APP_VERSION = "2026-12-27 | 13:34";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1875,8 +1875,9 @@ function spread(labels, fixed, gap) {
   p = fixed; for (const l of dn) p = l.at = Math.max(l.y, p + gap);
   return labels;
 }
+let etfH = 300;   // Höhe des ETF-Charts, passt sich dem Bildschirm an
 function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi.show
-  const on = etfUi.show, W = 280, H = 300, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
+  const on = etfUi.show, W = 280, H = etfH, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
   if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   if (!on.buys) { avg = null; buys = []; }
@@ -1957,8 +1958,8 @@ function etfPage(model) {
   ${act.buy ? `<button type="button" class="eact" data-buy data-etf="add">` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
   ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen">${oddsArrow(ow)}<b>3\u00a0Monate</b><span class="odds">${["--green", "--neutral", "--red"].map((c, i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]}\u00a0%</span>`).join("")}</span><i aria-hidden="true">›</i></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
-  ${etfChart(rows, buys, s?.avg, ph, w.high)}
-  <div class="pranges">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
+  <div id="etfChart">${etfChart(rows, buys, s?.avg, ph, w.high)}</div>
+  <div class="pranges" id="etfRange">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
   ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
   ${s ? "" : etfForm(hit, addBtn)}
@@ -1981,7 +1982,18 @@ function etfPage(model) {
     <small>Stichtag und Betrag je Anteil sind noch nicht amtlich geprüft. Es gilt die <a href="https://www.ictax.admin.ch/extern/de.html" target="_blank" rel="noopener">Kursliste der Steuerverwaltung</a>, Valor 48616202.</small>`) : ""}
   <a class="elink" href="${etfUrl(w.ticker || ETF.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo ›</a>
   </div>`;
+  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, buys, s?.avg, ph, w.high);
   if (!longCharts && (etfUi.range > 365 || etfUi.form)) loadLongCharts()?.then(() => { if (longCharts) { etfKeep(); etfPage(model); } });   // langer Verlauf nur bei Bedarf
+}
+// Chart so hoch, dass er samt Zeitraum-Knöpfen und Textzeile auf den ersten Bildschirm passt (27.12.2026)
+function fitEtfHeight() {
+  const svg = $("etfChart").querySelector("svg");
+  if (!svg || $("etfSheet").hidden || $("book").dataset.turn) return false;   // beim Umblättern lässt sich nicht messen
+  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 30;   // 30: Zeile «200-Tage · Hoch»
+  const h = Math.round(Math.min(Math.max((box.height + free) * 280 / box.width, 140), 300));
+  if (Math.abs(h - etfH) < 2) return false;
+  etfH = h;
+  return true;
 }
 function etfKeep() {   // angefangene Eingabe über ein Neuzeichnen retten
   const f = document.querySelector("#etfSheet [data-etf-form]");
@@ -2261,15 +2273,18 @@ function fitPhaseTitle(mp, today) {
 }
 // Höhe der Kurve: Die Tab-Leiste endet genau am unteren Bildschirmrand (18.12.2026). 100svh = Bildschirm mit sichtbarer Adresszeile.
 let phaseH = 92;
-function fitPhaseHeight(model) {
-  const svg = $("phaseLine").querySelector("svg");
-  if (!svg || !model.mphase) return;
+function screenHeight() {   // sichtbare Höhe bei eingeblendeter Adresszeile
   const probe = document.createElement("div");
   probe.style.cssText = "position:absolute;visibility:hidden;width:0;height:100svh";
   document.body.append(probe);
-  const screen = probe.offsetHeight || innerHeight;
+  const h = probe.offsetHeight || innerHeight;
   probe.remove();
-  const box = svg.getBoundingClientRect(), free = screen - ($("tablist").getBoundingClientRect().bottom + scrollY);
+  return h;
+}
+function fitPhaseHeight(model) {
+  const svg = $("phaseLine").querySelector("svg");
+  if (!svg || !model.mphase) return;
+  const screen = screenHeight(), box = svg.getBoundingClientRect(), free = screen - ($("tablist").getBoundingClientRect().bottom + scrollY);
   const h = Math.round(Math.min(Math.max(box.height + free, 66), 300) * 388 / box.width);
   if (Math.abs(h - phaseH) < 2) return;
   phaseH = h;
@@ -2993,7 +3008,7 @@ function bindEvents() {
   });
   addEventListener("resize", () => {   // nur bei neuer Breite (Drehen); Ein-/Ausblenden der Adresszeile ändert nur die Höhe
     if (innerWidth === lastW || !model) return;
-    lastW = innerWidth; if ($("front").hidden) return; renderPhase(model); fitPhaseHeight(model);
+    lastW = innerWidth; if (curPage === "etf" && !etfUi.form) etfPage(model); if ($("front").hidden) return; renderPhase(model); fitPhaseHeight(model);
   });
   // "toggle" steigt nicht auf: deshalb in der Capture-Phase abhören
   document.addEventListener("toggle", (ev) => {
