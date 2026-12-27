@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T11:35+00:00",
+  "updated": "2026-12-27T12:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 49700.18,
+      "value": 49905.61,
       "prev": 49297.64,
-      "changePct": 0.82,
+      "changePct": 1.23,
       "date": "2026-12-27",
-      "pct7d": 7.1,
-      "pct30d": -16.98
+      "pct7d": 7.54,
+      "pct30d": -16.64
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49700.18,
-      "sma20": 47128.44,
-      "diffPct": 5.46,
+      "price": 49905.61,
+      "sma20": 47138.71,
+      "diffPct": 5.87,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          49700.0,
-          47128.0
+          49906.0,
+          47139.0
         ]
       ]
     }
@@ -15860,6 +15860,13 @@
     "checked": "2026-12-27"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "27.12. 13:00",
+      "source": "Yahoo Finance",
+      "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "27.12. 02:54",
