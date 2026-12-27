@@ -414,3 +414,13 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
+
+/* Blättern am PC (27.12.2026): zwei Pfeile neben der Seite, nur mit Maus. Am Handy wird gewischt */
+.pcnav { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pcnav { position: fixed; top: 50%; left: max(4px, calc(50% - 292px)); width: 40px; height: 64px; margin-top: -32px; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: var(--card); color: var(--accent); border: 1px solid var(--frame); border-radius: 12px; cursor: pointer; }
+  .pcnav[data-step="1"] { left: auto; right: max(4px, calc(50% - 292px)); }
+  .pcnav:hover { border-color: var(--accent); }
+  @media (max-width: 592px) { .app { padding-left: 50px; padding-right: 50px; } }   /* schmales Fenster: Platz für die Pfeile */
+}

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-27 | 18:05";
+<script>const APP_VERSION = "2026-12-27 | 21:24";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -19,7 +19,7 @@ function ladeFehler() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="css/cockpit.css?v=2026-12-27_1805"></head>
+<link rel="stylesheet" href="css/cockpit.css?v=2026-12-27_2124"></head>
 <body>
 <main class="app">
 
@@ -77,12 +77,16 @@ function ladeFehler() {
 
 </main>
 
+<!-- Nur am PC sichtbar: Blättern mit der Maus -->
+<button type="button" class="pcnav" data-step="-1" aria-label="Vorherige Seite" title="Vorherige Seite (Pfeiltaste ←)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="pcnav" data-step="1" aria-label="Nächste Seite" title="Nächste Seite (Pfeiltaste →)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
 <div class="sheet" id="chartSheet" hidden></div>
 
 <!-- Reihenfolge zählt: logik, gemini, etf, app -->
-<script src="js/logik.js?v=2026-12-27_1805" onerror="ladeFehler()"></script>
-<script src="js/gemini.js?v=2026-12-27_1805" onerror="ladeFehler()"></script>
-<script src="js/etf.js?v=2026-12-27_1805" onerror="ladeFehler()"></script>
-<script src="js/app.js?v=2026-12-27_1805" onerror="ladeFehler()"></script>
+<script src="js/logik.js?v=2026-12-27_2124" onerror="ladeFehler()"></script>
+<script src="js/gemini.js?v=2026-12-27_2124" onerror="ladeFehler()"></script>
+<script src="js/etf.js?v=2026-12-27_2124" onerror="ladeFehler()"></script>
+<script src="js/app.js?v=2026-12-27_2124" onerror="ladeFehler()"></script>
 </body>
 </html>

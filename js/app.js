@@ -1098,6 +1098,12 @@ function bindEvents() {
   };
   app.addEventListener("touchend", endTouch, { passive: true });
   app.addEventListener("touchcancel", endTouch, { passive: true });
+  // Am PC blättern die Pfeiltasten wie das Wischen, ausser beim Tippen und bei offenem Chart
+  addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step || !model || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !$("chartSheet").hidden || e.target.closest?.("input, textarea, select")) return;
+    e.preventDefault(); swipePage(step, model);
+  });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
     if (curPage === "etf") return;
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
@@ -1120,6 +1126,8 @@ function bindEvents() {
       openSheet(model, sh.dataset.sheet); if (showPage("ind", "on")) pushPage("ind");
       return;
     }
+    const nav = ev.target.closest(".pcnav");
+    if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='push']")) { togglePush(); return; }
