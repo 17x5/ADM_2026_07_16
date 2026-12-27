@@ -393,6 +393,7 @@ def load_etfs() -> dict:
             out[key]["drawdownPct"] = rnd((last / high - 1) * 100, 2)
             out[key]["chart"] = chart_rows(hist, TREND_DAYS)   # [Datum, Schluss, 200-Tage-Schnitt]
             long = [r for r in world_long() if r[0] < hist[0][0]] + hist   # Trend nur auf fertige Schlusskurse
+            out[key]["chart"] = chart_rows(long, TREND_DAYS)   # 200-Tage-Linie ab dem ersten Tag
             ph = out[key]["phase"] = etf_phase([r for r in long if r[0] <= expected])
             out[key]["moves"] = etf_moves(long, yahoo_closes("CHF=X", "5y"), ph["turn"], ph["code"] in ("aufwaerts", "erholung"))
         except Exception:

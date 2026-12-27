@@ -91,14 +91,14 @@ const vixDay = (v) => ({ sentiment: { vix: { value: v } } });
 test("Pfeil: VIX sinkt = grün runter, steigt = rot hoch, kaum = gelb", () => expect([14, 26, 20.5].map((v) => { const x = PG.rowTrend(PG.ROWS.VIX, { ...vixDay(v), week: vixDay(20) }); return x.dir + x.level; }).join(), "runtergreen,hochred,gleichyellow"));
 test("Pfeil: ohne Wochenwert keiner", () => PG.rowTrend(PG.ROWS.VIX, vixDay(14)) === null ? "" : "Pfeil trotz fehlender Daten");
 test("Balken: nur wenn die Farbe zur Ampel passt", () => expect([PG.rowScale(PG.ROWS.VIX, vixDay(14), "green") !== "", PG.rowScale(PG.ROWS.VIX, vixDay(14), "red") === ""].join(), "true,true"));
-test("Wischen: Ring mit Hauptseite", () => /function closePage/.test(html) && /to === keys\.length/.test(html) ? "" : "Ring fehlt");
+test("Wischen: ETF und Markt wechseln, Smileys blättern unter sich", () => /function swipePage/.test(html) && /function showPage/.test(html) && !/function closePage/.test(html) ? "" : "Wischlogik fehlt");
 // 24.12.2026: Wochencheck beschreibt die Lage
 const WT = vm.runInNewContext("const isNum = Number.isFinite;" + html.match(/^const andList = .*$/m)[0] + html.slice(html.indexOf("const weekLevel ="), html.indexOf("function weekCheckRow")) + "weekText", {});
 const wk = (trend, curve, rates, before) => { const score = trend + curve + rates; return WT({ trend: !!trend, curve: !!curve, rates: !!rates, score, weeks: [...before, score].map((n) => ["d", n]) }); };
 test("Wochencheck: 1 von 3, seit 3 Wochen gelb", () => expect(wk(0, 1, 0, [3, 2, 1]), "Wenig Rückenwind. Die Börse lag unter ihrem langfristigen Trend und die Zinsen bremsten die Aktien. Positiv: Akute Angst gab es nicht. Seit 3 Wochen gelb."));
 test("Wochencheck: Kein Verkaufssignal nur bei 0 von 3", () => expect([wk(0, 0, 0, [1]), wk(1, 0, 0, [1]), wk(1, 1, 1, [1])].map((s) => s.includes("Kein Verkaufssignal")).join(), "true,false,false"));
 test("Umblättern: Kopfzeile bleibt, Indikatorenseite liegt neben der Vorderseite im Buch", () => {
-  const i = (s) => html.indexOf(s), ok = i('<header class="header">') < i('id="book"') && i('id="book"') < i('id="front"') && i('id="front"') < i('id="tabsCard"') && i('id="tabsCard"') < i('id="indSheet"');
+  const i = (s) => html.indexOf(s), ok = i('<header class="header">') < i('id="book"') && i('id="book"') < i('id="front"') && i('id="etfSheet"') < i('id="front"') && i('id="front"') < i('id="indSheet"') && i('id="indSheet"') < i('id="tabsCard"');
   return ok ? "" : "Reihenfolge falsch";
 });
 test("Smiley-Fenster: jede Zeile hat einen Indikator", () => {
@@ -106,7 +106,7 @@ test("Smiley-Fenster: jede Zeile hat einen Indikator", () => {
   const SHEET = vm.runInNewContext(src.replace("const SHEET =", "SHEET =") + "SHEET", {}), m = C.buildModel(market());
   const names = [...m.groups.flatMap((g) => g.rows).map((r) => r.name), "S&P 500"];   // S&P 500 braucht Kursverlauf, fehlt in den Testdaten
   return expect([Object.keys(SHEET).join(), SHEET.Stimmung.length, Object.entries(SHEET).filter(([k]) => k !== "Stimmung").flatMap(([, v]) => v).filter(([n]) => !names.includes(n)).map(([n]) => n).join()].join("|"),
-    "MeinETF," + m.signals.map((s) => s.key).join() + "|7|");   // MeinETF baut seine Seite selbst
+    m.signals.map((s) => s.key).join() + "|7|");
 });
 // 26.12.2026: Seite «Mein ETF»
 const etfCode = html.slice(html.indexOf("const ETF_KEY ="), html.indexOf("// Kurve in zwei Farben"));
@@ -134,7 +134,7 @@ const KI = vm.runInNewContext("(fmt) => " + html.match(/const kilo = (.*);/)[1],
 test("Beträge kurz: Grenzen bei 1000, 100k und 1 Mio", () => expect([355, 999.4, 999.6, 1271, 99949, 99950, 110250, 999499, 999500, 1260000].map(KI).join("|").replace(/\u00a0/g, " "), "355|999|1.0k|1.3k|99.9k|100k|110k|999k|1.00 Mio|1.26 Mio"));
 test("Dezimalpunkt: Zahlen, Prozent und Gemini-Texte", () => { const f = vm.runInNewContext("const isNum = Number.isFinite;" + html.slice(html.indexOf("const fmt = "), html.indexOf(";", html.indexOf("const fmtPct = ")) + 1) + html.match(/const dotNumbers = .*?;(?=   )/)[0] + "({ fmt, fmtPct, dotNumbers })", {});
   return expect([f.fmt(1271.5, 2), f.fmtPct(-2.64), f.dotNumbers("VIX 14,8 am 3. Oktober, 2,6 % und 1, 2 oder 3")].join("|").replace(/[\u2019']/g, "'"), "1'271.50|−2.6 %|VIX 14.8 am 3. Oktober, 2.6 % und 1, 2 oder 3"); });
-test("ETF-Kacheln öffnen die ETF-Seite", () => expect([(html.match(/class="etf" data-sheet="MeinETF"/g) || []).length, html.includes('data-sheet="MeinETF" data-layer="trend"'), html.includes('data-sheet="MeinETF" data-layer="high"')].join(), "3,true,true"));
+test("Start auf der ETF-Seite, Markt dahinter, Tabs für beide nur einmal", () => expect([/id="etfSheet"[^>]*hidden/.test(html), /id="front" hidden/.test(html), html.split('id="tabsCard"').length - 1, /let curPage = "etf"/.test(html)].join(), "false,true,1,true"));
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
 test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0.80 red"); });
 test("Angezeigte Zahl und Farbe passen (Angst & Gier 44.6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });
