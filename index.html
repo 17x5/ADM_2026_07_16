@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 13:34";</script>
+<script>const APP_VERSION = "2026-12-27 | 15:26";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -449,7 +449,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
 
 
-#etfSheet { min-height: 0; } #etfSheet .isheet__head { padding: 6px 12px 0; } #etfSheet .ecards { padding-bottom: 12px; } .ekurs time { font-weight: 400; } .ekurs time[data-stale] { color: var(--yellow); font-weight: 700; }
+#etfSheet { min-height: 0; gap: var(--gap); } #etfSheet .emore { gap: var(--gap); padding: 0; } .emore .eblock, .emore details { background: var(--card); border-radius: var(--radius); } #etfSheet :is(.eblock, details, .eact:not([data-buy]), .eodds) { border: 1px solid var(--frame); } #etfSheet .isheet__head { padding: 6px 12px 0; } #etfSheet .etop .ecards { padding-bottom: 8px; } .ekurs time { font-weight: 400; } .ekurs time[data-stale] { color: var(--yellow); font-weight: 700; }
 .below { display: flex; flex-direction: column; gap: var(--gap); } .below[hidden] { display: none; }
 .ename { font-size: 16px; line-height: 1.15; } .ename .ekurs { display: flex; align-items: center; gap: 7px; margin-top: 2px; } .ekurs b { font-size: 15px; color: var(--text); } .ekurs em { display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-size: 14px; font-weight: 700; } .ekurs .up { color: var(--green-text); } .ekurs .dn { color: var(--red-text); } .ecards .enow { align-items: center; gap: 0 8px; flex-wrap: nowrap; white-space: nowrap; }
 .enow b { font-size: 26px; line-height: 1.1; } .enow b small { display: inline; margin: 0 0 0 4px; font-size: 13px; font-weight: 600; color: inherit; } .enow em { font-size: 15px; } .enow span { flex: 1; text-align: right; font-size: 12.5px; font-weight: 400; line-height: 1.35; color: var(--text-2); }
@@ -485,7 +485,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
   <div class="pull" id="pull" aria-hidden="true"><i>↓</i><span id="pullText"></span></div>
   <div class="book" id="book">
-  <section class="card isheet" id="etfSheet" aria-label="Mein ETF"><p class="loading" style="padding:12px">Lade Kurse…</p></section>
+  <section class="isheet" id="etfSheet" aria-label="Mein ETF"><p class="loading" style="padding:12px">Lade Kurse…</p></section>
   <div class="front" id="front" hidden>
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
     <div class="status-bar" id="overallBar" role="status" data-tab="lage" data-focus="lage">Gesamt: –</div>
@@ -1950,8 +1950,8 @@ function etfPage(model) {
   const facts = [on.trend && isNum(tp) ? `200-Tage ${signed(tp, 1)}\u00a0%` : "", on.high && isNum(dd) ? `Hoch ${signed(dd, 1)}\u00a0%` : ""].filter(Boolean);
   const taxes = [year - 1, year].map((y) => etfTax(buys, y, price)).filter((x) => x.end > 0), tax = taxes.at(-1);
   const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, ow = odds && oddsWord(odds[0], all[0]), act = etfAction(currentPlan(model)), addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
-  e.dataset.level = model.overall;
-  e.innerHTML = `<div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
+  // Rahmen schliesst direkt unter dem Chart, Details folgen darunter als eigene Kacheln (27.12.2026)
+  e.innerHTML = `<div class="card etop" data-level="${model.overall}"><div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
   <div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small class="ekurs num">(${ETF_NAME[1]})${isNum(price) ? `<b>${fmt(price, 2)}</b>${isNum(chg) ? `<em class="${chg > 0 ? "up" : chg < 0 ? "dn" : ""}">${arrow(chg > 0 ? "better" : chg < 0 ? "worse" : "same")}${signed(chg, 1)}\u00a0%</em>` : ""}${w.date && w.date !== zurichToday() ? `<time${w.stale ? " data-stale" : ""}>${isoToDayMonth(w.date)}</time>` : ""}` : ""}</small></span></div>
   <div class="ecards">
   ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
@@ -1962,6 +1962,8 @@ function etfPage(model) {
   <div class="pranges" id="etfRange">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
   ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
+  </div></div>
+  <div class="ecards emore">
   ${s ? "" : etfForm(hit, addBtn)}
   ${s ? `<section class="eblock"><h3><span>Gewinn und Verlust</span><small>Einstieg ${ddmmyy(buys[0].d)}</small></h3>
     <table class="num"><tr><th></th><th>Ich CHF</th><th>Ich %</th><th>ETF %</th></tr>${etfStats(buys, rows, price, w.date || zurichToday()).map(([l, r, q]) => `<tr><td>${l}</td>${r ? `<td class="${r.gain >= 0 ? "up" : "dn"}">${r.gain >= 0 ? "+" : "−"}${kilo(Math.abs(r.gain))}</td>${col(r.pct)}` : "<td>–</td><td>–</td>"}${isNum(q) ? col(q) : "<td>–</td>"}</tr>`).join("")}</table></section>` : ""}
@@ -1989,8 +1991,8 @@ function etfPage(model) {
 function fitEtfHeight() {
   const svg = $("etfChart").querySelector("svg");
   if (!svg || $("etfSheet").hidden || $("book").dataset.turn) return false;   // beim Umblättern lässt sich nicht messen
-  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 30;   // 30: Zeile «200-Tage · Hoch»
-  const h = Math.round(Math.min(Math.max((box.height + free) * 280 / box.width, 140), 300));
+  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 46;   // 46: Zeile «200-Tage · Hoch», Rahmen und etwas Luft
+  const h = Math.round(Math.min(Math.max((box.height + free) * 280 / box.width, 130), 300));
   if (Math.abs(h - etfH) < 2) return false;
   etfH = h;
   return true;
