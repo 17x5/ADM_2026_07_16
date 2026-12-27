@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T21:05+00:00",
+  "updated": "2026-12-27T21:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 49749.62,
+      "value": 49575.12,
       "prev": 49297.64,
-      "changePct": 0.92,
+      "changePct": 0.56,
       "date": "2026-12-27",
-      "pct7d": 7.2,
-      "pct30d": -16.9
+      "pct7d": 6.83,
+      "pct30d": -17.19
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49749.62,
-      "sma20": 47130.91,
-      "diffPct": 5.56,
+      "price": 49575.12,
+      "sma20": 47122.18,
+      "diffPct": 5.21,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          49750.0,
-          47131.0
+          49575.0,
+          47122.0
         ]
       ]
     }
@@ -15901,13 +15901,6 @@
       "source": "Bloomberg.com",
       "title": "Deep-Junk Bond Spreads at Recession Levels Seen as a False Alarm",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "23.12. 08:20",
-      "source": "Reuters",
-      "title": "COMMENTARY: How credit investors can navigate three key scenarios for 2027",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWFozWC1JWk52MWhHcGxaUXFnb2U5bXF5VmNCUFdCNE1XNHV2T0NlbzQzcWhoZWtuRWhRZ3FNTTQ3LWozVVFjdTY5cVkzSkFtVGdCV0FIeEZlVVE0WnphOGdmRWVWLVprQ09Gam0zMlE4WHozMmZ5UjB0UmJyVXZuMk1NUzFlSm1XaUJYRXZCeWpXNjFrT1ZnMkFkbHFBZjBZNF9kQlllcGl5ZEV3YmVDTXJ6bmtYRml1dkdNQVhCWm84dlhfZndiLURtUmt3eFp1S1dLMzkwOFc?oc=5"
     }
   ],
   "errors": [],
