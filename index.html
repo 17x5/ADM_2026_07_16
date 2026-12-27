@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 17:19";</script>
+<script>const APP_VERSION = "2026-12-27 | 17:27";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -1518,10 +1518,12 @@ const cancelled = () => Object.assign(new Error("Abgebrochen"), { cancelled: tru
 
 // Einfacher Text statt JSON und keine tiefe Temperatur: beides führte bei Gemini 3 zu Endlostexten
 
+let thinkLow = true;   // kennt das Modell die Einstellung nicht (HTTP 400), geht es ohne weiter
 async function callGemini(prompt, job) {
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 8192 },
+    // Das Denken zählt zur Längengrenze: ohne "low" war sie manchmal aufgebraucht, bevor die Antwort fertig war (27.12.2026)
+    generationConfig: { maxOutputTokens: 8192, ...(thinkLow ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
   };
   setGeminiStatus("busy");
   try {
@@ -1530,14 +1532,17 @@ async function callGemini(prompt, job) {
     }, 95000, job.ctrl.signal);   // Cloudflare bricht nach 100 s ab
     // Denk-Teile (thought) überspringen, nur die eigentliche Antwort verwenden
     const text = (res?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
-    const end = res?.candidates?.[0]?.finishReason;
-    if (end && end !== "STOP") invalidAnswer(end === "MAX_TOKENS" ? "Antwort abgeschnitten" : "Antwort abgebrochen");
+    const end = res?.candidates?.[0]?.finishReason, u = res?.usageMetadata || {};
+    ui.geminiInfo = `${res?.modelVersion || "Modell unbekannt"}, Denken ${u.thoughtsTokenCount ?? "–"}, Antwort ${u.candidatesTokenCount ?? "–"} Tokens`;
+    if (end && end !== "STOP" && end !== "MAX_TOKENS") invalidAnswer("Antwort abgebrochen");
+    if (end === "MAX_TOKENS" && !text.includes("\n")) invalidAnswer("Antwort abgeschnitten");
     if (!text) throw new Error("Leere Antwort");
     ui.geminiError = null;
     setGeminiStatus("ok");
-    return swissSpelling(text);
+    return { text: swissSpelling(text), cut: end === "MAX_TOKENS" };
   } catch (err) {
     if (job.ctrl.signal.aborted) { setGeminiStatus("cancel"); throw cancelled(); }
+    if (thinkLow && err?.status === 400 && /thinking/i.test(err.body || "")) { thinkLow = false; setGeminiStatus("cancel"); return callGemini(prompt, job); }
     rememberGeminiError(err);
     setGeminiStatus(err?.invalid ? "bad" : "fail");
     throw err;
@@ -1545,8 +1550,12 @@ async function callGemini(prompt, job) {
 }
 // Antwort holen und prüfen. Verworfene Antworten zeigt auch die Lampe an
 async function askGemini(prompt, job, parse) {
-  const text = await callGemini(prompt, job);
-  try { return parse(text); }
+  const { text, cut } = await callGemini(prompt, job);
+  // Abgeschnitten: die letzte, angefangene Zeile zählt nicht. Fehlt danach etwas, verwirft es die Prüfung
+  try {
+    if (!cut) return parse(text);
+    try { return parse(text.slice(0, text.lastIndexOf("\n"))); } catch { return invalidAnswer("Antwort abgeschnitten"); }
+  }
   catch (err) { if (err?.invalid) { rememberGeminiError(err); ui.geminiState = "bad"; renderAiBadge(); } throw err; }
 }
 // Pause, die der Abbruch sofort beendet
@@ -1587,7 +1596,7 @@ function rememberGeminiError(err) {
     at: new Date(),
     summary: geminiErrorText(err),
     code: err?.name === "AbortError" ? "Zeitüberschreitung" : err?.status ? `HTTP ${err.status}` : (err?.message || "Unbekannter Fehler"),
-    detail: String(detail || err?.message || "").trim(),
+    detail: [String(detail || err?.message || "").trim(), err?.invalid && ui.geminiInfo].filter(Boolean).join("\n"),
   };
 }
 
@@ -1600,7 +1609,7 @@ function renderAiErrorBox(show) {
        <div>${esc(e.summary)}</div>
        <div class="ai-error__detail">${esc(e.code)}${e.detail && e.detail !== e.code ? `\n${esc(e.detail)}` : ""}</div>`
     : `<div class="ai-error__head"><span>${esc(GEMINI_STATUS_TEXT[$("aiBadge").dataset.state] || "Gemini")}</span><button type="button" class="ai-error__close" data-action="ai-info-close" aria-label="Schliessen">×</button></div>
-       <div class="muted">Kein Fehler seit dem letzten erfolgreichen Aufruf.</div>`;
+       <div class="muted">Kein Fehler seit dem letzten erfolgreichen Aufruf.${ui.geminiInfo ? `<br>${esc(ui.geminiInfo)}` : ""}</div>`;
   box.style.borderColor = e ? "" : "var(--line)";
   box.hidden = false;
 }
@@ -3186,6 +3195,7 @@ const ui = {
   aiMode: "off",             // Gemini startet nie von selbst: beim Öffnen/Neuladen immer Stop
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
+  geminiInfo: "",            // Modell und Verbrauch der letzten Antwort, Tipp auf "Gemini" zeigt sie
   focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
   testAck: null,
   geminiError: null,         // letzter Fehler: { at, summary, code, detail }

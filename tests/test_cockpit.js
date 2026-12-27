@@ -242,6 +242,7 @@ test("Zahlen: Schreibweise egal, Wert zählt", () => expect(["3.5 %", "3,5 %", "
 test("Zahlen: bekannte Daten erlaubt", () => expect(["am 27. Dezember 2026", "am 24.12.", "Ende 2026"].map(fact).join("|"), "am 27. Dezember 2026|am 24.12.|Ende 2026"));
 test("Zahlen: erfundene bleiben verworfen", () => expect(["3.6 %", "743", "431", "7'432", "am 23. Dezember", "am 27. Dezember 2025", "VIX 27", "27 %", "24.12 %"].map(fact).join(), Array(9).fill("verworfen").join()));
 test("Fazit: Fehler in unsichtbaren Abschnitten verwerfen nichts", () => expect(parse({ e: okText.replace("Die Börse", "Der VIX stieg um 99 %, die Börse") }), "1"));
+test("Gemini: wenig Denken, mit Ausweg bei HTTP 400", () => /thinkingLevel: "low"/.test(html) && /err\?\.status === 400 && \/thinking\/i/.test(html) ? "" : "fehlt");
 test("Gemini: abgeschnitten, Pause und Lampe", () => [/finishReason/, /await pause\(CONFIG\.retryPauseMs/, /setGeminiStatus\("cancel"\)/].filter((r) => !r.test(html)).join());
 test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLECHT", "red"], ["GUT", "red"], ["KEINE", "red"], ["GUT", "green"], ["GUT", "none"]].map((x) => C.compareTopic(...x)).join(), "news,match,numbers,numbers,match,none"));
 // 18.12.2026: Kursschub wird im Erholungs-Radar angezeigt, zählt aber nicht
