@@ -2,16 +2,21 @@
 // Jeder gefundene Fehler bekommt hier einen eigenen Test.
 "use strict";
 const fs = require("fs");
+const path = require("path");
 const vm = require("vm");
 const [, , htmlPath = "index.html", dataPath = "data/market.json"] = process.argv;
 
-const html = fs.readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
-// Ganzes Skript muss sich übersetzen lassen (15.12.2026: Syntaxfehler ausserhalb des getesteten Teils fiel nicht auf)
-const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_VERSION")) + 8, html.lastIndexOf("</script>"));
-try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
-const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
-const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, actionContext, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, checkFacts, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
+const base = path.dirname(htmlPath), read = (f) => fs.readFileSync(path.join(base, f), "utf8").replace(/\r\n/g, "\n");
+const page = read(path.basename(htmlPath)), FILES = [...page.matchAll(/<script src="(js\/[^"?]+)/g)].map((m) => m[1]);
+// Jede Datei und alle zusammen müssen sich übersetzen lassen (doppelte Namen fallen nur zusammen auf)
+const mainScript = FILES.map(read).join("\n");
+for (const [name, code] of [...FILES.map((f) => [f, read(f)]), ["alle Dateien", mainScript]])
+  try { new vm.Script(code); } catch (e) { console.log(`FEHLER  ${name} übersetzt nicht: ${e.message}`); process.exit(1); }
+// Ganzer Text der Seite für Prüfungen am Quelltext
+const html = `${page.replace(/<link rel="stylesheet" href="(css\/[^"?]+)[^>]*>/g, (_, f) => `<style>${read(f)}</style>`).replace(/<script src="js[^>]*><\/script>\n?/g, "").replace("</body>", "")}<script>\n${mainScript}</script>\n</body>`;
+// Logik und Gemini-Prüfung laufen ohne Browser
+const C = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/gemini.js")}
+;({ T, actionContext, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, checkFacts, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date, setInterval: () => 0 });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -49,6 +54,10 @@ for (const fearGreed of [10, 24, 29, 35, 44, 50, 60, 80]) for (const vix of [15,
 const models = all.map((o) => [o, C.buildModel(market(o))]);
 const none = (cond) => { const hit = models.find(([o, m]) => cond(m, o)); return hit ? JSON.stringify(hit[0]) : ""; };
 
+test("Aufteilung: vier Dateien in fester Reihenfolge, app zuletzt", () => expect(FILES.join(), "js/logik.js,js/gemini.js,js/etf.js,js/app.js"));
+test("Aufteilung: alle Dateien tragen die Version der Seite", () => { const v = page.match(/APP_VERSION = "([^"]*)"/)[1].replace(" | ", "_").replace(":", "");
+  return expect([...new Set([...page.matchAll(/(?:css|js)\/[\w-]+\.(?:css|js)\?v=([^"]*)/g)].map((m) => m[1]))].join(), v); });
+test("Aufteilung: Logik zeichnet nichts", () => /document\.(?!createElement)|innerHTML/.exec(read("js/logik.js").replace(/^const \$ = .*$/m, ""))?.[0] || "");
 test("Ruhiger Markt ist grün", () => expect(overall(), "green"));
 test("Grüne Diagnose nur bei Gesamt Grün", () => none((m) => m.diag.level === "green" && m.overall !== "green"));
 test("Keine grüne Diagnose bei Panik, Überhitzung oder dünner Basis", () => none((m) => m.diag.level === "green" && ["Panik", "überhitzt", "dünn getragen"].includes(m.diag.parts[0]?.word)));

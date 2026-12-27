@@ -16,7 +16,7 @@ A mobile-first market cockpit for a long-term ETF investor. It starts with one w
 
 ## Tech Stack
 
-- **Frontend:** vanilla JavaScript, HTML and CSS in one file, no build step, no framework
+- **Frontend:** vanilla JavaScript, HTML and CSS in a few files, no build step, no framework
 - **Data pipeline:** one GitHub Actions workflow runs a Python script and writes static JSON files
 - **AI integration:** Google Gemini API through a Cloudflare Worker proxy
 - **Hosting:** GitHub Pages, published from the main branch
@@ -34,9 +34,15 @@ Browser  →  index.html + data/*.json
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | The cockpit, divided into eight labelled sections |
+| `index.html` | Page structure, loads the files below |
+| `css/cockpit.css` | Design |
+| `js/logik.js` | Rules and calculations, no drawing |
+| `js/gemini.js` | Gemini requests and answer checks |
+| `js/etf.js` | ETF page and purchases |
+| `js/app.js` | Market page, charts, tabs, events, start |
 | `scripts/update_market.py` | Fetches and calculates all market data |
 | `scripts/notify.py` | Push messages |
+| `scripts/release.py` | Backup and version stamp before each upload |
 | `data/market.json` | Current values, loaded on every start |
 | `data/charts.json` | Up to 10 years of history, loaded on demand |
 | `data/daily.json`, `data/notify.json` | Daily extract, state of the push messages |
@@ -61,17 +67,17 @@ During operation, Google suspended the project's Cloud/API access due to abuse d
 
 This is the single most valuable takeaway from the project: a working demo is not the same as a secure one, and static hosting requires deliberate architectural choices to keep secrets out of client code.
 
-## Deliberate Architecture Decision: Single-File Structure
+## Deliberate Architecture Decision: Few Files, No Build Step
 
-The project intentionally remains a single `index.html` file rather than being split into modules. An attempt at modularization made iterative, AI-assisted development significantly harder to manage in practice (context fragmentation across files). Structure is instead maintained through clearly labeled sections within the file (configuration, helpers, data, logic, Gemini, rendering, events, state and start).
+The project was a single `index.html` for a long time, because an early attempt with many small modules made AI-assisted development harder. When the file passed 3,000 lines it was split into one stylesheet and four scripts with clear responsibilities, and deliberately no further. The scripts share one global scope and load in a fixed order. `scripts/release.py` writes the same version into the page and all file addresses, so a browser never mixes old and new parts.
 
 ## Running Locally
 
 No build step required — this is a static site.
 
 1. Clone the repository
-2. Deploy your own Cloudflare Worker proxy for the Gemini API (see `index.html`, `GEMINI_PROXY_URL`) and update the URL to point to your instance
-3. Serve `index.html` with any static file server, or open it directly in a browser
+2. Deploy your own Cloudflare Worker proxy for the Gemini API (see `workerUrl` in `js/logik.js`) and update the URL to point to your instance
+3. Serve the folder with any static file server, for example `python3 -m http.server`
 
 ## License
 

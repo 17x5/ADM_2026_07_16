@@ -49,7 +49,7 @@ PHASE_NAMES = {"aufwaerts": "Aufwärtstrend", "ruecksetzer": "Rücksetzer", "abw
 PHASE_ICON = {"aufwaerts": "🟢", "ruecksetzer": "🟡", "abwaerts": "🔴", "erholung": "🟡"}   # wie im Cockpit
 
 
-# ── Ampeln wie im Cockpit (index.html: fruehwarnerLevel, erholungLevel) ──
+# ── Ampeln wie im Cockpit (js/logik.js: fruehwarnerLevel, erholungLevel) ──
 def fruehwarner_level(fw: dict | None) -> str:
     if not fw or not all(fw.get(k) for k in ("smallCaps", "breadth", "credit")):
         return "none"
