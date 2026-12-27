@@ -335,20 +335,20 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .weekbar { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; width: 100%; background: none; border: 0; padding: 7px 12px 5px; }
 .weekbar[hidden] { display: none; }
 .weekbar i { height: 10px; border-radius: 2px; background: var(--lc); }
-/* Umblättern (24.12.2026): Vorderseite dreht um die linke Kante, darunter liegt die Seite mit den Indikatoren. Nur die Kopfzeile bleibt. */
-.header { position: relative; z-index: 2; }
-.book { position: relative; perspective: 1500px; perspective-origin: 50% 320px; }
-.book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
+/* Umblättern (27.12.2026): das ganze sichtbare Bild dreht um die linke Kante, samt Kopf und Tabs */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
 .front, #tabsCard { touch-action: pan-y; }
-.book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
-.book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
-.book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
-.book[data-turn="on"]::after { animation: shade .6s linear both; }
-.book[data-turn="back"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
-.book[data-turn="back"]::after { animation: shade .6s linear reverse both; }
-@keyframes turn { from { transform: rotateY(0); filter: brightness(1); } to { transform: rotateY(-100deg); filter: brightness(.45); } }
+.turn { position: fixed; inset: 0 0 auto 0; height: 100lvh; z-index: 4; overflow: hidden; perspective: max(1500px, 160vw); perspective-origin: 50% 40%; }
+.turn .leaf, .turn .under { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+.turn .leaf { z-index: 2; transform-origin: left center; backface-visibility: hidden; will-change: transform; animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
+.turn .leaf::after, .turn::after { content: ""; position: absolute; inset: 0; background: #000; }   /* Schatten auf dem Blatt und auf der Seite darunter */
+.turn .leaf::after { animation: dark .6s linear both; }
+.turn::after { z-index: 1; animation: shade .6s linear both; }
+.turn[data-dir="back"] .leaf, .turn[data-dir="back"] .leaf::after, .turn[data-dir="back"]::after { animation-direction: reverse; }
+.turn .app * { animation: none !important; }
+@keyframes turn { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+@keyframes dark { from { opacity: 0; } to { opacity: .55; } }
 @keyframes shade { from { opacity: .6; } to { opacity: 0; } }
 .pull { height: 0; margin-bottom: calc(-1 * var(--gap)); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .pull[data-ready] { color: var(--green-text); }

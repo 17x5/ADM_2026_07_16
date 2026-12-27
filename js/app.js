@@ -159,28 +159,39 @@ function openSheet(model, key) {
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
 const PAGES = { etf: "etfSheet", markt: "front", ind: "indSheet" };
 let curPage = "etf", marketScroll = 0, leaveDir = "back";
-// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich herein.
-function showPage(next, dir) {
-  const book = $("book"), from = $(PAGES[curPage]), to = $(PAGES[next]), leaf = dir === "on" ? from : to, home = curPage === "ind" && next === "markt";
-  if (book.dataset.turn || next === curPage) return false;
-  if (next === "ind") marketScroll = scrollY;
-  $("tabPanel").style.minHeight = "";
-  scrollTo(0, 0);
-  curPage = next;
-  to.hidden = false; leaf.classList.add("leaf");
-  $("below").hidden = next === "ind";
-  if (next === "markt" && model) { renderPhase(model); fitPhaseHeight(model); }
+// Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
+// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
+function pageCopy(cls) {
+  const box = document.createElement("div"), app = $("book").parentElement, copy = app.cloneNode(true), typed = app.querySelectorAll("input");
+  copy.querySelectorAll("input").forEach((el, i) => { el.value = typed[i].value; });   // Kopien verlieren sonst Eingetipptes
+  copy.style.marginTop = `${-scrollY}px`;
+  box.className = cls; box.append(copy);
+  return box;
+}
+function turnPage(dir, change) {
+  const book = $("book"), stage = document.createElement("div"), old = pageCopy(dir === "on" ? "leaf" : "under");
+  change();
+  stage.className = "turn"; stage.dataset.dir = dir; stage.inert = true; stage.setAttribute("aria-hidden", "true");
+  stage.append(old);
+  if (dir === "back") stage.append(pageCopy("leaf"));
   book.dataset.turn = dir;
-  let over = false;   // jedes Umblättern beendet nur sich selbst, auch wenn der Zeitgeber später kommt
-  const done = () => {
-    if (over) return;
-    over = true;
-    from.hidden = true; leaf.classList.remove("leaf"); delete book.dataset.turn;
-    if (model) renderAll(model);
-    if (home) scrollTo(0, marketScroll);
-  };
-  leaf.addEventListener("animationend", function end(e) { if (e.target === leaf) { leaf.removeEventListener("animationend", end); done(); } });
+  document.body.append(stage);
+  const done = () => { if (!stage.isConnected) return; stage.remove(); delete book.dataset.turn; };
+  stage.addEventListener("animationend", (e) => { if (e.target.className === "leaf") done(); });
   setTimeout(done, 900);   // Sicherheit, falls das Handy keine Animation meldet
+}
+function showPage(next, dir) {
+  if ($("book").dataset.turn || next === curPage) return false;
+  const home = curPage === "ind" && next === "markt";
+  if (next === "ind") marketScroll = scrollY;
+  turnPage(dir, () => {
+    $(PAGES[curPage]).hidden = true; $(PAGES[next]).hidden = false;
+    curPage = next;
+    $("tabPanel").style.minHeight = "";
+    $("below").hidden = next === "ind";
+    if (model) renderAll(model);
+    scrollTo(0, home ? marketScroll : 0);
+  });
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
@@ -196,25 +207,8 @@ function swipePage(step, model) {
   const dir = step > 0 ? "on" : "back";
   if (curPage === "etf") { if (showPage("markt", dir)) pushPage("markt"); return; }
   if (curPage === "markt") { leavePage(dir); return; }
-  const page = $("indSheet"), keys = Object.keys(SHEET), old = page.dataset.key, next = keys[(keys.indexOf(old) + step + keys.length) % keys.length];
-  scrollTo(0, 0);
-  if (step < 0) openSheet(model, next);
-  const leaf = makeLeaf();
-  openSheet(model, step > 0 ? next : old);   // unten liegt beim Vorblättern die neue, beim Zurückblättern die alte Seite
-  turnLeaf(leaf, dir, () => openSheet(model, next));
-}
-function makeLeaf() {
-  const leaf = $("indSheet").cloneNode(true);
-  leaf.removeAttribute("id"); leaf.hidden = false; leaf.classList.add("leaf"); leaf.setAttribute("aria-hidden", "true");
-  return leaf;
-}
-function turnLeaf(leaf, dir, after) {
-  const book = $("book");
-  book.append(leaf);
-  book.dataset.turn = dir;
-  const done = () => { if (!leaf.isConnected) return; after(); leaf.remove(); delete book.dataset.turn; };
-  leaf.addEventListener("animationend", (e) => { if (e.target === leaf) done(); });
-  setTimeout(done, 900);
+  const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
+  turnPage(dir, () => { openSheet(model, next); scrollTo(0, 0); });
 }
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
@@ -1337,7 +1331,7 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
-try { history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
+try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
 bindEvents();
 renderAiSwitch();
 refresh();
