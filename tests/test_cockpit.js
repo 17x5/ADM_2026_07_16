@@ -11,7 +11,7 @@ const mainScript = html.slice(html.indexOf("<script>", html.indexOf("const APP_V
 try { new vm.Script(mainScript); } catch (e) { console.log(`FEHLER  Skript übersetzt nicht: ${e.message}`); process.exit(1); }
 const start = html.indexOf("const CONFIG = {"), end = html.lastIndexOf("/*", html.indexOf("5. GEMINI (über"));
 const C = vm.runInNewContext(`${html.slice(start, end)}
-;({ T, actionContext, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
+;({ T, actionContext, buildModel, dayScore, overallScore, diagnose, fruehwarnerLevel, bitcoinLevel, SCORE_WEIGHTS, buyPlan, buyAnswer, buyButtons, actionReason, buyDay, buyReason, easterSunday, compareTopic, newsVerdict, cockpitTopics, tippingPoint, fwSig, btcLight, erLight, parseFazit, fazitPrompt, parseAnswer, checkFacts, lageItems, MPHASE, phaseAt, longDate, daysSince })`, { console, Intl, Date });
 
 let failed = 0, count = 0;
 const test = (name, fn) => {
@@ -133,7 +133,7 @@ const OW = vm.runInNewContext("(" + html.slice(html.indexOf("function oddsWord("
 test("Aussicht: gleich, besser oder schlechter", () => expect([OW([35, 49, 16], [34, 50, 16]), OW([45, 45, 10], [34, 50, 16]), OW([39, 33, 28], [34, 50, 16])].join(), "gleich,hoch,runter"));
 const KI = vm.runInNewContext("(fmt) => " + html.match(/const kilo = (.*);/)[1], {})((v, d = 0) => v.toFixed(d));
 test("Beträge kurz: Grenzen bei 1000, 100k und 1 Mio", () => expect([355, 999.4, 999.6, 1271, 99949, 99950, 110250, 999499, 999500, 1260000].map(KI).join("|").replace(/\u00a0/g, " "), "355|999|1.0k|1.3k|99.9k|100k|110k|999k|1.00 Mio|1.26 Mio"));
-test("Dezimalpunkt: Zahlen, Prozent und Gemini-Texte", () => { const f = vm.runInNewContext("const isNum = Number.isFinite;" + html.slice(html.indexOf("const fmt = "), html.indexOf(";", html.indexOf("const fmtPct = ")) + 1) + html.match(/const dotNumbers = .*?;(?=   )/)[0] + "({ fmt, fmtPct, dotNumbers })", {});
+test("Dezimalpunkt: Zahlen, Prozent und Gemini-Texte", () => { const f = vm.runInNewContext("const isNum = Number.isFinite;" + html.slice(html.indexOf("const fmt = "), html.indexOf(";", html.indexOf("const fmtPct = ")) + 1) + html.match(/^const dotNumbers = .*;/m)[0] + "({ fmt, fmtPct, dotNumbers })", {});
   return expect([f.fmt(1271.5, 2), f.fmtPct(-2.64), f.dotNumbers("VIX 14,8 am 3. Oktober, 2,6 % und 1, 2 oder 3")].join("|").replace(/[\u2019']/g, "'"), "1'271.50|−2.6 %|VIX 14.8 am 3. Oktober, 2.6 % und 1, 2 oder 3"); });
 test("Start auf der ETF-Seite, Markt dahinter, Tabs für beide nur einmal", () => expect([/id="etfSheet"[^>]*hidden/.test(html), /id="front" hidden/.test(html), html.split('id="tabsCard"').length - 1, /let curPage = "etf"/.test(html)].join(), "false,true,1,true"));
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
@@ -218,7 +218,7 @@ test("Fazit: bekannte Zahl erlaubt", () => expect(parse({ f: okText + " Der VIX 
 test("Fazit: Unbrauchbares wird verworfen", () => expect([{ f: okText + " Der VIX liegt bei 31,2." }, { e: okText + " Der VIX steigt." }, { p: okText + " Jetzt nachkaufen." }, { f: okText.replace("Cockpit", "Bild") }, { p: okText + " x".repeat(900) }, { f: okText + " text_check_needed" }, { e: "kurz" }, { f: okText + " Auch Kredite leiden [99]." }, { p: okText.replace(" [1]", "") }].map(parse).join(), Array(9).fill("verworfen").join()));
 test("14.12.2026: Fazit hat genau 4 Abschnitte", () => expect([okText, okText.split(" || ").slice(0, 3).join(" || "), okText + " || Noch ein Satz zu viel."].map((e) => parse({ e })).join(), "1,verworfen,verworfen"));
 const multi = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => `${k}:\nWas passiert: ${okText.split(" || ").join("\n**Was passt:** ")}`).join("\n");
-test("14.12.2026: Abschnitte auf mehreren Zeilen, mit Titeln oder einfachem | werden gelesen", () => expect([multi, answer({ e: okText.replace(/ \|\| /g, " | ") })].map((x) => C.parseFazit(x, facts, 12).texts.map((t) => t.length).join()).join(" "), "4,4,4 4,4,4"));
+test("14.12.2026: Abschnitte auf mehreren Zeilen, mit Titeln oder einfachem | werden gelesen", () => expect([multi, answer({ e: okText.replace(/ \|\| /g, " | ") })].map((x) => C.parseFazit(x, facts, 12).texts.map((t) => t.length).join()).join(" "), "2,2,2 2,2,2"));
 const lined = "TON: aktien=SCHLECHT, breite=KEINE, zinsen=NEUTRAL, kredit=KEINE\n" + ["EINSTEIGER", "ERFAHREN", "PROFI"].map((k) => okText.split(" || ").map((x, i) => `${k} ${i + 1}: ${x}`).join("\n")).join("\n");
 // 23.12.2026: Elliott-Wellen entfernt. Auslöser: "Überhitzt" bei Angst & Gier 49 und Marktbreite 49 (Welle A → B)
 const mood = (fearGreed, breadth, vix, extra = {}) => C.buildModel({ ...market({ fearGreed, breadth, vix }), ...extra }).diag;
@@ -229,12 +229,20 @@ test("23.12.2026: Grenzen für Panik, Überhitzt und dünne Basis", () => expect
   "nervös,Panik,nervös,ruhig,überhitzt,dünn getragen,ruhig,dünn getragen,ruhig"));
 test("23.12.2026: Dünne Basis hat eigenen Titel", () => expect(mood(50, 30, 15).title, "Dünne Basis"));
 test("23.12.2026: Keine Elliott-Welle mehr in Berechnung und Anzeige", () => /detectPhase|PHASE_STATUS|m\.wave|Welle [1-5ABC]\b/.exec(html)?.[0] || "");
-test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[3]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));
+test("14.12.2026: eine Zeile je Abschnitt wird gelesen", () => expect(C.parseFazit(lined, facts, 12).texts.map((t) => t[1]).join("|"), Array(3).fill("Wichtig ist, ob die Anleger ruhig bleiben.").join("|")));
 test("14.12.2026: 4 Sätze am Stück werden aufgeteilt, 5 nicht", () => expect([okText.replace(/ \|\| /g, " "), okText.replace(/ \|\| /g, " ") + " Noch ein Satz."].map((e) => parse({ e })).join(), "1,verworfen"));
-test("14.12.2026: Abschnitte bleiben getrennt", () => expect(C.parseFazit(answer(), facts, 12).texts[1].length, 4));
+test("14.12.2026: Abschnitte bleiben getrennt", () => expect(C.parseFazit(answer(), facts, 12).texts[1].join("|"), "Sonst fällt nichts weiter auf.|Wichtig ist, ob die Anleger ruhig bleiben."));
 test("Fazit: Müll ohne Zeilenformat wird verworfen", () => { try { C.parseFazit("Trend continuation. High volume.", facts, 5); return "angenommen"; } catch (e) { return e.invalid ? "" : e.message; } });
 const answerOf = (x) => { try { const r = C.parseAnswer(x, facts, 5, "Was heisst ein VIX über 30?"); return `${r.general}:${r.refs.join()}`; } catch (e) { return e.invalid ? "verworfen" : e.message; } };
 test("Frage: Marktantwort nur mit bekannten Zahlen und Quellen", () => expect(["ART: MARKT\nANTWORT: Der VIX ist bei 23,5 [2].", "ART: MARKT\nANTWORT: Unter 30.", "ART: MARKT\nANTWORT: Der VIX ist bei 41,2.", "ART: MARKT\nANTWORT: Krise [9].", "ART: ALLGEMEIN\nANTWORT: Ein ETF ist ein Fonds.", "irgendwas"].map(answerOf).join("|"), "false:2|false:|verworfen|verworfen|true:|verworfen"));
+// 27.12.2026: gleiche Zahl in anderer Schreibweise und heutiges Datum sind keine erfundenen Zahlen
+const f27 = { cockpit: "Kredit 3.50 %, S&P 500 7’431, Vortag 7'102", titles: "", dates: "27.12.\n24.12.", year: "2026" };
+const fact = (x) => { try { return C.checkFacts(x, f27, 5).text; } catch (e) { return e.invalid ? "verworfen" : e.message; } };
+test("Zahlen: Schreibweise egal, Wert zählt", () => expect(["3.5 %", "3,5 %", "3,50 %", "7431", "7'431", "7,431"].map(fact).join("|"), "3.5 %|3.5 %|3.50 %|7431|7'431|7'431"));
+test("Zahlen: bekannte Daten erlaubt", () => expect(["am 27. Dezember 2026", "am 24.12.", "Ende 2026"].map(fact).join("|"), "am 27. Dezember 2026|am 24.12.|Ende 2026"));
+test("Zahlen: erfundene bleiben verworfen", () => expect(["3.6 %", "743", "431", "7'432", "am 23. Dezember", "am 27. Dezember 2025", "VIX 27", "27 %", "24.12 %"].map(fact).join(), Array(9).fill("verworfen").join()));
+test("Fazit: Fehler in unsichtbaren Abschnitten verwerfen nichts", () => expect(parse({ e: okText.replace("Die Börse", "Der VIX stieg um 99 %, die Börse") }), "1"));
+test("Gemini: abgeschnitten, Pause und Lampe", () => [/finishReason/, /await pause\(CONFIG\.retryPauseMs/, /setGeminiStatus\("cancel"\)/].filter((r) => !r.test(html)).join());
 test("Vergleich News gegen Zahlen", () => expect([["SCHLECHT", "green"], ["SCHLECHT", "red"], ["GUT", "red"], ["KEINE", "red"], ["GUT", "green"], ["GUT", "none"]].map((x) => C.compareTopic(...x)).join(), "news,match,numbers,numbers,match,none"));
 // 18.12.2026: Kursschub wird im Erholungs-Radar angezeigt, zählt aber nicht
 const th = (pct, active, n = 1) => { const m = market({ erholung: er(n) }); m.phase = { code: "ruecksetzer", since: "2026-11-19", history: [["2026-11-19", "ruecksetzer"]], chart: [], thrust: { pct, active, target: 7735, signalDate: null } }; return C.buildModel(m); };

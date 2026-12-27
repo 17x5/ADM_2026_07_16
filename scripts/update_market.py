@@ -786,14 +786,26 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
             "chart": thin([[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]], both=True)}   # älter als 400 Tage: Hoch und Tief pro Woche   # Kurs für das Phasen-Fenster (bis 10 J), 22.12.2026
 
 
-def load_news(errors: list) -> list[dict]:
-    """Neuste Schlagzeilen bekannter Medien je Thema (Google News RSS), ohne Doppel."""
+def news_age(published: str, now: datetime) -> int:
+    """Alter in Tagen; "27.12. 13:00" hat kein Jahr, deshalb das jüngste passende."""
+    day, month = (int(x) for x in published.split(".")[:2])
+    d = date(now.year, month, day) if (month, day) <= (now.month, now.day) else date(now.year - 1, month, day)
+    return (now.date() - d).days
+
+
+def load_news(errors: list, old: list | None = None) -> list[dict]:
+    """Neuste Schlagzeilen bekannter Medien je Thema (Google News RSS), ohne Doppel.
+    Fällt ein Thema aus, bleiben seine letzten Schlagzeilen bis MAX_AGE_DAYS stehen (27.12.2026)."""
     out, seen = [], set()
     for topic, query in NEWS_QUERIES.items():
         url = "https://news.google.com/rss/search?" + urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
-        raw = safe(lambda: get(url), f"News {topic}", errors)
+        feed = safe(lambda: list(ET.fromstring(get(url)).iter("item")), f"News {topic}", errors)
+        if feed is None:
+            now = datetime.now(ZoneInfo("Europe/Zurich"))
+            out += [n for n in old or [] if n["topic"] == topic and news_age(n["published"], now) <= MAX_AGE_DAYS]
+            continue
         items = []
-        for i in ET.fromstring(raw).iter("item") if raw else []:
+        for i in feed:
             source, title = i.findtext("source") or "", (i.findtext("title") or "").rsplit(" - ", 1)[0].strip()
             if NEWS_SOURCES.search(source) and title and not NEWS_JUNK.search(title):
                 items.append((parsedate_to_datetime(i.findtext("pubDate")), source, title[:200], i.findtext("link") or ""))
@@ -986,7 +998,7 @@ def main() -> int:
         "macro": safe(load_macro, "Konjunktur", errors),
         "weekcheck": safe(load_week_check, "Wochencheck", errors) or old.get("weekcheck"),   # bei Ausfall letzter Stand
         "valuation": safe(lambda: load_valuation(old.get("valuation")), "Shiller-KGV", errors) or old.get("valuation"),
-        "news": safe(lambda: load_news(errors), "News", errors),
+        "news": safe(lambda: load_news(errors, old.get("news")), "News", errors),
         "errors": errors,
     }
     if sentiment and (result["quotes"] or {}).get("sp500"):   # Marktbreite von heute, morgen ein Vortag

@@ -156,3 +156,18 @@ assert last_high(95, 100, 90, 98.1) == ("erholung", 100.0)
 assert last_high(95, 100, 90, 98.1, 103) == ("aufwaerts", 103.0)
 assert last_high(95, 100, 91) == ("ruecksetzer", 100.0)
 print("Letztes Hoch ok")
+
+# 27.12.2026: Google News lehnt ab (429/503) → letzte Schlagzeilen bleiben, zu alte fallen weg
+def fail(*_, **__):
+    raise OSError("HTTP Error 429")
+
+
+now = um.datetime.now(um.ZoneInfo("Europe/Zurich"))
+stamp = lambda days: (now - um.timedelta(days=days)).strftime("%d.%m. %H:%M")
+old_news = [{"topic": "aktien", "published": stamp(1), "source": "Reuters", "title": "neu", "link": ""},
+            {"topic": "kredit", "published": stamp(9), "source": "Reuters", "title": "alt", "link": ""}]
+um.get, errs = fail, []
+assert [n["title"] for n in um.load_news(errs, old_news)] == ["neu"] and len(errs) == len(um.NEWS_QUERIES)
+assert um.load_news([], None) == []
+assert um.news_age("28.12. 09:00", um.datetime(2027, 1, 2)) == 5
+print("Schlagzeilen bei Ausfall ok")
