@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T13:00+00:00",
+  "updated": "2026-12-27T13:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 49770.68,
+      "value": 49764.97,
       "prev": 49297.64,
-      "changePct": 0.96,
+      "changePct": 0.95,
       "date": "2026-12-27",
-      "pct7d": 7.25,
-      "pct30d": -16.86
+      "pct7d": 7.24,
+      "pct30d": -16.87
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49757.74,
-      "sma20": 47131.31,
-      "diffPct": 5.57,
+      "price": 49764.97,
+      "sma20": 47131.68,
+      "diffPct": 5.59,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          49758.0,
-          47131.0
+          49765.0,
+          47132.0
         ]
       ]
     }
@@ -15859,13 +15859,51 @@
     "date": "2026-12-01",
     "checked": "2026-12-27"
   },
-  "news": [],
-  "errors": [
-    "News aktien: HTTP Error 503: Service Unavailable",
-    "News breite: HTTP Error 503: Service Unavailable",
-    "News zinsen: HTTP Error 429: Too Many Requests",
-    "News kredit: HTTP Error 429: Too Many Requests"
+  "news": [
+    {
+      "topic": "aktien",
+      "published": "27.12. 13:00",
+      "source": "Yahoo Finance",
+      "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "27.12. 02:54",
+      "source": "Yahoo Finance",
+      "title": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN2dQcTMtUUJKWWxSWXctMFJOQ3R4R0gybjM5dXhaYktDNXJtM2p5NV9zMDM5Um5vZUVYY2lYZW5lczlpS2p3LWZsWWIzVEJjUTZ4ZWN6Q0FMRWw0OXlSVEFYSWg5RlA3RW9JR1BsS1dxZUU5ZmZZQkJaZHR0N18tNDVpN1pFLXF1T1ZTMF9JWnRxZw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 16:08",
+      "source": "Yahoo Finance",
+      "title": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeDNkVmdhMkZWYjhJbVp5dUxfMlFMdlQ4MHdkYkJKV3FWTGFQSFRMUWlkUzZDalhva2s5bmJzMlFaSm1FdzBGTENaOFpjLWRlVTF0MURoQVFyRG5IaUVvck9fRGVMOXRReTRDbWcxU3hxd25MZmhhdnlOd19vWDBpY2RWQVZKNzQ2UThkblpYb2Y?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "26.12. 12:20",
+      "source": "Yahoo Finance UK",
+      "title": "Precious Metals Could Extend Recovery as Dollar and Real Yields Lose Momentum, BTIG Says",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZlhITlp4R2x6T2YxWGNXTFNGZHA0cUUxOGtUTjJFUlNKUXc0d090OGZ6Q1JRd1dVVkpYMTFOZ2FRcS01eEdLT29lM0lqSUszY2pLN3B3ZUs0d1dnR1Rrcm5icTFsMU9ybHM0eEIxMU5pMzBVaGhQR0JjRXdSMm5TV3hkemZjbmsyV0tjWkR5aw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "24.12. 14:00",
+      "source": "Bloomberg.com",
+      "title": "Deep-Junk Bond Spreads at Recession Levels Seen as a False Alarm",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "23.12. 08:20",
+      "source": "Reuters",
+      "title": "COMMENTARY: How credit investors can navigate three key scenarios for 2027",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWFozWC1JWk52MWhHcGxaUXFnb2U5bXF5VmNCUFdCNE1XNHV2T0NlbzQzcWhoZWtuRWhRZ3FNTTQ3LWozVVFjdTY5cVkzSkFtVGdCV0FIeEZlVVE0WnphOGdmRWVWLVprQ09Gam0zMlE4WHozMmZ5UjB0UmJyVXZuMk1NUzFlSm1XaUJYRXZCeWpXNjFrT1ZnMkFkbHFBZjBZNF9kQlllcGl5ZEV3YmVDTXJ6bmtYRml1dkdNQVhCWm84dlhfZndiLURtUmt3eFp1S1dLMzkwOFc?oc=5"
+    }
   ],
+  "errors": [],
   "today": {
     "date": "2026-12-24",
     "breadth": 63.4
