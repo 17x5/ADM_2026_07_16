@@ -14,8 +14,7 @@ Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
 
 Gegen Flattern: Ein neuer Zustand zählt erst, wenn er 2 Läufe hintereinander hält (Regel 8: 2 Schlusskurse).
 Alle Ereignisse eines Laufs kommen gebündelt in EINER Meldung.
-Schalter im Cockpit (Tab Action, 27.12.2026): schreibt «ein» oder «aus» in den Kanal «<NTFY_TOPIC>-schalter». Hier wird er
-gelesen und in data/notify.json gemerkt. Ausgeschaltet läuft alles weiter mit, damit nach dem Einschalten nichts nachkommt.
+Stumm schalten: in der ntfy-App. Ein Schalter im Cockpit geht nicht, ntfy sperrt seit 16.12.2026 Nachrichten von Webseiten.
 Kanal: GitHub-Secret NTFY_TOPIC. Fehlt es, werden die Meldungen nur ausgegeben.
 Start: python scripts/notify.py
 """
@@ -298,22 +297,6 @@ def send(topic: str, lines: list[tuple[str, int]]) -> None:
         r.read()
 
 
-def read_switch(topic: str, state: dict) -> str | None:
-    """Letzte Stellung des Schalters im Cockpit. Gibt «ein» oder «aus» zurück, wenn sie neu ist."""
-    with urllib.request.urlopen(f"{NTFY_URL}{topic}-schalter/json?poll=1&since=all", timeout=20) as r:
-        return apply_switch(r.read().decode("utf-8"), state)
-
-
-def apply_switch(text: str, state: dict) -> str | None:
-    msgs = [json.loads(x) for x in text.splitlines() if x.strip()]
-    msgs = [x for x in msgs if x.get("event") == "message" and x.get("message") in ("ein", "aus") and x.get("time", 0) > state.get("switchAt", 0)]
-    if not msgs:
-        return None
-    last = max(msgs, key=lambda x: x["time"])
-    was, state["switchAt"], state["muted"] = bool(state.get("muted")), last["time"], last["message"] == "aus"
-    return last["message"] if state["muted"] != was else None
-
-
 def main() -> int:
     m = json.loads(MARKET_FILE.read_text(encoding="utf-8"))
     try:
@@ -322,14 +305,7 @@ def main() -> int:
         state = {}
     lines = evaluate(m, state, datetime.now(TZ))
     topic = os.environ.get("NTFY_TOPIC", "").strip()
-    try:
-        if topic and read_switch(topic, state) == "ein":
-            lines.append(("🔔 Push-Meldungen sind wieder eingeschaltet", 3))
-    except Exception as e:                                # Schalter nicht lesbar: letzte Stellung gilt weiter
-        print(f"Schalter nicht gelesen: {e}", file=sys.stderr)
-    if lines and state.get("muted"):
-        print("Push ist ausgeschaltet, nicht verschickt:\n" + "\n".join(t for t, _ in lines))
-    elif lines:
+    if lines:
         print("Meldung:\n" + "\n".join(t for t, _ in lines))
         if topic:
             try:

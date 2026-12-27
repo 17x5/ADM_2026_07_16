@@ -845,8 +845,7 @@ const PANELS = {
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
-      ${buyButtonRow(p)}
-      ${pushRow()}`;
+      ${buyButtonRow(p)}`;
   },
 
   ind(model) {
@@ -857,54 +856,6 @@ const PANELS = {
 
 
 };
-
-// Push ein/aus (27.12.2026). Der Schalter schreibt «ein» oder «aus» in den Kanal «<Name>-schalter» bei ntfy, der nächste Datenlauf
-// liest ihn (scripts/notify.py) und merkt sich die Stellung in data/notify.json. Der Kanalname steht nur in diesem Browser.
-const PUSH_KEY = "pushTopic";
-const push = { muted: null, busy: false, ask: false, note: "" };   // ask: "schalten" (danach umstellen) oder "ändern" (nur speichern)
-const pushTopic = (s) => { const t = String(s || "").trim().replace(/\/+$/, "").split("/").pop(); return /^[-_A-Za-z0-9]{1,55}$/.test(t) ? t : ""; };
-const loadPush = () => fetchJSON(`data/notify.json?t=${Date.now()}`).then((s) => { push.muted = Boolean(s?.muted); });
-function pushRow() {
-  if (push.muted === null && !push.load) push.load = loadPush().catch(() => {}).then(() => { if (ui.tab === "action" && model) renderPanel(model); });
-  const on = push.muted === false, topic = pushTopic(store.get(PUSH_KEY));
-  return `<div class="push"><span>Push-Meldungen</span><button type="button" class="push__sw" role="switch" aria-checked="${on}" aria-label="Push-Meldungen" data-action="push"${push.busy || push.muted === null ? " disabled" : ""}><i></i><b>${push.busy ? "…" : push.muted === null ? "–" : on ? "Ein" : "Aus"}</b></button></div>
-    ${topic && !push.ask && !push.busy ? `<div class="push__key"><span>Kanal ${topic.length > 6 ? `…${esc(topic.slice(-3))}` : "gespeichert"}</span><button type="button" class="linkbtn" data-action="push-edit">Ändern</button><button type="button" class="linkbtn" data-action="push-delete">Löschen</button></div>` : ""}
-    ${push.ask ? `<form class="push__ask" data-push-form><label>${push.ask === "ändern" ? "Neuer Name deines Kanals in der ntfy-App" : "Name deines Kanals in der ntfy-App (nur einmal nötig)"}<input name="topic" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="buy__btn">Speichern</button><button type="button" class="linkbtn" data-action="push-cancel">Abbrechen</button></form>` : ""}
-    ${push.note ? `<p class="muted fs13" role="status">${esc(push.note)}</p>` : ""}`;
-}
-// Gespeicherten Kanal ändern oder löschen: betrifft nur diesen Browser, die Meldungen selbst laufen weiter wie eingestellt
-function editPush(what) {
-  if (what === "delete") {
-    if (!confirm("Kanalname auf diesem Gerät löschen?")) return;
-    try { localStorage.removeItem(PUSH_KEY); } catch { /* gesperrt */ }
-  }
-  Object.assign(push, { ask: what === "edit" && "ändern", note: what === "delete" ? "Kanal gelöscht. Die Meldungen laufen weiter wie eingestellt." : "" });
-  renderPanel(model);
-  if (push.ask) document.querySelector("[data-push-form] input").focus();
-}
-async function togglePush() {
-  const topic = pushTopic(store.get(PUSH_KEY)), want = !push.muted;   // want = nachher ausgeschaltet
-  const show = (o) => { Object.assign(push, o); if (ui.tab === "action" && model) renderPanel(model); };
-  if (!topic) { show({ ask: "schalten", note: "" }); return; }
-  show({ busy: true, ask: false, note: "Wird umgestellt, das dauert 1 bis 3 Minuten." });
-  try {
-    const r = await fetch(`https://ntfy.sh/${topic}-schalter`, { method: "POST", body: want ? "aus" : "ein" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    if (CONFIG.refreshUrl) await fetch(CONFIG.refreshUrl, { method: "POST" });   // Datenlauf starten, er liest den Schalter
-    for (let i = 0; i < 20 && push.muted !== want; i++) { await new Promise((r) => setTimeout(r, push.wait || 15000)); await loadPush().catch(() => {}); }
-    const ok = push.muted === want;
-    if (!ok) store.set(PUSH_KEY, null);                                           // falscher Name: beim nächsten Mal neu fragen
-    show({ busy: false, note: ok ? "" : "Hat nicht geklappt. Stimmt der Kanalname? Tippe nochmals auf den Schalter." });
-  } catch { show({ busy: false, note: "Keine Verbindung. Bitte später nochmals versuchen." }); }
-}
-document.addEventListener("submit", (ev) => {
-  const f = ev.target.closest("[data-push-form]"); if (!f) return;
-  ev.preventDefault();
-  const t = pushTopic(f.topic.value);
-  if (!t) { push.note = "Der Name darf nur Buchstaben, Zahlen, - und _ enthalten."; renderPanel(model); return; }
-  store.set(PUSH_KEY, t);
-  if (push.ask === "ändern") { Object.assign(push, { ask: false, note: "Neuer Kanal gespeichert." }); renderPanel(model); } else togglePush();
-});
 
 // Bollinger-Bänder (früher eigener Tab): Detail im Tab Action, Zeile Kurs
 function bollDetail(model) {
@@ -1136,9 +1087,6 @@ function bindEvents() {
     if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
-    if (ev.target.closest("[data-action='push']")) { togglePush(); return; }
-    const pk = ev.target.closest("[data-action^='push-']");
-    if (pk) { editPush(pk.dataset.action.slice(5)); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
@@ -1345,6 +1293,7 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
+try { localStorage.removeItem("pushTopic"); } catch { /* gesperrt */ }   // Kanalname des entfernten Push-Schalters aufräumen (27.12.2026)
 try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
 bindEvents();
 renderAiSwitch();

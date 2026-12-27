@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from notify import TZ, apply_switch, buy_day, erholung_level, evaluate, fruehwarner_level  # noqa: E402
+from notify import TZ, buy_day, erholung_level, evaluate, fruehwarner_level  # noqa: E402
 
 DAY = datetime(2026, 12, 17, 10, 7, tzinfo=TZ)
 EVENING = datetime(2026, 12, 17, 18, 7, tzinfo=TZ)
@@ -134,16 +134,6 @@ assert run(market(), s, at(2027, 1, 5, 8, 35)) == run(market(), s, at(2027, 1, 6
 assert run(market(), s, at(2027, 2, 8, 8, 5)) == ["🛒 Kauftag war am 05.02.: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]   # Lauf ausgefallen
 assert run(market(), s, at(2027, 3, 20, 8, 5)) == []                    # zu spät: still
 assert [f"{buy_day(x)}" for x in ("2027-01", "2027-06", "2027-12", "2032-05", "2021-04")] == ["2027-01-05", "2027-06-07", "2027-12-06", "2032-05-05", "2021-04-06"]   # wie im Cockpit
-
-# ── Schalter im Cockpit ───────────────────────────────────────
-line = lambda t, msg, ev="message": f'{{"time": {t}, "event": "{ev}", "message": "{msg}"}}\n'
-s = {}
-assert apply_switch("", s) is None and "muted" not in s
-assert apply_switch(line(5, "aus"), s) == "aus" and s["muted"] is True
-assert apply_switch(line(5, "aus"), s) is None and s["muted"] is True            # schon gelesen
-assert apply_switch(line(5, "aus") + line(9, "ein"), s) == "ein" and s["muted"] is False
-assert apply_switch(line(12, "aus") + line(11, "ein"), s) == "aus"                # die neuste zählt
-assert apply_switch(line(20, "löschen") + line(21, "ein", "open"), s) is None and s["muted"] is True
 
 # ── Serie ±5 % in 5 Handelstagen ──────────────────────────────
 s = {}

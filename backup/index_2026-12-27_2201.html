@@ -1,8 +1,16 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 17:40";</script>
+<!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
+<script>const APP_VERSION = "2026-12-27 | 21:45";
+// Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
+function ladeFehler() {
+  if (document.getElementById("ladeFehler")) return;
+  const p = Object.assign(document.createElement("p"), { id: "ladeFehler", textContent: "Das Cockpit wurde nicht ganz geladen. Bitte Seite neu laden." });
+  p.style.cssText = "margin:12px;padding:12px;border-radius:10px;background:#E8503A;color:#fff;font:600 15px sans-serif;text-align:center";
+  document.body.prepend(p);
+}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -309,6 +317,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .push__sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; } .push__sw b { min-width: 28px; text-align: left; } .push__sw:disabled { opacity: .6; }
 .push__sw i { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #46505C; transition: background .2s; } .push__sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
 .push__sw[aria-checked="true"] i { background: var(--green); } .push__sw[aria-checked="true"] i::after { left: 23px; }
+.push__key { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); } .push__key span { flex: 1; white-space: nowrap; } .push__key .linkbtn, .push__ask .linkbtn { background: none; border: 0; color: var(--accent); font-size: 14px; min-height: 40px; padding: 0 2px; }
 .push__ask { display: grid; gap: 8px; } .push__ask label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .push__ask input { font: inherit; font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-inset); color: var(--text); min-width: 0; }
 .buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
 
@@ -349,20 +358,20 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .weekbar { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; width: 100%; background: none; border: 0; padding: 7px 12px 5px; }
 .weekbar[hidden] { display: none; }
 .weekbar i { height: 10px; border-radius: 2px; background: var(--lc); }
-/* Umblättern (24.12.2026): Vorderseite dreht um die linke Kante, darunter liegt die Seite mit den Indikatoren. Nur die Kopfzeile bleibt. */
-.header { position: relative; z-index: 2; }
-.book { position: relative; perspective: 1500px; perspective-origin: 50% 320px; }
-.book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
+/* Umblättern (27.12.2026): das ganze sichtbare Bild dreht um die linke Kante, samt Kopf und Tabs */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
 .front, #tabsCard { touch-action: pan-y; }
-.book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
-.book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
-.book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
-.book[data-turn="on"]::after { animation: shade .6s linear both; }
-.book[data-turn="back"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
-.book[data-turn="back"]::after { animation: shade .6s linear reverse both; }
-@keyframes turn { from { transform: rotateY(0); filter: brightness(1); } to { transform: rotateY(-100deg); filter: brightness(.45); } }
+.turn { position: fixed; inset: 0 0 auto 0; height: 100lvh; z-index: 4; overflow: hidden; perspective: max(1500px, 160vw); perspective-origin: 50% 40%; }
+.turn .leaf, .turn .under { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+.turn .leaf { z-index: 2; transform-origin: left center; backface-visibility: hidden; will-change: transform; animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
+.turn .leaf::after, .turn::after { content: ""; position: absolute; inset: 0; background: #000; }   /* Schatten auf dem Blatt und auf der Seite darunter */
+.turn .leaf::after { animation: dark .6s linear both; }
+.turn::after { z-index: 1; animation: shade .6s linear both; }
+.turn[data-dir="back"] .leaf, .turn[data-dir="back"] .leaf::after, .turn[data-dir="back"]::after { animation-direction: reverse; }
+.turn .app * { animation: none !important; }
+@keyframes turn { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+@keyframes dark { from { opacity: 0; } to { opacity: .55; } }
 @keyframes shade { from { opacity: .6; } to { opacity: 0; } }
 .pull { height: 0; margin-bottom: calc(-1 * var(--gap)); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .pull[data-ready] { color: var(--green-text); }
@@ -428,8 +437,17 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
-</style>
-</head>
+
+/* Blättern am PC (27.12.2026): zwei Pfeile neben der Seite, nur mit Maus. Am Handy wird gewischt */
+.pcnav { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pcnav { position: fixed; top: 50%; left: max(4px, calc(50% - 292px)); width: 40px; height: 64px; margin-top: -32px; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: var(--card); color: var(--accent); border: 1px solid var(--frame); border-radius: 12px; cursor: pointer; }
+  .pcnav[data-step="1"] { left: auto; right: max(4px, calc(50% - 292px)); }
+  .pcnav:hover { border-color: var(--accent); }
+  @media (max-width: 592px) { .app { padding-left: 50px; padding-right: 50px; } }   /* schmales Fenster: Platz für die Pfeile */
+}
+</style></head>
 <body>
 <main class="app">
 
@@ -487,13 +505,19 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
 </main>
 
+<!-- Nur am PC sichtbar: Blättern mit der Maus -->
+<button type="button" class="pcnav" data-step="-1" aria-label="Vorherige Seite" title="Vorherige Seite (Pfeiltaste ←)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="pcnav" data-step="1" aria-label="Nächste Seite" title="Nächste Seite (Pfeiltaste →)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
 <div class="sheet" id="chartSheet" hidden></div>
 
+<!-- Reihenfolge zählt: logik, gemini, etf, app -->
 <script>
+// Regeln und Berechnung: Ampeln, Lagebild, Phasen, Kaufplan. Zeichnet nichts.
 "use strict";
 
 /* ════════════════════════════════════════════════════════════
-   1. KONFIGURATION
+   KONFIGURATION
    ════════════════════════════════════════════════════════════ */
 
 const CONFIG = {
@@ -610,7 +634,7 @@ const STYLE_LEVELS = [
 ];
 
 /* ════════════════════════════════════════════════════════════
-   2. HILFSFUNKTIONEN
+   HILFSFUNKTIONEN
    ════════════════════════════════════════════════════════════ */
 const $ = (id) => document.getElementById(id);
 
@@ -650,12 +674,12 @@ const store = {
 };
 
 /* ════════════════════════════════════════════════════════════
-   3. DATEN
+   DATEN
    ════════════════════════════════════════════════════════════ */
 const loadMarket = () => fetchJSON(`${CONFIG.dataUrl}?t=${Date.now()}`);
 
 /* ════════════════════════════════════════════════════════════
-   4. LOGIK
+   LOGIK
    ════════════════════════════════════════════════════════════ */
 function level(value, t) {
   if (!isNum(value)) return "none";
@@ -1261,6 +1285,10 @@ function buildModel(m) {
     clock: marketClock(m.updated),
   };
 }
+</script>
+<script>
+// Gemini: Abfrage, Prüfung der Antworten, Lampe und Tasten.
+"use strict";
 
 /* ── Fazit: passen Zahlen und News zusammen? ────────────────── */
 const TOPICS = { aktien: "Aktien", breite: "Breiter Markt", zinsen: "Zinsen", kredit: "Kredit" };
@@ -1389,7 +1417,6 @@ PROFI 4: …`;
 }
 
 // Antwort einlesen und prüfen. Unbrauchbares wird nie angezeigt.
-const JARGON = /(^|[^\p{L}])(VIX|MOVE|Put\/Call|Spreads?|Kreditaufschl\p{L}*|Volatilität|Small Caps?|\d+-Tage-\p{L}+|Indikator\p{L}*|Frühwarner\p{L}*)(?!\p{L})/iu;
 const ADVICE = /(^|[^\p{L}])(kaufe?n?|verkaufe?n?|nachkaufen|zukaufen|einsteigen|aussteigen)(?!\p{L})/iu;
 const REF = /\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;
 // Schreibweise vereinheitlichen: 3,5 → 3.5 und 7,431 → 7'431
@@ -1427,7 +1454,7 @@ function parseFazit(text, data, newsCount) {
   const block = (key) => text.match(new RegExp(`^\\W*${key}\\W*:\\s*([\\s\\S]*?)(?=^\\W*(?:TON|EINSTEIGER|ERFAHREN|PROFI)\\W*:|(?![\\s\\S]))`, "m"))?.[1].replace(/\*\*/g, "").trim() || "";
   const label = new RegExp(`^(?:${SECTIONS.join("|")})\\s*:\\s*`, "i");
   const used = new Set();
-  const texts = STYLE_LEVELS.map(({ key }, i) => {
+  const texts = STYLE_LEVELS.map(({ key }) => {
     // 1. Wahl: eine Zeile je Abschnitt (EINSTEIGER 1: …). Sonst Block mit Trennern, notfalls genau 4 Sätze
     const lines = SECTIONS.map((_, n) => text.match(new RegExp(`^\\W*${key}\\W*${n + 1}\\W*:\\s*(.+)$`, "m"))?.[1].replace(/\*\*/g, "").replace(label, "").trim() || "");
     const raw = lines.every(Boolean) ? lines.join(" || ") : block(key);
@@ -1439,7 +1466,6 @@ function parseFazit(text, data, newsCount) {
     const shown = parts.slice(-SHOWN), seen = shown.join(" ");
     if (/[_{}<>]|https?:/.test(seen)) invalidAnswer(`${key}: Fremdtext`);
     if (ADVICE.test(seen)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
-    if (i === 0 && JARGON.test(seen)) invalidAnswer(`${key}: Fachwort`);
     const checked = shown.map((x) => checkFacts(x, data, newsCount));
     const refs = [...raw.matchAll(REF)].flatMap((m) => m[1].split(/[,;]/).map(Number)).filter((n) => n >= 1 && n <= newsCount);
     if (!refs.length) invalidAnswer(`${key}: ohne Quelle`);
@@ -1458,7 +1484,7 @@ function parseAnswer(text, data, newsCount, question) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   5. GEMINI (über Cloudflare Worker, der Key bleibt im Worker)
+   GEMINI (über Cloudflare Worker, der Key bleibt im Worker)
    ════════════════════════════════════════════════════════════ */
 // Gemini liefert Umlaute teils als HTML-Codes (&#228; = ä). Zurückwandeln, ohne HTML auszuführen.
 function decodeEntities(t) {
@@ -1557,7 +1583,7 @@ function rememberGeminiError(err) {
     at: new Date(),
     summary: geminiErrorText(err),
     code: err?.name === "AbortError" ? "Zeitüberschreitung" : err?.status ? `HTTP ${err.status}` : (err?.message || "Unbekannter Fehler"),
-    detail: [String(detail || err?.message || "").trim(), err?.invalid && ui.geminiInfo].filter(Boolean).join("\n"),
+    detail: err?.invalid ? ui.geminiInfo : String(detail || err?.message || "").trim(),
   };
 }
 
@@ -1611,43 +1637,7 @@ ANTWORT: …`;
   return { ...out, sources: pickNews(model, out.refs) };
 }
 
-/* ════════════════════════════════════════════════════════════
-   6. DARSTELLUNG
-   ════════════════════════════════════════════════════════════ */
-const COLOR = { green: "var(--green)", yellow: "var(--yellow)", red: "var(--red)", none: "var(--neutral)" };
-const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "Keine Daten" };
-
-const ICONS = {
-  globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3.5 3.5-3.5 14.5 0 18 3.5-3.5 3.5-14.5 0-18z"/>',
-  trend:  '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 14h18" stroke-dasharray="2 2"/>',
-  peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
-  right:  '<path d="M9 6l6 6-6 6"/>',
-  left:   '<path d="M15 6l-6 6 6 6"/>',
-};
-const icon = (name, size = 13, color = "var(--accent)") =>
-  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
-
-function smiley(lvl, size = 36) {
-  const mouth = { green: "M13 27 Q22 35 31 27", red: "M13 32 Q22 24 31 32" }[lvl] || "M13 29 L31 29";
-  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${COLOR[lvl]}"/>`
-    + `<circle cx="15" cy="17" r="2.6" fill="var(--bg)"/><circle cx="29" cy="17" r="2.6" fill="var(--bg)"/>`
-    + `<path d="${mouth}" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
-}
-
-function arrow(dir) {
-  const a = {
-    worse:  ["M1 2 L11 2 L6 11 Z", "var(--red)",    "schlechter als gestern"],
-    better: ["M1 10 L11 10 L6 1 Z", "var(--green)",  "besser als gestern"],
-    same:   ["M2 1 L2 11 L11 6 Z",  "var(--yellow)", "unverändert"],
-  }[dir] || ["", "", ""];
-  return `<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="${a[2]}"><path d="${a[0]}" fill="${a[1]}"/></svg>`;
-}
-
-// Ohne Daten oder ohne Vortagesvergleich kein Pfeil ("unverändert" wäre falsch); der Platzhalter hält die Zeilen auf einer Linie
-const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap"></span>` : arrow(x.trend);
-
-const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
-
+/* ── Lampe und Tasten in der Kopfzeile ── */
 const GEMINI_STATUS_TEXT = { off: "Gemini: ausgeschaltet", idle: "Gemini: noch nicht abgefragt", busy: "Gemini: Anfrage läuft", ok: "Gemini: letzte Antwort erfolgreich", bad: "Gemini: letzte Antwort verworfen", fail: "Gemini: nicht erreichbar" };
 let geminiBusy = 0;
 // Badge zeigt das Ergebnis des letzten echten Aufrufs (grün, gelb umrandet = verworfen, rot), unabhängig von der Schalterstellung
@@ -1682,105 +1672,11 @@ function setAiMode(mode) {
   store.set(CONFIG.storage.aiMode, mode);
   renderAiSwitch();
 }
+</script>
+<script>
+// ETF-Seite: Käufe, Chart, Aussicht, Steuern. Käufe bleiben im Browser.
+"use strict";
 
-function renderHeader(model) {
-  const c = model.clock;
-  const hasData = Boolean(model.raw.updated);
-  $("liveBadge").dataset.state = !hasData ? "offline" : c.open ? "live" : "closed";
-  $("liveBadge").textContent = !hasData ? "OFFLINE" : c.open ? "US LIVE" : "US zu";
-  $("liveBadge").title = c.open ? "US-Börse offen (9:30–16:00 New York)" : "US-Börse geschlossen (9:30–16:00 New York)";
-  $("liveInfo").textContent = c.label;
-  Object.assign($("liveInfo").dataset, { busy: "false", error: "false" });
-  $("liveInfo").dataset.stale = c.stale;
-  $("liveInfo").title = c.stale ? "Datenstand · veraltet" : "Datenstand";
-  $("build").textContent = `Build ${APP_VERSION}`;
-}
-
-
-// Fenster je Smiley: Name = Ampel, daneben Wert und Kurztext. Farben im Frühwarner und in der Erholung wie die Punkte unter dem Smiley.
-const SHEET = {
-  Puls: [["VIX", "VIX"], ["VIX-Kurve", "VIX-Kurve"], ["MOVE-Index", "MOVE"]],
-  Schutz: [["Put/Call", "Put/Call"], ["Gold", "Gold"]],
-  Stimmung: [["market_momentum_sp500", "Markt-Schwung"], ["stock_price_strength", "Aktien-Stärke"], ["stock_price_breadth", "Marktbreite"], ["put_call_options", "Put/Call"], ["market_volatility_vix", "VIX"], ["junk_bond_demand", "Junk Bonds"], ["safe_haven_demand", "Safe Haven"]],
-  Fruehwarner: [["Small Caps", "Small Caps"], ["Breiter Markt", "Breiter Markt"], ["Credit Spreads", "Kredit"], ["Bitcoin 7 / 30 Tage", "Bitcoin"]],
-  Phase: [["S&P 500", "S&P 500"], ["Finanzstress", "Finanz\u00adstress"], ["Rezessionssignal", "Rezession"], ["Zinskurve 10J–2J", "Zinskurve"], ["US-Rendite 10 J", "US-Rendite"], ["Öl (WTI)", "Öl"], ["Shiller-KGV", "Shiller-KGV"]],
-  Erholung: [["Angst dreht", "Angst dreht"], ["Kredit beruhigt", "Kredit"], ["VIX entspannt", "VIX"], ["Kursschub", "Kursschub"]],
-};
-
-// Indikatorseiten (24.12.2026): je Zeile Wert, Pfeil (Veränderung in 1 Woche), ein Satz zur Lage und ein Balken mit den Ampelgrenzen.
-//   pos  = Zahl auf dem Balken       move = Zahl für den Pfeil (sonst pos)      flat = so wenig gilt als stabil
-//   good = "tief", "hoch" oder die Mitte, zu der es gut ist                     say  = [grün, gelb, rot] oder Funktion
-//   zones = [Anfang, [Ende, Farbe], …]
-const G = "green", Y = "yellow", R = "red";
-const pctOf = (a, b) => isNum(a) && isNum(b) && b !== 0 ? (a / b - 1) * 100 : null;
-const up = (t, from, to) => [from, [t.yellow, G], [t.red, Y], [to, R]];
-const both = (t, to) => [-to, [-t.red, R], [-t.yellow, Y], [t.yellow, G], [t.red, Y], [to, R]];
-const side = (x, word) => `${word}, ${fmt(Math.abs(x), 0)} % ${x >= 0 ? "über" : "unter"} Schnitt`;
-const cnn = (key, low, mid, high) => ({ pos: (m) => m.sentiment?.parts?.[key]?.score, flat: 5, good: 50, zones: () => [0, [25, R], [45, Y], [55, G], [100, Y]],
-  say: (x) => { const v = Math.round(x), w = moodWord(v); return `${w[0].toUpperCase()}${w.slice(1)}: ${v < 45 ? low : v <= 55 ? mid : high}`; } });
-const ROWS = {
-  "VIX": { pos: (m) => m.sentiment?.vix?.value, flat: 1, good: "tief", zones: () => up(T.vix, 10, 40), say: ["Ruhig, wenig Angst", "Nervös, mehr Schwankung", "Stress an der Börse"] },
-  "VIX-Kurve": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.vix3m) / 100 + 1 || null, flat: 0.03, good: "tief", zones: () => up(T.vixCurve, 0.7, 1.2), say: ["Keine akute Angst", "Kurzfristig angespannt", "Akute Angst"] },
-  "MOVE-Index": { pos: (m) => m.quotes?.move?.value, flat: 4, good: "tief", zones: () => up(T.move, 50, 160), say: ["Anleihen sind ruhig", "Anleihen sind unruhig", "Stress bei Anleihen"] },
-  "Put/Call": { pos: (m) => m.sentiment?.putCall?.value, flat: 0.03, good: "tief", zones: (m) => up(putCallLimits(m.sentiment?.putCall?.avg1y), 0.5, 1.1), say: ["Kaum Absicherung gefragt", "Mehr Absicherung als sonst", "Viele sichern sich ab"] },
-  "Gold": { pos: (m) => m.quotes?.gold?.diffPct, move: (m) => m.quotes?.gold?.value, flatPct: 1, good: 0, zones: () => both(T.gold, 12), show: (m) => `${fmt(m.quotes.gold.value, 0)} $`,
-    say: (x) => Math.abs(x) < T.gold.yellow ? "Ruhig, nahe am Schnitt" : side(x, x > 0 ? "Gesucht" : "Schwach") },
-  market_momentum_sp500: cnn("market_momentum_sp500", "schwacher Schwung", "normaler Schwung", "starker Schwung"),
-  stock_price_strength: cnn("stock_price_strength", "wenige neue Hochs", "Hochs und Tiefs ausgeglichen", "viele neue Hochs"),
-  stock_price_breadth: cnn("stock_price_breadth", "wenige Aktien steigen", "ausgeglichen", "viele Aktien steigen"),
-  put_call_options: cnn("put_call_options", "viel Absicherung", "normale Absicherung", "kaum Absicherung"),
-  market_volatility_vix: cnn("market_volatility_vix", "hohe Schwankung", "normale Schwankung", "tiefe Schwankung"),
-  junk_bond_demand: cnn("junk_bond_demand", "Risiko wird gemieden", "normale Nachfrage", "Risiko ist gesucht"),
-  safe_haven_demand: cnn("safe_haven_demand", "Flucht in Anleihen", "ausgeglichen", "Aktien bevorzugt"),
-  "Small Caps": { pos: (m) => m.fruehwarner?.smallCaps?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Kleine Firmen sind stark", "Nahe am Durchschnitt", "Kleine Firmen sind schwach"] },
-  "Breiter Markt": { pos: (m) => m.fruehwarner?.breadth?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Viele Aktien ziehen mit", "Nahe am Durchschnitt", "Nur wenige Aktien tragen"] },
-  "Credit Spreads": { pos: (m) => pctOf(m.fruehwarner?.credit?.value, m.fruehwarner?.credit?.sma50), move: (m) => m.fruehwarner?.credit?.value, flat: 0.08, good: "tief", zones: () => [-20, [0, G], [20, R]],
-    say: (x, lvl) => lvl === G ? "Kein Stress bei Krediten" : x <= 5 ? "Risiko leicht teurer als üblich" : "Risiko deutlich teurer" },
-  "Bitcoin 7 / 30 Tage": { pos: (m) => m.fruehwarner?.bitcoin?.diffPct, move: (m) => m.fruehwarner?.bitcoin?.price, flatPct: 3, good: "hoch", zones: (m, lvl) => [-20, [0, lvl], [20, G]], show: (m) => `${fmt(m.fruehwarner.bitcoin.price / 1000, 1)}k $`,
-    say: (x, lvl, m) => lvl === R ? "Flucht aus dem Risiko" : lvl === Y ? "Risikolust sinkt" : x < 0 ? "Schwach, aber ohne Warnung" : (m.quotes?.bitcoin?.pct30d ?? 0) <= -10 ? `Fängt sich, 30 Tage ${fmtPct(m.quotes.bitcoin.pct30d, 0)}` : "Risikolust ist da" },
-  "S&P 500": { pos: (m) => m.action?.drawdownPct, move: (m) => m.quotes?.sp500?.value, flatPct: 1, good: "hoch", zones: () => [-30, [-20, R], [-5, Y], [0, G]], say: (x) => x > -0.5 ? "Am Höchststand" : `${fmt(-x, 1)} % unter dem Hoch` },
-  "Finanzstress": { pos: (m) => m.macro?.stress?.value, last: (m) => m.macro?.stress?.prev, flat: 0.05, good: "tief", zones: () => up(T.stress, -1.5, 3), say: ["Weniger Stress als normal", "Mehr Stress als normal", "Finanzsystem unter Druck"] },
-  "Rezessionssignal": { pos: (m) => m.macro?.sahm?.value, last: (m) => m.macro?.sahm?.prev, flat: 0.05, good: "tief", zones: () => up(T.sahm, -0.3, 1), say: ["Kein Rezessionssignal", "Arbeitsmarkt schwächelt", "Rezession wahrscheinlich"] },
-  "Zinskurve 10J–2J": { pos: (m) => m.rates?.yieldCurve?.value, flat: 0.05, good: "hoch", zones: () => [-1, [0, R], [0.5, Y], [2, G]], say: ["Normal, keine Warnung", "Flach, leicht auffällig", "Verkehrt: Rezessionswarnung"] },
-  "US-Rendite 10 J": { pos: (m) => m.rates?.us10y?.value, flat: 0.05, good: "tief", zones: () => up(T.us10y, 3.5, 6), say: ["Kaum Konkurrenz für Aktien", "Anleihen werden attraktiv", "Starke Konkurrenz für Aktien"] },
-  "Öl (WTI)": { pos: (m) => pctOf(m.quotes?.oil?.value, m.quotes?.oil?.avg1y), move: (m) => m.quotes?.oil?.value, flatPct: 2, good: 0, zones: () => both(T.oil, 50), show: (m) => `${fmt(m.quotes.oil.value, 0)} $`,
-    say: (x) => Math.abs(x) < T.oil.yellow ? "Preis ist normal" : side(x, x > 0 ? "Teuer" : "Billig") },
-  "Shiller-KGV": { pos: (m) => m.valuation?.value, last: (m) => m.valuation?.prev, flat: 0.3, good: "tief", zones: () => up(T.cape, 15, 45), say: ["Normal bewertet", "Aktien sind teuer", "Aktien sind sehr teuer"] },
-  "Angst dreht": { pos: (m) => m.erholung?.fearTurn?.value, flat: 5, good: "hoch", zones: () => [0, [25, R], [100, G]], say: ["Die Angst lässt nach", "Erste Besserung", "Noch keine Wende"] },
-  "Kredit beruhigt": { pos: (m) => pctOf(m.erholung?.credit?.value, m.erholung?.credit?.sma10), move: (m) => m.erholung?.credit?.value, flat: 0.08, good: "tief", zones: () => [-15, [0, G], [15, R]], show: (m) => `${fmt(m.erholung.credit.value, 2)} %`, say: ["Kredite entspannen sich", "Noch nicht entspannt", "Kredite werden teurer"] },
-  "VIX entspannt": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.limit), move: (m) => m.erholung?.vixCurve?.vix, flat: 1, good: "tief", zones: (m, lvl) => [-30, [0, G], [30, lvl === R ? R : Y]], say: ["Klar entspannt", "Noch nicht entspannt", "Die Angst nimmt zu"] },
-  "Kursschub": { pos: (m) => m.phase?.thrust?.pct, flat: 1, good: "hoch", zones: () => [-10, [0, R], [6, Y], [12, G]], say: ["Kräftiger Schub nach oben", "Leichtes Plus, noch kein Schub", "Kein Schub, Kurse fallen"] },
-};
-// Pfeil: Richtung des Werts; Farbe: grün = gut für die Lage, rot = schlecht, gelb = stabil
-function rowTrend(c, m) {
-  const num = c.move || c.pos, now = num(m), old = c.last ? c.last(m) : m.week ? num(m.week) : null;
-  if (!isNum(now) || !isNum(old)) return null;
-  const d = c.flatPct ? pctOf(now, old) : now - old;
-  if (Math.abs(d) < (c.flatPct || c.flat)) return { dir: "gleich", level: Y };
-  let good = c.good === "tief" ? d < 0 : d > 0;
-  if (isNum(c.good)) {
-    const a = c.pos(m), b = m.week ? c.pos(m.week) : null;
-    if (!isNum(a) || !isNum(b)) return { dir: d > 0 ? "hoch" : "runter", level: Y };
-    const nearer = Math.abs(b - c.good) - Math.abs(a - c.good);
-    if (Math.abs(nearer) < (c.flat || 1)) return { dir: d > 0 ? "hoch" : "runter", level: Y };   // gleich weit von der Mitte: weder besser noch schlechter
-    good = nearer > 0;
-  }
-  return { dir: d > 0 ? "hoch" : "runter", level: good ? G : R };
-}
-// Balken nur, wenn seine Farbe an der Marke zur Ampel passt (manche Ampeln haben eine Zusatzregel)
-function rowScale(c, m, lvl) {
-  const x = c.pos(m), z = c.zones(m, lvl);
-  if (!isNum(x)) return "";
-  const from = z[0], to = z[z.length - 1][0], v = Math.min(to, Math.max(from, x)), pc = (n) => Math.round((n - from) / (to - from) * 1000) / 10;
-  const near = z.slice(1).filter(([end, col], i) => col === lvl && v <= end + 1e-9 && v >= (i ? z[i][0] : from) - 1e-9);
-  if (!near.length) return "";
-  const parts = z.slice(1).map(([end, col], i) => `<i style="left:${pc(i ? z[i][0] : from)}%;right:${rd(100 - pc(end), 1)}%" data-level="${col}"></i>`).join("");
-  return `<span class="irow__bar" aria-hidden="true">${parts}<em style="left:${Math.min(98, Math.max(2, pc(v)))}%"></em></span>`;
-}
-const ROW_ARROW = { hoch: ["M4 16 16 4M7 4h9v9", "steigt"], gleich: ["M2 10h16M12 4l6 6-6 6", "stabil"], runter: ["M4 4 16 16M16 7v9H7", "sinkt"] };
-const rowArrow = (tr) => tr ? `<svg class="irow__a" data-level="${tr.level}" viewBox="0 0 20 20" width="17" height="17" role="img" aria-label="${ROW_ARROW[tr.dir][1]}"><path d="${ROW_ARROW[tr.dir][0]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
-const glue = (s) => String(s).replace(/ %/g, "\u00a0%");   // Zahl und % nie trennen
-const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? "neutral" : v <= 75 ? "Gier" : "extreme Gier";   // Stufen wie CNN
 // Mein ETF: eigene Käufe (Datum, Stück, Kurs), nur in diesem Browser gespeichert
 const ETF_KEY = "etfBuys", ETF_FEE = 3;   // DEGIRO: rund 3 CHF pro ETF-Kauf an der SIX
 // Von Hand nachzuführen: Steuerzahlen je Anteil (Kursliste der Steuerverwaltung, ab Februar)
@@ -2052,7 +1948,146 @@ document.addEventListener("submit", (ev) => {
   if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
   etfPage(model); etfUi.note = "";
 });
+</script>
+<script>
+// Marktseite, Smileys, Charts, Tabs, Ereignisse und Start. Wird zuletzt geladen.
+"use strict";
 
+/* ════════════════════════════════════════════════════════════
+   DARSTELLUNG
+   ════════════════════════════════════════════════════════════ */
+const COLOR = { green: "var(--green)", yellow: "var(--yellow)", red: "var(--red)", none: "var(--neutral)" };
+const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "Keine Daten" };
+
+const ICONS = {
+  globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3.5 3.5-3.5 14.5 0 18 3.5-3.5 3.5-14.5 0-18z"/>',
+  trend:  '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 14h18" stroke-dasharray="2 2"/>',
+  peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
+  right:  '<path d="M9 6l6 6-6 6"/>',
+  left:   '<path d="M15 6l-6 6 6 6"/>',
+};
+const icon = (name, size = 13, color = "var(--accent)") =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+
+function smiley(lvl, size = 36) {
+  const mouth = { green: "M13 27 Q22 35 31 27", red: "M13 32 Q22 24 31 32" }[lvl] || "M13 29 L31 29";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${COLOR[lvl]}"/>`
+    + `<circle cx="15" cy="17" r="2.6" fill="var(--bg)"/><circle cx="29" cy="17" r="2.6" fill="var(--bg)"/>`
+    + `<path d="${mouth}" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+function arrow(dir) {
+  const a = {
+    worse:  ["M1 2 L11 2 L6 11 Z", "var(--red)",    "schlechter als gestern"],
+    better: ["M1 10 L11 10 L6 1 Z", "var(--green)",  "besser als gestern"],
+    same:   ["M2 1 L2 11 L11 6 Z",  "var(--yellow)", "unverändert"],
+  }[dir] || ["", "", ""];
+  return `<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="${a[2]}"><path d="${a[0]}" fill="${a[1]}"/></svg>`;
+}
+
+// Ohne Daten oder ohne Vortagesvergleich kein Pfeil ("unverändert" wäre falsch); der Platzhalter hält die Zeilen auf einer Linie
+const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap"></span>` : arrow(x.trend);
+
+const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
+
+function renderHeader(model) {
+  const c = model.clock;
+  const hasData = Boolean(model.raw.updated);
+  $("liveBadge").dataset.state = !hasData ? "offline" : c.open ? "live" : "closed";
+  $("liveBadge").textContent = !hasData ? "OFFLINE" : c.open ? "US LIVE" : "US zu";
+  $("liveBadge").title = c.open ? "US-Börse offen (9:30–16:00 New York)" : "US-Börse geschlossen (9:30–16:00 New York)";
+  $("liveInfo").textContent = c.label;
+  Object.assign($("liveInfo").dataset, { busy: "false", error: "false" });
+  $("liveInfo").dataset.stale = c.stale;
+  $("liveInfo").title = c.stale ? "Datenstand · veraltet" : "Datenstand";
+  $("build").textContent = `Build ${APP_VERSION}`;
+}
+
+
+// Fenster je Smiley: Name = Ampel, daneben Wert und Kurztext. Farben im Frühwarner und in der Erholung wie die Punkte unter dem Smiley.
+const SHEET = {
+  Puls: [["VIX", "VIX"], ["VIX-Kurve", "VIX-Kurve"], ["MOVE-Index", "MOVE"]],
+  Schutz: [["Put/Call", "Put/Call"], ["Gold", "Gold"]],
+  Stimmung: [["market_momentum_sp500", "Markt-Schwung"], ["stock_price_strength", "Aktien-Stärke"], ["stock_price_breadth", "Marktbreite"], ["put_call_options", "Put/Call"], ["market_volatility_vix", "VIX"], ["junk_bond_demand", "Junk Bonds"], ["safe_haven_demand", "Safe Haven"]],
+  Fruehwarner: [["Small Caps", "Small Caps"], ["Breiter Markt", "Breiter Markt"], ["Credit Spreads", "Kredit"], ["Bitcoin 7 / 30 Tage", "Bitcoin"]],
+  Phase: [["S&P 500", "S&P 500"], ["Finanzstress", "Finanz\u00adstress"], ["Rezessionssignal", "Rezession"], ["Zinskurve 10J–2J", "Zinskurve"], ["US-Rendite 10 J", "US-Rendite"], ["Öl (WTI)", "Öl"], ["Shiller-KGV", "Shiller-KGV"]],
+  Erholung: [["Angst dreht", "Angst dreht"], ["Kredit beruhigt", "Kredit"], ["VIX entspannt", "VIX"], ["Kursschub", "Kursschub"]],
+};
+
+// Indikatorseiten (24.12.2026): je Zeile Wert, Pfeil (Veränderung in 1 Woche), ein Satz zur Lage und ein Balken mit den Ampelgrenzen.
+//   pos  = Zahl auf dem Balken       move = Zahl für den Pfeil (sonst pos)      flat = so wenig gilt als stabil
+//   good = "tief", "hoch" oder die Mitte, zu der es gut ist                     say  = [grün, gelb, rot] oder Funktion
+//   zones = [Anfang, [Ende, Farbe], …]
+const G = "green", Y = "yellow", R = "red";
+const pctOf = (a, b) => isNum(a) && isNum(b) && b !== 0 ? (a / b - 1) * 100 : null;
+const up = (t, from, to) => [from, [t.yellow, G], [t.red, Y], [to, R]];
+const both = (t, to) => [-to, [-t.red, R], [-t.yellow, Y], [t.yellow, G], [t.red, Y], [to, R]];
+const side = (x, word) => `${word}, ${fmt(Math.abs(x), 0)} % ${x >= 0 ? "über" : "unter"} Schnitt`;
+const cnn = (key, low, mid, high) => ({ pos: (m) => m.sentiment?.parts?.[key]?.score, flat: 5, good: 50, zones: () => [0, [25, R], [45, Y], [55, G], [100, Y]],
+  say: (x) => { const v = Math.round(x), w = moodWord(v); return `${w[0].toUpperCase()}${w.slice(1)}: ${v < 45 ? low : v <= 55 ? mid : high}`; } });
+const ROWS = {
+  "VIX": { pos: (m) => m.sentiment?.vix?.value, flat: 1, good: "tief", zones: () => up(T.vix, 10, 40), say: ["Ruhig, wenig Angst", "Nervös, mehr Schwankung", "Stress an der Börse"] },
+  "VIX-Kurve": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.vix3m) / 100 + 1 || null, flat: 0.03, good: "tief", zones: () => up(T.vixCurve, 0.7, 1.2), say: ["Keine akute Angst", "Kurzfristig angespannt", "Akute Angst"] },
+  "MOVE-Index": { pos: (m) => m.quotes?.move?.value, flat: 4, good: "tief", zones: () => up(T.move, 50, 160), say: ["Anleihen sind ruhig", "Anleihen sind unruhig", "Stress bei Anleihen"] },
+  "Put/Call": { pos: (m) => m.sentiment?.putCall?.value, flat: 0.03, good: "tief", zones: (m) => up(putCallLimits(m.sentiment?.putCall?.avg1y), 0.5, 1.1), say: ["Kaum Absicherung gefragt", "Mehr Absicherung als sonst", "Viele sichern sich ab"] },
+  "Gold": { pos: (m) => m.quotes?.gold?.diffPct, move: (m) => m.quotes?.gold?.value, flatPct: 1, good: 0, zones: () => both(T.gold, 12), show: (m) => `${fmt(m.quotes.gold.value, 0)} $`,
+    say: (x) => Math.abs(x) < T.gold.yellow ? "Ruhig, nahe am Schnitt" : side(x, x > 0 ? "Gesucht" : "Schwach") },
+  market_momentum_sp500: cnn("market_momentum_sp500", "schwacher Schwung", "normaler Schwung", "starker Schwung"),
+  stock_price_strength: cnn("stock_price_strength", "wenige neue Hochs", "Hochs und Tiefs ausgeglichen", "viele neue Hochs"),
+  stock_price_breadth: cnn("stock_price_breadth", "wenige Aktien steigen", "ausgeglichen", "viele Aktien steigen"),
+  put_call_options: cnn("put_call_options", "viel Absicherung", "normale Absicherung", "kaum Absicherung"),
+  market_volatility_vix: cnn("market_volatility_vix", "hohe Schwankung", "normale Schwankung", "tiefe Schwankung"),
+  junk_bond_demand: cnn("junk_bond_demand", "Risiko wird gemieden", "normale Nachfrage", "Risiko ist gesucht"),
+  safe_haven_demand: cnn("safe_haven_demand", "Flucht in Anleihen", "ausgeglichen", "Aktien bevorzugt"),
+  "Small Caps": { pos: (m) => m.fruehwarner?.smallCaps?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Kleine Firmen sind stark", "Nahe am Durchschnitt", "Kleine Firmen sind schwach"] },
+  "Breiter Markt": { pos: (m) => m.fruehwarner?.breadth?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Viele Aktien ziehen mit", "Nahe am Durchschnitt", "Nur wenige Aktien tragen"] },
+  "Credit Spreads": { pos: (m) => pctOf(m.fruehwarner?.credit?.value, m.fruehwarner?.credit?.sma50), move: (m) => m.fruehwarner?.credit?.value, flat: 0.08, good: "tief", zones: () => [-20, [0, G], [20, R]],
+    say: (x, lvl) => lvl === G ? "Kein Stress bei Krediten" : x <= 5 ? "Risiko leicht teurer als üblich" : "Risiko deutlich teurer" },
+  "Bitcoin 7 / 30 Tage": { pos: (m) => m.fruehwarner?.bitcoin?.diffPct, move: (m) => m.fruehwarner?.bitcoin?.price, flatPct: 3, good: "hoch", zones: (m, lvl) => [-20, [0, lvl], [20, G]], show: (m) => `${fmt(m.fruehwarner.bitcoin.price / 1000, 1)}k $`,
+    say: (x, lvl, m) => lvl === R ? "Flucht aus dem Risiko" : lvl === Y ? "Risikolust sinkt" : x < 0 ? "Schwach, aber ohne Warnung" : (m.quotes?.bitcoin?.pct30d ?? 0) <= -10 ? `Fängt sich, 30 Tage ${fmtPct(m.quotes.bitcoin.pct30d, 0)}` : "Risikolust ist da" },
+  "S&P 500": { pos: (m) => m.action?.drawdownPct, move: (m) => m.quotes?.sp500?.value, flatPct: 1, good: "hoch", zones: () => [-30, [-20, R], [-5, Y], [0, G]], say: (x) => x > -0.5 ? "Am Höchststand" : `${fmt(-x, 1)} % unter dem Hoch` },
+  "Finanzstress": { pos: (m) => m.macro?.stress?.value, last: (m) => m.macro?.stress?.prev, flat: 0.05, good: "tief", zones: () => up(T.stress, -1.5, 3), say: ["Weniger Stress als normal", "Mehr Stress als normal", "Finanzsystem unter Druck"] },
+  "Rezessionssignal": { pos: (m) => m.macro?.sahm?.value, last: (m) => m.macro?.sahm?.prev, flat: 0.05, good: "tief", zones: () => up(T.sahm, -0.3, 1), say: ["Kein Rezessionssignal", "Arbeitsmarkt schwächelt", "Rezession wahrscheinlich"] },
+  "Zinskurve 10J–2J": { pos: (m) => m.rates?.yieldCurve?.value, flat: 0.05, good: "hoch", zones: () => [-1, [0, R], [0.5, Y], [2, G]], say: ["Normal, keine Warnung", "Flach, leicht auffällig", "Verkehrt: Rezessionswarnung"] },
+  "US-Rendite 10 J": { pos: (m) => m.rates?.us10y?.value, flat: 0.05, good: "tief", zones: () => up(T.us10y, 3.5, 6), say: ["Kaum Konkurrenz für Aktien", "Anleihen werden attraktiv", "Starke Konkurrenz für Aktien"] },
+  "Öl (WTI)": { pos: (m) => pctOf(m.quotes?.oil?.value, m.quotes?.oil?.avg1y), move: (m) => m.quotes?.oil?.value, flatPct: 2, good: 0, zones: () => both(T.oil, 50), show: (m) => `${fmt(m.quotes.oil.value, 0)} $`,
+    say: (x) => Math.abs(x) < T.oil.yellow ? "Preis ist normal" : side(x, x > 0 ? "Teuer" : "Billig") },
+  "Shiller-KGV": { pos: (m) => m.valuation?.value, last: (m) => m.valuation?.prev, flat: 0.3, good: "tief", zones: () => up(T.cape, 15, 45), say: ["Normal bewertet", "Aktien sind teuer", "Aktien sind sehr teuer"] },
+  "Angst dreht": { pos: (m) => m.erholung?.fearTurn?.value, flat: 5, good: "hoch", zones: () => [0, [25, R], [100, G]], say: ["Die Angst lässt nach", "Erste Besserung", "Noch keine Wende"] },
+  "Kredit beruhigt": { pos: (m) => pctOf(m.erholung?.credit?.value, m.erholung?.credit?.sma10), move: (m) => m.erholung?.credit?.value, flat: 0.08, good: "tief", zones: () => [-15, [0, G], [15, R]], show: (m) => `${fmt(m.erholung.credit.value, 2)} %`, say: ["Kredite entspannen sich", "Noch nicht entspannt", "Kredite werden teurer"] },
+  "VIX entspannt": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.limit), move: (m) => m.erholung?.vixCurve?.vix, flat: 1, good: "tief", zones: (m, lvl) => [-30, [0, G], [30, lvl === R ? R : Y]], say: ["Klar entspannt", "Noch nicht entspannt", "Die Angst nimmt zu"] },
+  "Kursschub": { pos: (m) => m.phase?.thrust?.pct, flat: 1, good: "hoch", zones: () => [-10, [0, R], [6, Y], [12, G]], say: ["Kräftiger Schub nach oben", "Leichtes Plus, noch kein Schub", "Kein Schub, Kurse fallen"] },
+};
+// Pfeil: Richtung des Werts; Farbe: grün = gut für die Lage, rot = schlecht, gelb = stabil
+function rowTrend(c, m) {
+  const num = c.move || c.pos, now = num(m), old = c.last ? c.last(m) : m.week ? num(m.week) : null;
+  if (!isNum(now) || !isNum(old)) return null;
+  const d = c.flatPct ? pctOf(now, old) : now - old;
+  if (Math.abs(d) < (c.flatPct || c.flat)) return { dir: "gleich", level: Y };
+  let good = c.good === "tief" ? d < 0 : d > 0;
+  if (isNum(c.good)) {
+    const a = c.pos(m), b = m.week ? c.pos(m.week) : null;
+    if (!isNum(a) || !isNum(b)) return { dir: d > 0 ? "hoch" : "runter", level: Y };
+    const nearer = Math.abs(b - c.good) - Math.abs(a - c.good);
+    if (Math.abs(nearer) < (c.flat || 1)) return { dir: d > 0 ? "hoch" : "runter", level: Y };   // gleich weit von der Mitte: weder besser noch schlechter
+    good = nearer > 0;
+  }
+  return { dir: d > 0 ? "hoch" : "runter", level: good ? G : R };
+}
+// Balken nur, wenn seine Farbe an der Marke zur Ampel passt (manche Ampeln haben eine Zusatzregel)
+function rowScale(c, m, lvl) {
+  const x = c.pos(m), z = c.zones(m, lvl);
+  if (!isNum(x)) return "";
+  const from = z[0], to = z[z.length - 1][0], v = Math.min(to, Math.max(from, x)), pc = (n) => Math.round((n - from) / (to - from) * 1000) / 10;
+  const near = z.slice(1).filter(([end, col], i) => col === lvl && v <= end + 1e-9 && v >= (i ? z[i][0] : from) - 1e-9);
+  if (!near.length) return "";
+  const parts = z.slice(1).map(([end, col], i) => `<i style="left:${pc(i ? z[i][0] : from)}%;right:${rd(100 - pc(end), 1)}%" data-level="${col}"></i>`).join("");
+  return `<span class="irow__bar" aria-hidden="true">${parts}<em style="left:${Math.min(98, Math.max(2, pc(v)))}%"></em></span>`;
+}
+const ROW_ARROW = { hoch: ["M4 16 16 4M7 4h9v9", "steigt"], gleich: ["M2 10h16M12 4l6 6-6 6", "stabil"], runter: ["M4 4 16 16M16 7v9H7", "sinkt"] };
+const rowArrow = (tr) => tr ? `<svg class="irow__a" data-level="${tr.level}" viewBox="0 0 20 20" width="17" height="17" role="img" aria-label="${ROW_ARROW[tr.dir][1]}"><path d="${ROW_ARROW[tr.dir][0]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
+const glue = (s) => String(s).replace(/ %/g, "\u00a0%");   // Zahl und % nie trennen
+const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? "neutral" : v <= 75 ? "Gier" : "extreme Gier";   // Stufen wie CNN
 function openSheet(model, key) {
   const s = model.signals.find((x) => x.key === key), rows = model.groups.flatMap((g) => g.rows), el = $("indSheet"), w = model.raw.fruehwarner || {};
   const fwLevel = key === "Fruehwarner" ? { "Small Caps": fwSig(w.smallCaps), "Breiter Markt": fwSig(w.breadth), "Credit Spreads": redGreen(w.credit), "Bitcoin 7 / 30 Tage": btcLight(w.bitcoin) } : {};
@@ -2076,28 +2111,39 @@ function openSheet(model, key) {
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
 const PAGES = { etf: "etfSheet", markt: "front", ind: "indSheet" };
 let curPage = "etf", marketScroll = 0, leaveDir = "back";
-// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich herein.
-function showPage(next, dir) {
-  const book = $("book"), from = $(PAGES[curPage]), to = $(PAGES[next]), leaf = dir === "on" ? from : to, home = curPage === "ind" && next === "markt";
-  if (book.dataset.turn || next === curPage) return false;
-  if (next === "ind") marketScroll = scrollY;
-  $("tabPanel").style.minHeight = "";
-  scrollTo(0, 0);
-  curPage = next;
-  to.hidden = false; leaf.classList.add("leaf");
-  $("below").hidden = next === "ind";
-  if (next === "markt" && model) { renderPhase(model); fitPhaseHeight(model); }
+// Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
+// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
+function pageCopy(cls) {
+  const box = document.createElement("div"), app = $("book").parentElement, copy = app.cloneNode(true), typed = app.querySelectorAll("input");
+  copy.querySelectorAll("input").forEach((el, i) => { el.value = typed[i].value; });   // Kopien verlieren sonst Eingetipptes
+  copy.style.marginTop = `${-scrollY}px`;
+  box.className = cls; box.append(copy);
+  return box;
+}
+function turnPage(dir, change) {
+  const book = $("book"), stage = document.createElement("div"), old = pageCopy(dir === "on" ? "leaf" : "under");
+  change();
+  stage.className = "turn"; stage.dataset.dir = dir; stage.inert = true; stage.setAttribute("aria-hidden", "true");
+  stage.append(old);
+  if (dir === "back") stage.append(pageCopy("leaf"));
   book.dataset.turn = dir;
-  let over = false;   // jedes Umblättern beendet nur sich selbst, auch wenn der Zeitgeber später kommt
-  const done = () => {
-    if (over) return;
-    over = true;
-    from.hidden = true; leaf.classList.remove("leaf"); delete book.dataset.turn;
-    if (model) renderAll(model);
-    if (home) scrollTo(0, marketScroll);
-  };
-  leaf.addEventListener("animationend", function end(e) { if (e.target === leaf) { leaf.removeEventListener("animationend", end); done(); } });
+  document.body.append(stage);
+  const done = () => { if (!stage.isConnected) return; stage.remove(); delete book.dataset.turn; };
+  stage.addEventListener("animationend", (e) => { if (e.target.className === "leaf") done(); });
   setTimeout(done, 900);   // Sicherheit, falls das Handy keine Animation meldet
+}
+function showPage(next, dir) {
+  if ($("book").dataset.turn || next === curPage) return false;
+  const home = curPage === "ind" && next === "markt";
+  if (next === "ind") marketScroll = scrollY;
+  turnPage(dir, () => {
+    $(PAGES[curPage]).hidden = true; $(PAGES[next]).hidden = false;
+    curPage = next;
+    $("tabPanel").style.minHeight = "";
+    $("below").hidden = next === "ind";
+    if (model) renderAll(model);
+    scrollTo(0, home ? marketScroll : 0);
+  });
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
@@ -2113,25 +2159,8 @@ function swipePage(step, model) {
   const dir = step > 0 ? "on" : "back";
   if (curPage === "etf") { if (showPage("markt", dir)) pushPage("markt"); return; }
   if (curPage === "markt") { leavePage(dir); return; }
-  const page = $("indSheet"), keys = Object.keys(SHEET), old = page.dataset.key, next = keys[(keys.indexOf(old) + step + keys.length) % keys.length];
-  scrollTo(0, 0);
-  if (step < 0) openSheet(model, next);
-  const leaf = makeLeaf();
-  openSheet(model, step > 0 ? next : old);   // unten liegt beim Vorblättern die neue, beim Zurückblättern die alte Seite
-  turnLeaf(leaf, dir, () => openSheet(model, next));
-}
-function makeLeaf() {
-  const leaf = $("indSheet").cloneNode(true);
-  leaf.removeAttribute("id"); leaf.hidden = false; leaf.classList.add("leaf"); leaf.setAttribute("aria-hidden", "true");
-  return leaf;
-}
-function turnLeaf(leaf, dir, after) {
-  const book = $("book");
-  book.append(leaf);
-  book.dataset.turn = dir;
-  const done = () => { if (!leaf.isConnected) return; after(); leaf.remove(); delete book.dataset.turn; };
-  leaf.addEventListener("animationend", (e) => { if (e.target === leaf) done(); });
-  setTimeout(done, 900);
+  const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
+  turnPage(dir, () => { openSheet(model, next); scrollTo(0, 0); });
 }
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
@@ -2784,20 +2813,31 @@ const PANELS = {
 // Push ein/aus (27.12.2026). Der Schalter schreibt «ein» oder «aus» in den Kanal «<Name>-schalter» bei ntfy, der nächste Datenlauf
 // liest ihn (scripts/notify.py) und merkt sich die Stellung in data/notify.json. Der Kanalname steht nur in diesem Browser.
 const PUSH_KEY = "pushTopic";
-const push = { muted: null, busy: false, ask: false, note: "" };
+const push = { muted: null, busy: false, ask: false, note: "" };   // ask: "schalten" (danach umstellen) oder "ändern" (nur speichern)
 const pushTopic = (s) => { const t = String(s || "").trim().replace(/\/+$/, "").split("/").pop(); return /^[-_A-Za-z0-9]{1,55}$/.test(t) ? t : ""; };
 const loadPush = () => fetchJSON(`data/notify.json?t=${Date.now()}`).then((s) => { push.muted = Boolean(s?.muted); });
 function pushRow() {
   if (push.muted === null && !push.load) push.load = loadPush().catch(() => {}).then(() => { if (ui.tab === "action" && model) renderPanel(model); });
-  const on = push.muted === false;
+  const on = push.muted === false, topic = pushTopic(store.get(PUSH_KEY));
   return `<div class="push"><span>Push-Meldungen</span><button type="button" class="push__sw" role="switch" aria-checked="${on}" aria-label="Push-Meldungen" data-action="push"${push.busy || push.muted === null ? " disabled" : ""}><i></i><b>${push.busy ? "…" : push.muted === null ? "–" : on ? "Ein" : "Aus"}</b></button></div>
-    ${push.ask ? `<form class="push__ask" data-push-form><label>Name deines Kanals in der ntfy-App (nur einmal nötig)<input name="topic" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="buy__btn">Speichern</button></form>` : ""}
+    ${topic && !push.ask && !push.busy ? `<div class="push__key"><span>Kanal ${topic.length > 6 ? `…${esc(topic.slice(-3))}` : "gespeichert"}</span><button type="button" class="linkbtn" data-action="push-edit">Ändern</button><button type="button" class="linkbtn" data-action="push-delete">Löschen</button></div>` : ""}
+    ${push.ask ? `<form class="push__ask" data-push-form><label>${push.ask === "ändern" ? "Neuer Name deines Kanals in der ntfy-App" : "Name deines Kanals in der ntfy-App (nur einmal nötig)"}<input name="topic" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="buy__btn">Speichern</button><button type="button" class="linkbtn" data-action="push-cancel">Abbrechen</button></form>` : ""}
     ${push.note ? `<p class="muted fs13" role="status">${esc(push.note)}</p>` : ""}`;
+}
+// Gespeicherten Kanal ändern oder löschen: betrifft nur diesen Browser, die Meldungen selbst laufen weiter wie eingestellt
+function editPush(what) {
+  if (what === "delete") {
+    if (!confirm("Kanalname auf diesem Gerät löschen?")) return;
+    try { localStorage.removeItem(PUSH_KEY); } catch { /* gesperrt */ }
+  }
+  Object.assign(push, { ask: what === "edit" && "ändern", note: what === "delete" ? "Kanal gelöscht. Die Meldungen laufen weiter wie eingestellt." : "" });
+  renderPanel(model);
+  if (push.ask) document.querySelector("[data-push-form] input").focus();
 }
 async function togglePush() {
   const topic = pushTopic(store.get(PUSH_KEY)), want = !push.muted;   // want = nachher ausgeschaltet
   const show = (o) => { Object.assign(push, o); if (ui.tab === "action" && model) renderPanel(model); };
-  if (!topic) { show({ ask: true, note: "" }); return; }
+  if (!topic) { show({ ask: "schalten", note: "" }); return; }
   show({ busy: true, ask: false, note: "Wird umgestellt, das dauert 1 bis 3 Minuten." });
   try {
     const r = await fetch(`https://ntfy.sh/${topic}-schalter`, { method: "POST", body: want ? "aus" : "ein" });
@@ -2814,7 +2854,8 @@ document.addEventListener("submit", (ev) => {
   ev.preventDefault();
   const t = pushTopic(f.topic.value);
   if (!t) { push.note = "Der Name darf nur Buchstaben, Zahlen, - und _ enthalten."; renderPanel(model); return; }
-  store.set(PUSH_KEY, t); togglePush();
+  store.set(PUSH_KEY, t);
+  if (push.ask === "ändern") { Object.assign(push, { ask: false, note: "Neuer Kanal gespeichert." }); renderPanel(model); } else togglePush();
 });
 
 // Bollinger-Bänder (früher eigener Tab): Detail im Tab Action, Zeile Kurs
@@ -2983,7 +3024,7 @@ function renderAll(model) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   7. EREIGNISSE
+   EREIGNISSE
    ════════════════════════════════════════════════════════════ */
 function bindEvents() {
   let lastW = innerWidth;
@@ -3015,6 +3056,12 @@ function bindEvents() {
   };
   app.addEventListener("touchend", endTouch, { passive: true });
   app.addEventListener("touchcancel", endTouch, { passive: true });
+  // Am PC blättern die Pfeiltasten wie das Wischen, ausser beim Tippen und bei offenem Chart
+  addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step || !model || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !$("chartSheet").hidden || e.target.closest?.("input, textarea, select")) return;
+    e.preventDefault(); swipePage(step, model);
+  });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
     if (curPage === "etf") return;
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
@@ -3037,9 +3084,13 @@ function bindEvents() {
       openSheet(model, sh.dataset.sheet); if (showPage("ind", "on")) pushPage("ind");
       return;
     }
+    const nav = ev.target.closest(".pcnav");
+    if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='push']")) { togglePush(); return; }
+    const pk = ev.target.closest("[data-action^='push-']");
+    if (pk) { editPush(pk.dataset.action.slice(5)); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
@@ -3133,7 +3184,7 @@ function bindEvents() {
 }
 
 /* ════════════════════════════════════════════════════════════
-   8. ZUSTAND UND START
+   ZUSTAND UND START
    ════════════════════════════════════════════════════════════ */
 let model = null;
 const ui = {
@@ -3246,7 +3297,7 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
-try { history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
+try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
 bindEvents();
 renderAiSwitch();
 refresh();

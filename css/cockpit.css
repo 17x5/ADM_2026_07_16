@@ -291,12 +291,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .buy__bar[data-now="false"][data-kind="hold"] b { color: var(--yellow); }
 
 .buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
-.push { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
-.push__sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; } .push__sw b { min-width: 28px; text-align: left; } .push__sw:disabled { opacity: .6; }
-.push__sw i { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #46505C; transition: background .2s; } .push__sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
-.push__sw[aria-checked="true"] i { background: var(--green); } .push__sw[aria-checked="true"] i::after { left: 23px; }
-.push__key { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); } .push__key span { flex: 1; white-space: nowrap; } .push__key .linkbtn, .push__ask .linkbtn { background: none; border: 0; color: var(--accent); font-size: 14px; min-height: 40px; padding: 0 2px; }
-.push__ask { display: grid; gap: 8px; } .push__ask label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .push__ask input { font: inherit; font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-inset); color: var(--text); min-width: 0; }
 .buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
 
 /* Chart-Fenster (Antippen der Kacheln 200-Tage und vom Hoch) */
