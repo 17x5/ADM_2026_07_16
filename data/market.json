@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T15:05+00:00",
+  "updated": "2026-12-27T15:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 49801.41,
+      "value": 49939.08,
       "prev": 49297.64,
-      "changePct": 1.02,
+      "changePct": 1.3,
       "date": "2026-12-27",
-      "pct7d": 7.32,
-      "pct30d": -16.81
+      "pct7d": 7.61,
+      "pct30d": -16.58
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49801.41,
-      "sma20": 47133.5,
-      "diffPct": 5.66,
+      "price": 49938.54,
+      "sma20": 47140.35,
+      "diffPct": 5.94,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          49801.0,
-          47133.0
+          49939.0,
+          47140.0
         ]
       ]
     }
@@ -15876,10 +15876,10 @@
     },
     {
       "topic": "aktien",
-      "published": "26.12. 16:08",
+      "published": "26.12. 18:43",
       "source": "Yahoo Finance",
-      "title": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeDNkVmdhMkZWYjhJbVp5dUxfMlFMdlQ4MHdkYkJKV3FWTGFQSFRMUWlkUzZDalhva2s5bmJzMlFaSm1FdzBGTENaOFpjLWRlVTF0MURoQVFyRG5IaUVvck9fRGVMOXRReTRDbWcxU3hxd25MZmhhdnlOd19vWDBpY2RWQVZKNzQ2UThkblpYb2Y?oc=5"
+      "title": "Regional Bank Stocks Just Hit Their Weakest Point vs. the S&P 500 in KRE’s 20-Year History",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbFBzY2N2cWZGTjdWeVlYR2FHVlNPU1N4aFNkSldqMTJiUlhLR2dZM3dFUWlLTFpKOVpoMWgtdmxidW5XSHRQVTBVb2d5M0ZmdDFVSGdDLWhKT0lINUx4UzlBUHBNZm50LTYwOWFJdXVwdTliXzN2bjdiamhwR0hFa0NHVk9vVk5aTXROckRld1FnYzlXYllvYUxB?oc=5"
     },
     {
       "topic": "zinsen",
