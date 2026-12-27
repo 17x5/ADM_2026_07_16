@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from notify import TZ, erholung_level, evaluate, fruehwarner_level  # noqa: E402
+from notify import TZ, apply_switch, buy_day, erholung_level, evaluate, fruehwarner_level  # noqa: E402
 
 DAY = datetime(2026, 12, 17, 10, 7, tzinfo=TZ)
 EVENING = datetime(2026, 12, 17, 18, 7, tzinfo=TZ)
@@ -91,20 +91,59 @@ def thrust(active, date, pct=6.4):
 s = {}
 assert run(thrust(False, "2026-04-13", -2.8), s) == []   # altes Signal, nicht aktiv: nichts
 out = run(thrust(True, "2026-12-21"), s)
-assert len(out) == 1 and "Kursschub: S&P 500 +6,4 %" in out[0], out
+assert len(out) == 1 and "Kursschub: S&P 500 +6.4 %" in out[0], out
 assert run(thrust(True, "2026-12-21"), s) == [] and run(thrust(False, "2026-12-21"), s) == []   # keine Wiederholung
 assert run(thrust(True, "2026-12-21"), s) == []
 assert len(run(thrust(True, "2027-03-01"), s)) == 1      # neues Signal
 
-# ── Schock ±3 %: 2 Läufe, höchstens 1× pro Tag ────────────────
+# ── Grosse Tagesbewegung: ETF und S&P 500 in 2-%-Stufen, je 2 Läufe ──
 s = {}
 run(market(), s)
-assert run(market(price=96.5, prev=100.0), s) == []
-out = run(market(price=96.5, prev=100.0), s)
-assert len(out) == 1 and "−3,5 %" in out[0], out
-assert run(market(price=96.0, prev=100.0), s) == []      # gleicher Tag: keine Wiederholung
-assert run(market(price=96.0, prev=100.0), s) == []
-assert run(market(price=97.5, prev=100.0), s) == []      # −2,5 %: kein Schock
+assert run(market(price=97.5, prev=100.0), s) == []
+out = run(market(price=97.5, prev=100.0), s)
+assert out == ["📉 Mein ETF −2.5 % heute (97.50 CHF)"], out
+assert run(market(price=96.5, prev=100.0), s) == run(market(price=96.5, prev=100.0), s) == []   # gleiche Stufe
+assert run(market(price=95.8, prev=100.0), s) == []
+assert "−4.2 %" in run(market(price=95.8, prev=100.0), s)[0]                                   # nächste Stufe
+assert run(market(price=97.0, prev=100.0), s) == run(market(price=97.0, prev=100.0), s) == []   # zurück: still
+s = {"sent": {"shock": "2026-12-17"}, "pending": {}}                                           # alter Zustand stört nicht
+run(market(price=98.5, prev=100.0), s)
+assert run(market(price=98.1, prev=100.0), s) == []                                            # −1.9 %: nichts
+
+
+def sp(chg, day="2026-12-17"):
+    return {**market(), "quotes": {"sp500": {"value": 7275.4, "changePct": chg, "date": day}}}
+
+
+s = {}
+run(sp(0.5), s)
+assert run(sp(-2.1), s) == []
+assert run(sp(-2.1), s) == ["📉 S&P 500 −2.1 % heute (7'275)"]
+assert run(sp(2.2, "2026-12-16"), s) == []
+assert run(sp(2.2, "2026-12-16"), s) == ["📈 S&P 500 +2.2 % am 16.12. (7'275)"]
+
+# ── Kauftag: 1× pro Monat am Morgen ───────────────────────────
+at = lambda *a: datetime(*a, tzinfo=TZ)
+s = {}
+run(market(), s)
+assert run(market(), s, at(2026, 12, 7, 9, 0)) == []                    # Start erst im Januar 2027
+assert run(market(), s, at(2027, 1, 4, 9, 0)) == []
+assert run(market(), s, at(2027, 1, 5, 6, 30)) == []                    # zu früh am Morgen
+assert run(market(), s, at(2027, 1, 5, 8, 5)) == ["🛒 Heute ist Kauftag: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]
+assert run(market(), s, at(2027, 1, 5, 8, 35)) == run(market(), s, at(2027, 1, 6, 8, 5)) == []   # nur einmal
+assert run(market(), s, at(2027, 2, 8, 8, 5)) == ["🛒 Kauftag war am 05.02.: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]   # Lauf ausgefallen
+assert run(market(), s, at(2027, 3, 20, 8, 5)) == []                    # zu spät: still
+assert [f"{buy_day(x)}" for x in ("2027-01", "2027-06", "2027-12", "2032-05", "2021-04")] == ["2027-01-05", "2027-06-07", "2027-12-06", "2032-05-05", "2021-04-06"]   # wie im Cockpit
+
+# ── Schalter im Cockpit ───────────────────────────────────────
+line = lambda t, msg, ev="message": f'{{"time": {t}, "event": "{ev}", "message": "{msg}"}}\n'
+s = {}
+assert apply_switch("", s) is None and "muted" not in s
+assert apply_switch(line(5, "aus"), s) == "aus" and s["muted"] is True
+assert apply_switch(line(5, "aus"), s) is None and s["muted"] is True            # schon gelesen
+assert apply_switch(line(5, "aus") + line(9, "ein"), s) == "ein" and s["muted"] is False
+assert apply_switch(line(12, "aus") + line(11, "ein"), s) == "aus"                # die neuste zählt
+assert apply_switch(line(20, "löschen") + line(21, "ein", "open"), s) is None and s["muted"] is True
 
 # ── Serie ±5 % in 5 Handelstagen ──────────────────────────────
 s = {}
@@ -138,7 +177,7 @@ m = market(price=154.26, prev=154.0, closes=[154.0] * 10, sma=150.0)
 m["etfs"]["world"].update(high=162.38, drawdownPct=-5.0)
 s = {}
 assert run(m, s) == []
-assert "Kaufgrenze 154,26 CHF" in run(m, s)[0]
+assert "Kaufgrenze 154.26 CHF" in run(m, s)[0]
 m["etfs"]["world"]["price"] = 154.27                       # ein Rappen darüber: keine Stufe
 s = {}
 assert run(m, s) == [] and not any("Stufe" in t for t in run(m, s))

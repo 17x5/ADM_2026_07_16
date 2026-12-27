@@ -110,13 +110,18 @@ test("Smiley-Fenster: jede Zeile hat einen Indikator", () => {
 });
 // 26.12.2026: Seite «Mein ETF»
 const etfCode = html.slice(html.indexOf("const ETF_KEY ="), html.indexOf("// Kurve in zwei Farben"));
-const E = vm.runInNewContext(`const isNum = Number.isFinite; let longCharts = null; const fmt = (v, d = 0) => v.toFixed(d);` + etfCode + "({ etfSum, etfPriceAt, etfTax, etfClean, etfMerge, signed, ETF_TAX })", {});
+const E = vm.runInNewContext(`const isNum = Number.isFinite; let longCharts = null; const fmt = (v, d = 0) => v.toFixed(d);` + etfCode + "({ etfPnl, etfStats, etfSum, etfPriceAt, etfTax, etfClean, etfMerge, signed, ETF_TAX })", {});
 const B = [{ d: "2025-05-05", n: 10, p: 100 }, { d: "2025-09-01", n: 5, p: 120 }];
 test("Mein ETF: Plus/Minus mit Gebühr", () => { const s = E.etfSum(B, 110); return expect([s.n, s.paid, s.value, s.gain].join(), "15,1606,1650,44"); });
 test("Mein ETF: Kurs am Wochenende ist der letzte davor, zu alt gibt nichts", () => { const r = [["2026-01-02", 150]]; return expect([E.etfPriceAt(r, "2026-01-02").exact, E.etfPriceAt(r, "2026-01-04").price, E.etfPriceAt(r, "2026-01-04").exact, E.etfPriceAt(r, "2026-01-20"), E.etfPriceAt(r, "2025-12-31")].join("|"), "true|150|false||"); });
 test("Mein ETF: Steuer zählt Anteile am 30. Juni und 31. Dezember", () => { const x = E.etfTax(B, 2025, 999); return expect([x.n, x.end, x.income.toFixed(2), x.value.toFixed(2), x.est].join(), "10,15,17.73,2028.75,false"); });
 test("Mein ETF: ohne amtliche Zahl Schätzung, kein Ertrag bei Kauf nach dem Stichtag", () => { const x = E.etfTax([{ d: "2026-07-01", n: 4, p: 1 }], 2026, 150); return expect([x.n, x.income, x.value, x.est].join(), "0,0,600,true"); });
 test("Mein ETF: Sicherung laden verdoppelt nichts, kaputte Einträge fallen weg", () => expect([E.etfMerge(B, B).length, E.etfMerge([], [...B, { d: "x", n: 1, p: 1 }, null]).length, E.etfMerge(B, [B[0], B[0]]).length, E.etfClean("Quatsch").length].join(), "2,2,3,0"));
+const PR = [["2025-12-31", 100], ["2026-06-30", 120], ["2026-12-30", 130]], PB = [{ d: "2025-05-05", n: 10, p: 80 }, { d: "2026-06-30", n: 5, p: 120 }];
+test("Statistik: laufendes Jahr zählt nur die Bewegung seit Neujahr", () => { const r = E.etfPnl(PB, PR, 130, "2025-12-31"); return expect([r.gain, r.pct.toFixed(2)].join(), "347,21.65"); });   // 1950 − 1000 − 603
+test("Statistik: seit Einstieg gleich wie der grosse Betrag oben", () => { const r = E.etfPnl(PB, PR, 130, ""), s = E.etfSum(PB, 130); return expect([r.gain, r.pct.toFixed(6)].join(), [s.gain, s.pct.toFixed(6)].join()); });
+test("Statistik: Kurs am Start fehlt → keine Zahl, Einstieg später → wie seit Einstieg", () => { const n = [{ d: "2026-06-30", n: 5, p: 120 }]; return expect([E.etfPnl(PB, PR, 130, "2025-10-01"), E.etfPnl(n, PR, 130, "2024-01-01").gain, E.etfPnl(n, PR, 130, "").gain].join("|"), "|47|47"); });
+test("Statistik: drei Zeiträume mit ETF-Vergleich", () => expect(E.etfStats([PB[1]], PR, 130, "2026-12-30").map(([l, r, q]) => `${l} ${r.gain} ${q === null ? "–" : q.toFixed(1)}`).join("|"), "2026 47 30.0|1 Jahr 47 –|seit Einstieg 47 8.3"));
 test("Mein ETF: gerundete Null ohne Vorzeichen", () => expect([E.signed(-0.04, 1), E.signed(-0.06, 1), E.signed(3)].join(), "0.0,−0.1,+3"));
 test("Mein ETF: Aussichten ergeben je 100 %", () => { const o = vm.runInNewContext(`(${html.match(/const ETF_ODDS = (\{.*\});/)[1]})`); return expect(Object.values(o).map(([a]) => a.reduce((x, y) => x + y)).join(), "100,100,100,100,100"); });
 const TT = vm.runInNewContext(`const isNum = Number.isFinite;` + html.slice(html.indexOf("function twoTone("), html.indexOf("function etfChart(")) + "({ twoTone, spread })", {});
@@ -125,10 +130,14 @@ test("Zweifarbige Kurve: ohne Vergleichswert keine Farbe", () => expect(TT.twoTo
 test("Chart-Beschriftungen überdecken sich nie", () => { const a = TT.spread([{ y: 98 }, { y: 101 }, { y: 103 }, { y: 95 }], 100, 15).map((l) => l.at).concat(100).sort((p, q) => p - q); return expect(a.slice(1).every((v, i) => v - a[i] >= 15), true); });
 const OW = vm.runInNewContext("(" + html.slice(html.indexOf("function oddsWord("), html.indexOf("const ODDS_TEXT")) + ")", {});
 test("Aussicht: gleich, besser oder schlechter", () => expect([OW([35, 49, 16], [34, 50, 16]), OW([45, 45, 10], [34, 50, 16]), OW([39, 33, 28], [34, 50, 16])].join(), "gleich,hoch,runter"));
+const KI = vm.runInNewContext("(fmt) => " + html.match(/const kilo = (.*);/)[1], {})((v, d = 0) => v.toFixed(d));
+test("Beträge kurz: Grenzen bei 1000, 100k und 1 Mio", () => expect([355, 999.4, 999.6, 1271, 99949, 99950, 110250, 999499, 999500, 1260000].map(KI).join("|").replace(/\u00a0/g, " "), "355|999|1.0k|1.3k|99.9k|100k|110k|999k|1.00 Mio|1.26 Mio"));
+test("Dezimalpunkt: Zahlen, Prozent und Gemini-Texte", () => { const f = vm.runInNewContext("const isNum = Number.isFinite;" + html.slice(html.indexOf("const fmt = "), html.indexOf(";", html.indexOf("const fmtPct = ")) + 1) + html.match(/const dotNumbers = .*?;(?=   )/)[0] + "({ fmt, fmtPct, dotNumbers })", {});
+  return expect([f.fmt(1271.5, 2), f.fmtPct(-2.64), f.dotNumbers("VIX 14,8 am 3. Oktober, 2,6 % und 1, 2 oder 3")].join("|").replace(/[\u2019']/g, "'"), "1'271.50|−2.6 %|VIX 14.8 am 3. Oktober, 2.6 % und 1, 2 oder 3"); });
 test("ETF-Kacheln öffnen die ETF-Seite", () => expect([(html.match(/class="etf" data-sheet="MeinETF"/g) || []).length, html.includes('data-sheet="MeinETF" data-layer="trend"'), html.includes('data-sheet="MeinETF" data-layer="high"')].join(), "3,true,true"));
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
-test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0,80 red"); });
-test("Angezeigte Zahl und Farbe passen (Angst & Gier 44,6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });
+test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0.80 red"); });
+test("Angezeigte Zahl und Farbe passen (Angst & Gier 44.6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });
 test("Extreme Gier ist gelb, extreme Angst rot", () => expect([80, 20].map((v) => row(C.buildModel(market({ fearGreed: v })), "Angst").level).join(), "yellow,red"));
 
 // Kaufplan
@@ -193,7 +202,7 @@ test("Alte Quittung (extra pro Monat) stört nicht", () => expect(dip(6, { month
 test("ETF-Kurs fehlt, veraltet oder alt: keine Zusatztranche und ehrlicher Text", () => [{ stale: true }, { date: "2027-01-01" }, { high: null }].some((o) => { const p = dip(20, J, D, o); return p.extra || !/nicht geprüft/.test(C.actionReason(p, p.ctx)); }) ? "Signal" : "");
 test("Börse zu: ohne HEUTE", () => expect(dip(6, J, "2027-01-23").title, "ZUKAUFEN"));
 test("Texte: Kaufgrenze auf den Rappen, wie im echten Fall", () => { const o = { price: 157.56, high: 162.38 }, p = dip(0, J, D, o);
-  return expect([/Keine Zusatztranche: ETF 3,0 % unter dem Hoch\. Nächste Stufe: 154,26 CHF \(−5 %\)/.test(C.actionReason(p, p.ctx)), dip(0, J, D, { ...o, price: 154.26 }).extra, dip(0, J, D, { ...o, price: 154.27 }).extra].join(), "true,1,0"); });
+  return expect([/Keine Zusatztranche: ETF 3\.0 % unter dem Hoch\. Nächste Stufe: 154\.26 CHF \(−5 %\)/.test(C.actionReason(p, p.ctx)), dip(0, J, D, { ...o, price: 154.26 }).extra, dip(0, J, D, { ...o, price: 154.27 }).extra].join(), "true,1,0"); });
 test("15.12.2026: Ohne fälligen Kauf nie \"KAUFEN\" und nichts gefüllt", () => { const p = C.buyPlan(act("HOCH", "2026-12-15"), { month: "2026-12" }, "2026-12-15", CALM); return p.pulse || /KAUFEN/.test(p.title) ? `${p.title} ${p.pulse}` : expect(`${p.title}|${p.amount}`, "KAUFLAGE GUT|Heute: nichts tun"); });
 test("Fehlende oder veraltete Daten: kein Kaufsignal", () => [C.buyPlan(null, null, "2027-01-05"), C.buyPlan(act("HOCH", "2026-12-20"), null, "2027-01-05")].some((p) => p.pulse || p.kind !== "none") ? "Signal ohne Daten" : "");
 test("Nie Verkaufen empfehlen", () => ["HOCH", "ABSTIEG", "CRASH", "ERHOLUNG"].some((p) => !C.buyReason(act(p, "2027-01-05")).includes("Nicht verkaufen")) ? "fehlt" : "");
@@ -239,13 +248,13 @@ test("Indikatoren alphabetisch, S&P 500 und Bitcoin zuoberst", () => {
 // 18.12.2026: Schutz misst Put/Call am eigenen 1-Jahres-Schnitt (grün darunter, rot ab 10 % darüber)
 const pcDay = (value, avg1y) => { const m = market({ putCall: value }); m.sentiment.putCall.avg1y = avg1y; m.history = [day({ putCall: value }), day({ putCall: value })]; return C.buildModel(m); };
 const schutz = (value, avg1y) => { const x = pcDay(value, avg1y).signals.find((z) => z.key === "Schutz"); return `${x.level} ${x.range}`; };
-test("Schutz: unter dem Jahresschnitt grün", () => expect(schutz(0.75, 0.764), "green 0,76 - 0,84"));
-test("Schutz: am Jahresschnitt gelb", () => expect(schutz(0.76, 0.764), "yellow 0,76 - 0,84"));
-test("Schutz: 10 % darüber rot", () => expect(schutz(0.84, 0.764), "red 0,76 - 0,84"));
-test("Schutz: ohne Jahresschnitt gelten die alten Grenzen", () => expect(schutz(0.7, null), "yellow 0,60 - 0,80"));
+test("Schutz: unter dem Jahresschnitt grün", () => expect(schutz(0.75, 0.764), "green 0.76 - 0.84"));
+test("Schutz: am Jahresschnitt gelb", () => expect(schutz(0.76, 0.764), "yellow 0.76 - 0.84"));
+test("Schutz: 10 % darüber rot", () => expect(schutz(0.84, 0.764), "red 0.76 - 0.84"));
+test("Schutz: ohne Jahresschnitt gelten die alten Grenzen", () => expect(schutz(0.7, null), "yellow 0.60 - 0.80"));
 test("Schutz: Vortage mit demselben Schnitt, keine falsche Haltefrist", () => expect(pcDay(0.75, 0.764).overall, "green"));
 test("Schutz: Prozent fällt, wenn Put/Call steigt", () => { const p = [0.6, 0.7, 0.8, 0.9, 1.1].map((v) => pcDay(v, 0.764).score.pct); return p.every((v, i) => !i || v <= p[i - 1]) && p[0] > p[4] ? "" : p.join(" "); });
-test("Schutz: Erklärtext nennt die aktuellen Grenzen", () => { const t = row(pcDay(0.75, 0.764), "Put/Call").desc; return t.includes("0,76 - 0,84") && !/0,6\b|0,8\b/.test(t) ? "" : t; });
+test("Schutz: Erklärtext nennt die aktuellen Grenzen", () => { const t = row(pcDay(0.75, 0.764), "Put/Call").desc; return t.includes("0.76 - 0.84") && !/0\.6\b|0\.8\b/.test(t) ? "" : t; });
 test("Kippt wenn: VIX 25 bei rotem Put/Call", () => expect(C.tippingPoint(C.buildModel(market({ vix: 23.5, putCall: 0.8, fearGreed: 32, fruehwarner: fw(2), below200: true }))), "Gesamt wird rot, wenn der VIX auf 25 steigt"));
 test("Fazit-Anfrage auch ohne Daten möglich", () => C.fazitPrompt(C.buildModel({}), "heute").includes("undefined") ? "undefined im Text" : "");
 
@@ -315,7 +324,7 @@ test("Bitcoin-Anzeige: grün / gelb / rot", () => expect([C.btcLight({ below: fa
   C.btcLight({ below: true, confirms: 1 }), C.btcLight({ below: true, confirms: 2 }), C.btcLight(null)].join(), "green,green,yellow,red,none"));
 test("Smiley zeigt Bitcoin-Kurs statt Anzahl Signale", () => {
   const sg = (v) => C.buildModel(market({ quotes: { bitcoin: { value: v } }, fruehwarner: { ...fw(0), bitcoin: btc(false) } })).signals.find((x) => x.key === "Fruehwarner");
-  return expect([46907, 105400, null].map((v) => `${sg(v).src} ${sg(v).btcValue}`).join(" / "), "Bitcoin 46,9k / Bitcoin 105k / 4 Signale ");
+  return expect([46907, 105400, null].map((v) => `${sg(v).src} ${sg(v).btcValue}`).join(" / "), "Bitcoin 46.9k / Bitcoin 105k / 4 Signale ");
 });
 test("Bitcoin-Kurs hat die Farbe der 4. Ampel", () => {
   const lv = (b) => C.buildModel(market({ quotes: { bitcoin: { value: 46907 } }, fruehwarner: { ...fw(0), bitcoin: b } })).signals.find((x) => x.key === "Fruehwarner").btcLevel;

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 10:16";</script>
+<script>const APP_VERSION = "2026-12-27 | 10:48";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -333,6 +333,11 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .phases span[aria-current] { color: var(--text); font-weight: 700; }
 .phases span[aria-current]::before { opacity: 1; }
 .buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
+.push { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+.push__sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; } .push__sw b { min-width: 28px; text-align: left; } .push__sw:disabled { opacity: .6; }
+.push__sw i { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #46505C; transition: background .2s; } .push__sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
+.push__sw[aria-checked="true"] i { background: var(--green); } .push__sw[aria-checked="true"] i::after { left: 23px; }
+.push__ask { display: grid; gap: 8px; } .push__ask label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .push__ask input { font: inherit; font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-inset); color: var(--text); min-width: 0; }
 .buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
 .buy__details summary { color: var(--accent); font-size: 13px; min-height: 32px; display: flex; align-items: center; }
 .buy__details .kv > :nth-child(2) { flex-grow: 0; }
@@ -448,7 +453,7 @@ body:has(.book:not([data-turn="back"]) > #indSheet[data-key="MeinETF"]:not([hidd
 @media (prefers-reduced-motion: reduce) { .header { transition: none; } }
 [data-key="MeinETF"] .isheet__head { padding: 2px 2px 0 12px; } [data-key="MeinETF"] .isheet__head button { width: 44px; height: 40px; }
 .ename { font-size: 16px; line-height: 1.15; } .ecards .enow { align-items: center; gap: 0 8px; flex-wrap: nowrap; white-space: nowrap; }
-.enow b { font-size: 26px; line-height: 1.1; } .enow em { font-size: 15px; } .enow span { flex: 1; text-align: right; font-size: 12.5px; font-weight: 400; line-height: 1.35; color: var(--text-2); }
+.enow b { font-size: 26px; line-height: 1.1; } .enow b small { display: inline; margin: 0 0 0 4px; font-size: 13px; font-weight: 600; color: inherit; } .enow em { font-size: 15px; } .enow span { flex: 1; text-align: right; font-size: 12.5px; font-weight: 400; line-height: 1.35; color: var(--text-2); }
 .eodds { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; } .eodds b { font-size: 13px; white-space: nowrap; } .eodds .odds { flex: 1; height: 22px; } .eodds i { font-style: normal; font-size: 18px; line-height: 1; color: var(--accent); }
 .eact { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 42px; box-sizing: border-box; padding: 5px 10px; font: inherit; text-align: left; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; }
 .eact b { font-size: 14px; white-space: nowrap; } .eact span { font-size: 12.5px; line-height: 1.3; text-align: right; color: var(--text-2); } .eact[data-buy] { border-color: var(--green); background: var(--green); color: #fff; } .eact[data-buy] span { color: #fff; }
@@ -644,8 +649,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
 
 const isNum = (n) => typeof n === "number" && Number.isFinite(n);
 
+// Dezimalpunkt im ganzen Cockpit (27.12.2026), Tausenderstrich wie in der Schweiz üblich
 const fmt = (n, digits = 2) => isNum(n)
-  ? n.toLocaleString("de-CH", { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace(".", ",")
+  ? n.toLocaleString("de-CH", { minimumFractionDigits: digits, maximumFractionDigits: digits })
   : "–";
 
 const fmtPct = (n, digits = 1) => isNum(n) ? (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n), digits) + " %" : "–";
@@ -893,7 +899,7 @@ function lageFundament({ fwLevel, fw, stress, hy }) {
 
 function lageWirtschaft({ sahm, yc }) {
   if (!isNum(sahm) && !isNum(yc)) return { word: "unbekannt", level: "none", why: "Keine Konjunkturdaten." };
-  const why = [isNum(sahm) ? `Rezessionssignal ${fmt(sahm, 2)} (ab 0,5 Rezession)` : "", isNum(yc) ? `Zinskurve ${fmt(yc, 2)} pp${yc < 0 ? " (invertiert)" : ""}` : ""].filter(Boolean).join(", ") + ".";
+  const why = [isNum(sahm) ? `Rezessionssignal ${fmt(sahm, 2)} (ab 0.5 Rezession)` : "", isNum(yc) ? `Zinskurve ${fmt(yc, 2)} pp${yc < 0 ? " (invertiert)" : ""}` : ""].filter(Boolean).join(", ") + ".";
   if (isNum(sahm) && sahm >= T.sahm.red) return { word: "Rezession", level: "red", why };
   if ((isNum(sahm) && sahm >= T.sahm.yellow) || (isNum(yc) && yc < 0)) return { word: "schwächelt", level: "yellow", why };
   return { word: "intakt", level: "green", why };
@@ -1199,7 +1205,7 @@ function buildModel(m) {
   const groups = [
     { id: "boerse", name: "Börse: Wie nervös?", rows: [
       row("VIX", fmt(vix, 1), level(vix, T.vix), "Angst-Index: erwartete Schwankung des S&P 500. Unter 20 ruhig, über 25 Stress.", trend(vix, s.vix?.prev), "vix"),
-      row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0,95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
+      row("VIX-Kurve", fmt(vixRatio, 2), level(vixRatio, T.vixCurve), "VIX geteilt durch den 3-Monats-VIX. Bis 0.95 entspannt, über 1 ist die kurzfristige Angst grösser als die längerfristige: typisch für Panik.", null, "vixCurve"),
       row("Angst & Gier", isNum(fg) ? `${Math.round(fg)} / 100` : "–", fearGreedLevel(fg), "CNN-Stimmungsbarometer aus sieben Faktoren. Grün von 45 bis 55, unter 25 rot, sonst gelb.", trend(fg, s.fearGreed?.prev, true), "fearGreed"),
       row("Put/Call", fmt(s.putCall?.value, 2), level(putCall, pcLim), `Absicherungen im Verhältnis zu Wetten auf steigende Kurse (5-Tage-Schnitt). ${isNum(pcAvg) ? `Verglichen mit dem Schnitt des letzten Jahres (${fmt(pcLim.yellow, 2)}): darunter` : `Unter ${fmt(pcLim.yellow, 2)}`} ruhig, ${fmt(pcLim.yellow, 2)} - ${fmt(pcLim.red, 2)} vorsichtig, ab ${fmt(pcLim.red, 2)}${isNum(pcAvg) ? " (10 % darüber)" : ""} nervös: Die Anleger rechnen mit Verlusten.`, trend(s.putCall?.value, s.putCall?.prev)),
       row("Marktphase", mp ? MPHASE[mp.code].label : "–", mp ? MPHASE[mp.code].level : "none", PHASE_DESC, null, m.action?.chart ? "sp500" : null),
@@ -1212,7 +1218,7 @@ function buildModel(m) {
       row("Bitcoin 7 / 30 Tage", `${fmtPct(q.bitcoin?.pct7d, 0)} / ${fmtPct(q.bitcoin?.pct30d, 0)}`, bitcoinLevel(q.bitcoin), `Fiebermesser für Risikolust. Der schlechtere der beiden Werte bestimmt die Farbe. Seit gestern: ${fmtPct(q.bitcoin?.changePct)}. Kurs: ${fmt(q.bitcoin?.value, 0)} USD.`, trend(q.bitcoin?.value, q.bitcoin?.prev, true), "bitcoin"),
     ]},
     { id: "wirtschaft", name: "Wirtschaft: Hält sie?", rows: [
-      row("Rezessionssignal", fmt(macro.sahm?.value, 2), level(rd(macro.sahm?.value, 2), T.sahm), "Sahm-Regel: Anstieg der US-Arbeitslosigkeit gegenüber dem Tief der letzten 12 Monate. Ab 0,5 Rezession wahrscheinlich. Monatlich.", trend(macro.sahm?.value, macro.sahm?.prev), "sahm"),
+      row("Rezessionssignal", fmt(macro.sahm?.value, 2), level(rd(macro.sahm?.value, 2), T.sahm), "Sahm-Regel: Anstieg der US-Arbeitslosigkeit gegenüber dem Tief der letzten 12 Monate. Ab 0.5 Rezession wahrscheinlich. Monatlich.", trend(macro.sahm?.value, macro.sahm?.prev), "sahm"),
       row("Zinskurve 10J–2J", isNum(r.yieldCurve?.value) ? fmtPct(r.yieldCurve.value, 2).replace(" %", " pp") : "–", level(r.yieldCurve?.value, T.yieldCurve), "Unter 0 ist die Kurve invertiert, historisch ein Rezessionsvorbote.", trend(r.yieldCurve?.value, r.yieldCurve?.prev, true)),
     ]},
     { id: "erholung", name: "Erholungs-Radar: Boden in Sicht?", rows: [
@@ -1227,7 +1233,7 @@ function buildModel(m) {
       row("Gold", isNum(q.gold?.value) ? `${fmt(q.gold.value, 0)} USD · ${fmtPct(goldDiff)}` : "–", level(isNum(goldDiff) ? Math.abs(goldDiff) : null, T.gold), "Sicherer Hafen (Future, Unze). Prozent = Abstand zum 50-Tage-Schnitt. Starker Anstieg = Flucht in Sicherheit, starker Fall = Notverkäufe. Ab ±3 % gelb, ab ±7 % rot.", trend(q.gold?.value, q.gold?.prev, true)),
       row("Shiller-KGV", isNum(m.valuation?.value) ? fmt(m.valuation.value, 1) : "–", level(rd(m.valuation?.value, 1), T.cape), "Wie teuer sind US-Aktien, gemessen am Gewinn der letzten 10 Jahre? Mittelwert seit 1990: 26. Ab 30 gelb = teuer, ab 35 rot = sehr teuer. Kein Kauf- oder Verkaufssignal: Teuer kann jahrelang teuer bleiben. Es dämpft aber die Erwartung für die nächsten 10 Jahre."),
       row("US-Rendite 10 J", isNum(r.us10y?.value) ? fmt(r.us10y.value, 2) + " %" : "–", level(rd(r.us10y?.value, 2), T.us10y),
-        "Rendite 10-jähriger US-Staatsanleihen. Börsen-Faustregel: ab 5 % werden Anleihen eine echte Alternative zu Aktien. Gelb ab 4,75 %, rot ab 5 %. Zählt nicht, weil ein Test 1962–2026 danach kein erhöhtes Crash-Risiko zeigt.",
+        "Rendite 10-jähriger US-Staatsanleihen. Börsen-Faustregel: ab 5 % werden Anleihen eine echte Alternative zu Aktien. Gelb ab 4.75 %, rot ab 5 %. Zählt nicht, weil ein Test 1962–2026 danach kein erhöhtes Crash-Risiko zeigt.",
         trend(r.us10y?.value, r.us10y?.prev, false, 0.5), "us10y"),
       row("Öl (WTI)", isNum(q.oil?.value) ? `${fmt(q.oil.value, 2)} USD · ${fmtPct(oilDiff)}` : "–", level(isNum(oilDiff) ? Math.abs(oilDiff) : null, T.oil), "Spiegel der globalen Energienachfrage. Prozent = Abstand zum 1-Jahres-Schnitt. Ab ±20 % gelb, ab ±35 % rot.", trend(q.oil?.value, q.oil?.prev, oilDiff < 0)),
     ]},
@@ -1389,7 +1395,7 @@ REGELN:
 - Übernimm die Wochentage von oben. Hat sich ein Wert seit dem Vortag verbessert, sage das auch.
 - Die Texte müssen zu TON passen: Nur bei KEINE darfst du sagen, dass die Nachrichten ein Thema nicht erklären. Bei SCHLECHT und Stress im Cockpit passen beide zusammen. Wirf den Medien nie vor, etwas zu verschweigen.
 - Natürliche Sätze wie von einem guten Journalisten, jeder Satz mit einem Gedanken. Keine Aufzählung von Werten.
-- Zahlen immer als Ziffern (z. B. 0,6 %), nie in Worten.
+- Zahlen immer als Ziffern (z. B. 0.6 %, mit Punkt), nie in Worten.
 - Keine Verhaltenstipps wie „Ruhe bewahren“, kein Kauf- oder Verkaufsrat, keine Kursprognose, keine Floskeln.
 - Schweizer Rechtschreibung: ä, ö, ü, nie ß. Kein Markdown.
 - EINSTEIGER: 4 kurze Sätze (1 pro Abschnitt) in Alltagssprache, wenige Zahlen und jede kurz erklärt, keine Fachwörter (auch nicht VIX, MOVE, Kreditaufschlag, 50-Tage-Schnitt).
@@ -1422,6 +1428,7 @@ PROFI 4: …`;
 const JARGON = /(^|[^\p{L}])(VIX|MOVE|Put\/Call|Spreads?|Kreditaufschl\p{L}*|Volatilität|Small Caps?|\d+-Tage-\p{L}+|Indikator\p{L}*|Frühwarner\p{L}*)(?!\p{L})/iu;
 const ADVICE = /(^|[^\p{L}])(kaufe?n?|verkaufe?n?|nachkaufen|zukaufen|einsteigen|aussteigen)(?!\p{L})/iu;
 const REF = /\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;
+const dotNumbers = (s) => s.replace(/(\d),(\d{1,2})(?!\d)/g, "$1.$2");   // Gemini schreibt manchmal ein Komma
 const numbersIn = (s) => s.match(/\d+(?:[.,]\d+)?/g) || [];
 const invalidAnswer = (why) => { throw Object.assign(new Error(why), { invalid: true }); };
 
@@ -1433,7 +1440,7 @@ function checkFacts(text, data, newsCount, extra = "") {
   const known = new Set(numbersIn(`${data.cockpit}\n${data.titles}\n${extra}`).map((x) => x.replace(".", ",")));
   const odd = numbersIn(clean.replace(REF, "")).find((x) => !known.has(x.replace(".", ",")));
   if (odd) invalidAnswer(`unbekannte Zahl ${odd}`);
-  return { text: clean, refs };
+  return { text: dotNumbers(clean), refs };
 }
 
 // Abschnitte des Fazits, in dieser Reihenfolge
@@ -1472,7 +1479,7 @@ function parseFazit(text, data, newsCount) {
 function parseAnswer(text, data, newsCount, question) {
   const m = text.match(/^\W*ART\W*:\W*(MARKT|ALLGEMEIN)\b[^\n]*\n+\W*ANTWORT\W*:\s*([\s\S]+)$/i);
   if (!m || m[2].length > 1500) invalidAnswer("Format");
-  if (m[1].toUpperCase() === "ALLGEMEIN") return { general: true, text: m[2].replace(/ß/g, "ss").replace(REF, "").trim(), refs: [] };
+  if (m[1].toUpperCase() === "ALLGEMEIN") return { general: true, text: dotNumbers(m[2].replace(/ß/g, "ss").replace(REF, "").trim()), refs: [] };
   return { general: false, ...checkFacts(m[2].trim(), data, newsCount, question) };
 }
 
@@ -1826,6 +1833,19 @@ function etfSum(buys, price) {
   const n = buys.reduce((s, b) => s + b.n, 0), paid = buys.reduce((s, b) => s + b.n * b.p + ETF_FEE, 0);
   return { n, paid, value: n * price, gain: n * price - paid, pct: (n * price / paid - 1) * 100, avg: paid / n };
 }
+// Gewinn seit start: heutiger Wert minus Wert am Start minus Käufe danach. Prozent auf Startwert plus Käufe (27.12.2026)
+function etfPnl(buys, rows, price, start) {
+  const held = buys.filter((b) => b.d <= start).reduce((s, b) => s + b.n, 0), p0 = etfPriceAt(rows, start)?.price;
+  if (held && !p0) return null;                        // Kurs am Start fehlt
+  const base = held ? held * p0 : 0, add = buys.filter((b) => b.d > start).reduce((s, b) => s + b.n * b.p + ETF_FEE, 0);
+  const gain = buys.reduce((s, b) => s + b.n, 0) * price - base - add;
+  return { gain, pct: gain / (base + add) * 100 };
+}
+function etfStats(buys, rows, price, day) {            // [Zeitraum, Ich, ETF in %]
+  const year = Number(day.slice(0, 4)), first = buys[0].d, ago = day.slice(5) === "02-29" ? `${year - 1}-02-28` : `${year - 1}${day.slice(4)}`;
+  const etf = (d) => { const p = etfPriceAt(rows, d)?.price; return p ? (price / p - 1) * 100 : null; };
+  return [[String(year), `${year - 1}-12-31`], ["1 Jahr", ago], ["seit Einstieg", first]].map(([label, d], i) => [label, etfPnl(buys, rows, price, i === 2 ? "" : d), etf(d)]);
+}
 // Steuerjahr: Ertrag für Anteile am 30. Juni, Vermögen für Anteile am 31. Dezember. est = amtliche Zahl fehlt noch
 function etfTax(buys, year, price) {
   const held = (d) => buys.filter((b) => b.d <= d).reduce((s, b) => s + b.n, 0), own = ETF_TAX[year], last = ETF_TAX[Math.max(...Object.keys(ETF_TAX).map(Number))];
@@ -1893,7 +1913,8 @@ function oddsWord(o, all) {   // Schlüssel für Pfeil und Text
 }
 const ODDS_TEXT = { hoch: ["besser als im Durchschnitt", "var(--green)"], gleich: ["wie im Durchschnitt", "var(--yellow)"], runter: ["schlechter als im Durchschnitt", "var(--red)"] };
 const oddsArrow = (k) => `<svg class="oarrow" viewBox="0 0 20 20" aria-hidden="true"><path d="${{ hoch: "M10 3 18 17H2z", gleich: "M17 10 3 18V2z", runter: "M10 17 2 3h16z" }[k]}" fill="${ODDS_TEXT[k][1]}" stroke="${ODDS_TEXT[k][1]}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;   // Dreieck in Ampelfarbe wie unter den Smileys
-const kilo = (v) => Math.round(v) >= 1000 ? `${fmt(v / 1000, 1)}k` : fmt(v, 0);   // ab tausend in k (27.12.2026)
+// Kurzform: 355 · 1,3k · 49,1k · 110k · 1,26 Mio (27.12.2026)
+const kilo = (v) => Math.round(v) < 1000 ? fmt(v, 0) : v < 99950 ? `${fmt(v / 1000, 1)}k` : v < 999500 ? `${fmt(v / 1000, 0)}k` : `${fmt(v / 1e6, 2)}\u00a0Mio`;
 // Kurse, bei denen die Trendphase wechselt, in Kurzform
 function etfNext(ph) {
   const leg = ph.chart.filter((r) => r[0] >= ph.since).map((r) => r[1]), lo = Math.min(...leg), hi = Math.max(...leg);
@@ -1931,7 +1952,7 @@ function etfPage(model) {
   e.dataset.level = s ? (s.gain >= 0 ? "green" : "red") : "none"; e.dataset.key = "MeinETF";
   e.innerHTML = `<div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small>(${ETF_NAME[1]})</small></span><button type="button" data-sheet-close aria-label="Zurückblättern">✕</button></div>
   <div class="ecards">
-  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))} CHF</b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
+  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
   ${act.buy ? `<button type="button" class="eact" data-buy data-etf="add">` : '<div class="eact">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "</button>" : "</div>"}
   ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen">${oddsArrow(ow)}<b>3\u00a0Monate</b><span class="odds">${["--green", "--neutral", "--red"].map((c, i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]}\u00a0%</span>`).join("")}</span><i aria-hidden="true">›</i></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
@@ -1940,6 +1961,8 @@ function etfPage(model) {
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
   ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
   ${s ? "" : etfForm(hit, addBtn)}
+  ${s ? `<section class="eblock"><h3><span>Gewinn und Verlust</span><small>Einstieg ${ddmmyy(buys[0].d)}</small></h3>
+    <table class="num"><tr><th></th><th>Ich CHF</th><th>Ich %</th><th>ETF %</th></tr>${etfStats(buys, rows, price, w.date || zurichToday()).map(([l, r, q]) => `<tr><td>${l}</td>${r ? `<td class="${r.gain >= 0 ? "up" : "dn"}">${r.gain >= 0 ? "+" : "−"}${kilo(Math.abs(r.gain))}</td>${col(r.pct)}` : "<td>–</td><td>–</td>"}${isNum(q) ? col(q) : "<td>–</td>"}</tr>`).join("")}</table></section>` : ""}
   ${ph && turn ? `<section class="eblock"><h3><span style="color:${P.color}">${P.label} ${signed((price / turn[1] - 1) * 100, 1)}\u00a0%</span><small>seit ${up ? "Tief" : "Hoch"} ${ddmmyy(turn[0])}</small></h3>
     ${w.moves?.length ? `<table class="num"><tr><th>in %</th><th>ETF</th><th>Börse</th><th>Dollar</th></tr>${w.moves.map((r) => `<tr><td>${esc(r[0])}</td>${col(r[1])}${isNum(r[2]) ? col(r[2]) + col(r[3]) : "<td>–</td><td>–</td>"}</tr>`).join("")}</table>` : ""}
     <p>Wechsel: ${etfNext(ph)}</p>
@@ -2318,9 +2341,9 @@ const CHARTS = {
   us10y: (m) => {
     const v = m.rates?.us10y?.value, lv = level(rd(v, 2), T.us10y);
     return { title: "US-Rendite 10 J · %", rows: m.rates?.us10y?.chart, digits: 2,
-      lines: [[T.us10y.yellow, "var(--yellow)", "dashed", "4,75"], [T.us10y.red, "var(--red)", "dashed", "5"]],
+      lines: [[T.us10y.yellow, "var(--yellow)", "dashed", "4.75"], [T.us10y.red, "var(--red)", "dashed", "5"]],
       level: lv,
-      text: `Rendite ${fmt(v, 2)} %: ${{ green: "unter 4,75 %", yellow: "nahe an 5 % (4,75 - 5)", red: "über 5 %, Anleihen werden zur Alternative zu Aktien" }[lv] || "keine Daten"}. `
+      text: `Rendite ${fmt(v, 2)} %: ${{ green: "unter 4.75 %", yellow: "nahe an 5 % (4.75 - 5)", red: "über 5 %, Anleihen werden zur Alternative zu Aktien" }[lv] || "keine Daten"}. `
         + "Nur Anzeige: Nach den Durchbrüchen über 5 % (1966, 1967, 2006, 2007, 2026) folgte kein Crash." };
   },
   vix: (m) => {
@@ -2345,7 +2368,7 @@ const CHARTS = {
     const rows = h.chart || [];
     const above = isNum(h.value) && isNum(h.sma50) && h.value > h.sma50;
     return { title: "Credit Spreads · 1 Jahr · %", rows, avg: "50-Tage-Schnitt", avgBold: true, digits: 2,
-      lines: [[T.hySpread.yellow, "var(--yellow)", "dashed", "3,5"]].concat(rows.some((r) => r[1] > 4) ? [[T.hySpread.red, "var(--red)", "dashed", "5"]] : []),
+      lines: [[T.hySpread.yellow, "var(--yellow)", "dashed", "3.5"]].concat(rows.some((r) => r[1] > 4) ? [[T.hySpread.red, "var(--red)", "dashed", "5"]] : []),
       level: above ? "red" : "green",
       text: `Aufschlag ${fmt(h.value, 2)} %, ${above ? "über" : "unter"} dem 50-Tage-Schnitt (${fmt(h.sma50, 2)} %): `
         + `Frühwarner Kredit ${above ? "rot. Der Stress im Kreditmarkt steigt." : "grün."}` };
@@ -2369,10 +2392,10 @@ Object.assign(CHARTS, {
     const v = isNum(c.vix) && c.vix3m > 0 ? c.vix / c.vix3m : null;
     const lvl = level(rd(v, 2), T.vixCurve);
     return { title: "VIX-Kurve (VIX ÷ VIX3M) · 1 Jahr", rows: c.chart, digits: 2,
-      lines: [[T.vixCurve.yellow, "var(--green)", "dashed", "0,95"], [T.vixCurve.red, "var(--red)", "dashed", "1"]],
+      lines: [[T.vixCurve.yellow, "var(--green)", "dashed", "0.95"], [T.vixCurve.red, "var(--red)", "dashed", "1"]],
       level: lvl,
       text: `Quotient ${fmt(v, 2)}: ${{ green: "entspannt.", yellow: "nervös, aber keine Panik.", red: "Panik, die kurzfristige Angst ist grösser als die für die nächsten 3 Monate." }[lvl] || "keine Daten."} `
-        + "Bis 0,95 zählt er im Erholungs-Radar als entspannt." };
+        + "Bis 0.95 zählt er im Erholungs-Radar als entspannt." };
   },
   stress: (m) => {
     const x = m.macro?.stress || {};
@@ -2400,10 +2423,10 @@ Object.assign(CHARTS, {
     const x = m.macro?.sahm || {};
     const lvl = level(rd(x.value, 2), T.sahm);
     return { title: "Rezessionssignal (Sahm-Regel) · 3 Jahre", rows: x.chart, digits: 2,
-      lines: [[T.sahm.yellow, "var(--yellow)", "dashed", "0,3"], [T.sahm.red, "var(--red)", "dashed", "0,5"]],
+      lines: [[T.sahm.yellow, "var(--yellow)", "dashed", "0.3"], [T.sahm.red, "var(--red)", "dashed", "0.5"]],
       level: lvl,
       text: `Wert ${fmt(x.value, 2)} (Stand ${x.date ? MONTH_NAME[x.date.slice(5, 7)] + " " + x.date.slice(2, 4) : "–"}): ${{ green: "kein Rezessionssignal.", yellow: "die Arbeitslosigkeit steigt, noch kein Signal.", red: "Rezessionssignal: grosse Rückgänge dauern dann meist länger." }[lvl] || "keine Daten."} `
-        + "Ab 0,5 gilt eine Rezession als wahrscheinlich. Fehlalarme kommen vor: Im August 2024 lag sie bei 0,57, ohne dass eine Rezession folgte." };
+        + "Ab 0.5 gilt eine Rezession als wahrscheinlich. Fehlalarme kommen vor: Im August 2024 lag sie bei 0.57, ohne dass eine Rezession folgte." };
   },
 });
 const MONTH_NAME = { "01": "Jan", "02": "Feb", "03": "Mär", "04": "Apr", "05": "Mai", "06": "Jun", "07": "Jul", "08": "Aug", "09": "Sep", "10": "Okt", "11": "Nov", "12": "Dez" };
@@ -2768,7 +2791,8 @@ const PANELS = {
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
-      ${buyButtonRow(p)}`;
+      ${buyButtonRow(p)}
+      ${pushRow()}`;
   },
 
   ind(model) {
@@ -2779,6 +2803,42 @@ const PANELS = {
 
 
 };
+
+// Push ein/aus (27.12.2026). Der Schalter schreibt «ein» oder «aus» in den Kanal «<Name>-schalter» bei ntfy, der nächste Datenlauf
+// liest ihn (scripts/notify.py) und merkt sich die Stellung in data/notify.json. Der Kanalname steht nur in diesem Browser.
+const PUSH_KEY = "pushTopic";
+const push = { muted: null, busy: false, ask: false, note: "" };
+const pushTopic = (s) => { const t = String(s || "").trim().replace(/\/+$/, "").split("/").pop(); return /^[-_A-Za-z0-9]{1,55}$/.test(t) ? t : ""; };
+const loadPush = () => fetchJSON(`data/notify.json?t=${Date.now()}`).then((s) => { push.muted = Boolean(s?.muted); });
+function pushRow() {
+  if (push.muted === null && !push.load) push.load = loadPush().catch(() => {}).then(() => { if (ui.tab === "action" && model) renderPanel(model); });
+  const on = push.muted === false;
+  return `<div class="push"><span>Push-Meldungen</span><button type="button" class="push__sw" role="switch" aria-checked="${on}" aria-label="Push-Meldungen" data-action="push"${push.busy || push.muted === null ? " disabled" : ""}><i></i><b>${push.busy ? "…" : push.muted === null ? "–" : on ? "Ein" : "Aus"}</b></button></div>
+    ${push.ask ? `<form class="push__ask" data-push-form><label>Name deines Kanals in der ntfy-App (nur einmal nötig)<input name="topic" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="buy__btn">Speichern</button></form>` : ""}
+    ${push.note ? `<p class="muted fs13" role="status">${esc(push.note)}</p>` : ""}`;
+}
+async function togglePush() {
+  const topic = pushTopic(store.get(PUSH_KEY)), want = !push.muted;   // want = nachher ausgeschaltet
+  const show = (o) => { Object.assign(push, o); if (ui.tab === "action" && model) renderPanel(model); };
+  if (!topic) { show({ ask: true, note: "" }); return; }
+  show({ busy: true, ask: false, note: "Wird umgestellt, das dauert 1 bis 3 Minuten." });
+  try {
+    const r = await fetch(`https://ntfy.sh/${topic}-schalter`, { method: "POST", body: want ? "aus" : "ein" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (CONFIG.refreshUrl) await fetch(CONFIG.refreshUrl, { method: "POST" });   // Datenlauf starten, er liest den Schalter
+    for (let i = 0; i < 20 && push.muted !== want; i++) { await new Promise((r) => setTimeout(r, push.wait || 15000)); await loadPush().catch(() => {}); }
+    const ok = push.muted === want;
+    if (!ok) store.set(PUSH_KEY, null);                                           // falscher Name: beim nächsten Mal neu fragen
+    show({ busy: false, note: ok ? "" : "Hat nicht geklappt. Stimmt der Kanalname? Tippe nochmals auf den Schalter." });
+  } catch { show({ busy: false, note: "Keine Verbindung. Bitte später nochmals versuchen." }); }
+}
+document.addEventListener("submit", (ev) => {
+  const f = ev.target.closest("[data-push-form]"); if (!f) return;
+  ev.preventDefault();
+  const t = pushTopic(f.topic.value);
+  if (!t) { push.note = "Der Name darf nur Buchstaben, Zahlen, - und _ enthalten."; renderPanel(model); return; }
+  store.set(PUSH_KEY, t); togglePush();
+});
 
 // Bollinger-Bänder (früher eigener Tab): Detail im Tab Action, Zeile Kurs
 function bollDetail(model) {
@@ -3002,6 +3062,7 @@ function bindEvents() {
     }
     if (ev.target.closest("[data-sheet-close]")) { leavePage(false); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
+    if (ev.target.closest("[data-action='push']")) { togglePush(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];

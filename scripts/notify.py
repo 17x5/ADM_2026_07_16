@@ -4,15 +4,18 @@ Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
   1. Marktphase wechselt (S&P 500, 8 % Mindestbewegung); Gewitter erscheint / verschwindet
   2. Frühwarner wird rot / ist nicht mehr rot
   3. Erholungs-Radar wird grün / ist nicht mehr grün
-  4. Schock: VWRA ±3 % zum Vortagesschluss (höchstens 1× pro Kurstag)
+  4. Grosse Tagesbewegung: VWRA und S&P 500 je ±2 % zum Vortag, danach bei ±4 %, ±6 % … (jede Stufe 1× pro Tag und Richtung)
   5. Serie: VWRA ±5 % innert 5 Handelstagen (erst wieder, wenn die Bedingung einmal weg war)
   6. Zukauf-Stufen: VWRA alle 5 % unter dem Hoch, ohne Untergrenze (jede Stufe 1×, bis zum neuen Hoch)
   7. Neues Hoch nach einer Korrektur von mindestens 10 %
   8. 200-Tage-Linie: Seitenwechsel, bestätigt durch 2 Schlusskurse
   9. Kursschub: S&P 500 +6 % in 10 Handelstagen nach einem Rücksetzer (1× pro Signal, nur Schlusskurse)
+ 10. Kauftag: Monatstranche, 1× pro Monat am Morgen (27.12.2026)
 
 Gegen Flattern: Ein neuer Zustand zählt erst, wenn er 2 Läufe hintereinander hält (Regel 8: 2 Schlusskurse).
 Alle Ereignisse eines Laufs kommen gebündelt in EINER Meldung.
+Schalter im Cockpit (Tab Action, 27.12.2026): schreibt «ein» oder «aus» in den Kanal «<NTFY_TOPIC>-schalter». Hier wird er
+gelesen und in data/notify.json gemerkt. Ausgeschaltet läuft alles weiter mit, damit nach dem Einschalten nichts nachkommt.
 Kanal: GitHub-Secret NTFY_TOPIC. Fehlt es, werden die Meldungen nur ausgegeben.
 Start: python scripts/notify.py
 """
@@ -20,9 +23,11 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from update_market import six_trading_day
 
 MARKET_FILE = Path("data/market.json")
 STATE_FILE = Path("data/notify.json")
@@ -31,7 +36,9 @@ NTFY_URL = "https://ntfy.sh/"
 TZ = ZoneInfo("Europe/Zurich")
 
 CONFIRM_RUNS = 2            # so viele Läufe muss ein neuer Zustand halten
-SHOCK_PCT = 3.0             # Regel 4
+MOVE_PCT = 2.0              # Regel 4: Stufen in Prozent pro Tag
+BUY_DAY, BUY_FIRST = 5, "2027-01"   # Regel 10: wie BUY.day und BUY.firstMonth im Cockpit
+BUY_HOUR, BUY_LATE = 8, 3    # ab 8 Uhr; fiel der Lauf aus, bis 3 Tage später
 SERIE_PCT = 5.0             # Regel 5
 SERIE_DAYS = 5              # Regel 5: Handelstage
 DD_STEP = 5                 # Regel 6: Stufen in Prozent unter dem Hoch, wie BUY.stepPct im Cockpit
@@ -58,7 +65,7 @@ def erholung_level(er: dict | None) -> str:
 
 
 def fmt(x: float, n: int = 1) -> str:
-    return f"{x:.{n}f}".replace(".", ",")
+    return f"{x:.{n}f}"
 
 
 def pct(x: float) -> str:
@@ -88,6 +95,10 @@ def observe(m: dict, now: datetime) -> dict:
     if us.get("value") is not None:                        # US-Rendite 10 J über/unter 5 % (22.12.2026)
         obs["us10y"], obs["us10yVal"] = "above" if us["value"] >= 5 else "below", us["value"]
 
+    sp = (m.get("quotes") or {}).get("sp500") or {}
+    if sp.get("changePct") is not None and sp.get("date") and sp.get("value"):
+        obs["spMove"] = (sp["changePct"], sp["date"], f"{sp['value']:,.0f}".replace(",", "'"))
+
     w = (m.get("etfs") or {}).get("world") or {}
     if w.get("price") is None or w.get("stale"):
         return obs
@@ -96,8 +107,7 @@ def observe(m: dict, now: datetime) -> dict:
 
     chg = w.get("changePct")
     if chg is not None:
-        obs["shock"] = "up" if chg >= SHOCK_PCT else "down" if chg <= -SHOCK_PCT else "no"
-        obs["chg"] = chg
+        obs["etfMove"] = (chg, day, f"{fmt(price, 2)} CHF")
 
     chart = w.get("chart") or []
     past = [r for r in chart if r[0] < day and r[1] is not None]
@@ -146,10 +156,53 @@ def confirm(state: dict, key: str, value) -> tuple[bool, object]:
     return True, old
 
 
+# ── Regel 4: grosse Tagesbewegung in 2-%-Stufen ───────────────
+def big_move(state: dict, key: str, name: str, move: tuple, now: datetime) -> tuple[str, int] | None:
+    chg, day, price = move
+    pend, sent = state.setdefault("pending", {}), state.setdefault("sent", {})
+    stage, side = int(abs(chg) / MOVE_PCT + 1e-9) * int(MOVE_PCT), "up" if chg > 0 else "down"
+    done = sent.get(key) if isinstance(sent.get(key), dict) and sent[key].get("day") == day else {"day": day}
+    if stage <= done.get(side, 0):
+        pend.pop(key, None)
+        return None
+    p = pend.get(key) or {}
+    runs = p["runs"] + 1 if p.get("day") == day and p.get("side") == side else 1
+    if runs < CONFIRM_RUNS:
+        pend[key] = {"side": side, "runs": runs, "day": day}
+        return None
+    pend.pop(key, None)
+    sent[key] = {**done, side: stage}
+    when = "heute" if day == now.strftime("%Y-%m-%d") else f"am {day[8:]}.{day[5:7]}."
+    return f"{'📈' if side == 'up' else '📉'} {name} {pct(chg)} {when} ({price})", (5 if side == "down" else 4) if stage >= 4 else 3
+
+
+# ── Regel 10: Kauftag ─────────────────────────────────────────
+def buy_day(month: str) -> date:
+    d = date.fromisoformat(f"{month}-{BUY_DAY:02d}")
+    while not six_trading_day(d):
+        d = date.fromordinal(d.toordinal() + 1)
+    return d
+
+
+def buy_line(state: dict, now: datetime, price: float | None) -> tuple[str, int] | None:
+    month, sent = now.strftime("%Y-%m"), state.setdefault("sent", {})
+    if month < BUY_FIRST or sent.get("buy") == month or now.hour < BUY_HOUR:
+        return None
+    late = (now.date() - buy_day(month)).days
+    if not 0 <= late <= BUY_LATE:
+        return None
+    sent["buy"] = month
+    when = "Heute ist Kauftag" if late == 0 else f"Kauftag war am {buy_day(month):%d.%m.}"
+    return f"🛒 {when}: 1 Tranche kaufen" + (f" (letzter Kurs {fmt(price, 2)} CHF)" if price else ""), 4
+
+
 # ── Regeln ────────────────────────────────────────────────────
 def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
     """Gibt die Meldungszeilen zurück: (Text, Priorität 3–5). Ändert state."""
     obs, lines = observe(m, now), []
+    buy = buy_line(state, now, obs.get("price"))
+    if buy:
+        lines.append(buy)
 
     if "phase" in obs:
         changed, old = confirm(state, "phase", obs["phase"])
@@ -185,22 +238,10 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
             sent["thrust"] = obs["thrust"]
             lines.append((f"🚀 Kursschub: S&P 500 {pct(obs['thrustPct'])} in 10 Handelstagen – es geht vorwärts (Wende noch nicht sicher)", 4))
 
-    if "shock" in obs:
-        # höchstens 1× pro Kurstag; zählt erst, wenn er 2 Läufe hält
-        val, day = obs["shock"], obs["day"]
-        pend, sent = state.setdefault("pending", {}), state.setdefault("sent", {})
-        if val == "no" or sent.get("shock") == day:
-            pend.pop("shock", None)
-        else:
-            p = pend.get("shock")
-            runs = p["runs"] + 1 if p and p["value"] == val and p.get("day") == day else 1
-            if runs >= CONFIRM_RUNS:
-                pend.pop("shock", None)
-                sent["shock"] = day
-                lines.append((f"{'📈' if val == 'up' else '📉'} VWRA {pct(obs['chg'])} heute ({fmt(obs['price'], 2)} CHF)",
-                              5 if val == "down" else 4))
-            else:
-                pend["shock"] = {"value": val, "runs": runs, "day": day}
+    for key, name in (("etfMove", "Mein ETF"), ("spMove", "S&P 500")):
+        line = big_move(state, key, name, obs[key], now) if key in obs else None
+        if line:
+            lines.append(line)
 
     if "serie" in obs:
         changed, _ = confirm(state, "serie", obs["serie"])
@@ -257,6 +298,22 @@ def send(topic: str, lines: list[tuple[str, int]]) -> None:
         r.read()
 
 
+def read_switch(topic: str, state: dict) -> str | None:
+    """Letzte Stellung des Schalters im Cockpit. Gibt «ein» oder «aus» zurück, wenn sie neu ist."""
+    with urllib.request.urlopen(f"{NTFY_URL}{topic}-schalter/json?poll=1&since=all", timeout=20) as r:
+        return apply_switch(r.read().decode("utf-8"), state)
+
+
+def apply_switch(text: str, state: dict) -> str | None:
+    msgs = [json.loads(x) for x in text.splitlines() if x.strip()]
+    msgs = [x for x in msgs if x.get("event") == "message" and x.get("message") in ("ein", "aus") and x.get("time", 0) > state.get("switchAt", 0)]
+    if not msgs:
+        return None
+    last = max(msgs, key=lambda x: x["time"])
+    was, state["switchAt"], state["muted"] = bool(state.get("muted")), last["time"], last["message"] == "aus"
+    return last["message"] if state["muted"] != was else None
+
+
 def main() -> int:
     m = json.loads(MARKET_FILE.read_text(encoding="utf-8"))
     try:
@@ -265,7 +322,14 @@ def main() -> int:
         state = {}
     lines = evaluate(m, state, datetime.now(TZ))
     topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if lines:
+    try:
+        if topic and read_switch(topic, state) == "ein":
+            lines.append(("🔔 Push-Meldungen sind wieder eingeschaltet", 3))
+    except Exception as e:                                # Schalter nicht lesbar: letzte Stellung gilt weiter
+        print(f"Schalter nicht gelesen: {e}", file=sys.stderr)
+    if lines and state.get("muted"):
+        print("Push ist ausgeschaltet, nicht verschickt:\n" + "\n".join(t for t, _ in lines))
+    elif lines:
         print("Meldung:\n" + "\n".join(t for t, _ in lines))
         if topic:
             try:
