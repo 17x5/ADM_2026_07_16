@@ -128,7 +128,6 @@ PROFI 4: …`;
 }
 
 // Antwort einlesen und prüfen. Unbrauchbares wird nie angezeigt.
-const JARGON = /(^|[^\p{L}])(VIX|MOVE|Put\/Call|Spreads?|Kreditaufschl\p{L}*|Volatilität|Small Caps?|\d+-Tage-\p{L}+|Indikator\p{L}*|Frühwarner\p{L}*)(?!\p{L})/iu;
 const ADVICE = /(^|[^\p{L}])(kaufe?n?|verkaufe?n?|nachkaufen|zukaufen|einsteigen|aussteigen)(?!\p{L})/iu;
 const REF = /\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;
 // Schreibweise vereinheitlichen: 3,5 → 3.5 und 7,431 → 7'431
@@ -166,7 +165,7 @@ function parseFazit(text, data, newsCount) {
   const block = (key) => text.match(new RegExp(`^\\W*${key}\\W*:\\s*([\\s\\S]*?)(?=^\\W*(?:TON|EINSTEIGER|ERFAHREN|PROFI)\\W*:|(?![\\s\\S]))`, "m"))?.[1].replace(/\*\*/g, "").trim() || "";
   const label = new RegExp(`^(?:${SECTIONS.join("|")})\\s*:\\s*`, "i");
   const used = new Set();
-  const texts = STYLE_LEVELS.map(({ key }, i) => {
+  const texts = STYLE_LEVELS.map(({ key }) => {
     // 1. Wahl: eine Zeile je Abschnitt (EINSTEIGER 1: …). Sonst Block mit Trennern, notfalls genau 4 Sätze
     const lines = SECTIONS.map((_, n) => text.match(new RegExp(`^\\W*${key}\\W*${n + 1}\\W*:\\s*(.+)$`, "m"))?.[1].replace(/\*\*/g, "").replace(label, "").trim() || "");
     const raw = lines.every(Boolean) ? lines.join(" || ") : block(key);
@@ -178,7 +177,6 @@ function parseFazit(text, data, newsCount) {
     const shown = parts.slice(-SHOWN), seen = shown.join(" ");
     if (/[_{}<>]|https?:/.test(seen)) invalidAnswer(`${key}: Fremdtext`);
     if (ADVICE.test(seen)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
-    if (i === 0 && JARGON.test(seen)) invalidAnswer(`${key}: Fachwort`);
     const checked = shown.map((x) => checkFacts(x, data, newsCount));
     const refs = [...raw.matchAll(REF)].flatMap((m) => m[1].split(/[,;]/).map(Number)).filter((n) => n >= 1 && n <= newsCount);
     if (!refs.length) invalidAnswer(`${key}: ohne Quelle`);
@@ -296,7 +294,7 @@ function rememberGeminiError(err) {
     at: new Date(),
     summary: geminiErrorText(err),
     code: err?.name === "AbortError" ? "Zeitüberschreitung" : err?.status ? `HTTP ${err.status}` : (err?.message || "Unbekannter Fehler"),
-    detail: [String(detail || err?.message || "").trim(), err?.invalid && ui.geminiInfo].filter(Boolean).join("\n"),
+    detail: err?.invalid ? ui.geminiInfo : String(detail || err?.message || "").trim(),
   };
 }
 

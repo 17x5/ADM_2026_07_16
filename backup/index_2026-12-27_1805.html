@@ -1,8 +1,16 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 15:26";</script>
+<!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
+<script>const APP_VERSION = "2026-12-27 | 17:46";
+// Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
+function ladeFehler() {
+  if (document.getElementById("ladeFehler")) return;
+  const p = Object.assign(document.createElement("p"), { id: "ladeFehler", textContent: "Das Cockpit wurde nicht ganz geladen. Bitte Seite neu laden." });
+  p.style.cssText = "margin:12px;padding:12px;border-radius:10px;background:#E8503A;color:#fff;font:600 15px sans-serif;text-align:center";
+  document.body.prepend(p);
+}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -99,6 +107,7 @@ button:disabled { cursor: default; }
 .ai-badge[data-state="ok"]::before   { background: var(--green); }
 .ai-badge[data-state="busy"]::before { background: var(--yellow); }
 .ai-badge[data-state="fail"]::before { background: var(--red); }
+.ai-badge[data-state="bad"]::before  { background: none; box-shadow: inset 0 0 0 2px var(--yellow); }   /* Antwort verworfen */
 .ai-badge[data-state="fail"] { color: var(--red-text); text-decoration: underline dotted; text-underline-offset: 3px; }
 .ai-badge[data-state="off"] { opacity: 0.6; }
 .ai-error { background: var(--card); border: 1px solid var(--red); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
@@ -150,23 +159,6 @@ button:disabled { cursor: default; }
 .pcard__line { display: block; width: 100%; background: none; border: 0; padding: 0 8px 4px; }
 .pcard__line svg { display: block; width: 100%; height: auto; }
 
-/* ETFs */
-.etfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.etf { background: var(--card); border: 1px solid var(--frame); border-radius: 12px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; color: var(--text); text-decoration: none; }
-a.etf:active, button.etf:active { border-color: var(--accent); }
-button.etf { font: inherit; }
-.etf__name { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; }
-.etf__price { font-size: 15px; font-weight: 700; }
-.etf__cur { font-size: 11px; font-weight: 500; color: var(--muted); }
-.etf__chg { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.etf__chg[data-dir="down"] { color: var(--red-text); }
-.etf__chg[data-dir="up"]   { color: var(--green-text); }
-.etf__date { font-size: 10px; color: var(--muted); }
-.etf__date[data-stale="true"] { color: var(--yellow); }
-.etf__chg[data-level="green"]  { color: var(--green-text); }
-.etf__chg[data-level="yellow"] { color: var(--yellow); }
-.etf__chg[data-level="red"]    { color: var(--red-text); }
-
 /* Tabs */
 .tablist { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr;   /* Lage, Action, Indikatoren, Frage */ border-bottom: 1px solid var(--line); }
 .tab { background: none; border: none; min-height: 44px; padding: 0; font-size: clamp(10px, 2.7vw, 12px); min-width: 0; color: var(--muted); font-weight: 500; white-space: nowrap; }
@@ -174,8 +166,6 @@ button.etf { font: inherit; }
 .panel { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 .panel p { margin: 0; font-size: 14px; line-height: 1.45; }
 .panel h3 { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
-.panel h3.plain { text-transform: none; letter-spacing: 0; font-size: 12px; }
-.panel h3 .plain { text-transform: none; letter-spacing: 0; }
 .panel .fs12 { font-size: 12px; }
 .panel .fs13 { font-size: 13px; }
 .panel .src { font-size: 12px; padding: 3px 0; }      /* Quellenliste */
@@ -194,9 +184,6 @@ button.etf { font: inherit; }
 .kv > :nth-child(2) { flex-grow: 1; }
 .kv > :last-child { color: var(--muted); }
 
-
-.chips { display: flex; gap: 5px; flex-wrap: nowrap; }   /* immer eine Zeile */
-.chip { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; background: var(--card-inset); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; min-width: 0; }
 .verdict { font-size: 15px; font-weight: 700; }
 .verdict[data-level="green"]  { color: var(--green-text); }
 .verdict[data-level="yellow"] { color: var(--yellow); }
@@ -205,8 +192,6 @@ button.etf { font: inherit; }
 
 .phase { background: var(--card-inset); border-left: 3px solid var(--neutral); border-radius: 0 8px 8px 0; padding: 8px 10px; }
 .phase[data-level] { border-left-color: var(--lc); }
-.phase__name { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
-.phase__desc { font-size: 13px; color: var(--text-2); line-height: 1.4; margin-top: 2px; }
 
 .row-btn { background: none; border: none; border-bottom: 1px solid var(--line-soft); color: var(--text); display: flex; align-items: center; gap: 10px; padding: 0; min-height: 44px; font-size: 13px; text-align: left; width: 100%; }
 .row-btn > :nth-child(2) { flex-grow: 1; }
@@ -326,10 +311,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .buy__bar[data-now="false"][data-kind="buy"] b { color: var(--green); }
 .buy__bar[data-now="false"][data-kind="hold"] { border-color: var(--yellow); }
 .buy__bar[data-now="false"][data-kind="hold"] b { color: var(--yellow); }
-.phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 11px; text-align: center; color: var(--muted); }
-.phases span::before { content: ""; display: block; height: 6px; border-radius: 3px; margin-bottom: 4px; background: var(--c); opacity: 0.35; }
-.phases span[aria-current] { color: var(--text); font-weight: 700; }
-.phases span[aria-current]::before { opacity: 1; }
+
 .buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
 .push { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
 .push__sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; } .push__sw b { min-width: 28px; text-align: left; } .push__sw:disabled { opacity: .6; }
@@ -337,9 +319,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .push__sw[aria-checked="true"] i { background: var(--green); } .push__sw[aria-checked="true"] i::after { left: 23px; }
 .push__ask { display: grid; gap: 8px; } .push__ask label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .push__ask input { font: inherit; font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-inset); color: var(--text); min-width: 0; }
 .buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
-.buy__details summary { color: var(--accent); font-size: 13px; min-height: 32px; display: flex; align-items: center; }
-.buy__details .kv > :nth-child(2) { flex-grow: 0; }
-.buy__details .kv { justify-content: space-between; padding: 3px 0; }
 
 /* Chart-Fenster (Antippen der Kacheln 200-Tage und vom Hoch) */
 .sheet { position: fixed; inset: 0; z-index: 10; background: rgb(0 0 0 / 0.55); display: flex; align-items: flex-end; justify-content: center; }
@@ -384,7 +363,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
-.front { touch-action: pan-y; }
+.front, #tabsCard { touch-action: pan-y; }
 .book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
 .book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
 .book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
@@ -418,7 +397,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .enow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; color: var(--green-text); } .enow[data-up="false"] { color: var(--red-text); }
 .enow span { flex: 0 0 100%; font-size: 15px; font-weight: 700; } .enow b { font-size: 28px; line-height: 1.2; } .enow em { font-style: normal; font-size: 17px; font-weight: 700; }
 .ecards .up { color: var(--green-text); } .ecards .dn { color: var(--red-text); }
-.erow { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-2); }
+
 .ecards .pranges { padding: 4px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ename small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .eblock { background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; } .eblock h3 { margin: 0 0 4px; font-size: 16px; } .eblock h4 { margin: 10px 0 2px; font-size: 13px; color: var(--text-2); } .eblock p + p { margin-top: 4px; } .eblock table { margin-top: 8px; } .eblock .odds { margin-top: 8px; } .eblock .odds__legend span:nth-child(2) { text-align: center; } .eblock .odds__legend span:last-child { text-align: right; } .eblock .odds__legend { margin: 4px 0 8px; }
@@ -447,8 +426,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .isheet__note { padding: 0 12px 10px; margin: 0; font-size: 15px; line-height: 1.45; }
 /* ETF-Seite kompakt (27.12.2026), Startseite des Cockpits */
 
-
-
 #etfSheet { min-height: 0; gap: var(--gap); } #etfSheet .emore { gap: var(--gap); padding: 0; } .emore .eblock, .emore details { background: var(--card); border-radius: var(--radius); } #etfSheet :is(.eblock, details, .eact:not([data-buy]), .eodds) { border: 1px solid var(--frame); } #etfSheet .isheet__head { padding: 6px 12px 0; } #etfSheet .etop .ecards { padding-bottom: 8px; } .ekurs time { font-weight: 400; } .ekurs time[data-stale] { color: var(--yellow); font-weight: 700; }
 .below { display: flex; flex-direction: column; gap: var(--gap); } .below[hidden] { display: none; }
 .ename { font-size: 16px; line-height: 1.15; } .ename .ekurs { display: flex; align-items: center; gap: 7px; margin-top: 2px; } .ekurs b { font-size: 15px; color: var(--text); } .ekurs em { display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-size: 14px; font-weight: 700; } .ekurs .up { color: var(--green-text); } .ekurs .dn { color: var(--red-text); } .ecards .enow { align-items: center; gap: 0 8px; flex-wrap: nowrap; white-space: nowrap; }
@@ -459,8 +436,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
-</style>
-</head>
+</style></head>
 <body>
 <main class="app">
 
@@ -520,11 +496,13 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
 <div class="sheet" id="chartSheet" hidden></div>
 
+<!-- Reihenfolge zählt: logik, gemini, etf, app -->
 <script>
+// Regeln und Berechnung: Ampeln, Lagebild, Phasen, Kaufplan. Zeichnet nichts.
 "use strict";
 
 /* ════════════════════════════════════════════════════════════
-   1. KONFIGURATION
+   KONFIGURATION
    ════════════════════════════════════════════════════════════ */
 
 const CONFIG = {
@@ -641,7 +619,7 @@ const STYLE_LEVELS = [
 ];
 
 /* ════════════════════════════════════════════════════════════
-   2. HILFSFUNKTIONEN
+   HILFSFUNKTIONEN
    ════════════════════════════════════════════════════════════ */
 const $ = (id) => document.getElementById(id);
 
@@ -681,12 +659,12 @@ const store = {
 };
 
 /* ════════════════════════════════════════════════════════════
-   3. DATEN
+   DATEN
    ════════════════════════════════════════════════════════════ */
 const loadMarket = () => fetchJSON(`${CONFIG.dataUrl}?t=${Date.now()}`);
 
 /* ════════════════════════════════════════════════════════════
-   4. LOGIK
+   LOGIK
    ════════════════════════════════════════════════════════════ */
 function level(value, t) {
   if (!isNum(value)) return "none";
@@ -815,7 +793,6 @@ function overallScore(levels, below200, history, values) {
 const FW_BAND = 1;
 const fwSig = (x) => !x ? "none" : x.red && !(isNum(x.diffPct) && x.diffPct > -FW_BAND) ? "red" : isNum(x.diffPct) && Math.abs(x.diffPct) <= FW_BAND ? "yellow" : x.red ? "red" : "green";
 const redGreen = (x) => (x ? (x.red ? "red" : "green") : "none");   // Kredit-Signal: nur rot oder grün
-const fwWord = (x) => !x || !isNum(x.diffPct) ? "" : Math.abs(x.diffPct) <= FW_BAND ? ` · knapp ${x.diffPct >= 0 ? "über" : "unter"} Schnitt` : "";
 
 // Bitcoin ist das 4. Signal: zählt nur, wenn er unter dem 20-Tage-Schnitt liegt UND VIX oder Angst & Gier es bestätigen.
 // Fehlt Bitcoin, gelten die drei übrigen (0–1 rot = grün, 2 = gelb, 3+ = rot).
@@ -833,11 +810,6 @@ function btcLight(b) {
 }
 // Kurzform für die Smiley-Reihe: "46,9k", ab 100'000 ohne Nachkommastelle ("105k")
 const btcK = (v) => isNum(v) && v > 0 ? `${fmt(v / 1000, v < 1e5 ? 1 : 0)}k` : "";
-function btcText(b) {
-  if (!b || !isNum(b.diffPct)) return "–";
-  const conf = b.below ? ` · VIX ${b.vixConfirm ? "✓" : "✗"} Angst ${b.fearConfirm ? "✓" : "✗"}` : "";
-  return `${fmtPct(b.diffPct, 1)} vs. 20T${conf}`;
-}
 
 // Erholungs-Radar: 3 grün = Panik lässt nach (kein Kaufsignal), 2 = erste Zeichen, 0–1 = noch kein Boden (rot)
 function erholungLevel(er) {
@@ -862,7 +834,6 @@ function erLight(key, m) {
 }
 // Ohne Rückschlag gibt es keinen Boden zu suchen (24.12.2026): Aufwärtstrend und weniger als 5 % unter dem Hoch
 const noSetback = (mp) => mp?.code === "aufwaerts" && isNum(mp.fromPeakPct) && mp.fromPeakPct > -5;
-const ERHOLUNG_TEXT = { green: "Panik lässt nach", yellow: "Erste Zeichen", red: "Noch kein Boden", none: "Keine Daten" };
 
 // Lagebild (14.12.2026): Das Cockpit vergleicht und deutet die Werte selbst, in drei Fragen.
 // Ersetzt die frühere Diagnose Welle × Frühwarner × Erholung. Nie Kauf-Wörter: das entscheidet der Tab Action.
@@ -1299,6 +1270,10 @@ function buildModel(m) {
     clock: marketClock(m.updated),
   };
 }
+</script>
+<script>
+// Gemini: Abfrage, Prüfung der Antworten, Lampe und Tasten.
+"use strict";
 
 /* ── Fazit: passen Zahlen und News zusammen? ────────────────── */
 const TOPICS = { aktien: "Aktien", breite: "Breiter Markt", zinsen: "Zinsen", kredit: "Kredit" };
@@ -1367,7 +1342,8 @@ function geminiData(model) {
   const cockpit = `Gesamtrisiko: ${{ green: "niedrig", yellow: "mittel", red: "hoch" }[model.overall] || "unbekannt"}.${a ? ` S&P 500 ist ${Math.round(Math.abs(a.drawdownPct))} % unter dem Höchststand.` : ""}${line}
 ${Object.entries(TOPICS).map(([k, t]) => `${t}: ${colour[topics[k].state]}. ${topics[k].text}.`).join("\n")}
 ${tippingPoint(model)}`;
-  return { cockpit, news: news.map((n, i) => `[${i + 1}] ${n.topic}, ${n.published}, ${n.source}: ${n.title}`).join("\n"), titles: news.map((n) => n.title).join("\n") };
+  return { cockpit, news: news.map((n, i) => `[${i + 1}] ${n.topic}, ${n.published}, ${n.source}: ${n.title}`).join("\n"), titles: news.map((n) => n.title).join("\n"),
+    dates: [isoToDayMonth(zurichToday()), ...news.map((n) => n.published.split(" ")[0])].join("\n"), year: zurichToday().slice(0, 4) };
 }
 const NO_FICTION = "Erfinde nichts. Was nicht in den Daten steht, lässt du weg oder schreibst: Das geht aus den Daten nicht hervor.";
 
@@ -1429,8 +1405,14 @@ PROFI 4: …`;
 const JARGON = /(^|[^\p{L}])(VIX|MOVE|Put\/Call|Spreads?|Kreditaufschl\p{L}*|Volatilität|Small Caps?|\d+-Tage-\p{L}+|Indikator\p{L}*|Frühwarner\p{L}*)(?!\p{L})/iu;
 const ADVICE = /(^|[^\p{L}])(kaufe?n?|verkaufe?n?|nachkaufen|zukaufen|einsteigen|aussteigen)(?!\p{L})/iu;
 const REF = /\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;
-const dotNumbers = (s) => s.replace(/(\d),(\d{1,2})(?!\d)/g, "$1.$2");   // Gemini schreibt manchmal ein Komma
-const numbersIn = (s) => s.match(/\d+(?:[.,]\d+)?/g) || [];
+// Schreibweise vereinheitlichen: 3,5 → 3.5 und 7,431 → 7'431
+const dotNumbers = (s) => s.replace(/(?<![\d.,])([1-9]\d{0,2}),(\d{3})(?![\d,])/g, "$1'$2").replace(/(\d),(\d{1,2})(?!\d)/g, "$1.$2");
+const numbersIn = (s) => s.match(/\d{1,3}(?:['’\u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g) || [];
+// Wert statt Schreibweise: 3.50 = 3,5 und 7'431 = 7431. "7,431" kann Komma oder Tausender sein, also gelten beide
+const numberValues = (x) => { const n = x.replace(/['’\u00a0\u202f]/g, ""); return [Number(n.replace(",", ".")), ...(/^[1-9]\d{0,2}[.,]\d{3}$/.test(n) ? [Number(n.replace(/[.,]/, ""))] : [])]; };
+// Daten wie "27.12.", "27. Dezember" oder "27. Dezember 2026" als "27.12", damit sie nicht als Messwerte zählen
+const DATE = /(?<![\d.,])(\d{1,2})\.\s?(?:(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)|(\d{1,2})\.)(?:\s?(20\d\d))?(?!\d)/g;
+const dateKey = (m) => `${Number(m[1])}.${m[3] ? Number(m[3]) : MONTHS.findIndex((k) => m[2].startsWith(k)) + 1}`;
 const invalidAnswer = (why) => { throw Object.assign(new Error(why), { invalid: true }); };
 
 // Prüft Zahlen und Schlagzeilen-Nummern. data = geminiData, extra = zusätzlich erlaubter Text (z. B. die Frage)
@@ -1438,14 +1420,17 @@ function checkFacts(text, data, newsCount, extra = "") {
   const clean = text.replace(/ß/g, "ss").replace(REF, (_, list) => list.split(/[,;]/).map((n) => `[${n.trim()}]`).join(""));
   const refs = [...clean.matchAll(REF)].map((m) => Number(m[1]));
   if (refs.some((n) => n < 1 || n > newsCount)) invalidAnswer("Schlagzeile gibt es nicht");
-  const known = new Set(numbersIn(`${data.cockpit}\n${data.titles}\n${extra}`).map((x) => x.replace(".", ",")));
-  const odd = numbersIn(clean.replace(REF, "")).find((x) => !known.has(x.replace(".", ",")));
+  const source = `${data.cockpit}\n${data.titles}\n${extra}`, dates = new Set([...`${source}\n${data.dates || ""}`.matchAll(DATE)].map(dateKey));
+  const known = new Set([...numbersIn(source), ...numbersIn(data.year || "")].flatMap(numberValues));
+  const rest = clean.replace(REF, "").replace(DATE, (...m) => dates.has(dateKey(m)) && (!m[4] || !data.year || m[4] === data.year) ? "" : m[0]);
+  const odd = numbersIn(rest).find((x) => !numberValues(x).some((v) => known.has(v)));
   if (odd) invalidAnswer(`unbekannte Zahl ${odd}`);
   return { text: dotNumbers(clean), refs };
 }
 
 // Abschnitte des Fazits, in dieser Reihenfolge
 const SECTIONS = ["Was passiert", "Was passt", "Was auffällt", "Worauf achten"];
+const SHOWN = 2;   // angezeigt werden nur die letzten beiden, nur sie werden streng geprüft und gespeichert (27.12.2026)
 
 function parseFazit(text, data, newsCount) {
   const get = (key) => text.match(new RegExp(`^\\W*${key}\\W*:\\s*(.+)$`, "m"))?.[1].trim() || "";
@@ -1461,14 +1446,15 @@ function parseFazit(text, data, newsCount) {
     const raw = lines.every(Boolean) ? lines.join(" || ") : block(key);
     if (raw.length < 80 || raw.length > 1400) invalidAnswer(`${key}: Länge ${raw.length}`);
     if (!/Cockpit/i.test(raw)) invalidAnswer(`${key}: ohne Cockpit-Bezug`);
-    if (/[_{}<>]|https?:/.test(raw)) invalidAnswer(`${key}: Fremdtext`);
-    if (ADVICE.test(raw)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
-    if (i === 0 && JARGON.test(raw)) invalidAnswer(`${key}: Fachwort`);
     let parts = raw.split(/\s*\|\|?\s*|\s*\n+\s*/).map((x) => x.replace(label, "").trim()).filter(Boolean);
     if (parts.length === 1) parts = parts[0].split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/);
     if (parts.length !== SECTIONS.length || parts.some((x) => x.length < 10)) invalidAnswer(`${key}: ${parts.length} statt ${SECTIONS.length} Abschnitte`);
-    const checked = parts.map((x) => checkFacts(x, data, newsCount));
-    const refs = checked.flatMap((c) => c.refs);
+    const shown = parts.slice(-SHOWN), seen = shown.join(" ");
+    if (/[_{}<>]|https?:/.test(seen)) invalidAnswer(`${key}: Fremdtext`);
+    if (ADVICE.test(seen)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
+    if (i === 0 && JARGON.test(seen)) invalidAnswer(`${key}: Fachwort`);
+    const checked = shown.map((x) => checkFacts(x, data, newsCount));
+    const refs = [...raw.matchAll(REF)].flatMap((m) => m[1].split(/[,;]/).map(Number)).filter((n) => n >= 1 && n <= newsCount);
     if (!refs.length) invalidAnswer(`${key}: ohne Quelle`);
     refs.forEach((n) => used.add(n));
     return checked.map((c) => c.text);
@@ -1485,7 +1471,7 @@ function parseAnswer(text, data, newsCount, question) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   5. GEMINI (über Cloudflare Worker, der Key bleibt im Worker)
+   GEMINI (über Cloudflare Worker, der Key bleibt im Worker)
    ════════════════════════════════════════════════════════════ */
 // Gemini liefert Umlaute teils als HTML-Codes (&#228; = ä). Zurückwandeln, ohne HTML auszuführen.
 function decodeEntities(t) {
@@ -1506,10 +1492,12 @@ const cancelled = () => Object.assign(new Error("Abgebrochen"), { cancelled: tru
 
 // Einfacher Text statt JSON und keine tiefe Temperatur: beides führte bei Gemini 3 zu Endlostexten
 
+let thinkLow = true;   // kennt das Modell die Einstellung nicht (HTTP 400), geht es ohne weiter
 async function callGemini(prompt, job) {
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 8192 },
+    // Das Denken zählt zur Längengrenze: ohne "low" war sie manchmal aufgebraucht, bevor die Antwort fertig war (27.12.2026)
+    generationConfig: { maxOutputTokens: 8192, ...(thinkLow ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
   };
   setGeminiStatus("busy");
   try {
@@ -1518,17 +1506,37 @@ async function callGemini(prompt, job) {
     }, 95000, job.ctrl.signal);   // Cloudflare bricht nach 100 s ab
     // Denk-Teile (thought) überspringen, nur die eigentliche Antwort verwenden
     const text = (res?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
+    const end = res?.candidates?.[0]?.finishReason, u = res?.usageMetadata || {};
+    ui.geminiInfo = `${res?.modelVersion || "Modell unbekannt"}, Denken ${u.thoughtsTokenCount ?? "–"}, Antwort ${u.candidatesTokenCount ?? "–"} Tokens`;
+    if (end && end !== "STOP" && end !== "MAX_TOKENS") invalidAnswer("Antwort abgebrochen");
+    if (end === "MAX_TOKENS" && !text.includes("\n")) invalidAnswer("Antwort abgeschnitten");
     if (!text) throw new Error("Leere Antwort");
     ui.geminiError = null;
     setGeminiStatus("ok");
-    return swissSpelling(text);
+    return { text: swissSpelling(text), cut: end === "MAX_TOKENS" };
   } catch (err) {
-    if (job.ctrl.signal.aborted) { setGeminiStatus("ok"); throw cancelled(); }
+    if (job.ctrl.signal.aborted) { setGeminiStatus("cancel"); throw cancelled(); }
+    if (thinkLow && err?.status === 400 && /thinking/i.test(err.body || "")) { thinkLow = false; setGeminiStatus("cancel"); return callGemini(prompt, job); }
     rememberGeminiError(err);
-    setGeminiStatus("fail");
+    setGeminiStatus(err?.invalid ? "bad" : "fail");
     throw err;
   }
 }
+// Antwort holen und prüfen. Verworfene Antworten zeigt auch die Lampe an
+async function askGemini(prompt, job, parse) {
+  const { text, cut } = await callGemini(prompt, job);
+  // Abgeschnitten: die letzte, angefangene Zeile zählt nicht. Fehlt danach etwas, verwirft es die Prüfung
+  try {
+    if (!cut) return parse(text);
+    try { return parse(text.slice(0, text.lastIndexOf("\n"))); } catch { return invalidAnswer("Antwort abgeschnitten"); }
+  }
+  catch (err) { if (err?.invalid) { rememberGeminiError(err); ui.geminiState = "bad"; renderAiBadge(); } throw err; }
+}
+// Pause, die der Abbruch sofort beendet
+const pause = (ms, signal) => new Promise((done, fail) => {
+  const stop = () => { clearTimeout(timer); fail(cancelled()); }, timer = setTimeout(() => { signal.removeEventListener("abort", stop); done(); }, ms);
+  if (signal.aborted) stop(); else signal.addEventListener("abort", stop, { once: true });
+});
 
 const pickNews = (model, refs) => [...new Set(refs)].sort((a, b) => a - b).map((n) => ({ n, title: model.raw.news[n - 1].title, source: model.raw.news[n - 1].source, link: model.raw.news[n - 1].link }));
 
@@ -1536,7 +1544,7 @@ const pickNews = (model, refs) => [...new Set(refs)].sort((a, b) => a - b).map((
 async function getAnalysis(model, job) {
   if (!model.raw.news?.length) throw Object.assign(new Error("Keine Schlagzeilen"), { noNews: true });
   const prompt = fazitPrompt(model, new Date().toLocaleString("de-CH", { timeZone: "Europe/Zurich", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }));
-  const ask = async () => parseFazit(await callGemini(prompt, job), geminiData(model), model.raw.news.length);
+  const ask = () => askGemini(prompt, job, (text) => parseFazit(text, geminiData(model), model.raw.news.length));
   let out;
   try {
     out = await ask();
@@ -1545,8 +1553,7 @@ async function getAnalysis(model, job) {
     console.warn("[Cockpit] Fazit verworfen:", err.message);
     job.attempt = 2;
     renderPanel(model);
-    await new Promise((r) => setTimeout(r, CONFIG.retryPauseMs));
-    if (job.ctrl.signal.aborted) throw cancelled();
+    await pause(CONFIG.retryPauseMs, job.ctrl.signal);
     out = await ask();
   }
   const topics = cockpitTopics(model), v = newsVerdict(out.tones, topics);
@@ -1563,7 +1570,7 @@ function rememberGeminiError(err) {
     at: new Date(),
     summary: geminiErrorText(err),
     code: err?.name === "AbortError" ? "Zeitüberschreitung" : err?.status ? `HTTP ${err.status}` : (err?.message || "Unbekannter Fehler"),
-    detail: String(detail || err?.message || "").trim(),
+    detail: [String(detail || err?.message || "").trim(), err?.invalid && ui.geminiInfo].filter(Boolean).join("\n"),
   };
 }
 
@@ -1576,14 +1583,14 @@ function renderAiErrorBox(show) {
        <div>${esc(e.summary)}</div>
        <div class="ai-error__detail">${esc(e.code)}${e.detail && e.detail !== e.code ? `\n${esc(e.detail)}` : ""}</div>`
     : `<div class="ai-error__head"><span>${esc(GEMINI_STATUS_TEXT[$("aiBadge").dataset.state] || "Gemini")}</span><button type="button" class="ai-error__close" data-action="ai-info-close" aria-label="Schliessen">×</button></div>
-       <div class="muted">Kein Fehler seit dem letzten erfolgreichen Aufruf.</div>`;
+       <div class="muted">Kein Fehler seit dem letzten erfolgreichen Aufruf.${ui.geminiInfo ? `<br>${esc(ui.geminiInfo)}` : ""}</div>`;
   box.style.borderColor = e ? "" : "var(--line)";
   box.hidden = false;
 }
 
 // Verständliche Fehlermeldung je nach Ursache
 function geminiErrorText(err) {
-  if (err?.invalid) return `Gemini hat zweimal unbrauchbar geantwortet (${err.message}). Später nochmals Play drücken.`;
+  if (err?.invalid) return `Geminis Antwort war unbrauchbar und wurde verworfen (${err.message}). Später nochmals versuchen.`;
   if (err?.noNews) return "Es sind keine Schlagzeilen geladen. Ohne sie gibt es keinen Vergleich.";
   if (err?.status === 429) return "Das Gemini-Kontingent der Gratis-Stufe ist aufgebraucht. Später nochmals versuchen.";
   if (err?.name === "AbortError" || err?.status === 524) return "Gemini hat zu lange gebraucht. Später nochmals versuchen.";
@@ -1613,53 +1620,21 @@ REGELN:
 Antworte genau so:
 ART: MARKT oder ALLGEMEIN
 ANTWORT: …`;
-  const out = parseAnswer(await callGemini(prompt, job), d, model.raw.news?.length || 0, question);
+  const out = await askGemini(prompt, job, (text) => parseAnswer(text, d, model.raw.news?.length || 0, question));
   return { ...out, sources: pickNews(model, out.refs) };
 }
 
-/* ════════════════════════════════════════════════════════════
-   6. DARSTELLUNG
-   ════════════════════════════════════════════════════════════ */
-const COLOR = { green: "var(--green)", yellow: "var(--yellow)", red: "var(--red)", none: "var(--neutral)" };
-const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "Keine Daten" };
-
-const ICONS = {
-  globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3.5 3.5-3.5 14.5 0 18 3.5-3.5 3.5-14.5 0-18z"/>',
-  trend:  '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 14h18" stroke-dasharray="2 2"/>',
-  peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
-  right:  '<path d="M9 6l6 6-6 6"/>',
-  left:   '<path d="M15 6l-6 6 6 6"/>',
-};
-const icon = (name, size = 13, color = "var(--accent)") =>
-  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
-
-function smiley(lvl, size = 36) {
-  const mouth = { green: "M13 27 Q22 35 31 27", red: "M13 32 Q22 24 31 32" }[lvl] || "M13 29 L31 29";
-  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${COLOR[lvl]}"/>`
-    + `<circle cx="15" cy="17" r="2.6" fill="var(--bg)"/><circle cx="29" cy="17" r="2.6" fill="var(--bg)"/>`
-    + `<path d="${mouth}" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
-}
-
-function arrow(dir) {
-  const a = {
-    worse:  ["M1 2 L11 2 L6 11 Z", "var(--red)",    "schlechter als gestern"],
-    better: ["M1 10 L11 10 L6 1 Z", "var(--green)",  "besser als gestern"],
-    same:   ["M2 1 L2 11 L11 6 Z",  "var(--yellow)", "unverändert"],
-  }[dir] || ["", "", ""];
-  return `<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="${a[2]}"><path d="${a[0]}" fill="${a[1]}"/></svg>`;
-}
-
-// Ohne Daten oder ohne Vortagesvergleich kein Pfeil ("unverändert" wäre falsch); der Platzhalter hält die Zeilen auf einer Linie
-const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap"></span>` : arrow(x.trend);
-
-const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
-
-const GEMINI_STATUS_TEXT = { off: "Gemini: ausgeschaltet", idle: "Gemini: noch nicht abgefragt", busy: "Gemini: Anfrage läuft", ok: "Gemini: letzte Antwort erfolgreich", fail: "Gemini: nicht erreichbar" };
+/* ── Lampe und Tasten in der Kopfzeile ── */
+const GEMINI_STATUS_TEXT = { off: "Gemini: ausgeschaltet", idle: "Gemini: noch nicht abgefragt", busy: "Gemini: Anfrage läuft", ok: "Gemini: letzte Antwort erfolgreich", bad: "Gemini: letzte Antwort verworfen", fail: "Gemini: nicht erreichbar" };
 let geminiBusy = 0;
-// Badge zeigt das Ergebnis des letzten echten Aufrufs (grün/rot), unabhängig von der Schalterstellung
+// Badge zeigt das Ergebnis des letzten echten Aufrufs (grün, gelb umrandet = verworfen, rot), unabhängig von der Schalterstellung
 function setGeminiStatus(state) {
   if (state === "busy") geminiBusy++;
-  else { geminiBusy = Math.max(0, geminiBusy - 1); ui.geminiState = state; if (state === "ok") ui.geminiOkAt = new Date(); }
+  else {
+    geminiBusy = Math.max(0, geminiBusy - 1);
+    if (state !== "cancel") ui.geminiState = state;   // Abbruch lässt den letzten Stand stehen
+    if (state === "ok") ui.geminiOkAt = new Date();
+  }
   renderAiBadge();
 }
 
@@ -1684,105 +1659,11 @@ function setAiMode(mode) {
   store.set(CONFIG.storage.aiMode, mode);
   renderAiSwitch();
 }
+</script>
+<script>
+// ETF-Seite: Käufe, Chart, Aussicht, Steuern. Käufe bleiben im Browser.
+"use strict";
 
-function renderHeader(model) {
-  const c = model.clock;
-  const hasData = Boolean(model.raw.updated);
-  $("liveBadge").dataset.state = !hasData ? "offline" : c.open ? "live" : "closed";
-  $("liveBadge").textContent = !hasData ? "OFFLINE" : c.open ? "US LIVE" : "US zu";
-  $("liveBadge").title = c.open ? "US-Börse offen (9:30–16:00 New York)" : "US-Börse geschlossen (9:30–16:00 New York)";
-  $("liveInfo").textContent = c.label;
-  Object.assign($("liveInfo").dataset, { busy: "false", error: "false" });
-  $("liveInfo").dataset.stale = c.stale;
-  $("liveInfo").title = c.stale ? "Datenstand · veraltet" : "Datenstand";
-  $("build").textContent = `Build ${APP_VERSION}`;
-}
-
-
-// Fenster je Smiley: Name = Ampel, daneben Wert und Kurztext. Farben im Frühwarner und in der Erholung wie die Punkte unter dem Smiley.
-const SHEET = {
-  Puls: [["VIX", "VIX"], ["VIX-Kurve", "VIX-Kurve"], ["MOVE-Index", "MOVE"]],
-  Schutz: [["Put/Call", "Put/Call"], ["Gold", "Gold"]],
-  Stimmung: [["market_momentum_sp500", "Markt-Schwung"], ["stock_price_strength", "Aktien-Stärke"], ["stock_price_breadth", "Marktbreite"], ["put_call_options", "Put/Call"], ["market_volatility_vix", "VIX"], ["junk_bond_demand", "Junk Bonds"], ["safe_haven_demand", "Safe Haven"]],
-  Fruehwarner: [["Small Caps", "Small Caps"], ["Breiter Markt", "Breiter Markt"], ["Credit Spreads", "Kredit"], ["Bitcoin 7 / 30 Tage", "Bitcoin"]],
-  Phase: [["S&P 500", "S&P 500"], ["Finanzstress", "Finanz\u00adstress"], ["Rezessionssignal", "Rezession"], ["Zinskurve 10J–2J", "Zinskurve"], ["US-Rendite 10 J", "US-Rendite"], ["Öl (WTI)", "Öl"], ["Shiller-KGV", "Shiller-KGV"]],
-  Erholung: [["Angst dreht", "Angst dreht"], ["Kredit beruhigt", "Kredit"], ["VIX entspannt", "VIX"], ["Kursschub", "Kursschub"]],
-};
-
-// Indikatorseiten (24.12.2026): je Zeile Wert, Pfeil (Veränderung in 1 Woche), ein Satz zur Lage und ein Balken mit den Ampelgrenzen.
-//   pos  = Zahl auf dem Balken       move = Zahl für den Pfeil (sonst pos)      flat = so wenig gilt als stabil
-//   good = "tief", "hoch" oder die Mitte, zu der es gut ist                     say  = [grün, gelb, rot] oder Funktion
-//   zones = [Anfang, [Ende, Farbe], …]
-const G = "green", Y = "yellow", R = "red";
-const pctOf = (a, b) => isNum(a) && isNum(b) && b !== 0 ? (a / b - 1) * 100 : null;
-const up = (t, from, to) => [from, [t.yellow, G], [t.red, Y], [to, R]];
-const both = (t, to) => [-to, [-t.red, R], [-t.yellow, Y], [t.yellow, G], [t.red, Y], [to, R]];
-const side = (x, word) => `${word}, ${fmt(Math.abs(x), 0)} % ${x >= 0 ? "über" : "unter"} Schnitt`;
-const cnn = (key, low, mid, high) => ({ pos: (m) => m.sentiment?.parts?.[key]?.score, flat: 5, good: 50, zones: () => [0, [25, R], [45, Y], [55, G], [100, Y]],
-  say: (x) => { const v = Math.round(x), w = moodWord(v); return `${w[0].toUpperCase()}${w.slice(1)}: ${v < 45 ? low : v <= 55 ? mid : high}`; } });
-const ROWS = {
-  "VIX": { pos: (m) => m.sentiment?.vix?.value, flat: 1, good: "tief", zones: () => up(T.vix, 10, 40), say: ["Ruhig, wenig Angst", "Nervös, mehr Schwankung", "Stress an der Börse"] },
-  "VIX-Kurve": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.vix3m) / 100 + 1 || null, flat: 0.03, good: "tief", zones: () => up(T.vixCurve, 0.7, 1.2), say: ["Keine akute Angst", "Kurzfristig angespannt", "Akute Angst"] },
-  "MOVE-Index": { pos: (m) => m.quotes?.move?.value, flat: 4, good: "tief", zones: () => up(T.move, 50, 160), say: ["Anleihen sind ruhig", "Anleihen sind unruhig", "Stress bei Anleihen"] },
-  "Put/Call": { pos: (m) => m.sentiment?.putCall?.value, flat: 0.03, good: "tief", zones: (m) => up(putCallLimits(m.sentiment?.putCall?.avg1y), 0.5, 1.1), say: ["Kaum Absicherung gefragt", "Mehr Absicherung als sonst", "Viele sichern sich ab"] },
-  "Gold": { pos: (m) => m.quotes?.gold?.diffPct, move: (m) => m.quotes?.gold?.value, flatPct: 1, good: 0, zones: () => both(T.gold, 12), show: (m) => `${fmt(m.quotes.gold.value, 0)} $`,
-    say: (x) => Math.abs(x) < T.gold.yellow ? "Ruhig, nahe am Schnitt" : side(x, x > 0 ? "Gesucht" : "Schwach") },
-  market_momentum_sp500: cnn("market_momentum_sp500", "schwacher Schwung", "normaler Schwung", "starker Schwung"),
-  stock_price_strength: cnn("stock_price_strength", "wenige neue Hochs", "Hochs und Tiefs ausgeglichen", "viele neue Hochs"),
-  stock_price_breadth: cnn("stock_price_breadth", "wenige Aktien steigen", "ausgeglichen", "viele Aktien steigen"),
-  put_call_options: cnn("put_call_options", "viel Absicherung", "normale Absicherung", "kaum Absicherung"),
-  market_volatility_vix: cnn("market_volatility_vix", "hohe Schwankung", "normale Schwankung", "tiefe Schwankung"),
-  junk_bond_demand: cnn("junk_bond_demand", "Risiko wird gemieden", "normale Nachfrage", "Risiko ist gesucht"),
-  safe_haven_demand: cnn("safe_haven_demand", "Flucht in Anleihen", "ausgeglichen", "Aktien bevorzugt"),
-  "Small Caps": { pos: (m) => m.fruehwarner?.smallCaps?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Kleine Firmen sind stark", "Nahe am Durchschnitt", "Kleine Firmen sind schwach"] },
-  "Breiter Markt": { pos: (m) => m.fruehwarner?.breadth?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Viele Aktien ziehen mit", "Nahe am Durchschnitt", "Nur wenige Aktien tragen"] },
-  "Credit Spreads": { pos: (m) => pctOf(m.fruehwarner?.credit?.value, m.fruehwarner?.credit?.sma50), move: (m) => m.fruehwarner?.credit?.value, flat: 0.08, good: "tief", zones: () => [-20, [0, G], [20, R]],
-    say: (x, lvl) => lvl === G ? "Kein Stress bei Krediten" : x <= 5 ? "Risiko leicht teurer als üblich" : "Risiko deutlich teurer" },
-  "Bitcoin 7 / 30 Tage": { pos: (m) => m.fruehwarner?.bitcoin?.diffPct, move: (m) => m.fruehwarner?.bitcoin?.price, flatPct: 3, good: "hoch", zones: (m, lvl) => [-20, [0, lvl], [20, G]], show: (m) => `${fmt(m.fruehwarner.bitcoin.price / 1000, 1)}k $`,
-    say: (x, lvl, m) => lvl === R ? "Flucht aus dem Risiko" : lvl === Y ? "Risikolust sinkt" : x < 0 ? "Schwach, aber ohne Warnung" : (m.quotes?.bitcoin?.pct30d ?? 0) <= -10 ? `Fängt sich, 30 Tage ${fmtPct(m.quotes.bitcoin.pct30d, 0)}` : "Risikolust ist da" },
-  "S&P 500": { pos: (m) => m.action?.drawdownPct, move: (m) => m.quotes?.sp500?.value, flatPct: 1, good: "hoch", zones: () => [-30, [-20, R], [-5, Y], [0, G]], say: (x) => x > -0.5 ? "Am Höchststand" : `${fmt(-x, 1)} % unter dem Hoch` },
-  "Finanzstress": { pos: (m) => m.macro?.stress?.value, last: (m) => m.macro?.stress?.prev, flat: 0.05, good: "tief", zones: () => up(T.stress, -1.5, 3), say: ["Weniger Stress als normal", "Mehr Stress als normal", "Finanzsystem unter Druck"] },
-  "Rezessionssignal": { pos: (m) => m.macro?.sahm?.value, last: (m) => m.macro?.sahm?.prev, flat: 0.05, good: "tief", zones: () => up(T.sahm, -0.3, 1), say: ["Kein Rezessionssignal", "Arbeitsmarkt schwächelt", "Rezession wahrscheinlich"] },
-  "Zinskurve 10J–2J": { pos: (m) => m.rates?.yieldCurve?.value, flat: 0.05, good: "hoch", zones: () => [-1, [0, R], [0.5, Y], [2, G]], say: ["Normal, keine Warnung", "Flach, leicht auffällig", "Verkehrt: Rezessionswarnung"] },
-  "US-Rendite 10 J": { pos: (m) => m.rates?.us10y?.value, flat: 0.05, good: "tief", zones: () => up(T.us10y, 3.5, 6), say: ["Kaum Konkurrenz für Aktien", "Anleihen werden attraktiv", "Starke Konkurrenz für Aktien"] },
-  "Öl (WTI)": { pos: (m) => pctOf(m.quotes?.oil?.value, m.quotes?.oil?.avg1y), move: (m) => m.quotes?.oil?.value, flatPct: 2, good: 0, zones: () => both(T.oil, 50), show: (m) => `${fmt(m.quotes.oil.value, 0)} $`,
-    say: (x) => Math.abs(x) < T.oil.yellow ? "Preis ist normal" : side(x, x > 0 ? "Teuer" : "Billig") },
-  "Shiller-KGV": { pos: (m) => m.valuation?.value, last: (m) => m.valuation?.prev, flat: 0.3, good: "tief", zones: () => up(T.cape, 15, 45), say: ["Normal bewertet", "Aktien sind teuer", "Aktien sind sehr teuer"] },
-  "Angst dreht": { pos: (m) => m.erholung?.fearTurn?.value, flat: 5, good: "hoch", zones: () => [0, [25, R], [100, G]], say: ["Die Angst lässt nach", "Erste Besserung", "Noch keine Wende"] },
-  "Kredit beruhigt": { pos: (m) => pctOf(m.erholung?.credit?.value, m.erholung?.credit?.sma10), move: (m) => m.erholung?.credit?.value, flat: 0.08, good: "tief", zones: () => [-15, [0, G], [15, R]], show: (m) => `${fmt(m.erholung.credit.value, 2)} %`, say: ["Kredite entspannen sich", "Noch nicht entspannt", "Kredite werden teurer"] },
-  "VIX entspannt": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.limit), move: (m) => m.erholung?.vixCurve?.vix, flat: 1, good: "tief", zones: (m, lvl) => [-30, [0, G], [30, lvl === R ? R : Y]], say: ["Klar entspannt", "Noch nicht entspannt", "Die Angst nimmt zu"] },
-  "Kursschub": { pos: (m) => m.phase?.thrust?.pct, flat: 1, good: "hoch", zones: () => [-10, [0, R], [6, Y], [12, G]], say: ["Kräftiger Schub nach oben", "Leichtes Plus, noch kein Schub", "Kein Schub, Kurse fallen"] },
-};
-// Pfeil: Richtung des Werts; Farbe: grün = gut für die Lage, rot = schlecht, gelb = stabil
-function rowTrend(c, m) {
-  const num = c.move || c.pos, now = num(m), old = c.last ? c.last(m) : m.week ? num(m.week) : null;
-  if (!isNum(now) || !isNum(old)) return null;
-  const d = c.flatPct ? pctOf(now, old) : now - old;
-  if (Math.abs(d) < (c.flatPct || c.flat)) return { dir: "gleich", level: Y };
-  let good = c.good === "tief" ? d < 0 : d > 0;
-  if (isNum(c.good)) {
-    const a = c.pos(m), b = m.week ? c.pos(m.week) : null;
-    if (!isNum(a) || !isNum(b)) return { dir: d > 0 ? "hoch" : "runter", level: Y };
-    const nearer = Math.abs(b - c.good) - Math.abs(a - c.good);
-    if (Math.abs(nearer) < (c.flat || 1)) return { dir: d > 0 ? "hoch" : "runter", level: Y };   // gleich weit von der Mitte: weder besser noch schlechter
-    good = nearer > 0;
-  }
-  return { dir: d > 0 ? "hoch" : "runter", level: good ? G : R };
-}
-// Balken nur, wenn seine Farbe an der Marke zur Ampel passt (manche Ampeln haben eine Zusatzregel)
-function rowScale(c, m, lvl) {
-  const x = c.pos(m), z = c.zones(m, lvl);
-  if (!isNum(x)) return "";
-  const from = z[0], to = z[z.length - 1][0], v = Math.min(to, Math.max(from, x)), pc = (n) => Math.round((n - from) / (to - from) * 1000) / 10;
-  const near = z.slice(1).filter(([end, col], i) => col === lvl && v <= end + 1e-9 && v >= (i ? z[i][0] : from) - 1e-9);
-  if (!near.length) return "";
-  const parts = z.slice(1).map(([end, col], i) => `<i style="left:${pc(i ? z[i][0] : from)}%;right:${rd(100 - pc(end), 1)}%" data-level="${col}"></i>`).join("");
-  return `<span class="irow__bar" aria-hidden="true">${parts}<em style="left:${Math.min(98, Math.max(2, pc(v)))}%"></em></span>`;
-}
-const ROW_ARROW = { hoch: ["M4 16 16 4M7 4h9v9", "steigt"], gleich: ["M2 10h16M12 4l6 6-6 6", "stabil"], runter: ["M4 4 16 16M16 7v9H7", "sinkt"] };
-const rowArrow = (tr) => tr ? `<svg class="irow__a" data-level="${tr.level}" viewBox="0 0 20 20" width="17" height="17" role="img" aria-label="${ROW_ARROW[tr.dir][1]}"><path d="${ROW_ARROW[tr.dir][0]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
-const glue = (s) => String(s).replace(/ %/g, "\u00a0%");   // Zahl und % nie trennen
-const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? "neutral" : v <= 75 ? "Gier" : "extreme Gier";   // Stufen wie CNN
 // Mein ETF: eigene Käufe (Datum, Stück, Kurs), nur in diesem Browser gespeichert
 const ETF_KEY = "etfBuys", ETF_FEE = 3;   // DEGIRO: rund 3 CHF pro ETF-Kauf an der SIX
 // Von Hand nachzuführen: Steuerzahlen je Anteil (Kursliste der Steuerverwaltung, ab Februar)
@@ -2054,7 +1935,146 @@ document.addEventListener("submit", (ev) => {
   if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
   etfPage(model); etfUi.note = "";
 });
+</script>
+<script>
+// Marktseite, Smileys, Charts, Tabs, Ereignisse und Start. Wird zuletzt geladen.
+"use strict";
 
+/* ════════════════════════════════════════════════════════════
+   DARSTELLUNG
+   ════════════════════════════════════════════════════════════ */
+const COLOR = { green: "var(--green)", yellow: "var(--yellow)", red: "var(--red)", none: "var(--neutral)" };
+const LEVEL_TEXT = { green: "Grün", yellow: "Gelb", red: "Rot", none: "Keine Daten" };
+
+const ICONS = {
+  globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3.5 3.5-3.5 14.5 0 18 3.5-3.5 3.5-14.5 0-18z"/>',
+  trend:  '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 14h18" stroke-dasharray="2 2"/>',
+  peak:   '<path d="M3 4h18" stroke-dasharray="2 2"/><path d="M3 20l5-9 4 5 3-6 6 10"/>',
+  right:  '<path d="M9 6l6 6-6 6"/>',
+  left:   '<path d="M15 6l-6 6 6 6"/>',
+};
+const icon = (name, size = 13, color = "var(--accent)") =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+
+function smiley(lvl, size = 36) {
+  const mouth = { green: "M13 27 Q22 35 31 27", red: "M13 32 Q22 24 31 32" }[lvl] || "M13 29 L31 29";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${COLOR[lvl]}"/>`
+    + `<circle cx="15" cy="17" r="2.6" fill="var(--bg)"/><circle cx="29" cy="17" r="2.6" fill="var(--bg)"/>`
+    + `<path d="${mouth}" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+function arrow(dir) {
+  const a = {
+    worse:  ["M1 2 L11 2 L6 11 Z", "var(--red)",    "schlechter als gestern"],
+    better: ["M1 10 L11 10 L6 1 Z", "var(--green)",  "besser als gestern"],
+    same:   ["M2 1 L2 11 L11 6 Z",  "var(--yellow)", "unverändert"],
+  }[dir] || ["", "", ""];
+  return `<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="${a[2]}"><path d="${a[0]}" fill="${a[1]}"/></svg>`;
+}
+
+// Ohne Daten oder ohne Vortagesvergleich kein Pfeil ("unverändert" wäre falsch); der Platzhalter hält die Zeilen auf einer Linie
+const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap"></span>` : arrow(x.trend);
+
+const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
+
+function renderHeader(model) {
+  const c = model.clock;
+  const hasData = Boolean(model.raw.updated);
+  $("liveBadge").dataset.state = !hasData ? "offline" : c.open ? "live" : "closed";
+  $("liveBadge").textContent = !hasData ? "OFFLINE" : c.open ? "US LIVE" : "US zu";
+  $("liveBadge").title = c.open ? "US-Börse offen (9:30–16:00 New York)" : "US-Börse geschlossen (9:30–16:00 New York)";
+  $("liveInfo").textContent = c.label;
+  Object.assign($("liveInfo").dataset, { busy: "false", error: "false" });
+  $("liveInfo").dataset.stale = c.stale;
+  $("liveInfo").title = c.stale ? "Datenstand · veraltet" : "Datenstand";
+  $("build").textContent = `Build ${APP_VERSION}`;
+}
+
+
+// Fenster je Smiley: Name = Ampel, daneben Wert und Kurztext. Farben im Frühwarner und in der Erholung wie die Punkte unter dem Smiley.
+const SHEET = {
+  Puls: [["VIX", "VIX"], ["VIX-Kurve", "VIX-Kurve"], ["MOVE-Index", "MOVE"]],
+  Schutz: [["Put/Call", "Put/Call"], ["Gold", "Gold"]],
+  Stimmung: [["market_momentum_sp500", "Markt-Schwung"], ["stock_price_strength", "Aktien-Stärke"], ["stock_price_breadth", "Marktbreite"], ["put_call_options", "Put/Call"], ["market_volatility_vix", "VIX"], ["junk_bond_demand", "Junk Bonds"], ["safe_haven_demand", "Safe Haven"]],
+  Fruehwarner: [["Small Caps", "Small Caps"], ["Breiter Markt", "Breiter Markt"], ["Credit Spreads", "Kredit"], ["Bitcoin 7 / 30 Tage", "Bitcoin"]],
+  Phase: [["S&P 500", "S&P 500"], ["Finanzstress", "Finanz\u00adstress"], ["Rezessionssignal", "Rezession"], ["Zinskurve 10J–2J", "Zinskurve"], ["US-Rendite 10 J", "US-Rendite"], ["Öl (WTI)", "Öl"], ["Shiller-KGV", "Shiller-KGV"]],
+  Erholung: [["Angst dreht", "Angst dreht"], ["Kredit beruhigt", "Kredit"], ["VIX entspannt", "VIX"], ["Kursschub", "Kursschub"]],
+};
+
+// Indikatorseiten (24.12.2026): je Zeile Wert, Pfeil (Veränderung in 1 Woche), ein Satz zur Lage und ein Balken mit den Ampelgrenzen.
+//   pos  = Zahl auf dem Balken       move = Zahl für den Pfeil (sonst pos)      flat = so wenig gilt als stabil
+//   good = "tief", "hoch" oder die Mitte, zu der es gut ist                     say  = [grün, gelb, rot] oder Funktion
+//   zones = [Anfang, [Ende, Farbe], …]
+const G = "green", Y = "yellow", R = "red";
+const pctOf = (a, b) => isNum(a) && isNum(b) && b !== 0 ? (a / b - 1) * 100 : null;
+const up = (t, from, to) => [from, [t.yellow, G], [t.red, Y], [to, R]];
+const both = (t, to) => [-to, [-t.red, R], [-t.yellow, Y], [t.yellow, G], [t.red, Y], [to, R]];
+const side = (x, word) => `${word}, ${fmt(Math.abs(x), 0)} % ${x >= 0 ? "über" : "unter"} Schnitt`;
+const cnn = (key, low, mid, high) => ({ pos: (m) => m.sentiment?.parts?.[key]?.score, flat: 5, good: 50, zones: () => [0, [25, R], [45, Y], [55, G], [100, Y]],
+  say: (x) => { const v = Math.round(x), w = moodWord(v); return `${w[0].toUpperCase()}${w.slice(1)}: ${v < 45 ? low : v <= 55 ? mid : high}`; } });
+const ROWS = {
+  "VIX": { pos: (m) => m.sentiment?.vix?.value, flat: 1, good: "tief", zones: () => up(T.vix, 10, 40), say: ["Ruhig, wenig Angst", "Nervös, mehr Schwankung", "Stress an der Börse"] },
+  "VIX-Kurve": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.vix3m) / 100 + 1 || null, flat: 0.03, good: "tief", zones: () => up(T.vixCurve, 0.7, 1.2), say: ["Keine akute Angst", "Kurzfristig angespannt", "Akute Angst"] },
+  "MOVE-Index": { pos: (m) => m.quotes?.move?.value, flat: 4, good: "tief", zones: () => up(T.move, 50, 160), say: ["Anleihen sind ruhig", "Anleihen sind unruhig", "Stress bei Anleihen"] },
+  "Put/Call": { pos: (m) => m.sentiment?.putCall?.value, flat: 0.03, good: "tief", zones: (m) => up(putCallLimits(m.sentiment?.putCall?.avg1y), 0.5, 1.1), say: ["Kaum Absicherung gefragt", "Mehr Absicherung als sonst", "Viele sichern sich ab"] },
+  "Gold": { pos: (m) => m.quotes?.gold?.diffPct, move: (m) => m.quotes?.gold?.value, flatPct: 1, good: 0, zones: () => both(T.gold, 12), show: (m) => `${fmt(m.quotes.gold.value, 0)} $`,
+    say: (x) => Math.abs(x) < T.gold.yellow ? "Ruhig, nahe am Schnitt" : side(x, x > 0 ? "Gesucht" : "Schwach") },
+  market_momentum_sp500: cnn("market_momentum_sp500", "schwacher Schwung", "normaler Schwung", "starker Schwung"),
+  stock_price_strength: cnn("stock_price_strength", "wenige neue Hochs", "Hochs und Tiefs ausgeglichen", "viele neue Hochs"),
+  stock_price_breadth: cnn("stock_price_breadth", "wenige Aktien steigen", "ausgeglichen", "viele Aktien steigen"),
+  put_call_options: cnn("put_call_options", "viel Absicherung", "normale Absicherung", "kaum Absicherung"),
+  market_volatility_vix: cnn("market_volatility_vix", "hohe Schwankung", "normale Schwankung", "tiefe Schwankung"),
+  junk_bond_demand: cnn("junk_bond_demand", "Risiko wird gemieden", "normale Nachfrage", "Risiko ist gesucht"),
+  safe_haven_demand: cnn("safe_haven_demand", "Flucht in Anleihen", "ausgeglichen", "Aktien bevorzugt"),
+  "Small Caps": { pos: (m) => m.fruehwarner?.smallCaps?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Kleine Firmen sind stark", "Nahe am Durchschnitt", "Kleine Firmen sind schwach"] },
+  "Breiter Markt": { pos: (m) => m.fruehwarner?.breadth?.diffPct, flat: 1, good: "hoch", zones: () => [-8, [-FW_BAND, R], [FW_BAND, Y], [8, G]], say: ["Viele Aktien ziehen mit", "Nahe am Durchschnitt", "Nur wenige Aktien tragen"] },
+  "Credit Spreads": { pos: (m) => pctOf(m.fruehwarner?.credit?.value, m.fruehwarner?.credit?.sma50), move: (m) => m.fruehwarner?.credit?.value, flat: 0.08, good: "tief", zones: () => [-20, [0, G], [20, R]],
+    say: (x, lvl) => lvl === G ? "Kein Stress bei Krediten" : x <= 5 ? "Risiko leicht teurer als üblich" : "Risiko deutlich teurer" },
+  "Bitcoin 7 / 30 Tage": { pos: (m) => m.fruehwarner?.bitcoin?.diffPct, move: (m) => m.fruehwarner?.bitcoin?.price, flatPct: 3, good: "hoch", zones: (m, lvl) => [-20, [0, lvl], [20, G]], show: (m) => `${fmt(m.fruehwarner.bitcoin.price / 1000, 1)}k $`,
+    say: (x, lvl, m) => lvl === R ? "Flucht aus dem Risiko" : lvl === Y ? "Risikolust sinkt" : x < 0 ? "Schwach, aber ohne Warnung" : (m.quotes?.bitcoin?.pct30d ?? 0) <= -10 ? `Fängt sich, 30 Tage ${fmtPct(m.quotes.bitcoin.pct30d, 0)}` : "Risikolust ist da" },
+  "S&P 500": { pos: (m) => m.action?.drawdownPct, move: (m) => m.quotes?.sp500?.value, flatPct: 1, good: "hoch", zones: () => [-30, [-20, R], [-5, Y], [0, G]], say: (x) => x > -0.5 ? "Am Höchststand" : `${fmt(-x, 1)} % unter dem Hoch` },
+  "Finanzstress": { pos: (m) => m.macro?.stress?.value, last: (m) => m.macro?.stress?.prev, flat: 0.05, good: "tief", zones: () => up(T.stress, -1.5, 3), say: ["Weniger Stress als normal", "Mehr Stress als normal", "Finanzsystem unter Druck"] },
+  "Rezessionssignal": { pos: (m) => m.macro?.sahm?.value, last: (m) => m.macro?.sahm?.prev, flat: 0.05, good: "tief", zones: () => up(T.sahm, -0.3, 1), say: ["Kein Rezessionssignal", "Arbeitsmarkt schwächelt", "Rezession wahrscheinlich"] },
+  "Zinskurve 10J–2J": { pos: (m) => m.rates?.yieldCurve?.value, flat: 0.05, good: "hoch", zones: () => [-1, [0, R], [0.5, Y], [2, G]], say: ["Normal, keine Warnung", "Flach, leicht auffällig", "Verkehrt: Rezessionswarnung"] },
+  "US-Rendite 10 J": { pos: (m) => m.rates?.us10y?.value, flat: 0.05, good: "tief", zones: () => up(T.us10y, 3.5, 6), say: ["Kaum Konkurrenz für Aktien", "Anleihen werden attraktiv", "Starke Konkurrenz für Aktien"] },
+  "Öl (WTI)": { pos: (m) => pctOf(m.quotes?.oil?.value, m.quotes?.oil?.avg1y), move: (m) => m.quotes?.oil?.value, flatPct: 2, good: 0, zones: () => both(T.oil, 50), show: (m) => `${fmt(m.quotes.oil.value, 0)} $`,
+    say: (x) => Math.abs(x) < T.oil.yellow ? "Preis ist normal" : side(x, x > 0 ? "Teuer" : "Billig") },
+  "Shiller-KGV": { pos: (m) => m.valuation?.value, last: (m) => m.valuation?.prev, flat: 0.3, good: "tief", zones: () => up(T.cape, 15, 45), say: ["Normal bewertet", "Aktien sind teuer", "Aktien sind sehr teuer"] },
+  "Angst dreht": { pos: (m) => m.erholung?.fearTurn?.value, flat: 5, good: "hoch", zones: () => [0, [25, R], [100, G]], say: ["Die Angst lässt nach", "Erste Besserung", "Noch keine Wende"] },
+  "Kredit beruhigt": { pos: (m) => pctOf(m.erholung?.credit?.value, m.erholung?.credit?.sma10), move: (m) => m.erholung?.credit?.value, flat: 0.08, good: "tief", zones: () => [-15, [0, G], [15, R]], show: (m) => `${fmt(m.erholung.credit.value, 2)} %`, say: ["Kredite entspannen sich", "Noch nicht entspannt", "Kredite werden teurer"] },
+  "VIX entspannt": { pos: (m) => pctOf(m.erholung?.vixCurve?.vix, m.erholung?.vixCurve?.limit), move: (m) => m.erholung?.vixCurve?.vix, flat: 1, good: "tief", zones: (m, lvl) => [-30, [0, G], [30, lvl === R ? R : Y]], say: ["Klar entspannt", "Noch nicht entspannt", "Die Angst nimmt zu"] },
+  "Kursschub": { pos: (m) => m.phase?.thrust?.pct, flat: 1, good: "hoch", zones: () => [-10, [0, R], [6, Y], [12, G]], say: ["Kräftiger Schub nach oben", "Leichtes Plus, noch kein Schub", "Kein Schub, Kurse fallen"] },
+};
+// Pfeil: Richtung des Werts; Farbe: grün = gut für die Lage, rot = schlecht, gelb = stabil
+function rowTrend(c, m) {
+  const num = c.move || c.pos, now = num(m), old = c.last ? c.last(m) : m.week ? num(m.week) : null;
+  if (!isNum(now) || !isNum(old)) return null;
+  const d = c.flatPct ? pctOf(now, old) : now - old;
+  if (Math.abs(d) < (c.flatPct || c.flat)) return { dir: "gleich", level: Y };
+  let good = c.good === "tief" ? d < 0 : d > 0;
+  if (isNum(c.good)) {
+    const a = c.pos(m), b = m.week ? c.pos(m.week) : null;
+    if (!isNum(a) || !isNum(b)) return { dir: d > 0 ? "hoch" : "runter", level: Y };
+    const nearer = Math.abs(b - c.good) - Math.abs(a - c.good);
+    if (Math.abs(nearer) < (c.flat || 1)) return { dir: d > 0 ? "hoch" : "runter", level: Y };   // gleich weit von der Mitte: weder besser noch schlechter
+    good = nearer > 0;
+  }
+  return { dir: d > 0 ? "hoch" : "runter", level: good ? G : R };
+}
+// Balken nur, wenn seine Farbe an der Marke zur Ampel passt (manche Ampeln haben eine Zusatzregel)
+function rowScale(c, m, lvl) {
+  const x = c.pos(m), z = c.zones(m, lvl);
+  if (!isNum(x)) return "";
+  const from = z[0], to = z[z.length - 1][0], v = Math.min(to, Math.max(from, x)), pc = (n) => Math.round((n - from) / (to - from) * 1000) / 10;
+  const near = z.slice(1).filter(([end, col], i) => col === lvl && v <= end + 1e-9 && v >= (i ? z[i][0] : from) - 1e-9);
+  if (!near.length) return "";
+  const parts = z.slice(1).map(([end, col], i) => `<i style="left:${pc(i ? z[i][0] : from)}%;right:${rd(100 - pc(end), 1)}%" data-level="${col}"></i>`).join("");
+  return `<span class="irow__bar" aria-hidden="true">${parts}<em style="left:${Math.min(98, Math.max(2, pc(v)))}%"></em></span>`;
+}
+const ROW_ARROW = { hoch: ["M4 16 16 4M7 4h9v9", "steigt"], gleich: ["M2 10h16M12 4l6 6-6 6", "stabil"], runter: ["M4 4 16 16M16 7v9H7", "sinkt"] };
+const rowArrow = (tr) => tr ? `<svg class="irow__a" data-level="${tr.level}" viewBox="0 0 20 20" width="17" height="17" role="img" aria-label="${ROW_ARROW[tr.dir][1]}"><path d="${ROW_ARROW[tr.dir][0]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
+const glue = (s) => String(s).replace(/ %/g, "\u00a0%");   // Zahl und % nie trennen
+const moodWord = (v) => v < 25 ? "extreme Angst" : v < 45 ? "Angst" : v <= 55 ? "neutral" : v <= 75 ? "Gier" : "extreme Gier";   // Stufen wie CNN
 function openSheet(model, key) {
   const s = model.signals.find((x) => x.key === key), rows = model.groups.flatMap((g) => g.rows), el = $("indSheet"), w = model.raw.fruehwarner || {};
   const fwLevel = key === "Fruehwarner" ? { "Small Caps": fwSig(w.smallCaps), "Breiter Markt": fwSig(w.breadth), "Credit Spreads": redGreen(w.credit), "Bitcoin 7 / 30 Tage": btcLight(w.bitcoin) } : {};
@@ -2083,6 +2103,7 @@ function showPage(next, dir) {
   const book = $("book"), from = $(PAGES[curPage]), to = $(PAGES[next]), leaf = dir === "on" ? from : to, home = curPage === "ind" && next === "markt";
   if (book.dataset.turn || next === curPage) return false;
   if (next === "ind") marketScroll = scrollY;
+  $("tabPanel").style.minHeight = "";
   scrollTo(0, 0);
   curPage = next;
   to.hidden = false; leaf.classList.add("leaf");
@@ -2665,6 +2686,20 @@ function renderTabs() {
     `<button type="button" class="tab" role="tab" data-tab="${t.id}" aria-selected="${t.id === ui.tab}">${t.label}</button>`).join("");
 }
 
+// Wischen in der Tab-Kachel: ein Tab weiter oder zurück, nach dem letzten kommt wieder der erste (27.12.2026)
+function swipeTab(step, model) {
+  const i = TABS.findIndex((t) => t.id === ui.tab), card = $("tabsCard"), panel = $("tabPanel"), top = Math.max(0, card.getBoundingClientRect().top);
+  ui.tab = TABS[(i + step + TABS.length) % TABS.length].id;
+  ui.group = ui.focus = null;
+  panel.style.minHeight = "";
+  renderTabs();
+  renderPanel(model);
+  // Kachel bleibt unter dem Daumen: kurze Tabs bekommen unten so viel Luft, dass nichts verrutscht
+  const want = card.getBoundingClientRect().top + scrollY - top, lack = want - (document.documentElement.scrollHeight - innerHeight);
+  if (lack > 0) panel.style.minHeight = `${Math.ceil(panel.offsetHeight + lack)}px`;
+  scrollTo(0, want);
+}
+
 // Hinweis über dem Gemini-Text. Keine Standardtexte: ohne Gemini-Antwort gibt es kein Fazit.
 const analysisNote = () => ui.analysisState === "nodata"
   ? `<p class="error-text">Noch keine Marktdaten. Starte auf GitHub unter Actions den Workflow „Marktdaten aktualisieren“.</p>`
@@ -2729,7 +2764,7 @@ const PANELS = {
         <div class="verdict" data-level="${d.level}">${esc(d.title)}</div>
         ${lageItems(model, ui.style).map((it) => `<p class="sec"><b>${esc(it.head)}</b><br>${esc(it.text).replace(/\n/g, "<br>")}</p>`).join("")}
       </div>${dataWarnings(model)}
-      ${x ? `${parts ? parts.slice(2).map((t, i) => `<p class="sec"><b>${SECTIONS[i + 2]}</b><br>${withRefs(t, x.sources)}</p>`).join("") : fazitText(x.texts[ui.style], x.sources)}
+      ${x ? `${parts ? parts.slice(-SHOWN).map((t, i) => `<p class="sec"><b>${SECTIONS.slice(-SHOWN)[i]}</b><br>${withRefs(t, x.sources)}</p>`).join("") : fazitText(x.texts[ui.style], x.sources)}
 ` : ""}`;
   },
 
@@ -2970,7 +3005,7 @@ function renderAll(model) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   7. EREIGNISSE
+   EREIGNISSE
    ════════════════════════════════════════════════════════════ */
 function bindEvents() {
   let lastW = innerWidth;
@@ -2981,7 +3016,7 @@ function bindEvents() {
   const app = $("book").parentElement;
   app.addEventListener("touchstart", (e) => {
     const free = e.touches.length === 1 && !e.target.closest("input, textarea, select");
-    touch = free ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: scrollY <= 0 && curPage !== "ind", h: 0 } : null;
+    touch = free ? { x: e.touches[0].clientX, y: e.touches[0].clientY, top: scrollY <= 0 && curPage !== "ind", h: 0, tabs: Boolean(e.target.closest("#tabsCard")) } : null;
   }, { passive: true });
   app.addEventListener("touchmove", (e) => {
     if (!touch?.top || e.touches.length !== 1) return;
@@ -2998,7 +3033,7 @@ function bindEvents() {
     if (!s || !model || e.type === "touchcancel") return;
     if (s.h >= PULL) { manualRefresh(); return; }
     const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) swipePage(dx < 0 ? 1 : -1, model);
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) (s.tabs ? swipeTab : swipePage)(dx < 0 ? 1 : -1, model);
   };
   app.addEventListener("touchend", endTouch, { passive: true });
   app.addEventListener("touchcancel", endTouch, { passive: true });
@@ -3074,6 +3109,7 @@ function bindEvents() {
     if (el.dataset.tab) {
       ev.preventDefault();
       ui.tab = el.dataset.tab;
+      $("tabPanel").style.minHeight = "";
       ui.group = el.dataset.open || null;      // Smiley: passende Kachel direkt öffnen
       ui.focus = el.dataset.focus || null;     // Wert, der hinterlegt bleibt
       renderTabs();
@@ -3110,7 +3146,7 @@ function bindEvents() {
     ui.draft = question; renderPanel(model);
     try { ui.answer = { ...await askQuestion(model, question, ui.style, job), question, took: jobTime(Date.now() - job.start) }; }
     catch (err) {
-      ui.answer = err?.cancelled ? null : { error: err?.invalid ? "Geminis Antwort liess sich nicht mit den Daten belegen und wurde verworfen. Frag nochmals oder anders." : geminiErrorText(err) };
+      ui.answer = err?.cancelled ? null : { error: geminiErrorText(err) };
     }
     ui.askJob = null; renderPanel(model);
   });
@@ -3119,7 +3155,7 @@ function bindEvents() {
 }
 
 /* ════════════════════════════════════════════════════════════
-   8. ZUSTAND UND START
+   ZUSTAND UND START
    ════════════════════════════════════════════════════════════ */
 let model = null;
 const ui = {
@@ -3142,6 +3178,7 @@ const ui = {
   aiMode: "off",             // Gemini startet nie von selbst: beim Öffnen/Neuladen immer Stop
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
+  geminiInfo: "",            // Modell und Verbrauch der letzten Antwort, Tipp auf "Gemini" zeigt sie
   focus: null,               // per Smiley angesprungener Wert (bleibt hinterlegt)
   testAck: null,
   geminiError: null,         // letzter Fehler: { at, summary, code, detail }
