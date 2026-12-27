@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T09:35+00:00",
+  "updated": "2026-12-27T09:48+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 49652.69,
+      "value": 49746.83,
       "prev": 49297.64,
-      "changePct": 0.72,
+      "changePct": 0.91,
       "date": "2026-12-27",
-      "pct7d": 7.0,
-      "pct30d": -17.06
+      "pct7d": 7.2,
+      "pct30d": -16.9
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49652.69,
-      "sma20": 47126.06,
-      "diffPct": 5.36,
+      "price": 49746.83,
+      "sma20": 47130.77,
+      "diffPct": 5.55,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          49653.0,
-          47126.0
+          49747.0,
+          47131.0
         ]
       ]
     }
@@ -15866,6 +15866,13 @@
       "source": "Yahoo Finance",
       "title": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN2dQcTMtUUJKWWxSWXctMFJOQ3R4R0gybjM5dXhaYktDNXJtM2p5NV9zMDM5Um5vZUVYY2lYZW5lczlpS2p3LWZsWWIzVEJjUTZ4ZWN6Q0FMRWw0OXlSVEFYSWg5RlA3RW9JR1BsS1dxZUU5ZmZZQkJaZHR0N18tNDVpN1pFLXF1T1ZTMF9JWnRxZw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "26.12. 18:43",
+      "source": "Yahoo Finance",
+      "title": "Regional Bank Stocks Just Hit Their Weakest Point vs. the S&P 500 in KRE’s 20-Year History",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbFBzY2N2cWZGTjdWeVlYR2FHVlNPU1N4aFNkSldqMTJiUlhLR2dZM3dFUWlLTFpKOVpoMWgtdmxidW5XSHRQVTBVb2d5M0ZmdDFVSGdDLWhKT0lINUx4UzlBUHBNZm50LTYwOWFJdXVwdTliXzN2bjdiamhwR0hFa0NHVk9vVk5aTXROckRld1FnYzlXYllvYUxB?oc=5"
     },
     {
       "topic": "aktien",
