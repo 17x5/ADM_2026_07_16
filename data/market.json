@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T19:35+00:00",
+  "updated": "2026-12-27T20:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2135,12 +2135,12 @@
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 50120.57,
+      "value": 50041.44,
       "prev": 49297.64,
-      "changePct": 1.67,
+      "changePct": 1.51,
       "date": "2026-12-27",
-      "pct7d": 8.0,
-      "pct30d": -16.28
+      "pct7d": 7.83,
+      "pct30d": -16.41
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 50120.57,
-      "sma20": 47149.46,
-      "diffPct": 6.3,
+      "price": 50041.44,
+      "sma20": 47145.5,
+      "diffPct": 6.14,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          50121.0,
-          47149.0
+          50041.0,
+          47146.0
         ]
       ]
     }
@@ -15860,13 +15860,6 @@
     "checked": "2026-12-27"
   },
   "news": [
-    {
-      "topic": "aktien",
-      "published": "27.12. 20:03",
-      "source": "Yahoo Finance",
-      "title": "S&P 500’s 751% shock winner backs Warren Buffett’s will rule",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPYW9kTkJxQmszdkExUUJKaGdkZ0RLQy1PMHgtU05YenpITDcwTktJNGNTVTBhdVBlNm1STjBQNnk5cnIwNTExNUE3MWR3QmlPZXdmbTBfQVRPQXNRTFFjU3lXVzFWNkNqLVotTlk2a2N0cl9URkx2S2RfMkF1emM5T2tsNS15bDVMMHluZkhXUmM?oc=5"
-    },
     {
       "topic": "aktien",
       "published": "27.12. 18:10",
