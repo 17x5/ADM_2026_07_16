@@ -18,5 +18,7 @@ jobs:
         run: python3 tests/test_phase.py
       - name: Meldungen prüfen
         run: python3 tests/test_notify.py
+      - name: ETF-Berechnung prüfen
+        run: python3 tests/test_etf.py
       - name: Ampeln prüfen
         run: node tests/test_cockpit.js

@@ -1,45 +1,53 @@
 # Advanced Market Sentiment Cockpit (AMS Cockpit)
 
-A single-page market sentiment cockpit that aggregates multiple financial indicators (VIX, CNN Fear & Greed, credit spreads, yield curve, MOVE index, gold/oil ratio, ETF performance) into one visual "traffic light" overview, with AI-generated situational analysis via the Gemini API.
+A mobile-first market cockpit for a long-term ETF investor. It starts with one world ETF (price, own purchases, trend, next purchase date) and adds a market page that condenses volatility, sentiment, credit, breadth and trend into one traffic light. AI commentary via the Gemini API is optional and checked against the data before it is shown.
 
 **Live demo:** https://17x5.github.io/ADM_2026_07_16/
 
-![Cockpit Screenshot](screenshot.png)
-
 ## Features
 
-- Traffic-light ("Ampel") system summarizing overall market sentiment
-- AI-generated market commentary (Gemini API), adjustable to three experience levels (Beginner / Advanced / Pro)
-- Free-form question box to ask Gemini about the current market context
-- Live indicators: VIX, CNN Fear & Greed, credit spreads, MOVE index, 10Y-2Y yield curve, gold/oil ratio, Bitcoin, personal ETF position
-- Dynamic background color tied to overall sentiment state
-- Fully static hosting (GitHub Pages) — no backend server required
+- **ETF page (start):** price, chart with purchases, 200-day line, previous high and crashes, gain and loss, trend phase, historical 3-month outlook, tax figures
+- **Market page:** traffic light, six indicator groups with detail pages, S&P 500 market phase
+- **Tabs on both pages:** situation, action (purchase plan), indicators, question to Gemini
+- **Purchase plan:** monthly tranche plus extra tranches at every 5 % below the high
+- **Gemini commentary** in three levels. Numbers and headline references are verified, unusable answers are rejected
+- **Push messages** via ntfy: phase changes, daily moves, purchase day
+- Purchases are stored only in the browser, never in this repository
 
 ## Tech Stack
 
-- **Frontend:** Vanilla JavaScript, HTML, CSS — single file, no build step, no framework
-- **Data pipeline:** GitHub Actions workflows fetch gold, oil, ETF, and MOVE index data on a schedule and write them to static JSON files, avoiding browser-side CORS issues
-- **AI integration:** Google Gemini API, accessed through a Cloudflare Worker proxy
-- **Hosting:** GitHub Pages (frontend) + Cloudflare Workers (API proxy)
+- **Frontend:** vanilla JavaScript, HTML and CSS in one file, no build step, no framework
+- **Data pipeline:** one GitHub Actions workflow runs a Python script and writes static JSON files
+- **AI integration:** Google Gemini API through a Cloudflare Worker proxy
+- **Hosting:** GitHub Pages, published from the main branch
 
 ## Architecture
 
 ```
-Browser  →  Cloudflare Worker (holds the API key as a secret)  →  Gemini API
-   ↑
-   └── static JSON files (updated by scheduled GitHub Actions) for market data
+GitHub Actions (every 30 min on weekdays)
+   scripts/update_market.py  →  data/*.json
+   scripts/notify.py         →  ntfy push messages
+
+Browser  →  index.html + data/*.json
+         →  Cloudflare Worker (holds the API key)  →  Gemini API
 ```
 
-The Gemini API key is never exposed to the client. The Cloudflare Worker validates the request origin, forwards the prompt to Gemini using a server-side secret, and returns the response. Market data that doesn't require an API key on every page load (gold, oil, ETF, MOVE) is instead pre-fetched by GitHub Actions on a schedule and served as static JSON, which keeps the site fully static while still avoiding CORS restrictions.
+| Path | Purpose |
+| --- | --- |
+| `index.html` | The cockpit, divided into eight labelled sections |
+| `scripts/update_market.py` | Fetches and calculates all market data |
+| `scripts/notify.py` | Push messages |
+| `data/market.json` | Current values, loaded on every start |
+| `data/charts.json` | Up to 10 years of history, loaded on demand |
+| `data/daily.json`, `data/notify.json` | Daily extract, state of the push messages |
+| `tests/` | Tests for cockpit, data script, ETF and push messages, run on every change |
+| `backup/` | The last versions before each change; older ones are in the Git history |
+
+The Gemini API key is never exposed to the client. The worker validates the request origin and forwards the prompt with a server-side secret.
 
 ## Development Process
 
-The project went through roughly 24 iterations, grouped into four phases:
-
-1. **v1–v5 — Foundation:** basic layout, first data sources (CNN Fear & Greed, MetalpriceAPI, CoinGecko), traffic-light logic
-2. **v6–v12 — API integration & stabilization:** connected all indicator APIs, debugged CORS and Gemini key format issues, built a stable baseline
-3. **v13–v18 — Feature expansion:** additional indicators (MOVE index, yield curve), UI refinements, collapsible info tiles
-4. **v19–v24 — Hardening:** question input feature, security incident response (see below), and structural code documentation
+The project started with a single traffic light and a handful of data sources. It then grew step by step: more indicators, one common data pipeline, market phases and a purchase plan, automated tests, push messages, and finally the ETF as the start page.
 
 ## Lessons Learned: API Key Exposure Incident
 
@@ -55,7 +63,7 @@ This is the single most valuable takeaway from the project: a working demo is no
 
 ## Deliberate Architecture Decision: Single-File Structure
 
-The project intentionally remains a single `index.html` file rather than being split into modules. An attempt at modularization made iterative, AI-assisted development significantly harder to manage in practice (context fragmentation across files). Structure is instead maintained through clearly labeled sections within the file (see the `SECTION:` comments throughout `index.html`), covering config, state, rendering, Gemini integration, data fetching, and app initialization.
+The project intentionally remains a single `index.html` file rather than being split into modules. An attempt at modularization made iterative, AI-assisted development significantly harder to manage in practice (context fragmentation across files). Structure is instead maintained through clearly labeled sections within the file (configuration, helpers, data, logic, Gemini, rendering, events, state and start).
 
 ## Running Locally
 
