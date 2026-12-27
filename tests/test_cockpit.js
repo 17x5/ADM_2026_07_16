@@ -101,6 +101,7 @@ test("Pfeil: VIX sinkt = grün runter, steigt = rot hoch, kaum = gelb", () => ex
 test("Pfeil: ohne Wochenwert keiner", () => PG.rowTrend(PG.ROWS.VIX, vixDay(14)) === null ? "" : "Pfeil trotz fehlender Daten");
 test("Balken: nur wenn die Farbe zur Ampel passt", () => expect([PG.rowScale(PG.ROWS.VIX, vixDay(14), "green") !== "", PG.rowScale(PG.ROWS.VIX, vixDay(14), "red") === ""].join(), "true,true"));
 test("PC: Pfeiltasten und Pfeile blättern wie das Wischen", () => /ArrowLeft: -1, ArrowRight: 1/.test(html) && (page.match(/class="pcnav" data-step="-?1"/g) || []).length === 2 && /\.pcnav \{ display: none; \}/.test(html) ? "" : "fehlt");
+test("Push: Kanal ändern und löschen, nie ganz angezeigt", () => /data-action="push-edit"/.test(html) && /data-action="push-delete"/.test(html) && /topic\.slice\(-3\)/.test(html) ? "" : "fehlt");
 test("Wischen in der Tab-Kachel wechselt den Tab, nicht die Seite", () => /tabs: Boolean\(e\.target\.closest\("#tabsCard"\)\)/.test(html) && /\(s\.tabs \? swipeTab : swipePage\)/.test(html) ? "" : "Tab-Wischen fehlt");
 test("Wischen: ETF und Markt wechseln, Smileys blättern unter sich", () => /function swipePage/.test(html) && /function showPage/.test(html) && !/function closePage/.test(html) ? "" : "Wischlogik fehlt");
 // 24.12.2026: Wochencheck beschreibt die Lage
