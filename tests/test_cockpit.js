@@ -154,6 +154,17 @@ test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-02-05
 // 23.12.2026: Zusatztranchen in 5-%-Stufen unter dem Hoch
 const J = { month: "2027-01" }, D = "2027-01-20";
 const dip = (drop, ack = J, day = D, o = {}, c = OK) => C.buyPlan(act("ABSTIEG", day), ack, day, { ...c, etf: etf(drop, day, o) });
+// 27.12.2026: Tranchen-Zeile auf der ETF-Seite, gleiche Regel wie im Tab Action
+const EA = vm.runInNewContext("(function (isTradingDay, buyDay, daysBetween, fmt) {" + html.slice(html.indexOf("function etfAction("), html.indexOf("function etfForm(")) + "return { etfAction, etfCounts }; })", {})((d) => ![0, 6].includes(new Date(d).getUTCDay()), C.buyDay, (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), (v, d = 0) => v.toFixed(d));
+const eRow = (p, today) => { const a = EA.etfAction({ ...p, today }); return `${a.buy}|${a.text}|${a.info.join("|")}`.replace(/\u00a0/g, " "); };
+test("Tranchen-Zeile: nichts fällig", () => expect(eRow(dip(3, null, "2026-12-29"), "2026-12-29"), "false|Heute: nichts tun|Tranche in 7 Tagen|extra bei 190.00"));
+test("Tranchen-Zeile: Kauftag", () => expect(eRow(dip(3, null, "2027-01-05"), "2027-01-05"), "true|Kaufen: 1 Tranche|Monatstranche|eintragen ›"));
+test("Tranchen-Zeile: Extra-Tranche", () => expect(eRow(dip(6), D), "true|Extra kaufen: 1 Tranche|ETF −6.0 %|eintragen ›"));
+test("Tranchen-Zeile: Kauftag und zwei Stufen", () => expect(eRow(dip(11, null, "2027-01-05"), "2027-01-05"), "true|Kaufen: 3 Tranchen|davon 2 extra, ETF −11.0 %|eintragen ›"));
+test("Tranchen-Zeile: am Wochenende Börse zu", () => expect(eRow(dip(6, J, "2027-01-23"), "2027-01-23").split("|")[3], "Börse heute zu"));
+test("Tranchen-Zeile: ohne Daten kein Kaufhinweis", () => expect(eRow(C.buyPlan(null, null, "2027-01-05"), "2027-01-05"), "false|Kaufplan|Börsendaten fehlen"));
+test("Eintrag quittiert nur frische Käufe", () => { const p = { ...dip(3, null, "2027-01-07"), today: "2027-01-07" }, q = { ...dip(6), today: D }, n = { ...dip(3), today: D };
+  return expect([EA.etfCounts(p, "2027-01-05"), EA.etfCounts(p, "2027-01-04"), EA.etfCounts(p, "2026-09-07"), EA.etfCounts(q, "2027-01-19"), EA.etfCounts(q, "2027-01-05"), EA.etfCounts(n, D)].join(), "true,false,false,true,false,false"); });
 const say = (p) => `${p.title}|${p.amount}`;
 const ans = (drop, ack, yes, day = D, o) => C.buyAnswer(dip(drop, ack, day, o), ack, yes, day);
 test("Stufen: Anzahl Tranchen je Rückgang, ohne Untergrenze", () => expect([0, 3, 4.99, 5, 9.99, 10, 15, 57].map((x) => dip(x).extra).join(), "0,0,0,1,1,2,3,11"));

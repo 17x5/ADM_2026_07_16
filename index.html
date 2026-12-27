@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- ⚙️ VERSION: hier anpassen (Zürcher Zeit) -->
-<script>const APP_VERSION = "2026-12-27 | 09:54";</script>
+<script>const APP_VERSION = "2026-12-27 | 10:16";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
@@ -450,6 +450,8 @@ body:has(.book:not([data-turn="back"]) > #indSheet[data-key="MeinETF"]:not([hidd
 .ename { font-size: 16px; line-height: 1.15; } .ecards .enow { align-items: center; gap: 0 8px; flex-wrap: nowrap; white-space: nowrap; }
 .enow b { font-size: 26px; line-height: 1.1; } .enow em { font-size: 15px; } .enow span { flex: 1; text-align: right; font-size: 12.5px; font-weight: 400; line-height: 1.35; color: var(--text-2); }
 .eodds { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; } .eodds b { font-size: 13px; white-space: nowrap; } .eodds .odds { flex: 1; height: 22px; } .eodds i { font-style: normal; font-size: 18px; line-height: 1; color: var(--accent); }
+.eact { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 42px; box-sizing: border-box; padding: 5px 10px; font: inherit; text-align: left; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; }
+.eact b { font-size: 14px; white-space: nowrap; } .eact span { font-size: 12.5px; line-height: 1.3; text-align: right; color: var(--text-2); } .eact[data-buy] { border-color: var(--green); background: var(--green); color: #fff; } .eact[data-buy] span { color: #fff; }
 .ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
@@ -1898,6 +1900,16 @@ function etfNext(ph) {
   const L = { aufwaerts: [["Rücksetzer unter", ph.peak * 0.92]], ruecksetzer: [["Erholung über", lo * 1.08], ["Abwärtstrend unter", ph.low]], abwaerts: [["Erholung über", lo * 1.08]], erholung: [["Aufwärtstrend über", ph.peak], ["Rücksetzer unter", hi * 0.92]] }[ph.code];
   return L.filter((l) => isNum(l[1])).map(([a, v]) => `${a}\u00a0${fmt(v, 0)}`).join(", ");
 }
+// Was ist heute mit den Tranchen? Gleiche Regel wie im Tab Action (buyPlan), nur kürzer (27.12.2026)
+function etfAction(p) {
+  const tr = (n) => `${n} ${n === 1 ? "Tranche" : "Tranchen"}`;
+  if (p.kind === "none") return { buy: false, text: "Kaufplan", info: ["Börsendaten fehlen"] };
+  if (p.due || p.extra) return { buy: true, text: `${p.due ? "Kaufen" : "Extra kaufen"}: ${tr((p.due ? 1 : 0) + p.extra)}`,
+    info: [p.extra ? `${p.due ? `davon ${p.extra} extra, ` : ""}ETF −${fmt(p.dip.dropPct, 1)}\u00a0%` : "Monatstranche", isTradingDay(p.today) ? "eintragen ›" : "Börse heute zu"] };
+  return { buy: false, text: "Heute: nichts tun", info: [`Tranche in ${p.inDays} ${p.inDays === 1 ? "Tag" : "Tagen"}`, p.dip ? `extra bei ${fmt(Math.floor(p.dip.nextPrice * 100 + 1e-6) / 100, 2)}` : "ETF-Kurs veraltet"] };
+}
+// Zählt ein neu eingetragener Kauf für die offene Tranche? Nur frische Käufe, keine nachgetragenen alten.
+const etfCounts = (p, d) => p.kind !== "none" && Boolean(p.due || p.extra) && d <= p.today && (p.due ? d >= buyDay(p.dueMonth) : daysBetween(d, p.today) <= 3);
 function etfForm(hit, addBtn) {
   return `${etfUi.form ? `<form class="eform" data-etf-form><label>Kaufdatum<input type="date" name="d" value="${etfUi.d}" min="2019-07-23" max="${zurichToday()}" required></label><label>Stück<input type="number" name="n" inputmode="numeric" min="1" step="1" value="${etfUi.n}" required></label>
       <label>Kurs in CHF<input type="number" name="p" inputmode="decimal" min="1" step="any" value="${etfUi.p || (hit ? hit.price.toFixed(2) : "")}" required></label>
@@ -1915,11 +1927,12 @@ function etfPage(model) {
   const ph = etfPhase(m, rows), up = ph && PHASE_UP[ph.code], P = ph && MPHASE[ph.code], turn = w.phase?.turn;
   const facts = [on.trend && isNum(tp) ? `200-Tage ${signed(tp, 1)}\u00a0%` : "", on.high && isNum(dd) ? `Hoch ${signed(dd, 1)}\u00a0%` : ""].filter(Boolean);
   const taxes = [year - 1, year].map((y) => etfTax(buys, y, price)).filter((x) => x.end > 0), tax = taxes.at(-1);
-  const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, ow = odds && oddsWord(odds[0], all[0]), addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
+  const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, ow = odds && oddsWord(odds[0], all[0]), act = etfAction(currentPlan(model)), addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
   e.dataset.level = s ? (s.gain >= 0 ? "green" : "red") : "none"; e.dataset.key = "MeinETF";
   e.innerHTML = `<div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small>(${ETF_NAME[1]})</small></span><button type="button" data-sheet-close aria-label="Zurückblättern">✕</button></div>
   <div class="ecards">
   ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))} CHF</b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
+  ${act.buy ? `<button type="button" class="eact" data-buy data-etf="add">` : '<div class="eact">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "</button>" : "</div>"}
   ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen">${oddsArrow(ow)}<b>3\u00a0Monate</b><span class="odds">${["--green", "--neutral", "--red"].map((c, i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]}\u00a0%</span>`).join("")}</span><i aria-hidden="true">›</i></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
   ${etfChart(rows, buys, s?.avg, ph, w.high)}
@@ -1979,6 +1992,7 @@ document.addEventListener("click", (ev) => {
   etfKeep();
   if (a === "range") etfUi.range = Number(b.dataset.days);
   if (a === "layer") etfUi.show = etfShow({ ...etfUi.show, [b.dataset.layer]: !etfUi.show[b.dataset.layer] });
+  if (a === "add") openKeeps.add("etf-buys");   // Formular steckt in «Meine Käufe»
   if (a === "add") Object.assign(etfUi, { form: true, edit: null, d: "", n: "", p: "" });
   if (a === "edit") { const i = Number(b.dataset.i), x = etfLs.get()[i]; Object.assign(etfUi, { form: true, edit: i, d: x.d, n: String(x.n), p: String(x.p) }); }
   if (a === "cancel") etfUi.form = false;
@@ -1996,8 +2010,11 @@ document.addEventListener("submit", (ev) => {
   const f = ev.target.closest("[data-etf-form]"); if (!f) return;
   ev.preventDefault();
   const x = { d: f.d.value, n: Number(f.n.value), p: Number(f.p.value) }, all = etfLs.get();
+  const plan = currentPlan(model);
   if (etfUi.edit === null) all.push(x); else all[etfUi.edit] = x;
-  etfLs.set(all); etfUi.form = false; etfPage(model);
+  etfLs.set(all); etfUi.form = false;
+  if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
+  etfPage(model); etfUi.note = "";
 });
 
 function openSheet(model, key) {
