@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T16:43+00:00",
+  "updated": "2026-12-27T17:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2120,27 +2120,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3646.7,
+      "value": 3651.5,
       "prev": 3618.6,
-      "changePct": 0.78,
+      "changePct": 0.91,
       "date": "2026-12-24",
-      "sma50": 3849.84,
-      "diffPct": -5.28
+      "sma50": 3849.93,
+      "diffPct": -5.15
     },
     "oil": {
-      "value": 80.93,
+      "value": 80.63,
       "prev": 81.29,
-      "changePct": -0.44,
+      "changePct": -0.81,
       "date": "2026-12-24",
       "avg1y": 84.69
     },
     "bitcoin": {
-      "value": 49850.08,
+      "value": 49907.31,
       "prev": 49297.64,
-      "changePct": 1.12,
+      "changePct": 1.24,
       "date": "2026-12-27",
-      "pct7d": 7.43,
-      "pct30d": -16.72
+      "pct7d": 7.54,
+      "pct30d": -16.64
     },
     "goldOil": {
       "avg1y": 53.69
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49854.87,
-      "sma20": 47136.17,
-      "diffPct": 5.77,
+      "price": 49907.31,
+      "sma20": 47138.79,
+      "diffPct": 5.87,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-27",
-          49855.0,
-          47136.0
+          49907.0,
+          47139.0
         ]
       ]
     }
@@ -15866,6 +15866,13 @@
       "source": "Yahoo Finance",
       "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "27.12. 11:45",
+      "source": "Yahoo Finance",
+      "title": "Prediction: These 3 Stocks Will Beat the S&P 500 in 2027",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNX3IyUEEtbmZBdVN6UV9hVkpNb0JIczRQM3RlVHdMQ2g0QjAya3hZLTNMMnUwSWZqZUh3aUVuSmxsODJsQkFOeWNDc1d5cXZDc1M3aWc2OHc5dmh3M3RFcE1MR1FIcEFWR2lWaFZIYm9DZVlIMmFva09zY0ZBbTBpSVNWX3ktcnA0WTUzY3F5dk9QYkhVRnc?oc=5"
     },
     {
       "topic": "aktien",
