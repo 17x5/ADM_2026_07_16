@@ -145,3 +145,14 @@ um.DAILY_FILE.write_text(json.dumps(dd), encoding="utf-8")
 assert um.update_daily(m)["a"] == 2 and list(json.loads(um.DAILY_FILE.read_text(encoding="utf-8")))[-1] == "2026-12-24"
 assert um.update_daily({"quotes": None}) is None
 print("Tagesauszug ok")
+
+# 27.12.2026: In der Erholung ist das letzte Hoch das bestätigte, nicht das Zwischenhoch
+def last_high(*prices):
+    s, st = um.phase_series([(str(i), float(p)) for i, p in enumerate(prices)])
+    return s[-1][1], um.phase_peak(s[-1][1], st)
+
+
+assert last_high(95, 100, 90, 98.1) == ("erholung", 100.0)
+assert last_high(95, 100, 90, 98.1, 103) == ("aufwaerts", 103.0)
+assert last_high(95, 100, 91) == ("ruecksetzer", 100.0)
+print("Letztes Hoch ok")

@@ -106,8 +106,20 @@ test("Smiley-Fenster: jede Zeile hat einen Indikator", () => {
   const SHEET = vm.runInNewContext(src.replace("const SHEET =", "SHEET =") + "SHEET", {}), m = C.buildModel(market());
   const names = [...m.groups.flatMap((g) => g.rows).map((r) => r.name), "S&P 500"];   // S&P 500 braucht Kursverlauf, fehlt in den Testdaten
   return expect([Object.keys(SHEET).join(), SHEET.Stimmung.length, Object.entries(SHEET).filter(([k]) => k !== "Stimmung").flatMap(([, v]) => v).filter(([n]) => !names.includes(n)).map(([n]) => n).join()].join("|"),
-    m.signals.map((s) => s.key).join() + "|7|");
+    "MeinETF," + m.signals.map((s) => s.key).join() + "|7|");   // MeinETF baut seine Seite selbst
 });
+// 26.12.2026: Seite «Mein ETF»
+const etfCode = html.slice(html.indexOf("const ETF_KEY ="), html.indexOf("function etfForm(") > 0 ? html.indexOf("function etfChart(") : 0);
+const E = vm.runInNewContext(`const isNum = Number.isFinite; let longCharts = null; const fmt = (v, d = 0) => v.toFixed(d);` + etfCode + "({ etfSum, etfPriceAt, etfTax, etfClean, etfMerge, signed, ETF_TAX })", {});
+const B = [{ d: "2025-05-05", n: 10, p: 100 }, { d: "2025-09-01", n: 5, p: 120 }];
+test("Mein ETF: Plus/Minus mit Gebühr", () => { const s = E.etfSum(B, 110); return expect([s.n, s.paid, s.value, s.gain].join(), "15,1606,1650,44"); });
+test("Mein ETF: Kurs am Wochenende ist der letzte davor, zu alt gibt nichts", () => { const r = [["2026-01-02", 150]]; return expect([E.etfPriceAt(r, "2026-01-02").exact, E.etfPriceAt(r, "2026-01-04").price, E.etfPriceAt(r, "2026-01-04").exact, E.etfPriceAt(r, "2026-01-20"), E.etfPriceAt(r, "2025-12-31")].join("|"), "true|150|false||"); });
+test("Mein ETF: Steuer zählt Anteile am 30. Juni und 31. Dezember", () => { const x = E.etfTax(B, 2025, 999); return expect([x.n, x.end, x.income.toFixed(2), x.value.toFixed(2), x.est].join(), "10,15,17.73,2028.75,false"); });
+test("Mein ETF: ohne amtliche Zahl Schätzung, kein Ertrag bei Kauf nach dem Stichtag", () => { const x = E.etfTax([{ d: "2026-07-01", n: 4, p: 1 }], 2026, 150); return expect([x.n, x.income, x.value, x.est].join(), "0,0,600,true"); });
+test("Mein ETF: Sicherung laden verdoppelt nichts, kaputte Einträge fallen weg", () => expect([E.etfMerge(B, B).length, E.etfMerge([], [...B, { d: "x", n: 1, p: 1 }, null]).length, E.etfMerge(B, [B[0], B[0]]).length, E.etfClean("Quatsch").length].join(), "2,2,3,0"));
+test("Mein ETF: gerundete Null ohne Vorzeichen", () => expect([E.signed(-0.04, 1), E.signed(-0.06, 1), E.signed(3)].join(), "0.0,−0.1,+3"));
+test("Mein ETF: Aussichten ergeben je 100 %", () => { const o = vm.runInNewContext(`(${html.match(/const ETF_ODDS = (\{.*\});/)[1]})`); return expect(Object.values(o).map(([a]) => a.reduce((x, y) => x + y)).join(), "100,100,100,100,100"); });
+test("ETF-Kacheln öffnen Mein ETF mit eigenem Chart", () => expect(["mine", "trend", "high"].filter((v) => html.includes(`data-sheet="MeinETF" data-view="${v}"`)).length, 3));
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
 test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0,80 red"); });
 test("Angezeigte Zahl und Farbe passen (Angst & Gier 44,6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });

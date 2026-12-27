@@ -223,6 +223,60 @@ def long_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits
     return thin([r for r in full if r[0] >= start], both=both)
 
 
+def world_long() -> list[tuple[str, float]]:
+    """VWRA in CHF über 10 Jahre (26.12.2026). VWRA hat bei Yahoo erst ab April 2025 Kurse an der SIX. Davor: VWRL,
+    derselbe Fonds mit Ausschüttung. Dividenden eingerechnet, mit dem mittleren Kursverhältnis angeschlossen."""
+    own = yahoo_closes(ETFS["world"]["ticker"], "10y")
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/VWRL.SW?range=15y&interval=1d&events=div"
+    try:
+        res = json.loads(get(url))["chart"]["result"][0]
+        sister = {datetime.fromtimestamp(ts, timezone.utc).date().isoformat(): float(c)
+                  for ts, c in zip(res["timestamp"], res["indicators"]["adjclose"][0]["adjclose"]) if c}
+        ratios = sorted(v / sister[d] for d, v in own if sister.get(d))
+        if len(ratios) < 100:
+            return own
+        k = ratios[len(ratios) // 2]
+        own = [(d, v) for d, v in own if not sister.get(d) or abs(v / (sister[d] * k) - 1) < 0.03]   # falsche Kurse bei Yahoo
+        return [(d, v * k) for d, v in sorted(sister.items()) if d < own[0][0]] + own
+    except Exception:
+        return own   # ohne VWRL bleibt der kurze Verlauf
+
+
+def etf_phase(rows: list[tuple[str, float]]) -> dict:
+    """Trendphase des ETF in CHF (27.12.2026), gleiche 8-%-Regel wie beim S&P 500. turn = letzter Wendepunkt [Datum, Kurs]."""
+    series, st = phase_series(rows)
+    rising = ("aufwaerts", "erholung")
+    i = len(series) - 1
+    while i > 0 and (series[i - 1][1] in rising) == st["up"]:
+        i -= 1
+    level = st["low"] if st["up"] else st["high"]
+    turn = next(([d, rnd(v)] for d, v in reversed(rows[:i]) if v == level), None)
+    hist = []
+    for d, c in series:   # nur Wechsel: [Startdatum, Phase]
+        if not hist or hist[-1][1] != c:
+            hist.append([d, c])
+    code = series[-1][1]
+    return {"code": code, "since": hist[-1][0], "date": rows[-1][0], "turn": turn, "history": hist,
+            "peak": rnd(phase_peak(code, st)), "low": rnd(st["low"])}
+
+
+def etf_moves(hist: list[tuple[str, float]], fx: list[tuple[str, float]], turn: list | None = None, up: bool = True) -> list[list]:
+    """Bewegung des ETF in CHF, aufgeteilt in Börse (Kurs in Dollar) und Dollar (USD/CHF): [Zeitraum, ETF, Börse, Dollar] in %.
+    Letzter Tag ohne Aufteilung: SIX und Devisen schliessen nicht gleichzeitig, das verfälscht einen einzelnen Tag."""
+    end = date.fromisoformat(hist[-1][0])
+    at = lambda rows, d: [v for x, v in rows if x <= d][-1]
+    short = lambda d: f"{d[8:]}.{d[5:7]}."
+    out = [[f"Tag {short(hist[-1][0])}", rnd((hist[-1][1] / hist[-2][1] - 1) * 100, 1), None, None]]
+    spans = [("1 Woche", (end - timedelta(days=7)).isoformat())]
+    if turn:
+        spans.append((f"seit {'Tief' if up else 'Hoch'} {short(turn[0])}", turn[0]))
+    spans.append((str(end.year), f"{end.year - 1}-12-31"))
+    for label, start in spans:
+        etf, usd = hist[-1][1] / at(hist, start), at(fx, end.isoformat()) / at(fx, start)
+        out.append([label, rnd((etf - 1) * 100, 1), rnd((etf / usd - 1) * 100, 1), rnd((usd - 1) * 100, 1)])
+    return out
+
+
 def load_charts(errors: list) -> dict:
     """Lange Verläufe für alle grossen Charts. Fällt eine Quelle aus, bleibt ihr alter Verlauf (siehe main)."""
     out = {}
@@ -232,7 +286,7 @@ def load_charts(errors: list) -> dict:
             out[key] = pack(rows)
     # "10y" statt "max": bei "max" liefert Yahoo nur Monatswerte (22.12.2026)
     add("sp500", lambda: long_rows(yahoo_closes(QUOTES["sp500"], "10y"), TREND_DAYS, 0, both=True))
-    add("world", lambda: long_rows(yahoo_closes(ETFS["world"]["ticker"], "10y"), TREND_DAYS, 3, both=True))
+    add("world", lambda: long_rows(world_long(), TREND_DAYS, 3, both=True))
     add("vix", lambda: long_rows(yahoo_closes("^VIX", "10y"), None, 2))
     def vix_curve():
         v3 = dict(yahoo_closes("^VIX3M", "10y"))
@@ -338,6 +392,9 @@ def load_etfs() -> dict:
             out[key]["highDate"] = high_date
             out[key]["drawdownPct"] = rnd((last / high - 1) * 100, 2)
             out[key]["chart"] = chart_rows(hist, TREND_DAYS)   # [Datum, Schluss, 200-Tage-Schnitt]
+            long = [r for r in world_long() if r[0] < hist[0][0]] + hist   # Trend nur auf fertige Schlusskurse
+            ph = out[key]["phase"] = etf_phase([r for r in long if r[0] <= expected])
+            out[key]["moves"] = etf_moves(long, yahoo_closes("CHF=X", "5y"), ph["turn"], ph["code"] in ("aufwaerts", "erholung"))
         except Exception:
             pass
     return out
@@ -646,6 +703,11 @@ def phase_series(rows: list[tuple[str, float]], move: float = PHASE_MOVE) -> tup
     return out, {"up": up, "extreme": ext, "high": hi, "low": lo}
 
 
+def phase_peak(code: str, st: dict) -> float | None:
+    """Letztes Hoch: im Aufwärtstrend das laufende, sonst das bestätigte (27.12.2026: in der Erholung stand hier das Zwischenhoch)."""
+    return st["extreme"] if code == "aufwaerts" else st["high"]
+
+
 # Kursschub (18.12.2026): S&P 500 steigt im Rücksetzer um 6 % in 10 Handelstagen (nur Schlusskurse).
 # Test ab 1991, 41 Fälle: Tief hielt 3 Monate in 80 %, danach im Schnitt +4,0 % (2008 und 2022 Fehlalarme).
 # Bestätigt eine Wende, kündigt sie nicht an. Zählt nicht für den Erholungs-Radar.
@@ -702,7 +764,7 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
     while i > 0 and series[i - 1][1] == code:
         i -= 1
     since = series[i][0]                        # erster Tag der aktuellen Phase
-    peak = st["extreme"] if st["up"] else st["high"]
+    peak = phase_peak(code, st)
     signals = safe(lambda: phase_signals(rates, sentiment), "Phase-Signale", []) or []
     k = len(signals)
     if code == "abwaerts":
