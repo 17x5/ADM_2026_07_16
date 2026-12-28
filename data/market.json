@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T08:35+00:00",
+  "updated": "2026-12-28T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.13,
+      "value": 16.99,
       "prev": 14.82
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
-        "2026-12-28": 17.13
+        "2026-12-28": 16.99
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-28",
-          17.13
+          16.99
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3611.7,
+      "value": 3615.4,
       "prev": 3646.7,
-      "changePct": -0.96,
+      "changePct": -0.86,
       "date": "2026-12-28",
-      "sma50": 3838.67,
-      "diffPct": -5.91
+      "sma50": 3838.74,
+      "diffPct": -5.82
     },
     "oil": {
-      "value": 81.08,
+      "value": 81.04,
       "prev": 80.93,
-      "changePct": 0.19,
+      "changePct": 0.14,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 47914.53,
+      "value": 48175.82,
       "prev": 49236.99,
-      "changePct": -2.69,
+      "changePct": -2.16,
       "date": "2026-12-28",
-      "pct7d": 6.52,
-      "pct30d": -19.22
+      "pct7d": 7.09,
+      "pct30d": -18.79
     },
     "goldOil": {
       "avg1y": 53.66
@@ -4428,20 +4428,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.12,
+      "price": 158.24,
       "prevClose": 157.5,
-      "changePct": 0.39,
+      "changePct": 0.47,
       "date": "2026-12-28",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-23",
       "stale": false,
-      "sma200": 150.765,
-      "trendPct": 4.87,
+      "sma200": 150.766,
+      "trendPct": 4.96,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.64,
+      "drawdownPct": -2.55,
       "chart": [
         [
           "2025-12-18",
@@ -5700,7 +5700,7 @@
         ],
         [
           "2026-12-28",
-          158.1,
+          158.24,
           150.77
         ]
       ],
@@ -5924,26 +5924,26 @@
       "moves": [
         [
           "Tag 28.12.",
-          0.4,
+          0.5,
           null,
           null
         ],
         [
           "1 Woche",
-          2.1,
-          2.5,
+          2.2,
+          2.6,
           -0.3
         ],
         [
           "seit Tief 25.11.",
-          9.4,
-          5.6,
+          9.5,
+          5.7,
           3.5
         ],
         [
           "2026",
-          16.8,
-          6.9,
+          16.9,
+          7.0,
           9.3
         ]
       ]
@@ -5968,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47918.06,
-      "sma20": 47136.3,
-      "diffPct": 1.66,
+      "price": 48175.82,
+      "sma20": 47149.19,
+      "diffPct": 2.18,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,20 +7799,20 @@
         ],
         [
           "2026-12-28",
-          47918.0,
-          47136.0
+          48176.0,
+          47149.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.1,
-    "upper": 160.17,
-    "middle": 153.87,
-    "lower": 147.57,
-    "percentB": 0.835,
-    "bandwidthPct": 8.19,
+    "price": 158.24,
+    "upper": 160.2,
+    "middle": 153.88,
+    "lower": 147.56,
+    "percentB": 0.845,
+    "bandwidthPct": 8.22,
     "usualPct": 4.58,
     "returnedIntoBand": false
   },
@@ -7823,7 +7823,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.15,
+      "vix": 17.03,
       "vix3m": 18.71,
       "limit": 17.77,
       "green": true,
@@ -15870,17 +15870,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "28.12. 09:23",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "28.12. 08:56",
       "source": "Yahoo Finance UK",
       "title": "Can 2026’s worst-performing S&P 500 stocks rebound in 2027?",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSzB2SGFZZHBSR1VMbHlRdVdHazZyeEU1SUpEejZKZzRNUzhTVVczYUNER0JES09kN0RBSE9fSFFDcGo3aXBwdFZpSTUwWXJyNHQ1dTR4cWNfTEkwRGZvQ2drTTB3QlhXUGF4SERqN1AtSkJZVjhTTmFSSFA2bVpOdmh3?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "28.12. 08:50",
-      "source": "Bloomberg.com",
-      "title": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
     },
     {
       "topic": "aktien",
