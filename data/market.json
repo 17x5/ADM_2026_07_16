@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-28T13:35+00:00",
+  "updated": "2026-12-28T14:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 50.1,
+      "value": 50.6,
       "prev": 54.3,
       "week": 43.3,
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.07,
+      "value": 17.04,
       "prev": 14.82
     },
     "putCall": {
-      "value": 0.749,
+      "value": 0.742,
       "prev": 0.69,
       "avg1y": 0.7684
     },
@@ -26,8 +26,8 @@
         "2026-12-21": 43.3,
         "2026-12-22": 48.9,
         "2026-12-23": 51.7,
-        "2026-12-24": 50.1,
-        "2026-12-28": 50.1
+        "2026-12-24": 50.5,
+        "2026-12-28": 50.6
       },
       "vix": {
         "2026-12-14": 24.61,
@@ -39,7 +39,7 @@
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
-        "2026-12-28": 17.07
+        "2026-12-28": 17.04
       },
       "putCall": {
         "2026-12-14": 0.865,
@@ -51,7 +51,7 @@
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
         "2026-12-24": 0.69,
-        "2026-12-28": 0.749
+        "2026-12-28": 0.742
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 68.8,
+        "score": 72.0,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -98,8 +98,8 @@
       43.3,
       48.9,
       51.7,
-      50.1,
-      50.1
+      50.5,
+      50.6
     ],
     "chart": {
       "vix": [
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-28",
-          17.07
+          17.04
         ]
       ],
       "fearGreed": [
@@ -2103,11 +2103,11 @@
         ],
         [
           "2026-12-24",
-          50.1
+          50.5
         ],
         [
           "2026-12-28",
-          50.1
+          50.6
         ]
       ]
     }
@@ -2128,27 +2128,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3600.1,
+      "value": 3601.6,
       "prev": 3646.7,
-      "changePct": -1.28,
+      "changePct": -1.24,
       "date": "2026-12-28",
-      "sma50": 3838.44,
-      "diffPct": -6.21
+      "sma50": 3838.47,
+      "diffPct": -6.17
     },
     "oil": {
-      "value": 80.97,
+      "value": 81.19,
       "prev": 80.93,
-      "changePct": 0.05,
+      "changePct": 0.32,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 48680.59,
+      "value": 48533.92,
       "prev": 49236.99,
-      "changePct": -1.13,
+      "changePct": -1.43,
       "date": "2026-12-28",
-      "pct7d": 8.22,
-      "pct30d": -17.94
+      "pct7d": 7.89,
+      "pct30d": -18.18
     },
     "goldOil": {
       "avg1y": 53.66
@@ -4428,9 +4428,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.08,
+      "price": 158.12,
       "prevClose": 157.5,
-      "changePct": 0.37,
+      "changePct": 0.39,
       "date": "2026-12-28",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4438,10 +4438,10 @@
       "expected": "2026-12-23",
       "stale": false,
       "sma200": 150.765,
-      "trendPct": 4.85,
+      "trendPct": 4.87,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.65,
+      "drawdownPct": -2.64,
       "chart": [
         [
           "2025-12-18",
@@ -5700,8 +5700,8 @@
         ],
         [
           "2026-12-28",
-          158.08,
-          150.76
+          158.1,
+          150.77
         ]
       ],
       "phase": {
@@ -5931,19 +5931,19 @@
         [
           "1 Woche",
           2.1,
-          2.5,
+          2.6,
           -0.4
         ],
         [
           "seit Tief 25.11.",
           9.4,
           5.7,
-          3.5
+          3.4
         ],
         [
           "2026",
           16.8,
-          6.9,
+          7.0,
           9.2
         ]
       ]
@@ -5968,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48709.09,
-      "sma20": 47175.86,
-      "diffPct": 3.25,
+      "price": 48533.92,
+      "sma20": 47167.1,
+      "diffPct": 2.9,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,31 +7799,31 @@
         ],
         [
           "2026-12-28",
-          48709.0,
-          47176.0
+          48534.0,
+          47167.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.08,
+    "price": 158.1,
     "upper": 160.17,
     "middle": 153.87,
     "lower": 147.57,
-    "percentB": 0.834,
+    "percentB": 0.835,
     "bandwidthPct": 8.19,
     "usualPct": 4.58,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 50.1,
+      "value": 50.6,
       "min10": 24.0,
-      "green": false
+      "green": true
     },
     "vixCurve": {
-      "vix": 17.08,
+      "vix": 17.03,
       "vix3m": 18.71,
       "limit": 17.77,
       "green": true,
@@ -15877,17 +15877,17 @@
     },
     {
       "topic": "aktien",
-      "published": "28.12. 10:41",
-      "source": "Bloomberg.com",
-      "title": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "28.12. 08:56",
       "source": "Yahoo Finance UK",
       "title": "Can 2026’s worst-performing S&P 500 stocks rebound in 2027?",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSzB2SGFZZHBSR1VMbHlRdVdHazZyeEU1SUpEejZKZzRNUzhTVVczYUNER0JES09kN0RBSE9fSFFDcGo3aXBwdFZpSTUwWXJyNHQ1dTR4cWNfTEkwRGZvQ2drTTB3QlhXUGF4SERqN1AtSkJZVjhTTmFSSFA2bVpOdmh3?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "27.12. 23:04",
+      "source": "Bloomberg.com",
+      "title": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
     },
     {
       "topic": "kredit",
