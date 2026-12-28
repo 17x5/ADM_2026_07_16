@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:35+00:00",
+  "updated": "2026-12-28T08:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2120,27 +2120,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3611.5,
+      "value": 3606.7,
       "prev": 3646.7,
-      "changePct": -0.97,
+      "changePct": -1.1,
       "date": "2026-12-28",
-      "sma50": 3838.67,
-      "diffPct": -5.92
+      "sma50": 3838.57,
+      "diffPct": -6.04
     },
     "oil": {
-      "value": 80.92,
+      "value": 81.86,
       "prev": 80.93,
-      "changePct": -0.01,
+      "changePct": 1.15,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 48014.04,
+      "value": 47923.06,
       "prev": 49236.99,
-      "changePct": -2.48,
+      "changePct": -2.67,
       "date": "2026-12-28",
-      "pct7d": 6.74,
-      "pct30d": -19.06
+      "pct7d": 6.53,
+      "pct30d": -19.21
     },
     "goldOil": {
       "avg1y": 53.66
@@ -5960,9 +5960,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48013.27,
-      "sma20": 47141.06,
-      "diffPct": 1.85,
+      "price": 47923.06,
+      "sma20": 47136.55,
+      "diffPct": 1.67,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,8 +7791,8 @@
         ],
         [
           "2026-12-28",
-          48013.0,
-          47141.0
+          47923.0,
+          47137.0
         ]
       ]
     }
@@ -15862,7 +15862,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "28.12. 06:03",
+      "published": "28.12. 08:50",
       "source": "Bloomberg.com",
       "title": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
@@ -15903,12 +15903,7 @@
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
     }
   ],
-  "errors": [
-    "News aktien: HTTP Error 503: Service Unavailable",
-    "News breite: HTTP Error 503: Service Unavailable",
-    "News zinsen: HTTP Error 503: Service Unavailable",
-    "News kredit: HTTP Error 503: Service Unavailable"
-  ],
+  "errors": [],
   "today": {
     "date": "2026-12-24",
     "breadth": 63.4
