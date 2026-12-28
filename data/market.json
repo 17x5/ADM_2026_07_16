@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T20:05+00:00",
+  "updated": "2026-12-28T20:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 52.5,
@@ -8,11 +8,11 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.65,
+      "value": 15.54,
       "prev": 14.82
     },
     "putCall": {
-      "value": 0.708,
+      "value": 0.709,
       "prev": 0.69,
       "avg1y": 0.7684
     },
@@ -39,7 +39,7 @@
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
-        "2026-12-28": 15.65
+        "2026-12-28": 15.54
       },
       "putCall": {
         "2026-12-14": 0.865,
@@ -51,7 +51,7 @@
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
         "2026-12-24": 0.69,
-        "2026-12-28": 0.708
+        "2026-12-28": 0.709
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 92.4,
+        "score": 91.6,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -80,7 +80,7 @@
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 72.6,
+        "score": 73.2,
         "rating": "greed"
       }
     },
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-28",
-          15.65
+          15.54
         ]
       ],
       "fearGreed": [
@@ -2114,41 +2114,41 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7417.14,
+      "value": 7420.16,
       "prev": 7430.93,
-      "changePct": -0.19,
+      "changePct": -0.14,
       "date": "2026-12-28",
-      "sma200": 7395.05,
+      "sma200": 7395.07,
       "below200": false
     },
     "move": {
-      "value": 89.65,
+      "value": 89.21,
       "prev": 82.73,
-      "changePct": 8.37,
+      "changePct": 7.83,
       "date": "2026-12-28"
     },
     "gold": {
-      "value": 3603.4,
+      "value": 3605.8,
       "prev": 3646.7,
-      "changePct": -1.19,
+      "changePct": -1.12,
       "date": "2026-12-28",
-      "sma50": 3838.5,
-      "diffPct": -6.12
+      "sma50": 3838.55,
+      "diffPct": -6.06
     },
     "oil": {
-      "value": 79.95,
+      "value": 80.33,
       "prev": 80.93,
-      "changePct": -1.21,
+      "changePct": -0.74,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 48673.58,
+      "value": 48579.14,
       "prev": 49236.99,
-      "changePct": -1.14,
+      "changePct": -1.34,
       "date": "2026-12-28",
-      "pct7d": 8.2,
-      "pct30d": -17.95
+      "pct7d": 7.99,
+      "pct30d": -18.11
     },
     "goldOil": {
       "avg1y": 53.66
@@ -5931,35 +5931,35 @@
         [
           "1 Woche",
           0.5,
-          1.0,
+          0.9,
           -0.4
         ],
         [
           "seit Tief 25.11.",
           9.5,
           5.8,
-          3.4
+          3.5
         ],
         [
           "2026",
           16.9,
-          7.1,
-          9.2
+          7.0,
+          9.3
         ]
       ]
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 267.27,
-      "sma50": 272.2,
-      "diffPct": -1.81,
+      "price": 267.11,
+      "sma50": 272.19,
+      "diffPct": -1.87,
       "red": true
     },
     "breadth": {
-      "price": 217.71,
+      "price": 217.74,
       "sma50": 216.52,
-      "diffPct": 0.55,
+      "diffPct": 0.56,
       "red": false
     },
     "credit": {
@@ -5968,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48673.24,
-      "sma20": 47174.06,
-      "diffPct": 3.18,
+      "price": 48579.14,
+      "sma20": 47169.36,
+      "diffPct": 2.99,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,8 +7799,8 @@
         ],
         [
           "2026-12-28",
-          48673.0,
-          47174.0
+          48579.0,
+          47169.0
         ]
       ]
     }
@@ -7823,9 +7823,9 @@
       "green": true
     },
     "vixCurve": {
-      "vix": 15.65,
-      "vix3m": 18.45,
-      "limit": 17.53,
+      "vix": 15.54,
+      "vix3m": 18.39,
+      "limit": 17.47,
       "green": true,
       "chart": [
         [
@@ -8834,7 +8834,7 @@
         ],
         [
           "2026-12-28",
-          0.848
+          0.845
         ]
       ]
     },
@@ -8901,11 +8901,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-28",
-    "price": 7417.16,
+    "price": 7420.32,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -5.14,
-    "sma200": 7395.05,
+    "drawdownPct": -5.1,
+    "sma200": 7395.07,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10165,7 +10165,7 @@
       ],
       [
         "2026-12-28",
-        7417.0,
+        7420.0,
         7395.0
       ]
     ]
@@ -15897,6 +15897,13 @@
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMm02UHBDMmwyTTJTQVR3dWU5WkZYMXVCOTBVUFgxNHZVX2JxU3RRTTdjd083ZTA1UmhRb1hWUXhoWl9xRmtCNVJHaHkzNkU0MGdZVHQtdjNkMmVzQTFEdzVTQ1FmNG9ETnc5SFJ6ZXhYZGp1N1NxdWdRVUN6eDdxQnBSNzBmemg0ZktDcS1keVRjUQ?oc=5"
     },
     {
+      "topic": "aktien",
+      "published": "28.12. 08:56",
+      "source": "Yahoo Finance UK",
+      "title": "Can 2026’s worst-performing S&P 500 stocks rebound in 2027?",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSzB2SGFZZHBSR1VMbHlRdVdHazZyeEU1SUpEejZKZzRNUzhTVVczYUNER0JES09kN0RBSE9fSFFDcGo3aXBwdFZpSTUwWXJyNHQ1dTR4cWNfTEkwRGZvQ2drTTB3QlhXUGF4SERqN1AtSkJZVjhTTmFSSFA2bVpOdmh3?oc=5"
+    },
+    {
       "topic": "kredit",
       "published": "24.12. 18:48",
       "source": "Yahoo Finance",
@@ -15909,6 +15916,13 @@
       "source": "Bloomberg.com",
       "title": "Deep-Junk Bond Spreads at Recession Levels Seen as a False Alarm",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "24.12. 07:32",
+      "source": "Bloomberg.com",
+      "title": "Nissan Credit Outlook Brightens on Reported Honda, Toyota Ties",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcS0wRXR5Vm5kaVI3VlBmVm9zNUg5MlA1TUduU0tvYmdfTUZZdVp6RnB1TUxUQ1NYOU5Oa1lrVW1HVlV0UmNoc1NFdWc3UzhNWkd0MGNaR0dGS0toejNVTS1fdWdiaDZXdDltM0ZuSVQ3OWlZdHhUbXZCU2tOTV9sdkVTX3RZemRyRTktTGlBYU9YZHFjaC16TUo2MUtrMVZmY2dsVlZlNGtrSkctV2hPY2hR?oc=5"
     }
   ],
   "errors": [],
