@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T21:35+00:00",
+  "updated": "2026-12-28T07:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -2120,30 +2120,30 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3651.5,
-      "prev": 3618.6,
-      "changePct": 0.91,
-      "date": "2026-12-24",
-      "sma50": 3849.93,
-      "diffPct": -5.15
+      "value": 3618.7,
+      "prev": 3646.7,
+      "changePct": -0.77,
+      "date": "2026-12-28",
+      "sma50": 3838.81,
+      "diffPct": -5.73
     },
     "oil": {
-      "value": 80.63,
-      "prev": 81.29,
-      "changePct": -0.81,
-      "date": "2026-12-24",
-      "avg1y": 84.69
+      "value": 81.18,
+      "prev": 80.93,
+      "changePct": 0.31,
+      "date": "2026-12-28",
+      "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 49575.12,
-      "prev": 49297.64,
-      "changePct": 0.56,
-      "date": "2026-12-27",
-      "pct7d": 6.83,
-      "pct30d": -17.19
+      "value": 48400.33,
+      "prev": 49241.27,
+      "changePct": -1.71,
+      "date": "2026-12-28",
+      "pct7d": 7.59,
+      "pct30d": -18.41
     },
     "goldOil": {
-      "avg1y": 53.69
+      "avg1y": 53.66
     }
   },
   "rates": {
@@ -5960,20 +5960,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49575.12,
-      "sma20": 47122.18,
-      "diffPct": 5.21,
+      "price": 48400.33,
+      "sma20": 47160.63,
+      "diffPct": 2.63,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
       "confirms": 0,
       "red": false,
       "chart": [
-        [
-          "2025-12-28",
-          87836.0,
-          88530.0
-        ],
         [
           "2025-12-29",
           87138.0,
@@ -7791,8 +7786,13 @@
         ],
         [
           "2026-12-27",
-          49575.0,
-          47122.0
+          49241.0,
+          47105.0
+        ],
+        [
+          "2026-12-28",
+          48400.0,
+          47161.0
         ]
       ]
     }
@@ -15857,9 +15857,16 @@
     "value": 38.33,
     "prev": 38.37,
     "date": "2026-12-01",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "28.12. 06:03",
+      "source": "Bloomberg.com",
+      "title": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "27.12. 18:10",
@@ -15880,13 +15887,6 @@
       "source": "Yahoo Finance",
       "title": "Prediction: These 3 Stocks Will Beat the S&P 500 in 2027",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNX3IyUEEtbmZBdVN6UV9hVkpNb0JIczRQM3RlVHdMQ2g0QjAya3hZLTNMMnUwSWZqZUh3aUVuSmxsODJsQkFOeWNDc1d5cXZDc1M3aWc2OHc5dmh3M3RFcE1MR1FIcEFWR2lWaFZIYm9DZVlIMmFva09zY0ZBbTBpSVNWX3ktcnA0WTUzY3F5dk9QYkhVRnc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "27.12. 02:54",
-      "source": "Yahoo Finance",
-      "title": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN2dQcTMtUUJKWWxSWXctMFJOQ3R4R0gybjM5dXhaYktDNXJtM2p5NV9zMDM5Um5vZUVYY2lYZW5lczlpS2p3LWZsWWIzVEJjUTZ4ZWN6Q0FMRWw0OXlSVEFYSWg5RlA3RW9JR1BsS1dxZUU5ZmZZQkJaZHR0N18tNDVpN1pFLXF1T1ZTMF9JWnRxZw?oc=5"
     },
     {
       "topic": "zinsen",
