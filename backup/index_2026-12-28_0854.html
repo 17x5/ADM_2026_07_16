@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-27 | 18:05";
+<script>const APP_VERSION = "2026-12-28 | 08:42";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -313,11 +313,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .buy__bar[data-now="false"][data-kind="hold"] b { color: var(--yellow); }
 
 .buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
-.push { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
-.push__sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; } .push__sw b { min-width: 28px; text-align: left; } .push__sw:disabled { opacity: .6; }
-.push__sw i { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #46505C; transition: background .2s; } .push__sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
-.push__sw[aria-checked="true"] i { background: var(--green); } .push__sw[aria-checked="true"] i::after { left: 23px; }
-.push__ask { display: grid; gap: 8px; } .push__ask label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .push__ask input { font: inherit; font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-inset); color: var(--text); min-width: 0; }
 .buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
 
 /* Chart-Fenster (Antippen der Kacheln 200-Tage und vom Hoch) */
@@ -357,20 +352,20 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .weekbar { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; width: 100%; background: none; border: 0; padding: 7px 12px 5px; }
 .weekbar[hidden] { display: none; }
 .weekbar i { height: 10px; border-radius: 2px; background: var(--lc); }
-/* Umblättern (24.12.2026): Vorderseite dreht um die linke Kante, darunter liegt die Seite mit den Indikatoren. Nur die Kopfzeile bleibt. */
-.header { position: relative; z-index: 2; }
-.book { position: relative; perspective: 1500px; perspective-origin: 50% 320px; }
-.book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
+/* Umblättern (27.12.2026): das ganze sichtbare Bild dreht um die linke Kante, samt Kopf und Tabs */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
 .front, #tabsCard { touch-action: pan-y; }
-.book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
-.book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
-.book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
-.book[data-turn="on"]::after { animation: shade .6s linear both; }
-.book[data-turn="back"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
-.book[data-turn="back"]::after { animation: shade .6s linear reverse both; }
-@keyframes turn { from { transform: rotateY(0); filter: brightness(1); } to { transform: rotateY(-100deg); filter: brightness(.45); } }
+.turn { position: fixed; inset: 0 0 auto 0; height: 100lvh; z-index: 4; overflow: hidden; perspective: max(1500px, 160vw); perspective-origin: 50% 40%; }
+.turn .leaf, .turn .under { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+.turn .leaf { z-index: 2; transform-origin: left center; backface-visibility: hidden; will-change: transform; animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
+.turn .leaf::after, .turn::after { content: ""; position: absolute; inset: 0; background: #000; }   /* Schatten auf dem Blatt und auf der Seite darunter */
+.turn .leaf::after { animation: dark .6s linear both; }
+.turn::after { z-index: 1; animation: shade .6s linear both; }
+.turn[data-dir="back"] .leaf, .turn[data-dir="back"] .leaf::after, .turn[data-dir="back"]::after { animation-direction: reverse; }
+.turn .app * { animation: none !important; }
+@keyframes turn { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+@keyframes dark { from { opacity: 0; } to { opacity: .55; } }
 @keyframes shade { from { opacity: .6; } to { opacity: 0; } }
 .pull { height: 0; margin-bottom: calc(-1 * var(--gap)); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .pull[data-ready] { color: var(--green-text); }
@@ -436,6 +431,24 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
+
+/* Blättern am PC (27.12.2026): zwei Pfeile neben der Seite, nur mit Maus. Am Handy wird gewischt */
+.pcnav { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pcnav { position: fixed; top: 50%; left: max(4px, calc(50% - 292px)); width: 40px; height: 64px; margin-top: -32px; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: var(--card); color: var(--accent); border: 1px solid var(--frame); border-radius: 12px; cursor: pointer; }
+  .pcnav[data-step="1"] { left: auto; right: max(4px, calc(50% - 292px)); }
+  .pcnav:hover { border-color: var(--accent); }
+  @media (max-width: 592px) { .app { padding-left: 50px; padding-right: 50px; } }   /* schmales Fenster: Platz für die Pfeile */
+}
+/* ETF-Seite: fünf Zeiträume in einer Reihe, Chart antippen vergrössert */
+#etfRange { grid-template-columns: repeat(5, minmax(0, 1fr)); } #etfRange button { min-width: 0; padding: 2px 4px; }
+#etfChart { cursor: zoom-in; }
+.zoom { position: absolute; left: 0; top: 0; background: var(--card); padding: 6px 12px; box-sizing: border-box; display: flex; flex-direction: column; }
+.zoom[data-turn] { transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
+.zoom__head { display: flex; align-items: center; gap: 12px; height: 44px; flex: none; } .zoom__head .sheet__close { margin-right: 0; }
+.zoom > svg { flex: 1; min-height: 0; }
+#etfSheet .isheet__head + .ecards { padding-top: 4px; }
 </style></head>
 <body>
 <main class="app">
@@ -493,6 +506,10 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   </div>
 
 </main>
+
+<!-- Nur am PC sichtbar: Blättern mit der Maus -->
+<button type="button" class="pcnav" data-step="-1" aria-label="Vorherige Seite" title="Vorherige Seite (Pfeiltaste ←)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="pcnav" data-step="1" aria-label="Nächste Seite" title="Nächste Seite (Pfeiltaste →)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <div class="sheet" id="chartSheet" hidden></div>
 
@@ -1671,6 +1688,15 @@ const ETF_NAME = ["Vanguard FTSE All-World", "IE00BK5BQT80"];
 // [steigt > +5 %, seitwärts, fällt < −5 % nach 3 Monaten], höher nach 12 Monaten in %
 const ETF_ODDS = { aufwaerts: [[33, 53, 14], 69], ruecksetzer: [[30, 54, 16], 63], abwaerts: [[39, 33, 28], 57], erholung: [[35, 49, 16], 80], alle: [[34, 50, 16], 71] };
 const ETF_LAYERS = [["buys", "Käufe"], ["trend", "200-Tage"], ["high", "Hoch"], ["crash", "Crashs"]];   // ein- und ausblendbar (27.12.2026)
+const ETF_RANGES = [["1 M", 31], ["6 M", 182], ["1 J", 365], ["3 J", 1095], ["10 J", 3653]];
+// Geteilte Punkte für fremde Geräte: nur Datum, Art und Kurs, nie Stück oder Beträge. t: "k" = Kauf, "v" = Verkauf
+let etfShared = [];
+function etfPoints(v) {
+  return (Array.isArray(v) ? v : []).filter((b) => b && /^\d{4}-\d\d-\d\d$/.test(b.d) && b.p > 0 && ["k", "v"].includes(b.t)).map((b) => ({ d: b.d, p: Number(b.p), t: b.t })).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+}
+function etfLoadShared() {
+  return fetch(`data/trades.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : []).then((j) => { etfShared = etfPoints(j); if (model && etfShared.length && !etfUi.form) etfPage(model); }).catch(() => {});
+}
 const etfUi = { show: etfShow(), form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
 function etfShow(set) {   // sichtbare Ebenen, in diesem Browser gemerkt
   const all = Object.fromEntries(ETF_LAYERS.map(([k]) => [k, true]));
@@ -1754,20 +1780,23 @@ function spread(labels, fixed, gap) {
   p = fixed; for (const l of dn) p = l.at = Math.max(l.y, p + gap);
   return labels;
 }
+// Kauf = Ring mit Plus, Verkauf = gelber Ring mit Minus
+const tradeMark = (x, y, sell) => { const c = sell ? "var(--yellow)" : "var(--text)";
+  return `<g stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="6" fill="var(--card-inset)"/><path d="M${x - 3} ${y}h6${sell ? "" : `M${x} ${y - 3}v6`}" fill="none"/></g>`; };
 let etfH = 300;   // Höhe des ETF-Charts, passt sich dem Bildschirm an
-function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi.show
-  const on = etfUi.show, W = 280, H = etfH, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
+function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart, Ebenen nach etfUi.show
+  const on = etfUi.show, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  if (rows.length < 8) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   if (!on.buys) { avg = null; buys = []; }
   const PT = buys.length && buys[0].d >= rows[0][0] ? 30 : 14;   // oben Platz für das Fähnchen
   const top = on.high && isNum(high) ? high : null, trend = on.trend && rows.some((r) => isNum(r[2]));
   const vals = rows.flatMap((r) => [r[1], trend ? r[2] : null]).concat(avg, top, top && top * 0.9).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
   const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), R = W - PR, X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (R - PL), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
   const at = (a) => a.map(([px, v]) => `${px.toFixed(1)},${Y(v).toFixed(1)}`).join(" "), last = rows.at(-1)[1], ly = Y(last);
-  const years = etfUi.range > 400, decade = etfUi.range > 2000, mm = (r) => r[0].slice(5, 7);
-  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
-    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
+  const years = etfUi.range > 400, decade = etfUi.range > 2000, month = etfUi.range < 60, mm = (r) => r[0].slice(5, 7), wk = (r) => Math.floor((Date.parse(r[0]) / 864e5 + 3) / 7);
+  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : month ? wk(r) !== wk(rows[i - 1]) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
+    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : month ? `${Number(r[0].slice(8))}.${Number(mm(r))}.` : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
   const line = (v, col, dash, w = 1.3) => `<line x1="${PL}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
   const curve = `<polyline points="${at(rows.map((r) => [X(r[0]), r[1]]))}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
   const tone = !trend ? "" : twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
@@ -1783,7 +1812,7 @@ function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi
   const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
-    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${(years ? [] : buys.slice(1)).filter((b) => b.d >= rows[0][0]).map((b) => `<circle cx="${X(b.d)}" cy="${Y(b.p)}" r="4.5" fill="var(--card-inset)" stroke="var(--text)" stroke-width="2"/>`).join("")}
+    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
     <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${trend && isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
 // Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich
@@ -1819,8 +1848,24 @@ function etfForm(hit, addBtn) {
     : addBtn}
   ${etfUi.note ? `<p class="elegend" role="status">${esc(etfUi.note)}</p>` : ""}`;
 }
+const etfRangeButtons = () => ETF_RANGES.map(([l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("");
+// ETF-Chart bildschirmfüllend. Hochformat: um 90° gedreht, damit die ganze Bildschirmhöhe zur Zeitachse wird
+function etfZoom(model) {
+  const m = model.raw, w = m.etfs?.world || {}, rows = etfRows(m), buys = etfLs.get(), pts = buys.length ? buys : etfShared;
+  const sheet = $("chartSheet"), turn = innerHeight > innerWidth, L = turn ? innerHeight : innerWidth, S = turn ? innerWidth : innerHeight;
+  const k = Math.max(1.15, Math.min(L / 640, 1.9)), W = Math.round((L - 24) / k), H = Math.round((S - 60) / k);
+  sheet.dataset.kind = "etf";
+  sheet.innerHTML = `<div class="zoom" ${turn ? "data-turn" : ""} style="width:${L}px;height:${S}px" role="dialog" aria-modal="true" aria-label="ETF-Chart gross">
+    <div class="zoom__head"><b>All-World</b><div class="pranges">${etfRangeButtons()}</div><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
+    ${etfChart(rows, pts, buys.length && isNum(w.price) ? etfSum(buys, w.price).avg : null, etfPhase(m, rows), w.high, W, H)}</div>`;
+  sheet.hidden = false; document.body.style.overflow = "hidden";
+  if (!longCharts && etfUi.range > 365) loadLongCharts()?.then(() => { if (longCharts && etfZoomOpen()) etfZoom(model); });
+}
+const etfZoomOpen = () => !$("chartSheet").hidden && $("chartSheet").dataset.kind === "etf";
+addEventListener("resize", () => { if (model && etfZoomOpen()) etfZoom(model); });   // Handy gedreht
 function etfPage(model) {
   const e = $("etfSheet"), m = model.raw, w = m.etfs?.world || {}, price = w.price, chg = rd(w.changePct, 1), rows = etfRows(m), buys = etfLs.get(), s = buys.length && isNum(price) ? etfSum(buys, price) : null;
+  const pts = buys.length ? buys : etfShared, guest = !buys.length && pts.length > 0;   // guest: fremdes Gerät, nur Punkte ohne Beträge
   const day = (d) => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(2, 4)}`, hit = etfUi.d ? etfPriceAt(rows, etfUi.d) : null;
   const more = (id, q, a, body) => `<details data-keep="etf-${id}"${openKeeps.has(`etf-${id}`) ? " open" : ""}><summary><b>${q}</b><span>${a}</span></summary>${body}</details>`;
   const col = (v) => `<td class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${signed(v, 1)}</td>`;
@@ -1833,17 +1878,18 @@ function etfPage(model) {
   e.innerHTML = `<div class="card etop" data-level="${model.overall}"><div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
   <div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small class="ekurs num">(${ETF_NAME[1]})${isNum(price) ? `<b>${fmt(price, 2)}</b>${isNum(chg) ? `<em class="${chg > 0 ? "up" : chg < 0 ? "dn" : ""}">${arrow(chg > 0 ? "better" : chg < 0 ? "worse" : "same")}${signed(chg, 1)}\u00a0%</em>` : ""}${w.date && w.date !== zurichToday() ? `<time${w.stale ? " data-stale" : ""}>${isoToDayMonth(w.date)}</time>` : ""}` : ""}</small></span></div>
   <div class="ecards">
-  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
-  ${act.buy ? `<button type="button" class="eact" data-buy data-etf="add">` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
+  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : guest && isNum(price) ? `<div class="enow num" data-up="${price >= pts[0].p}"><b>${signed((price / pts[0].p - 1) * 100, 1)}\u00a0%</b><span>ETF seit Einstieg<br>${ddmmyy(pts[0].d)} bei ${fmt(pts[0].p, 2)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
+  ${act.buy ? `<button type="button" class="eact" data-buy ${guest ? 'data-tab="action"' : 'data-etf="add"'}>` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
   ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen">${oddsArrow(ow)}<b>3\u00a0Monate</b><span class="odds">${["--green", "--neutral", "--red"].map((c, i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]}\u00a0%</span>`).join("")}</span><i aria-hidden="true">›</i></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
-  <div id="etfChart">${etfChart(rows, buys, s?.avg, ph, w.high)}</div>
-  <div class="pranges" id="etfRange">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
+  <div id="etfChart" role="button" tabindex="0" data-etf="zoom" aria-label="Chart vergrössern">${etfChart(rows, pts, s?.avg, ph, w.high)}</div>
+  <div class="pranges" id="etfRange">${etfRangeButtons()}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
   ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
   </div></div>
   <div class="ecards emore">
-  ${s ? "" : etfForm(hit, addBtn)}
+  ${s || guest ? "" : etfForm(hit, addBtn)}
+  ${guest ? `<section class="eblock"><h3><span>Käufe und Verkäufe</span></h3><table class="num"><tr><th>Datum</th><th>Art</th><th>Kurs</th><th>seither</th></tr>${pts.map((b, i) => `<tr><td>${day(b.d)}</td><td>${b.t === "v" ? "Verkauf" : i ? "Kauf" : "Einstieg"}</td><td>${fmt(b.p, 2)}</td>${isNum(price) ? col((price / b.p - 1) * 100) : "<td>–</td>"}</tr>`).join("")}</table><small>«seither» = Kursänderung in %.</small></section>` : ""}
   ${s ? `<section class="eblock"><h3><span>Gewinn und Verlust</span><small>Einstieg ${ddmmyy(buys[0].d)}</small></h3>
     <table class="num"><tr><th></th><th>Ich CHF</th><th>Ich %</th><th>ETF %</th></tr>${etfStats(buys, rows, price, w.date || zurichToday()).map(([l, r, q]) => `<tr><td>${l}</td>${r ? `<td class="${r.gain >= 0 ? "up" : "dn"}">${r.gain >= 0 ? "+" : "−"}${kilo(Math.abs(r.gain))}</td>${col(r.pct)}` : "<td>–</td><td>–</td>"}${isNum(q) ? col(q) : "<td>–</td>"}</tr>`).join("")}</table></section>` : ""}
   ${ph && turn ? `<section class="eblock"><h3><span style="color:${P.color}">${P.label} ${signed((price / turn[1] - 1) * 100, 1)}\u00a0%</span><small>seit ${up ? "Tief" : "Hoch"} ${ddmmyy(turn[0])}</small></h3>
@@ -1863,7 +1909,7 @@ function etfPage(model) {
     <small>Stichtag und Betrag je Anteil sind noch nicht amtlich geprüft. Es gilt die <a href="https://www.ictax.admin.ch/extern/de.html" target="_blank" rel="noopener">Kursliste der Steuerverwaltung</a>, Valor 48616202.</small>`) : ""}
   <a class="elink" href="${etfUrl(w.ticker || ETF.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo ›</a>
   </div>`;
-  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, buys, s?.avg, ph, w.high);
+  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, pts, s?.avg, ph, w.high);
   if (!longCharts && (etfUi.range > 365 || etfUi.form)) loadLongCharts()?.then(() => { if (longCharts) { etfKeep(); etfPage(model); } });   // langer Verlauf nur bei Bedarf
 }
 // Chart so hoch, dass er samt Zeitraum-Knöpfen und Textzeile auf den ersten Bildschirm passt (27.12.2026)
@@ -1906,6 +1952,7 @@ document.addEventListener("click", (ev) => {
     const el = $("etfOdds"); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el.classList.remove("eflash"); void el.offsetWidth; el.classList.add("eflash"); return;
   }
+  if (a === "zoom") { try { history.pushState({ zoom: true }, ""); } catch { /* Vorschau ohne Verlauf */ } etfZoom(model); return; }   // Zurück-Taste schliesst das Fenster
   etfKeep();
   if (a === "range") etfUi.range = Number(b.dataset.days);
   if (a === "layer") etfUi.show = etfShow({ ...etfUi.show, [b.dataset.layer]: !etfUi.show[b.dataset.layer] });
@@ -1915,6 +1962,7 @@ document.addEventListener("click", (ev) => {
   if (a === "cancel") etfUi.form = false;
   if (a === "delete") { if (!confirm("Diesen Kauf löschen?")) return; etfLs.set(etfLs.get().filter((_, i) => i !== etfUi.edit)); etfUi.form = false; }
   etfPage(model);
+  if (a === "range" && etfZoomOpen()) etfZoom(model);
   if (a === "edit" || a === "add") document.querySelector("#etfSheet [data-etf-form]")?.scrollIntoView({ block: "center" });
 });
 document.addEventListener("change", (ev) => {
@@ -1933,6 +1981,7 @@ document.addEventListener("submit", (ev) => {
   if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
   etfPage(model); etfUi.note = "";
 });
+etfLoadShared();
 </script>
 <script>
 // Marktseite, Smileys, Charts, Tabs, Ereignisse und Start. Wird zuletzt geladen.
@@ -2096,28 +2145,39 @@ function openSheet(model, key) {
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
 const PAGES = { etf: "etfSheet", markt: "front", ind: "indSheet" };
 let curPage = "etf", marketScroll = 0, leaveDir = "back";
-// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich herein.
-function showPage(next, dir) {
-  const book = $("book"), from = $(PAGES[curPage]), to = $(PAGES[next]), leaf = dir === "on" ? from : to, home = curPage === "ind" && next === "markt";
-  if (book.dataset.turn || next === curPage) return false;
-  if (next === "ind") marketScroll = scrollY;
-  $("tabPanel").style.minHeight = "";
-  scrollTo(0, 0);
-  curPage = next;
-  to.hidden = false; leaf.classList.add("leaf");
-  $("below").hidden = next === "ind";
-  if (next === "markt" && model) { renderPhase(model); fitPhaseHeight(model); }
+// Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
+// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
+function pageCopy(cls) {
+  const box = document.createElement("div"), app = $("book").parentElement, copy = app.cloneNode(true), typed = app.querySelectorAll("input");
+  copy.querySelectorAll("input").forEach((el, i) => { el.value = typed[i].value; });   // Kopien verlieren sonst Eingetipptes
+  copy.style.marginTop = `${-scrollY}px`;
+  box.className = cls; box.append(copy);
+  return box;
+}
+function turnPage(dir, change) {
+  const book = $("book"), stage = document.createElement("div"), old = pageCopy(dir === "on" ? "leaf" : "under");
+  change();
+  stage.className = "turn"; stage.dataset.dir = dir; stage.inert = true; stage.setAttribute("aria-hidden", "true");
+  stage.append(old);
+  if (dir === "back") stage.append(pageCopy("leaf"));
   book.dataset.turn = dir;
-  let over = false;   // jedes Umblättern beendet nur sich selbst, auch wenn der Zeitgeber später kommt
-  const done = () => {
-    if (over) return;
-    over = true;
-    from.hidden = true; leaf.classList.remove("leaf"); delete book.dataset.turn;
-    if (model) renderAll(model);
-    if (home) scrollTo(0, marketScroll);
-  };
-  leaf.addEventListener("animationend", function end(e) { if (e.target === leaf) { leaf.removeEventListener("animationend", end); done(); } });
+  document.body.append(stage);
+  const done = () => { if (!stage.isConnected) return; stage.remove(); delete book.dataset.turn; };
+  stage.addEventListener("animationend", (e) => { if (e.target.className === "leaf") done(); });
   setTimeout(done, 900);   // Sicherheit, falls das Handy keine Animation meldet
+}
+function showPage(next, dir) {
+  if ($("book").dataset.turn || next === curPage) return false;
+  const home = curPage === "ind" && next === "markt";
+  if (next === "ind") marketScroll = scrollY;
+  turnPage(dir, () => {
+    $(PAGES[curPage]).hidden = true; $(PAGES[next]).hidden = false;
+    curPage = next;
+    $("tabPanel").style.minHeight = "";
+    $("below").hidden = next === "ind";
+    if (model) renderAll(model);
+    scrollTo(0, home ? marketScroll : 0);
+  });
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
@@ -2133,25 +2193,8 @@ function swipePage(step, model) {
   const dir = step > 0 ? "on" : "back";
   if (curPage === "etf") { if (showPage("markt", dir)) pushPage("markt"); return; }
   if (curPage === "markt") { leavePage(dir); return; }
-  const page = $("indSheet"), keys = Object.keys(SHEET), old = page.dataset.key, next = keys[(keys.indexOf(old) + step + keys.length) % keys.length];
-  scrollTo(0, 0);
-  if (step < 0) openSheet(model, next);
-  const leaf = makeLeaf();
-  openSheet(model, step > 0 ? next : old);   // unten liegt beim Vorblättern die neue, beim Zurückblättern die alte Seite
-  turnLeaf(leaf, dir, () => openSheet(model, next));
-}
-function makeLeaf() {
-  const leaf = $("indSheet").cloneNode(true);
-  leaf.removeAttribute("id"); leaf.hidden = false; leaf.classList.add("leaf"); leaf.setAttribute("aria-hidden", "true");
-  return leaf;
-}
-function turnLeaf(leaf, dir, after) {
-  const book = $("book");
-  book.append(leaf);
-  book.dataset.turn = dir;
-  const done = () => { if (!leaf.isConnected) return; after(); leaf.remove(); delete book.dataset.turn; };
-  leaf.addEventListener("animationend", (e) => { if (e.target === leaf) done(); });
-  setTimeout(done, 900);
+  const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
+  turnPage(dir, () => { openSheet(model, next); scrollTo(0, 0); });
 }
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
@@ -2788,8 +2831,7 @@ const PANELS = {
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
-      ${buyButtonRow(p)}
-      ${pushRow()}`;
+      ${buyButtonRow(p)}`;
   },
 
   ind(model) {
@@ -2800,42 +2842,6 @@ const PANELS = {
 
 
 };
-
-// Push ein/aus (27.12.2026). Der Schalter schreibt «ein» oder «aus» in den Kanal «<Name>-schalter» bei ntfy, der nächste Datenlauf
-// liest ihn (scripts/notify.py) und merkt sich die Stellung in data/notify.json. Der Kanalname steht nur in diesem Browser.
-const PUSH_KEY = "pushTopic";
-const push = { muted: null, busy: false, ask: false, note: "" };
-const pushTopic = (s) => { const t = String(s || "").trim().replace(/\/+$/, "").split("/").pop(); return /^[-_A-Za-z0-9]{1,55}$/.test(t) ? t : ""; };
-const loadPush = () => fetchJSON(`data/notify.json?t=${Date.now()}`).then((s) => { push.muted = Boolean(s?.muted); });
-function pushRow() {
-  if (push.muted === null && !push.load) push.load = loadPush().catch(() => {}).then(() => { if (ui.tab === "action" && model) renderPanel(model); });
-  const on = push.muted === false;
-  return `<div class="push"><span>Push-Meldungen</span><button type="button" class="push__sw" role="switch" aria-checked="${on}" aria-label="Push-Meldungen" data-action="push"${push.busy || push.muted === null ? " disabled" : ""}><i></i><b>${push.busy ? "…" : push.muted === null ? "–" : on ? "Ein" : "Aus"}</b></button></div>
-    ${push.ask ? `<form class="push__ask" data-push-form><label>Name deines Kanals in der ntfy-App (nur einmal nötig)<input name="topic" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="buy__btn">Speichern</button></form>` : ""}
-    ${push.note ? `<p class="muted fs13" role="status">${esc(push.note)}</p>` : ""}`;
-}
-async function togglePush() {
-  const topic = pushTopic(store.get(PUSH_KEY)), want = !push.muted;   // want = nachher ausgeschaltet
-  const show = (o) => { Object.assign(push, o); if (ui.tab === "action" && model) renderPanel(model); };
-  if (!topic) { show({ ask: true, note: "" }); return; }
-  show({ busy: true, ask: false, note: "Wird umgestellt, das dauert 1 bis 3 Minuten." });
-  try {
-    const r = await fetch(`https://ntfy.sh/${topic}-schalter`, { method: "POST", body: want ? "aus" : "ein" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    if (CONFIG.refreshUrl) await fetch(CONFIG.refreshUrl, { method: "POST" });   // Datenlauf starten, er liest den Schalter
-    for (let i = 0; i < 20 && push.muted !== want; i++) { await new Promise((r) => setTimeout(r, push.wait || 15000)); await loadPush().catch(() => {}); }
-    const ok = push.muted === want;
-    if (!ok) store.set(PUSH_KEY, null);                                           // falscher Name: beim nächsten Mal neu fragen
-    show({ busy: false, note: ok ? "" : "Hat nicht geklappt. Stimmt der Kanalname? Tippe nochmals auf den Schalter." });
-  } catch { show({ busy: false, note: "Keine Verbindung. Bitte später nochmals versuchen." }); }
-}
-document.addEventListener("submit", (ev) => {
-  const f = ev.target.closest("[data-push-form]"); if (!f) return;
-  ev.preventDefault();
-  const t = pushTopic(f.topic.value);
-  if (!t) { push.note = "Der Name darf nur Buchstaben, Zahlen, - und _ enthalten."; renderPanel(model); return; }
-  store.set(PUSH_KEY, t); togglePush();
-});
 
 // Bollinger-Bänder (früher eigener Tab): Detail im Tab Action, Zeile Kurs
 function bollDetail(model) {
@@ -3035,7 +3041,14 @@ function bindEvents() {
   };
   app.addEventListener("touchend", endTouch, { passive: true });
   app.addEventListener("touchcancel", endTouch, { passive: true });
+  // Am PC blättern die Pfeiltasten wie das Wischen, ausser beim Tippen und bei offenem Chart
+  addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step || !model || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !$("chartSheet").hidden || e.target.closest?.("input, textarea, select")) return;
+    e.preventDefault(); swipePage(step, model);
+  });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
+    if (etfZoomOpen()) { closeChart(); return; }
     if (curPage === "etf") return;
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
     if ($("book").dataset.turn) { setTimeout(goBack, 700); return; }   // mitten im Umblättern: danach zurück
@@ -3057,9 +3070,10 @@ function bindEvents() {
       openSheet(model, sh.dataset.sheet); if (showPage("ind", "on")) pushPage("ind");
       return;
     }
+    const nav = ev.target.closest(".pcnav");
+    if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
-    if (ev.target.closest("[data-action='push']")) { togglePush(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
@@ -3084,7 +3098,7 @@ function bindEvents() {
     }
     const chart = ev.target.closest("[data-action='chart']");
     if (chart && model) { chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
-    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
+    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { if (history.state?.zoom) history.back(); else closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
     const buy = ev.target.closest("[data-action='buy-yes'], [data-action='buy-no']");
@@ -3266,7 +3280,8 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
-try { history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
+try { localStorage.removeItem("pushTopic"); } catch { /* gesperrt */ }   // Kanalname des entfernten Push-Schalters aufräumen (27.12.2026)
+try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
 bindEvents();
 renderAiSwitch();
 refresh();

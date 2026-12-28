@@ -171,10 +171,11 @@ function etfForm(hit, addBtn) {
   ${etfUi.note ? `<p class="elegend" role="status">${esc(etfUi.note)}</p>` : ""}`;
 }
 const etfRangeButtons = () => ETF_RANGES.map(([l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("");
-// ETF-Chart bildschirmfüllend. Hochformat: um 90° gedreht, damit die ganze Bildschirmhöhe zur Zeitachse wird
+// ETF-Chart bildschirmfüllend. Hochformat: um 90° gedreht, damit die ganze Bildschirmhöhe zur Zeitachse wird.
+// Nur bei Fingerbedienung (Handy, Tablet): am PC lässt sich der Bildschirm nicht drehen (28.12.2026)
 function etfZoom(model) {
   const m = model.raw, w = m.etfs?.world || {}, rows = etfRows(m), buys = etfLs.get(), pts = buys.length ? buys : etfShared;
-  const sheet = $("chartSheet"), turn = innerHeight > innerWidth, L = turn ? innerHeight : innerWidth, S = turn ? innerWidth : innerHeight;
+  const sheet = $("chartSheet"), turn = innerHeight > innerWidth && matchMedia("(pointer: coarse)").matches, L = turn ? innerHeight : innerWidth, S = turn ? innerWidth : innerHeight;
   const k = Math.max(1.15, Math.min(L / 640, 1.9)), W = Math.round((L - 24) / k), H = Math.round((S - 60) / k);
   sheet.dataset.kind = "etf";
   sheet.innerHTML = `<div class="zoom" ${turn ? "data-turn" : ""} style="width:${L}px;height:${S}px" role="dialog" aria-modal="true" aria-label="ETF-Chart gross">
