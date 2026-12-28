@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T10:35+00:00",
+  "updated": "2026-12-28T11:06+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.09,
+      "value": 17.12,
       "prev": 14.82
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
-        "2026-12-28": 17.09
+        "2026-12-28": 17.12
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-28",
-          17.09
+          17.12
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3614.9,
+      "value": 3613.1,
       "prev": 3646.7,
-      "changePct": -0.87,
+      "changePct": -0.92,
       "date": "2026-12-28",
-      "sma50": 3838.73,
-      "diffPct": -5.83
+      "sma50": 3838.7,
+      "diffPct": -5.88
     },
     "oil": {
-      "value": 81.2,
+      "value": 81.0,
       "prev": 80.93,
-      "changePct": 0.33,
+      "changePct": 0.09,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 48189.95,
+      "value": 48253.91,
       "prev": 49236.99,
-      "changePct": -2.13,
+      "changePct": -2.0,
       "date": "2026-12-28",
-      "pct7d": 7.13,
-      "pct30d": -18.76
+      "pct7d": 7.27,
+      "pct30d": -18.66
     },
     "goldOil": {
       "avg1y": 53.66
@@ -4428,20 +4428,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.2,
+      "price": 158.08,
       "prevClose": 157.5,
-      "changePct": 0.44,
+      "changePct": 0.37,
       "date": "2026-12-28",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-23",
       "stale": false,
-      "sma200": 150.766,
-      "trendPct": 4.96,
+      "sma200": 150.765,
+      "trendPct": 4.85,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.55,
+      "drawdownPct": -2.65,
       "chart": [
         [
           "2025-12-18",
@@ -5700,8 +5700,8 @@
         ],
         [
           "2026-12-28",
-          158.24,
-          150.77
+          158.08,
+          150.76
         ]
       ],
       "phase": {
@@ -5924,26 +5924,26 @@
       "moves": [
         [
           "Tag 28.12.",
-          0.5,
+          0.4,
           null,
           null
         ],
         [
           "1 Woche",
-          2.2,
-          2.7,
+          2.1,
+          2.6,
           -0.4
         ],
         [
           "seit Tief 25.11.",
-          9.5,
-          5.8,
-          3.4
+          9.4,
+          5.7,
+          3.5
         ],
         [
           "2026",
-          16.9,
-          7.0,
+          16.8,
+          6.9,
           9.2
         ]
       ]
@@ -5968,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48189.95,
-      "sma20": 47149.9,
-      "diffPct": 2.21,
+      "price": 48255.7,
+      "sma20": 47153.19,
+      "diffPct": 2.34,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,20 +7799,20 @@
         ],
         [
           "2026-12-28",
-          48190.0,
-          47150.0
+          48256.0,
+          47153.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.24,
-    "upper": 160.2,
-    "middle": 153.88,
-    "lower": 147.56,
-    "percentB": 0.845,
-    "bandwidthPct": 8.22,
+    "price": 158.08,
+    "upper": 160.17,
+    "middle": 153.87,
+    "lower": 147.57,
+    "percentB": 0.834,
+    "bandwidthPct": 8.19,
     "usualPct": 4.58,
     "returnedIntoBand": false
   },
@@ -7823,7 +7823,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.08,
+      "vix": 17.13,
       "vix3m": 18.71,
       "limit": 17.77,
       "green": true,
@@ -15873,13 +15873,13 @@
       "published": "28.12. 10:50",
       "source": "WSJ",
       "title": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaVh3QmlWc2Q0ckthdkdGTzlkUGhFOGd2RV9aQnlDYjZ3SGJUcEpfLXhtNkdWSWdlOGgzMWZxUGhtY3ZGUDZXS3ZSYnZ4NjlOQUdpU25TelliMkhEbEdzaVVETVpNUER2Qk0tdFhIVGZSOFJ5b1VHdVhuUFdpdDVHNlR2SERFd0U?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeFRHdjlIbElYTnZab1ZXOEtLZlh4Ykx6dFpuSEtfVzZycDFFaEgtR2RtZEhtV3RTUjQ4cnJLSkVCMGEtWHk3Y0VGekE4UVA0dDM2em52S3pRU1h3U2lpV0UxTjdELUdEMFN3TVkyVEJPYkU1ckdkZUlsRGV2M3FoUGNjaG9UdkJmMXJjYzd5Z1pIQlN6YzVvekZhbk1BMG92YWtZ?oc=5"
     },
     {
       "topic": "aktien",
       "published": "28.12. 10:41",
       "source": "Bloomberg.com",
-      "title": "Asian Stocks Set for Cautious Start, Bitcoin Gains: Markets Wrap",
+      "title": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
     },
     {
@@ -15895,13 +15895,6 @@
       "source": "Yahoo Finance",
       "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "27.12. 11:45",
-      "source": "Yahoo Finance",
-      "title": "Prediction: These 3 Stocks Will Beat the S&P 500 in 2027",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNX3IyUEEtbmZBdVN6UV9hVkpNb0JIczRQM3RlVHdMQ2g0QjAya3hZLTNMMnUwSWZqZUh3aUVuSmxsODJsQkFOeWNDc1d5cXZDc1M3aWc2OHc5dmh3M3RFcE1MR1FIcEFWR2lWaFZIYm9DZVlIMmFva09zY0ZBbTBpSVNWX3ktcnA0WTUzY3F5dk9QYkhVRnc?oc=5"
     },
     {
       "topic": "zinsen",
