@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T11:35+00:00",
+  "updated": "2026-12-28T12:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.15,
+      "value": 17.2,
       "prev": 14.82
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
-        "2026-12-28": 17.15
+        "2026-12-28": 17.2
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-28",
-          17.15
+          17.2
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3612.3,
+      "value": 3610.0,
       "prev": 3646.7,
-      "changePct": -0.94,
+      "changePct": -1.01,
       "date": "2026-12-28",
-      "sma50": 3838.68,
-      "diffPct": -5.9
+      "sma50": 3838.64,
+      "diffPct": -5.96
     },
     "oil": {
-      "value": 81.28,
+      "value": 81.18,
       "prev": 80.93,
-      "changePct": 0.43,
+      "changePct": 0.31,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 48310.39,
+      "value": 48092.1,
       "prev": 49236.99,
-      "changePct": -1.88,
+      "changePct": -2.33,
       "date": "2026-12-28",
-      "pct7d": 7.39,
-      "pct30d": -18.56
+      "pct7d": 6.91,
+      "pct30d": -18.93
     },
     "goldOil": {
       "avg1y": 53.66
@@ -4438,10 +4438,10 @@
       "expected": "2026-12-23",
       "stale": false,
       "sma200": 150.765,
-      "trendPct": 4.87,
+      "trendPct": 4.85,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.64,
+      "drawdownPct": -2.65,
       "chart": [
         [
           "2025-12-18",
@@ -5700,8 +5700,8 @@
         ],
         [
           "2026-12-28",
-          158.1,
-          150.77
+          158.08,
+          150.76
         ]
       ],
       "phase": {
@@ -5943,7 +5943,7 @@
         [
           "2026",
           16.8,
-          6.9,
+          6.8,
           9.3
         ]
       ]
@@ -5968,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48310.39,
-      "sma20": 47155.92,
-      "diffPct": 2.45,
+      "price": 48092.1,
+      "sma20": 47145.01,
+      "diffPct": 2.01,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,19 +7799,19 @@
         ],
         [
           "2026-12-28",
-          48310.0,
-          47156.0
+          48092.0,
+          47145.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.1,
+    "price": 158.08,
     "upper": 160.17,
     "middle": 153.87,
     "lower": 147.57,
-    "percentB": 0.835,
+    "percentB": 0.834,
     "bandwidthPct": 8.19,
     "usualPct": 4.58,
     "returnedIntoBand": false
@@ -7823,7 +7823,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.16,
+      "vix": 17.19,
       "vix3m": 18.71,
       "limit": 17.77,
       "green": true,
@@ -15870,7 +15870,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "28.12. 10:41",
+      "published": "28.12. 12:02",
       "source": "Bloomberg.com",
       "title": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
@@ -15881,13 +15881,6 @@
       "source": "Yahoo Finance UK",
       "title": "Can 2026’s worst-performing S&P 500 stocks rebound in 2027?",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSzB2SGFZZHBSR1VMbHlRdVdHazZyeEU1SUpEejZKZzRNUzhTVVczYUNER0JES09kN0RBSE9fSFFDcGo3aXBwdFZpSTUwWXJyNHQ1dTR4cWNfTEkwRGZvQ2drTTB3QlhXUGF4SERqN1AtSkJZVjhTTmFSSFA2bVpOdmh3?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "27.12. 13:00",
-      "source": "Yahoo Finance",
-      "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5"
     },
     {
       "topic": "kredit",
