@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-27 | 17:46";
+<script>const APP_VERSION = "2026-12-27 | 22:01";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -313,11 +313,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .buy__bar[data-now="false"][data-kind="hold"] b { color: var(--yellow); }
 
 .buy__btn { min-height: 44px; border: 1px solid #2E3640; border-radius: 10px; background: var(--line); color: var(--text); font-size: 15px; font-weight: 600; }
-.push { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
-.push__sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; } .push__sw b { min-width: 28px; text-align: left; } .push__sw:disabled { opacity: .6; }
-.push__sw i { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #46505C; transition: background .2s; } .push__sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
-.push__sw[aria-checked="true"] i { background: var(--green); } .push__sw[aria-checked="true"] i::after { left: 23px; }
-.push__ask { display: grid; gap: 8px; } .push__ask label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .push__ask input { font: inherit; font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-inset); color: var(--text); min-width: 0; }
 .buy__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }   /* Gekauft | Nicht gekauft */
 
 /* Chart-Fenster (Antippen der Kacheln 200-Tage und vom Hoch) */
@@ -357,20 +352,20 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .weekbar { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; width: 100%; background: none; border: 0; padding: 7px 12px 5px; }
 .weekbar[hidden] { display: none; }
 .weekbar i { height: 10px; border-radius: 2px; background: var(--lc); }
-/* Umblättern (24.12.2026): Vorderseite dreht um die linke Kante, darunter liegt die Seite mit den Indikatoren. Nur die Kopfzeile bleibt. */
-.header { position: relative; z-index: 2; }
-.book { position: relative; perspective: 1500px; perspective-origin: 50% 320px; }
-.book[data-turn] { clip-path: inset(0 -12px -20px -12px); }   /* die drehende Seite ragt nicht in die Kopfzeile */
+/* Umblättern (27.12.2026): das ganze sichtbare Bild dreht um die linke Kante, samt Kopf und Tabs */
 .front { display: flex; flex-direction: column; gap: var(--gap); }
 .front[hidden], .isheet[hidden] { display: none; }
 .front, #tabsCard { touch-action: pan-y; }
-.book[data-turn] .leaf { position: absolute; inset: 0 0 auto 0; z-index: 2; background: var(--bg); transform-origin: left center; backface-visibility: hidden; }
-.book[data-turn]::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; opacity: 0; }
-.book[data-turn="on"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
-.book[data-turn="on"]::after { animation: shade .6s linear both; }
-.book[data-turn="back"] .leaf { animation: turn .6s cubic-bezier(.45, .05, .55, .95) reverse both; }
-.book[data-turn="back"]::after { animation: shade .6s linear reverse both; }
-@keyframes turn { from { transform: rotateY(0); filter: brightness(1); } to { transform: rotateY(-100deg); filter: brightness(.45); } }
+.turn { position: fixed; inset: 0 0 auto 0; height: 100lvh; z-index: 4; overflow: hidden; perspective: max(1500px, 160vw); perspective-origin: 50% 40%; }
+.turn .leaf, .turn .under { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+.turn .leaf { z-index: 2; transform-origin: left center; backface-visibility: hidden; will-change: transform; animation: turn .6s cubic-bezier(.45, .05, .55, .95) both; }
+.turn .leaf::after, .turn::after { content: ""; position: absolute; inset: 0; background: #000; }   /* Schatten auf dem Blatt und auf der Seite darunter */
+.turn .leaf::after { animation: dark .6s linear both; }
+.turn::after { z-index: 1; animation: shade .6s linear both; }
+.turn[data-dir="back"] .leaf, .turn[data-dir="back"] .leaf::after, .turn[data-dir="back"]::after { animation-direction: reverse; }
+.turn .app * { animation: none !important; }
+@keyframes turn { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+@keyframes dark { from { opacity: 0; } to { opacity: .55; } }
 @keyframes shade { from { opacity: .6; } to { opacity: 0; } }
 .pull { height: 0; margin-bottom: calc(-1 * var(--gap)); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .pull[data-ready] { color: var(--green-text); }
@@ -436,6 +431,16 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
+
+/* Blättern am PC (27.12.2026): zwei Pfeile neben der Seite, nur mit Maus. Am Handy wird gewischt */
+.pcnav { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pcnav { position: fixed; top: 50%; left: max(4px, calc(50% - 292px)); width: 40px; height: 64px; margin-top: -32px; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: var(--card); color: var(--accent); border: 1px solid var(--frame); border-radius: 12px; cursor: pointer; }
+  .pcnav[data-step="1"] { left: auto; right: max(4px, calc(50% - 292px)); }
+  .pcnav:hover { border-color: var(--accent); }
+  @media (max-width: 592px) { .app { padding-left: 50px; padding-right: 50px; } }   /* schmales Fenster: Platz für die Pfeile */
+}
 </style></head>
 <body>
 <main class="app">
@@ -493,6 +498,10 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   </div>
 
 </main>
+
+<!-- Nur am PC sichtbar: Blättern mit der Maus -->
+<button type="button" class="pcnav" data-step="-1" aria-label="Vorherige Seite" title="Vorherige Seite (Pfeiltaste ←)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="pcnav" data-step="1" aria-label="Nächste Seite" title="Nächste Seite (Pfeiltaste →)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <div class="sheet" id="chartSheet" hidden></div>
 
@@ -1402,7 +1411,6 @@ PROFI 4: …`;
 }
 
 // Antwort einlesen und prüfen. Unbrauchbares wird nie angezeigt.
-const JARGON = /(^|[^\p{L}])(VIX|MOVE|Put\/Call|Spreads?|Kreditaufschl\p{L}*|Volatilität|Small Caps?|\d+-Tage-\p{L}+|Indikator\p{L}*|Frühwarner\p{L}*)(?!\p{L})/iu;
 const ADVICE = /(^|[^\p{L}])(kaufe?n?|verkaufe?n?|nachkaufen|zukaufen|einsteigen|aussteigen)(?!\p{L})/iu;
 const REF = /\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;
 // Schreibweise vereinheitlichen: 3,5 → 3.5 und 7,431 → 7'431
@@ -1440,7 +1448,7 @@ function parseFazit(text, data, newsCount) {
   const block = (key) => text.match(new RegExp(`^\\W*${key}\\W*:\\s*([\\s\\S]*?)(?=^\\W*(?:TON|EINSTEIGER|ERFAHREN|PROFI)\\W*:|(?![\\s\\S]))`, "m"))?.[1].replace(/\*\*/g, "").trim() || "";
   const label = new RegExp(`^(?:${SECTIONS.join("|")})\\s*:\\s*`, "i");
   const used = new Set();
-  const texts = STYLE_LEVELS.map(({ key }, i) => {
+  const texts = STYLE_LEVELS.map(({ key }) => {
     // 1. Wahl: eine Zeile je Abschnitt (EINSTEIGER 1: …). Sonst Block mit Trennern, notfalls genau 4 Sätze
     const lines = SECTIONS.map((_, n) => text.match(new RegExp(`^\\W*${key}\\W*${n + 1}\\W*:\\s*(.+)$`, "m"))?.[1].replace(/\*\*/g, "").replace(label, "").trim() || "");
     const raw = lines.every(Boolean) ? lines.join(" || ") : block(key);
@@ -1452,7 +1460,6 @@ function parseFazit(text, data, newsCount) {
     const shown = parts.slice(-SHOWN), seen = shown.join(" ");
     if (/[_{}<>]|https?:/.test(seen)) invalidAnswer(`${key}: Fremdtext`);
     if (ADVICE.test(seen)) invalidAnswer(`${key}: Kauf- oder Verkaufsrat`);
-    if (i === 0 && JARGON.test(seen)) invalidAnswer(`${key}: Fachwort`);
     const checked = shown.map((x) => checkFacts(x, data, newsCount));
     const refs = [...raw.matchAll(REF)].flatMap((m) => m[1].split(/[,;]/).map(Number)).filter((n) => n >= 1 && n <= newsCount);
     if (!refs.length) invalidAnswer(`${key}: ohne Quelle`);
@@ -1570,7 +1577,7 @@ function rememberGeminiError(err) {
     at: new Date(),
     summary: geminiErrorText(err),
     code: err?.name === "AbortError" ? "Zeitüberschreitung" : err?.status ? `HTTP ${err.status}` : (err?.message || "Unbekannter Fehler"),
-    detail: [String(detail || err?.message || "").trim(), err?.invalid && ui.geminiInfo].filter(Boolean).join("\n"),
+    detail: err?.invalid ? ui.geminiInfo : String(detail || err?.message || "").trim(),
   };
 }
 
@@ -2098,28 +2105,39 @@ function openSheet(model, key) {
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
 const PAGES = { etf: "etfSheet", markt: "front", ind: "indSheet" };
 let curPage = "etf", marketScroll = 0, leaveDir = "back";
-// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich herein.
-function showPage(next, dir) {
-  const book = $("book"), from = $(PAGES[curPage]), to = $(PAGES[next]), leaf = dir === "on" ? from : to, home = curPage === "ind" && next === "markt";
-  if (book.dataset.turn || next === curPage) return false;
-  if (next === "ind") marketScroll = scrollY;
-  $("tabPanel").style.minHeight = "";
-  scrollTo(0, 0);
-  curPage = next;
-  to.hidden = false; leaf.classList.add("leaf");
-  $("below").hidden = next === "ind";
-  if (next === "markt" && model) { renderPhase(model); fitPhaseHeight(model); }
+// Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
+// dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
+function pageCopy(cls) {
+  const box = document.createElement("div"), app = $("book").parentElement, copy = app.cloneNode(true), typed = app.querySelectorAll("input");
+  copy.querySelectorAll("input").forEach((el, i) => { el.value = typed[i].value; });   // Kopien verlieren sonst Eingetipptes
+  copy.style.marginTop = `${-scrollY}px`;
+  box.className = cls; box.append(copy);
+  return box;
+}
+function turnPage(dir, change) {
+  const book = $("book"), stage = document.createElement("div"), old = pageCopy(dir === "on" ? "leaf" : "under");
+  change();
+  stage.className = "turn"; stage.dataset.dir = dir; stage.inert = true; stage.setAttribute("aria-hidden", "true");
+  stage.append(old);
+  if (dir === "back") stage.append(pageCopy("leaf"));
   book.dataset.turn = dir;
-  let over = false;   // jedes Umblättern beendet nur sich selbst, auch wenn der Zeitgeber später kommt
-  const done = () => {
-    if (over) return;
-    over = true;
-    from.hidden = true; leaf.classList.remove("leaf"); delete book.dataset.turn;
-    if (model) renderAll(model);
-    if (home) scrollTo(0, marketScroll);
-  };
-  leaf.addEventListener("animationend", function end(e) { if (e.target === leaf) { leaf.removeEventListener("animationend", end); done(); } });
+  document.body.append(stage);
+  const done = () => { if (!stage.isConnected) return; stage.remove(); delete book.dataset.turn; };
+  stage.addEventListener("animationend", (e) => { if (e.target.className === "leaf") done(); });
   setTimeout(done, 900);   // Sicherheit, falls das Handy keine Animation meldet
+}
+function showPage(next, dir) {
+  if ($("book").dataset.turn || next === curPage) return false;
+  const home = curPage === "ind" && next === "markt";
+  if (next === "ind") marketScroll = scrollY;
+  turnPage(dir, () => {
+    $(PAGES[curPage]).hidden = true; $(PAGES[next]).hidden = false;
+    curPage = next;
+    $("tabPanel").style.minHeight = "";
+    $("below").hidden = next === "ind";
+    if (model) renderAll(model);
+    scrollTo(0, home ? marketScroll : 0);
+  });
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
@@ -2135,25 +2153,8 @@ function swipePage(step, model) {
   const dir = step > 0 ? "on" : "back";
   if (curPage === "etf") { if (showPage("markt", dir)) pushPage("markt"); return; }
   if (curPage === "markt") { leavePage(dir); return; }
-  const page = $("indSheet"), keys = Object.keys(SHEET), old = page.dataset.key, next = keys[(keys.indexOf(old) + step + keys.length) % keys.length];
-  scrollTo(0, 0);
-  if (step < 0) openSheet(model, next);
-  const leaf = makeLeaf();
-  openSheet(model, step > 0 ? next : old);   // unten liegt beim Vorblättern die neue, beim Zurückblättern die alte Seite
-  turnLeaf(leaf, dir, () => openSheet(model, next));
-}
-function makeLeaf() {
-  const leaf = $("indSheet").cloneNode(true);
-  leaf.removeAttribute("id"); leaf.hidden = false; leaf.classList.add("leaf"); leaf.setAttribute("aria-hidden", "true");
-  return leaf;
-}
-function turnLeaf(leaf, dir, after) {
-  const book = $("book");
-  book.append(leaf);
-  book.dataset.turn = dir;
-  const done = () => { if (!leaf.isConnected) return; after(); leaf.remove(); delete book.dataset.turn; };
-  leaf.addEventListener("animationend", (e) => { if (e.target === leaf) done(); });
-  setTimeout(done, 900);
+  const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
+  turnPage(dir, () => { openSheet(model, next); scrollTo(0, 0); });
 }
 function renderSignals(model) {
   $("overallBar").dataset.level = model.overall;
@@ -2790,8 +2791,7 @@ const PANELS = {
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
         ${bollDetail(model)}
       </details>
-      ${buyButtonRow(p)}
-      ${pushRow()}`;
+      ${buyButtonRow(p)}`;
   },
 
   ind(model) {
@@ -2802,42 +2802,6 @@ const PANELS = {
 
 
 };
-
-// Push ein/aus (27.12.2026). Der Schalter schreibt «ein» oder «aus» in den Kanal «<Name>-schalter» bei ntfy, der nächste Datenlauf
-// liest ihn (scripts/notify.py) und merkt sich die Stellung in data/notify.json. Der Kanalname steht nur in diesem Browser.
-const PUSH_KEY = "pushTopic";
-const push = { muted: null, busy: false, ask: false, note: "" };
-const pushTopic = (s) => { const t = String(s || "").trim().replace(/\/+$/, "").split("/").pop(); return /^[-_A-Za-z0-9]{1,55}$/.test(t) ? t : ""; };
-const loadPush = () => fetchJSON(`data/notify.json?t=${Date.now()}`).then((s) => { push.muted = Boolean(s?.muted); });
-function pushRow() {
-  if (push.muted === null && !push.load) push.load = loadPush().catch(() => {}).then(() => { if (ui.tab === "action" && model) renderPanel(model); });
-  const on = push.muted === false;
-  return `<div class="push"><span>Push-Meldungen</span><button type="button" class="push__sw" role="switch" aria-checked="${on}" aria-label="Push-Meldungen" data-action="push"${push.busy || push.muted === null ? " disabled" : ""}><i></i><b>${push.busy ? "…" : push.muted === null ? "–" : on ? "Ein" : "Aus"}</b></button></div>
-    ${push.ask ? `<form class="push__ask" data-push-form><label>Name deines Kanals in der ntfy-App (nur einmal nötig)<input name="topic" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="buy__btn">Speichern</button></form>` : ""}
-    ${push.note ? `<p class="muted fs13" role="status">${esc(push.note)}</p>` : ""}`;
-}
-async function togglePush() {
-  const topic = pushTopic(store.get(PUSH_KEY)), want = !push.muted;   // want = nachher ausgeschaltet
-  const show = (o) => { Object.assign(push, o); if (ui.tab === "action" && model) renderPanel(model); };
-  if (!topic) { show({ ask: true, note: "" }); return; }
-  show({ busy: true, ask: false, note: "Wird umgestellt, das dauert 1 bis 3 Minuten." });
-  try {
-    const r = await fetch(`https://ntfy.sh/${topic}-schalter`, { method: "POST", body: want ? "aus" : "ein" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    if (CONFIG.refreshUrl) await fetch(CONFIG.refreshUrl, { method: "POST" });   // Datenlauf starten, er liest den Schalter
-    for (let i = 0; i < 20 && push.muted !== want; i++) { await new Promise((r) => setTimeout(r, push.wait || 15000)); await loadPush().catch(() => {}); }
-    const ok = push.muted === want;
-    if (!ok) store.set(PUSH_KEY, null);                                           // falscher Name: beim nächsten Mal neu fragen
-    show({ busy: false, note: ok ? "" : "Hat nicht geklappt. Stimmt der Kanalname? Tippe nochmals auf den Schalter." });
-  } catch { show({ busy: false, note: "Keine Verbindung. Bitte später nochmals versuchen." }); }
-}
-document.addEventListener("submit", (ev) => {
-  const f = ev.target.closest("[data-push-form]"); if (!f) return;
-  ev.preventDefault();
-  const t = pushTopic(f.topic.value);
-  if (!t) { push.note = "Der Name darf nur Buchstaben, Zahlen, - und _ enthalten."; renderPanel(model); return; }
-  store.set(PUSH_KEY, t); togglePush();
-});
 
 // Bollinger-Bänder (früher eigener Tab): Detail im Tab Action, Zeile Kurs
 function bollDetail(model) {
@@ -3037,6 +3001,12 @@ function bindEvents() {
   };
   app.addEventListener("touchend", endTouch, { passive: true });
   app.addEventListener("touchcancel", endTouch, { passive: true });
+  // Am PC blättern die Pfeiltasten wie das Wischen, ausser beim Tippen und bei offenem Chart
+  addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step || !model || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !$("chartSheet").hidden || e.target.closest?.("input, textarea, select")) return;
+    e.preventDefault(); swipePage(step, model);
+  });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
     if (curPage === "etf") return;
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
@@ -3059,9 +3029,10 @@ function bindEvents() {
       openSheet(model, sh.dataset.sheet); if (showPage("ind", "on")) pushPage("ind");
       return;
     }
+    const nav = ev.target.closest(".pcnav");
+    if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
-    if (ev.target.closest("[data-action='push']")) { togglePush(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
@@ -3268,7 +3239,8 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
-try { history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
+try { localStorage.removeItem("pushTopic"); } catch { /* gesperrt */ }   // Kanalname des entfernten Push-Schalters aufräumen (27.12.2026)
+try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
 bindEvents();
 renderAiSwitch();
 refresh();

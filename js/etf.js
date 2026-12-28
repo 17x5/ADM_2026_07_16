@@ -10,6 +10,15 @@ const ETF_NAME = ["Vanguard FTSE All-World", "IE00BK5BQT80"];
 // [steigt > +5 %, seitwärts, fällt < −5 % nach 3 Monaten], höher nach 12 Monaten in %
 const ETF_ODDS = { aufwaerts: [[33, 53, 14], 69], ruecksetzer: [[30, 54, 16], 63], abwaerts: [[39, 33, 28], 57], erholung: [[35, 49, 16], 80], alle: [[34, 50, 16], 71] };
 const ETF_LAYERS = [["buys", "Käufe"], ["trend", "200-Tage"], ["high", "Hoch"], ["crash", "Crashs"]];   // ein- und ausblendbar (27.12.2026)
+const ETF_RANGES = [["1 M", 31], ["6 M", 182], ["1 J", 365], ["3 J", 1095], ["10 J", 3653]];
+// Geteilte Punkte für fremde Geräte: nur Datum, Art und Kurs, nie Stück oder Beträge. t: "k" = Kauf, "v" = Verkauf
+let etfShared = [];
+function etfPoints(v) {
+  return (Array.isArray(v) ? v : []).filter((b) => b && /^\d{4}-\d\d-\d\d$/.test(b.d) && b.p > 0 && ["k", "v"].includes(b.t)).map((b) => ({ d: b.d, p: Number(b.p), t: b.t })).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+}
+function etfLoadShared() {
+  return fetch(`data/trades.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : []).then((j) => { etfShared = etfPoints(j); if (model && etfShared.length && !etfUi.form) etfPage(model); }).catch(() => {});
+}
 const etfUi = { show: etfShow(), form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
 function etfShow(set) {   // sichtbare Ebenen, in diesem Browser gemerkt
   const all = Object.fromEntries(ETF_LAYERS.map(([k]) => [k, true]));
@@ -93,20 +102,23 @@ function spread(labels, fixed, gap) {
   p = fixed; for (const l of dn) p = l.at = Math.max(l.y, p + gap);
   return labels;
 }
+// Kauf = Ring mit Plus, Verkauf = gelber Ring mit Minus
+const tradeMark = (x, y, sell) => { const c = sell ? "var(--yellow)" : "var(--text)";
+  return `<g stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="6" fill="var(--card-inset)"/><path d="M${x - 3} ${y}h6${sell ? "" : `M${x} ${y - 3}v6`}" fill="none"/></g>`; };
 let etfH = 300;   // Höhe des ETF-Charts, passt sich dem Bildschirm an
-function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi.show
-  const on = etfUi.show, W = 280, H = etfH, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
+function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart, Ebenen nach etfUi.show
+  const on = etfUi.show, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  if (rows.length < 8) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   if (!on.buys) { avg = null; buys = []; }
   const PT = buys.length && buys[0].d >= rows[0][0] ? 30 : 14;   // oben Platz für das Fähnchen
   const top = on.high && isNum(high) ? high : null, trend = on.trend && rows.some((r) => isNum(r[2]));
   const vals = rows.flatMap((r) => [r[1], trend ? r[2] : null]).concat(avg, top, top && top * 0.9).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
   const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), R = W - PR, X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (R - PL), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
   const at = (a) => a.map(([px, v]) => `${px.toFixed(1)},${Y(v).toFixed(1)}`).join(" "), last = rows.at(-1)[1], ly = Y(last);
-  const years = etfUi.range > 400, decade = etfUi.range > 2000, mm = (r) => r[0].slice(5, 7);
-  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
-    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
+  const years = etfUi.range > 400, decade = etfUi.range > 2000, month = etfUi.range < 60, mm = (r) => r[0].slice(5, 7), wk = (r) => Math.floor((Date.parse(r[0]) / 864e5 + 3) / 7);
+  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : month ? wk(r) !== wk(rows[i - 1]) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
+    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : month ? `${Number(r[0].slice(8))}.${Number(mm(r))}.` : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
   const line = (v, col, dash, w = 1.3) => `<line x1="${PL}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
   const curve = `<polyline points="${at(rows.map((r) => [X(r[0]), r[1]]))}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
   const tone = !trend ? "" : twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
@@ -122,7 +134,7 @@ function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi
   const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
-    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${(years ? [] : buys.slice(1)).filter((b) => b.d >= rows[0][0]).map((b) => `<circle cx="${X(b.d)}" cy="${Y(b.p)}" r="4.5" fill="var(--card-inset)" stroke="var(--text)" stroke-width="2"/>`).join("")}
+    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
     <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${trend && isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
 // Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich
@@ -158,8 +170,24 @@ function etfForm(hit, addBtn) {
     : addBtn}
   ${etfUi.note ? `<p class="elegend" role="status">${esc(etfUi.note)}</p>` : ""}`;
 }
+const etfRangeButtons = () => ETF_RANGES.map(([l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("");
+// ETF-Chart bildschirmfüllend. Hochformat: um 90° gedreht, damit die ganze Bildschirmhöhe zur Zeitachse wird
+function etfZoom(model) {
+  const m = model.raw, w = m.etfs?.world || {}, rows = etfRows(m), buys = etfLs.get(), pts = buys.length ? buys : etfShared;
+  const sheet = $("chartSheet"), turn = innerHeight > innerWidth, L = turn ? innerHeight : innerWidth, S = turn ? innerWidth : innerHeight;
+  const k = Math.max(1.15, Math.min(L / 640, 1.9)), W = Math.round((L - 24) / k), H = Math.round((S - 60) / k);
+  sheet.dataset.kind = "etf";
+  sheet.innerHTML = `<div class="zoom" ${turn ? "data-turn" : ""} style="width:${L}px;height:${S}px" role="dialog" aria-modal="true" aria-label="ETF-Chart gross">
+    <div class="zoom__head"><b>All-World</b><div class="pranges">${etfRangeButtons()}</div><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
+    ${etfChart(rows, pts, buys.length && isNum(w.price) ? etfSum(buys, w.price).avg : null, etfPhase(m, rows), w.high, W, H)}</div>`;
+  sheet.hidden = false; document.body.style.overflow = "hidden";
+  if (!longCharts && etfUi.range > 365) loadLongCharts()?.then(() => { if (longCharts && etfZoomOpen()) etfZoom(model); });
+}
+const etfZoomOpen = () => !$("chartSheet").hidden && $("chartSheet").dataset.kind === "etf";
+addEventListener("resize", () => { if (model && etfZoomOpen()) etfZoom(model); });   // Handy gedreht
 function etfPage(model) {
   const e = $("etfSheet"), m = model.raw, w = m.etfs?.world || {}, price = w.price, chg = rd(w.changePct, 1), rows = etfRows(m), buys = etfLs.get(), s = buys.length && isNum(price) ? etfSum(buys, price) : null;
+  const pts = buys.length ? buys : etfShared, guest = !buys.length && pts.length > 0;   // guest: fremdes Gerät, nur Punkte ohne Beträge
   const day = (d) => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(2, 4)}`, hit = etfUi.d ? etfPriceAt(rows, etfUi.d) : null;
   const more = (id, q, a, body) => `<details data-keep="etf-${id}"${openKeeps.has(`etf-${id}`) ? " open" : ""}><summary><b>${q}</b><span>${a}</span></summary>${body}</details>`;
   const col = (v) => `<td class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${signed(v, 1)}</td>`;
@@ -172,17 +200,18 @@ function etfPage(model) {
   e.innerHTML = `<div class="card etop" data-level="${model.overall}"><div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
   <div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small class="ekurs num">(${ETF_NAME[1]})${isNum(price) ? `<b>${fmt(price, 2)}</b>${isNum(chg) ? `<em class="${chg > 0 ? "up" : chg < 0 ? "dn" : ""}">${arrow(chg > 0 ? "better" : chg < 0 ? "worse" : "same")}${signed(chg, 1)}\u00a0%</em>` : ""}${w.date && w.date !== zurichToday() ? `<time${w.stale ? " data-stale" : ""}>${isoToDayMonth(w.date)}</time>` : ""}` : ""}</small></span></div>
   <div class="ecards">
-  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
-  ${act.buy ? `<button type="button" class="eact" data-buy data-etf="add">` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
+  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : guest && isNum(price) ? `<div class="enow num" data-up="${price >= pts[0].p}"><b>${signed((price / pts[0].p - 1) * 100, 1)}\u00a0%</b><span>ETF seit Einstieg<br>${ddmmyy(pts[0].d)} bei ${fmt(pts[0].p, 2)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
+  ${act.buy ? `<button type="button" class="eact" data-buy ${guest ? 'data-tab="action"' : 'data-etf="add"'}>` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
   ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen">${oddsArrow(ow)}<b>3\u00a0Monate</b><span class="odds">${["--green", "--neutral", "--red"].map((c, i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]}\u00a0%</span>`).join("")}</span><i aria-hidden="true">›</i></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
-  <div id="etfChart">${etfChart(rows, buys, s?.avg, ph, w.high)}</div>
-  <div class="pranges" id="etfRange">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
+  <div id="etfChart" role="button" tabindex="0" data-etf="zoom" aria-label="Chart vergrössern">${etfChart(rows, pts, s?.avg, ph, w.high)}</div>
+  <div class="pranges" id="etfRange">${etfRangeButtons()}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
   ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
   </div></div>
   <div class="ecards emore">
-  ${s ? "" : etfForm(hit, addBtn)}
+  ${s || guest ? "" : etfForm(hit, addBtn)}
+  ${guest ? `<section class="eblock"><h3><span>Käufe und Verkäufe</span></h3><table class="num"><tr><th>Datum</th><th>Art</th><th>Kurs</th><th>seither</th></tr>${pts.map((b, i) => `<tr><td>${day(b.d)}</td><td>${b.t === "v" ? "Verkauf" : i ? "Kauf" : "Einstieg"}</td><td>${fmt(b.p, 2)}</td>${isNum(price) ? col((price / b.p - 1) * 100) : "<td>–</td>"}</tr>`).join("")}</table><small>«seither» = Kursänderung in %.</small></section>` : ""}
   ${s ? `<section class="eblock"><h3><span>Gewinn und Verlust</span><small>Einstieg ${ddmmyy(buys[0].d)}</small></h3>
     <table class="num"><tr><th></th><th>Ich CHF</th><th>Ich %</th><th>ETF %</th></tr>${etfStats(buys, rows, price, w.date || zurichToday()).map(([l, r, q]) => `<tr><td>${l}</td>${r ? `<td class="${r.gain >= 0 ? "up" : "dn"}">${r.gain >= 0 ? "+" : "−"}${kilo(Math.abs(r.gain))}</td>${col(r.pct)}` : "<td>–</td><td>–</td>"}${isNum(q) ? col(q) : "<td>–</td>"}</tr>`).join("")}</table></section>` : ""}
   ${ph && turn ? `<section class="eblock"><h3><span style="color:${P.color}">${P.label} ${signed((price / turn[1] - 1) * 100, 1)}\u00a0%</span><small>seit ${up ? "Tief" : "Hoch"} ${ddmmyy(turn[0])}</small></h3>
@@ -202,7 +231,7 @@ function etfPage(model) {
     <small>Stichtag und Betrag je Anteil sind noch nicht amtlich geprüft. Es gilt die <a href="https://www.ictax.admin.ch/extern/de.html" target="_blank" rel="noopener">Kursliste der Steuerverwaltung</a>, Valor 48616202.</small>`) : ""}
   <a class="elink" href="${etfUrl(w.ticker || ETF.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo ›</a>
   </div>`;
-  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, buys, s?.avg, ph, w.high);
+  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, pts, s?.avg, ph, w.high);
   if (!longCharts && (etfUi.range > 365 || etfUi.form)) loadLongCharts()?.then(() => { if (longCharts) { etfKeep(); etfPage(model); } });   // langer Verlauf nur bei Bedarf
 }
 // Chart so hoch, dass er samt Zeitraum-Knöpfen und Textzeile auf den ersten Bildschirm passt (27.12.2026)
@@ -245,6 +274,7 @@ document.addEventListener("click", (ev) => {
     const el = $("etfOdds"); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el.classList.remove("eflash"); void el.offsetWidth; el.classList.add("eflash"); return;
   }
+  if (a === "zoom") { try { history.pushState({ zoom: true }, ""); } catch { /* Vorschau ohne Verlauf */ } etfZoom(model); return; }   // Zurück-Taste schliesst das Fenster
   etfKeep();
   if (a === "range") etfUi.range = Number(b.dataset.days);
   if (a === "layer") etfUi.show = etfShow({ ...etfUi.show, [b.dataset.layer]: !etfUi.show[b.dataset.layer] });
@@ -254,6 +284,7 @@ document.addEventListener("click", (ev) => {
   if (a === "cancel") etfUi.form = false;
   if (a === "delete") { if (!confirm("Diesen Kauf löschen?")) return; etfLs.set(etfLs.get().filter((_, i) => i !== etfUi.edit)); etfUi.form = false; }
   etfPage(model);
+  if (a === "range" && etfZoomOpen()) etfZoom(model);
   if (a === "edit" || a === "add") document.querySelector("#etfSheet [data-etf-form]")?.scrollIntoView({ block: "center" });
 });
 document.addEventListener("change", (ev) => {
@@ -272,3 +303,4 @@ document.addEventListener("submit", (ev) => {
   if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
   etfPage(model); etfUi.note = "";
 });
+etfLoadShared();

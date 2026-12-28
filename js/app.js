@@ -1062,6 +1062,7 @@ function bindEvents() {
     e.preventDefault(); swipePage(step, model);
   });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
+    if (etfZoomOpen()) { closeChart(); return; }
     if (curPage === "etf") return;
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
     if ($("book").dataset.turn) { setTimeout(goBack, 700); return; }   // mitten im Umblättern: danach zurück
@@ -1111,7 +1112,7 @@ function bindEvents() {
     }
     const chart = ev.target.closest("[data-action='chart']");
     if (chart && model) { chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
-    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
+    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { if (history.state?.zoom) history.back(); else closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
     const buy = ev.target.closest("[data-action='buy-yes'], [data-action='buy-no']");

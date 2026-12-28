@@ -419,3 +419,11 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   .pcnav:hover { border-color: var(--accent); }
   @media (max-width: 592px) { .app { padding-left: 50px; padding-right: 50px; } }   /* schmales Fenster: Platz für die Pfeile */
 }
+/* ETF-Seite: fünf Zeiträume in einer Reihe, Chart antippen vergrössert */
+#etfRange { grid-template-columns: repeat(5, minmax(0, 1fr)); } #etfRange button { min-width: 0; padding: 2px 4px; }
+#etfChart { cursor: zoom-in; }
+.zoom { position: absolute; left: 0; top: 0; background: var(--card); padding: 6px 12px; box-sizing: border-box; display: flex; flex-direction: column; }
+.zoom[data-turn] { transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
+.zoom__head { display: flex; align-items: center; gap: 12px; height: 44px; flex: none; } .zoom__head .sheet__close { margin-right: 0; }
+.zoom > svg { flex: 1; min-height: 0; }
+#etfSheet .isheet__head + .ecards { padding-top: 4px; }

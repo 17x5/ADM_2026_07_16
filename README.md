@@ -12,7 +12,7 @@ A mobile-first market cockpit for a long-term ETF investor. It starts with one w
 - **Purchase plan:** monthly tranche plus extra tranches at every 5 % below the high
 - **Gemini commentary** in three levels. Numbers and headline references are verified, unusable answers are rejected
 - **Push messages** via ntfy: phase changes, daily moves, purchase day
-- Purchases are stored only in the browser, never in this repository
+- Purchases with quantities are stored only in the browser. `data/trades.json` can hold date, type and price for the chart on other devices, never quantities or amounts
 
 ## Tech Stack
 
@@ -45,6 +45,7 @@ Browser  →  index.html + data/*.json
 | `scripts/release.py` | Backup and version stamp before each upload |
 | `data/market.json` | Current values, loaded on every start |
 | `data/charts.json` | Up to 10 years of history, loaded on demand |
+| `data/trades.json` | Purchase and sale points for the chart: date, type, price |
 | `data/daily.json`, `data/notify.json` | Daily extract, state of the push messages |
 | `tests/` | Tests for cockpit, data script, ETF and push messages, run on every change |
 | `backup/` | The last versions before each change; older ones are in the Git history |
