@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-28T08:05+00:00",
+  "updated": "2026-12-28T08:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
-      "prev": 48.7,
-      "week": 37.4,
+      "prev": 54.3,
+      "week": 43.3,
       "rating": "neutral"
     },
     "vix": {
-      "value": 14.82,
-      "prev": 15.68
+      "value": 17.13,
+      "prev": 14.82
     },
     "putCall": {
       "value": 0.69,
@@ -18,7 +18,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-12-11": 27.8,
         "2026-12-14": 25.8,
         "2026-12-15": 24.0,
         "2026-12-16": 28.2,
@@ -27,10 +26,10 @@
         "2026-12-21": 43.3,
         "2026-12-22": 48.9,
         "2026-12-23": 51.7,
-        "2026-12-24": 54.3
+        "2026-12-24": 54.3,
+        "2026-12-28": 54.3
       },
       "vix": {
-        "2026-12-11": 23.25,
         "2026-12-14": 24.61,
         "2026-12-15": 25.4,
         "2026-12-16": 23.77,
@@ -39,7 +38,8 @@
         "2026-12-21": 17.0,
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
-        "2026-12-24": 14.82
+        "2026-12-24": 14.82,
+        "2026-12-28": 17.13
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -85,7 +85,6 @@
       }
     },
     "fearGreedHistory": [
-      33.7,
       31.3,
       29.3,
       27.9,
@@ -99,6 +98,7 @@
       43.3,
       48.9,
       51.7,
+      54.3,
       54.3
     ],
     "chart": {
@@ -1098,6 +1098,10 @@
         [
           "2026-12-24",
           14.82
+        ],
+        [
+          "2026-12-28",
+          17.13
         ]
       ],
       "fearGreed": [
@@ -2100,6 +2104,10 @@
         [
           "2026-12-24",
           54.3
+        ],
+        [
+          "2026-12-28",
+          54.3
         ]
       ]
     }
@@ -2120,27 +2128,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3606.7,
+      "value": 3611.7,
       "prev": 3646.7,
-      "changePct": -1.1,
+      "changePct": -0.96,
       "date": "2026-12-28",
-      "sma50": 3838.57,
-      "diffPct": -6.04
+      "sma50": 3838.67,
+      "diffPct": -5.91
     },
     "oil": {
-      "value": 81.86,
+      "value": 81.08,
       "prev": 80.93,
-      "changePct": 1.15,
+      "changePct": 0.19,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 47923.06,
+      "value": 47914.53,
       "prev": 49236.99,
-      "changePct": -2.67,
+      "changePct": -2.69,
       "date": "2026-12-28",
-      "pct7d": 6.53,
-      "pct30d": -19.21
+      "pct7d": 6.52,
+      "pct30d": -19.22
     },
     "goldOil": {
       "avg1y": 53.66
@@ -4420,26 +4428,21 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 157.5,
-      "prevClose": 156.54,
-      "changePct": 0.61,
-      "date": "2026-12-23",
+      "price": 158.12,
+      "prevClose": 157.5,
+      "changePct": 0.39,
+      "date": "2026-12-28",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-23",
       "stale": false,
-      "sma200": 150.645,
-      "trendPct": 4.55,
+      "sma200": 150.765,
+      "trendPct": 4.87,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -3.01,
+      "drawdownPct": -2.64,
       "chart": [
-        [
-          "2025-12-17",
-          132.68,
-          125.07
-        ],
         [
           "2025-12-18",
           133.6,
@@ -5694,6 +5697,11 @@
           "2026-12-23",
           157.5,
           150.65
+        ],
+        [
+          "2026-12-28",
+          158.1,
+          150.77
         ]
       ],
       "phase": {
@@ -5915,28 +5923,28 @@
       },
       "moves": [
         [
-          "Tag 23.12.",
-          0.6,
+          "Tag 28.12.",
+          0.4,
           null,
           null
         ],
         [
           "1 Woche",
-          4.5,
-          4.9,
-          -0.4
+          2.1,
+          2.5,
+          -0.3
         ],
         [
           "seit Tief 25.11.",
-          9.0,
-          5.3,
+          9.4,
+          5.6,
           3.5
         ],
         [
           "2026",
-          16.4,
-          6.5,
-          9.2
+          16.8,
+          6.9,
+          9.3
         ]
       ]
     }
@@ -5960,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47923.06,
-      "sma20": 47136.55,
-      "diffPct": 1.67,
+      "price": 47918.06,
+      "sma20": 47136.3,
+      "diffPct": 1.66,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7791,20 +7799,20 @@
         ],
         [
           "2026-12-28",
-          47923.0,
-          47137.0
+          47918.0,
+          47136.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 157.5,
-    "upper": 159.81,
-    "middle": 153.38,
-    "lower": 146.96,
-    "percentB": 0.82,
-    "bandwidthPct": 8.38,
+    "price": 158.1,
+    "upper": 160.17,
+    "middle": 153.87,
+    "lower": 147.57,
+    "percentB": 0.835,
+    "bandwidthPct": 8.19,
     "usualPct": 4.58,
     "returnedIntoBand": false
   },
@@ -7812,10 +7820,10 @@
     "fearTurn": {
       "value": 54.3,
       "min10": 24.0,
-      "green": true
+      "green": false
     },
     "vixCurve": {
-      "vix": 14.82,
+      "vix": 17.15,
       "vix3m": 18.71,
       "limit": 17.77,
       "green": true,
@@ -15860,6 +15868,13 @@
     "checked": "2026-12-28"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "28.12. 08:56",
+      "source": "Yahoo Finance UK",
+      "title": "Can 2026’s worst-performing S&P 500 stocks rebound in 2027?",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSzB2SGFZZHBSR1VMbHlRdVdHazZyeEU1SUpEejZKZzRNUzhTVVczYUNER0JES09kN0RBSE9fSFFDcGo3aXBwdFZpSTUwWXJyNHQ1dTR4cWNfTEkwRGZvQ2drTTB3QlhXUGF4SERqN1AtSkJZVjhTTmFSSFA2bVpOdmh3?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "28.12. 08:50",
