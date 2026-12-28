@@ -400,5 +400,9 @@ const PT = vm.runInNewContext("(" + html.slice(html.indexOf("function etfPoints(
 test("Kaufpunkte: Stückzahl und Beträge fallen weg, sortiert nach Datum", () => expect(JSON.stringify(PT([{ d: "2026-12-03", p: 157, t: "v", n: 5 }, { d: "2026-08-06", p: 155, t: "k", n: 10, paid: 1550 }, { d: "x", p: 1, t: "k" }])), '[{"d":"2026-08-06","p":155,"t":"k"},{"d":"2026-12-03","p":157,"t":"v"}]'));
 test("Kaufpunkte: Datei data/trades.json enthält nur Datum, Art und Kurs", () => { const v = JSON.parse(fs.readFileSync(path.join(base, "data/trades.json"), "utf8")); return Array.isArray(v) && v.every((b) => Object.keys(b).sort().join() === "d,p,t") && PT(v).length === v.length ? "" : "falsches Format"; });
 
+// Crash-Links (28.12.2026): jedes Stichwort hat genau eine Wikipedia-Adresse
+const CE = vm.runInNewContext(html.slice(html.indexOf("const CRASH_EVENTS = ["), html.indexOf("const crashEvent =")) + ";CRASH_EVENTS", {});
+test("Crashs: jeder hat einen Wikipedia-Artikel", () => CE.length === 4 && CE.every((c) => c.length === 5 && /^[\w#:~=%-]+$/.test(c[4])) ? "" : "Adresse fehlt");
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

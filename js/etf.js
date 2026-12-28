@@ -41,11 +41,11 @@ function etfPhase(m, rows) {   // Trendphase des ETF, Beginn am Wendepunkt (glei
   const ph = m.etfs?.world?.phase;
   return ph?.code in MPHASE && rows.length ? { ...phaseView({ ...ph, chart: rows }), chart: rows } : null;
 }
-function crashMarks(ph, rows, x, y, right, avoid = [], block = []) {   // rotes Warndreieck für jeden Abwärtstrend, wie im Chart der Marktphase
+function crashMarks(ph, rows, x, y, right, avoid = [], block = [], link = false) {   // rotes Warndreieck für jeden Abwärtstrend, wie im Chart der Marktphase
   if (!ph) return "";
   const segs = [];
   rows.forEach((r, i) => { const code = phaseAt(ph, r[0]) || ""; if (segs.at(-1)?.code === code) segs.at(-1).b = i; else segs.push({ code, a: i, b: i }); });
-  return redMarks(segs, rows, x, y, 18, right, ph.chart, avoid, block, 1.2);
+  return redMarks(segs, rows, x, y, 18, right, ph.chart, avoid, block, 1.2, link);
 }
 function etfRows(m) {   // langer Verlauf bis zum Beginn der Tageswerte, danach diese
   const long = longCharts?.world || [], avg = Object.fromEntries(long.map((r) => [r[0], r[2]]));
@@ -135,7 +135,7 @@ function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart
   const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
-    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
+    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block, W > 280) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
     <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
 // Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich

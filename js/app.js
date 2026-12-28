@@ -508,7 +508,7 @@ function chartSvg(c) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
     ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
-    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])))}
+    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true)}
     <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 9}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;
@@ -518,17 +518,19 @@ function chartSvg(c) {
 const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
 // Stichwort zum Abwärtstrend im Chart-Fenster (22.12.2026): Tiefpunkt im Datumsbereich [von, bis]. Nur belegte Ereignisse, nichts raten.
-// Neue Abwärtstrends bleiben ohne Stichwort, bis es hier nachgetragen wird.
+// Neue Abwärtstrends bleiben ohne Stichwort, bis es hier nachgetragen wird. Letzter Eintrag: Wikipedia-Artikel (englisch), im grossen Chart antippbar (28.12.2026).
+// 2018 hat keinen eigenen Artikel: Sprung in die Zeile der Crash-Liste, cite_ref als Ersatz, falls der Browser die Textsuche nicht kennt.
+const WIKI = "https://en.wikipedia.org/wiki/";
 const CRASH_EVENTS = [
-  ["2018-10-01", "2018-12-31", "Zinsangst & Handelskrieg", "Zinsangst"],   // Fed erhöht Zinsen, Handelsstreit USA–China
-  ["2020-02-20", "2020-04-30", "Corona-Crash", "Corona"],
-  ["2022-01-01", "2022-12-31", "Inflation & Zinswende", "Inflation"],      // Fed erhöht die Zinsen so schnell wie seit 1980 nicht mehr
-  ["2025-04-02", "2025-04-30", "US-Zollschock", "Zollschock"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
+  ["2018-10-01", "2018-12-31", "Zinsangst & Handelskrieg", "Zinsangst", "List_of_stock_market_crashes_and_bear_markets#cite_ref-40:~:text=The%20S%26P%20500%20index%20peaked%20at%202%2C930"],   // Fed erhöht Zinsen, Handelsstreit USA–China
+  ["2020-02-20", "2020-04-30", "Corona-Crash", "Corona", "2020_stock_market_crash"],
+  ["2022-01-01", "2022-12-31", "Inflation & Zinswende", "Inflation", "2022_stock_market_decline"],      // Fed erhöht die Zinsen so schnell wie seit 1980 nicht mehr
+  ["2025-04-02", "2025-04-30", "US-Zollschock", "Zollschock", "2025_stock_market_crash"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
 ];
 const crashEvent = (date) => CRASH_EVENTS.find(([a, b]) => date >= a && date <= b)?.[2] || "";
 // Jeder Abwärtstrend bekommt ein rotes Warndreieck mit Linie zum Tiefpunkt, im Fenster dazu den Rückgang vom Hoch (18.12.2026).
 // Zu nahe beieinander: ein Dreieck für den tiefsten Punkt. Prozentzahl nur, wo sie nichts überdeckt.
-function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k = 1) {   // block: belegte Flächen, z. B. das Fähnchen «Einstieg». k: Schriftgrösse
+function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k = 1, link = false) {   // block: belegte Flächen, z. B. das Fähnchen «Einstieg». k: Schriftgrösse. link: Crash öffnet Wikipedia
   const red = MPHASE.abwaerts.color, boxes = [], hit = (p, q) => p.l < q.r && p.r > q.l && p.t < q.b && p.b > q.t;
   const curve = (l, r) => Math.min(...rows.filter((_, i) => x(i) >= l - 2 && x(i) <= r + 2).map((r) => y(r[1])));
   const marks = segs.filter((g) => g.code === "abwaerts").map(({ a, b }) => {
@@ -568,20 +570,23 @@ function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k 
       }
     const best = cands.sort((a, b) => a.score - b.score)[0];
     if (!best) continue;
-    boxes.push(best);
+    boxes.push(best); m.box = best;
     const cx = (best.l + best.r) / 2, halo = 'stroke="var(--card)" stroke-linejoin="round" paint-order="stroke"';
     // Abstand zum Dreieck: feine gestrichelte Hilfslinie, damit klar ist, wozu der Text gehört
     const near = best.b >= m.t - 6 && best.t <= m.b + 6 || best.b >= m.t - 8 && best.b <= m.t && best.l < m.r && best.r > m.l;
     const ty = best.b < m.t ? best.b + 1 : best.t > m.b ? best.t - 1 : (best.t + best.b) / 2, tx = Math.min(Math.max(m.x, best.l + 4), best.r - 4);
     const lead = near ? "" : `<line x1="${tx}" y1="${ty}" x2="${m.x}" y2="${best.b < m.t ? m.t + 2 : m.b}" stroke="${red}" stroke-width="1" stroke-dasharray="2 2" opacity="0.8"/>`;
     m.text = lead + `<text x="${cx}" y="${best.t + 11 * k}" text-anchor="middle" font-size="${10.5 * k}" font-weight="700" fill="var(--red-text)" stroke-width="5" ${halo}>${L.pct}</text>`
-      + best.lay.ls.map((t, i) => `<text x="${cx}" y="${best.t + (23 + i * 12) * k}" text-anchor="middle" font-size="${10 * k}" font-weight="600" fill="var(--red-text)" stroke-width="4" ${halo}>${esc(t)}</text>`).join("");
+      + best.lay.ls.map((t, i) => `<text x="${cx}" y="${best.t + (23 + i * 12) * k}" text-anchor="middle" font-size="${10 * k}" font-weight="600" fill="var(--red-text)" stroke-width="4" ${link ? 'text-decoration="underline"' : ""} ${halo}>${esc(t)}</text>`).join("");
   }
   return marks.map((m) => {
-    const text = m.text || "";
-    return `<g class="rm"><!-- 22.12.2026: keine senkrechte Linie zum Tiefpunkt mehr (störte die Kurve) -->
+    const text = m.text || "", date = rows[m.li][0], ev = link && CRASH_EVENTS.find(([a, b]) => date >= a && date <= b);
+    // Unsichtbare Flächen um Dreieck und Text, damit der Finger trifft
+    const pad = (q, d) => `<rect x="${q.l - d}" y="${q.t - d}" width="${q.r - q.l + 2 * d}" height="${q.b - q.t + 2 * d}" fill="transparent"/>`;
+    const [open, close] = ev ? [`<a href="${WIKI}${ev[4]}" target="_blank" rel="noopener" aria-label="${esc(ev[2])}: Artikel auf Wikipedia öffnen (englisch)">${pad(m, 8)}${m.box ? pad(m.box, 4) : ""}`, "</a>"] : ["", ""];
+    return `<g class="rm">${open}<!-- 22.12.2026: keine senkrechte Linie zum Tiefpunkt mehr (störte die Kurve) -->
       <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 1.2 15.2 14.4H.8z" fill="${red}" stroke="${red}" stroke-width="1.4" stroke-linejoin="round"/>
-      <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 5.6v4.2M8 12.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>${text}</g>`;
+      <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 5.6v4.2M8 12.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>${text}${close}</g>`;
   }).join("");
 }
 function phaseChartSvg(mp, rangeKey, today) {
@@ -628,7 +633,7 @@ function phaseChartSvg(mp, rangeKey, today) {
   const gap = (c) => Math.min(...taken.map((t) => Math.abs(t - c)));
   const free = spots.filter((c) => gap(c) >= sz / 2 + 9).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0];
   const icon = PHASE_ICON[mp.symbol] && isNum(free) ? `<svg class="wx" x="${W - PR + 12}" y="${free - sz / 2}" width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>` : "";
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)))}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)), [], 1, true)}
     <circle cx="${x(rows.length - 1)}" cy="${lastY}" r="4.5" fill="${cur}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 26}" text-anchor="middle" y="${lastY + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(rows.at(-1)[1], 0)}</text></svg>`;
 }
