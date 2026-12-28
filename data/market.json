@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T11:06+00:00",
+  "updated": "2026-12-28T11:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 54.3,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.12,
+      "value": 17.15,
       "prev": 14.82
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-22": 17.35,
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
-        "2026-12-28": 17.12
+        "2026-12-28": 17.15
       },
       "putCall": {
         "2026-12-11": 0.871,
@@ -1101,7 +1101,7 @@
         ],
         [
           "2026-12-28",
-          17.12
+          17.15
         ]
       ],
       "fearGreed": [
@@ -2128,27 +2128,27 @@
       "date": "2026-12-24"
     },
     "gold": {
-      "value": 3613.1,
+      "value": 3612.3,
       "prev": 3646.7,
-      "changePct": -0.92,
+      "changePct": -0.94,
       "date": "2026-12-28",
-      "sma50": 3838.7,
-      "diffPct": -5.88
+      "sma50": 3838.68,
+      "diffPct": -5.9
     },
     "oil": {
-      "value": 81.0,
+      "value": 81.28,
       "prev": 80.93,
-      "changePct": 0.09,
+      "changePct": 0.43,
       "date": "2026-12-28",
       "avg1y": 84.67
     },
     "bitcoin": {
-      "value": 48253.91,
+      "value": 48310.39,
       "prev": 49236.99,
-      "changePct": -2.0,
+      "changePct": -1.88,
       "date": "2026-12-28",
-      "pct7d": 7.27,
-      "pct30d": -18.66
+      "pct7d": 7.39,
+      "pct30d": -18.56
     },
     "goldOil": {
       "avg1y": 53.66
@@ -4428,9 +4428,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.08,
+      "price": 158.1,
       "prevClose": 157.5,
-      "changePct": 0.37,
+      "changePct": 0.38,
       "date": "2026-12-28",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4438,10 +4438,10 @@
       "expected": "2026-12-23",
       "stale": false,
       "sma200": 150.765,
-      "trendPct": 4.85,
+      "trendPct": 4.87,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.65,
+      "drawdownPct": -2.64,
       "chart": [
         [
           "2025-12-18",
@@ -5700,8 +5700,8 @@
         ],
         [
           "2026-12-28",
-          158.08,
-          150.76
+          158.1,
+          150.77
         ]
       ],
       "phase": {
@@ -5931,20 +5931,20 @@
         [
           "1 Woche",
           2.1,
-          2.6,
-          -0.4
+          2.5,
+          -0.3
         ],
         [
           "seit Tief 25.11.",
           9.4,
-          5.7,
+          5.6,
           3.5
         ],
         [
           "2026",
           16.8,
           6.9,
-          9.2
+          9.3
         ]
       ]
     }
@@ -5968,9 +5968,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48255.7,
-      "sma20": 47153.19,
-      "diffPct": 2.34,
+      "price": 48310.39,
+      "sma20": 47155.92,
+      "diffPct": 2.45,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,19 +7799,19 @@
         ],
         [
           "2026-12-28",
-          48256.0,
-          47153.0
+          48310.0,
+          47156.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.08,
+    "price": 158.1,
     "upper": 160.17,
     "middle": 153.87,
     "lower": 147.57,
-    "percentB": 0.834,
+    "percentB": 0.835,
     "bandwidthPct": 8.19,
     "usualPct": 4.58,
     "returnedIntoBand": false
@@ -7823,7 +7823,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.13,
+      "vix": 17.16,
       "vix3m": 18.71,
       "limit": 17.77,
       "green": true,
@@ -15870,13 +15870,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "28.12. 10:50",
-      "source": "WSJ",
-      "title": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeFRHdjlIbElYTnZab1ZXOEtLZlh4Ykx6dFpuSEtfVzZycDFFaEgtR2RtZEhtV3RTUjQ4cnJLSkVCMGEtWHk3Y0VGekE4UVA0dDM2em52S3pRU1h3U2lpV0UxTjdELUdEMFN3TVkyVEJPYkU1ckdkZUlsRGV2M3FoUGNjaG9UdkJmMXJjYzd5Z1pIQlN6YzVvekZhbk1BMG92YWtZ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "28.12. 10:41",
       "source": "Bloomberg.com",
       "title": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
@@ -15895,13 +15888,6 @@
       "source": "Yahoo Finance",
       "title": "The stock market's biggest 2027 trap could be hiding behind the S&P 500 rally",
       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLUwwWTFYY25GV01nTzJ3OFViN0JGaHB4VjNTaFAyNGttcE5xcURDdWI1MjROcjhvNkVNSkZsaXJGTHZfTVh3UG9DMHZRWkVtYzFwbUtObFFnNV9LVjBDV2I1ZFlydVN6UmJiMUxUc2JNSEZLTVhRb1ZjcnBhOWRMa0xqeDBjaGlZaFp3VC14R2k1M3U0MlpzVUZFN2VQamhhUDg2Um1NT0dFWE9iQUFNQVYyYnFjTExBNGF6WUVmV3VHVEZVYjQxbW56X2Q?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "26.12. 12:20",
-      "source": "Yahoo Finance UK",
-      "title": "Precious Metals Could Extend Recovery as Dollar and Real Yields Lose Momentum, BTIG Says",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZlhITlp4R2x6T2YxWGNXTFNGZHA0cUUxOGtUTjJFUlNKUXc0d090OGZ6Q1JRd1dVVkpYMTFOZ2FRcS01eEdLT29lM0lqSUszY2pLN3B3ZUs0d1dnR1Rrcm5icTFsMU9ybHM0eEIxMU5pMzBVaGhQR0JjRXdSMm5TV3hkemZjbmsyV0tjWkR5aw?oc=5"
     },
     {
       "topic": "kredit",
