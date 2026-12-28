@@ -193,9 +193,8 @@ function etfPage(model) {
   const day = (d) => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(2, 4)}`, hit = etfUi.d ? etfPriceAt(rows, etfUi.d) : null;
   const more = (id, q, a, body) => `<details data-keep="etf-${id}"${openKeeps.has(`etf-${id}`) ? " open" : ""}><summary><b>${q}</b><span>${a}</span></summary>${body}</details>`;
   const col = (v) => `<td class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${signed(v, 1)}</td>`;
-  const on = etfUi.show, tp = rd(w.trendPct, 1), dd = rd(w.drawdownPct, 1), year = Number(zurichToday().slice(0, 4));
+  const on = etfUi.show, year = Number(zurichToday().slice(0, 4));
   const ph = etfPhase(m, rows), up = ph && PHASE_UP[ph.code], P = ph && MPHASE[ph.code], turn = w.phase?.turn;
-  const facts = [on.trend && isNum(tp) ? `200-Tage ${signed(tp, 1)}\u00a0%` : "", on.high && isNum(dd) ? `Hoch ${signed(dd, 1)}\u00a0%` : ""].filter(Boolean);
   const taxes = [year - 1, year].map((y) => etfTax(buys, y, price)).filter((x) => x.end > 0), tax = taxes.at(-1);
   const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, ow = odds && oddsWord(odds[0], all[0]), act = etfAction(currentPlan(model)), addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
   // Rahmen schliesst direkt unter dem Chart, Details folgen darunter als eigene Kacheln (27.12.2026)
@@ -209,7 +208,6 @@ function etfPage(model) {
   <div id="etfChart" role="button" tabindex="0" data-etf="zoom" aria-label="Chart vergrössern">${etfChart(rows, pts, s?.avg, ph, w.high)}</div>
   <div class="pranges" id="etfRange">${etfRangeButtons()}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
-  ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
   </div></div>
   <div class="ecards emore">
   ${s || guest ? "" : etfForm(hit, addBtn)}
@@ -236,11 +234,11 @@ function etfPage(model) {
   if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, pts, s?.avg, ph, w.high);
   if (!longCharts && (etfUi.range > 365 || etfUi.form)) loadLongCharts()?.then(() => { if (longCharts) { etfKeep(); etfPage(model); } });   // langer Verlauf nur bei Bedarf
 }
-// Chart so hoch, dass er samt Zeitraum-Knöpfen und Textzeile auf den ersten Bildschirm passt (27.12.2026)
+// Chart so hoch, dass er samt Zeitraum-Knöpfen auf den ersten Bildschirm passt (27.12.2026)
 function fitEtfHeight() {
   const svg = $("etfChart").querySelector("svg");
   if (!svg || $("etfSheet").hidden || $("book").dataset.turn) return false;   // beim Umblättern lässt sich nicht messen
-  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 46;   // 46: Zeile «200-Tage · Hoch», Rahmen und etwas Luft
+  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 22;   // 22: Rahmen und etwas Luft
   const h = Math.round(Math.min(Math.max((box.height + free) * 280 / box.width, 130), 300));
   if (Math.abs(h - etfH) < 2) return false;
   etfH = h;
