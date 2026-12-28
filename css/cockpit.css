@@ -98,8 +98,9 @@ button:disabled { cursor: default; }
 .deck__key { width: 24px; height: 24px; border: none; border-radius: 5px; padding: 0; background: #46505C; color: var(--text);   /* hell genug, dass man die Tasten als Tasten erkennt */
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
-.deck__key[aria-pressed="true"] { background: var(--card); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
-.deck__key[data-mode="off"][aria-pressed="true"]  { color: var(--red); }   /* Stopp gedrückt = rot, wie beim Tape-Rekorder */
+/* Aktive Taste (28.12.2026): bleibt als Taste erkennbar, getönt mit farbigem Rand. Gilt für Gemini-Tasten, Chart-Merkmale und Zeiträume */
+.deck__key[aria-pressed="true"], .pranges button[aria-pressed="true"] { --on: var(--green); background: color-mix(in srgb, var(--on) 30%, var(--card)); box-shadow: 0 2px 0 #000, inset 0 0 0 1.5px var(--on); }
+.deck__key[data-mode="off"][aria-pressed="true"]  { --on: var(--red); color: var(--red-text); }   /* Stopp gedrückt = rot, wie beim Tape-Rekorder */
 .deck__key[data-mode="once"][aria-pressed="true"] { color: var(--green-text); }
 .deck__key[data-mode="on"][aria-pressed="true"]   { color: var(--green-text); }
 .deck__key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -128,7 +129,7 @@ button:disabled { cursor: default; }
 .pranges { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 0; }
 .pranges button { font-size: 12px; font-weight: 700; min-width: 44px; min-height: 28px; padding: 2px 10px; border-radius: 5px; border: 0; background: #46505C; color: var(--text);
   box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
-.pranges button[aria-pressed="true"] { background: var(--card); color: var(--green-text); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
+.pranges button[aria-pressed="true"] { color: #A9E2B1; }
 .sheet .pranges { padding: 0; margin-left: auto; margin-right: 4px; }
 .sheet .block h3 { font-size: 13px; margin: 0; color: var(--muted); }
 .odds { display: flex; height: 22px; border-radius: 5px; overflow: hidden; gap: 2px; }
@@ -377,7 +378,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .eodds { display: block; width: 100%; font: inherit; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; text-align: left; }
 .oarrow { width: 15px !important; height: 15px !important; flex: none; } .oline { display: flex; align-items: center; gap: 8px; }
 .eflash { animation: eflash 1.6s ease-out; } @keyframes eflash { 0%, 40% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } }
-.ename { white-space: nowrap; } .ecards .eviews button { white-space: nowrap; padding-left: 1px; padding-right: 1px; font-size: 13px; } .ecards .eviews button[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; } .ecards .legend { font-size: 13px; }
+.ename { white-space: nowrap; } .ecards .eviews button { white-space: nowrap; padding-left: 1px; padding-right: 1px; font-size: 13px; } .ecards .eviews button[aria-pressed="false"] { color: var(--muted); } .ecards .legend { font-size: 13px; }
 .ecards td button { font: inherit; color: var(--accent); background: none; border: 0; padding: 8px 8px 8px 0; min-height: 36px; } .ecards details p { margin-top: 8px; } .ecards details .ebtns { margin-top: 10px; }
 .ecards small a { color: var(--accent); } .elink { background: none; border: 0; padding: 12px 0; text-align: center; font: inherit; font-size: 14px; color: var(--accent); text-decoration: none; }
 .ebtns .edel { grid-column: 1 / 3; border-color: var(--red) !important; color: var(--red-text) !important; }

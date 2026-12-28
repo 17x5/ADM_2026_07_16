@@ -110,10 +110,11 @@ function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart
   const on = etfUi.show, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
   if (rows.length < 8) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  if (!on.buys) { avg = null; buys = []; }
+  // Massstab gilt immer für alle Ebenen, auch ausgeblendete: beim Ein- und Ausblenden springt die Kurve nicht (28.12.2026)
   const PT = buys.length && buys[0].d >= rows[0][0] ? 30 : 14;   // oben Platz für das Fähnchen
+  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(avg, high, isNum(high) ? high * 0.9 : null).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
+  if (!on.buys) { avg = null; buys = []; }
   const top = on.high && isNum(high) ? high : null, trend = on.trend && rows.some((r) => isNum(r[2]));
-  const vals = rows.flatMap((r) => [r[1], trend ? r[2] : null]).concat(avg, top, top && top * 0.9).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
   const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), R = W - PR, X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (R - PL), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
   const at = (a) => a.map(([px, v]) => `${px.toFixed(1)},${Y(v).toFixed(1)}`).join(" "), last = rows.at(-1)[1], ly = Y(last);
   const years = etfUi.range > 400, decade = etfUi.range > 2000, month = etfUi.range < 60, mm = (r) => r[0].slice(5, 7), wk = (r) => Math.floor((Date.parse(r[0]) / 864e5 + 3) / 7);
@@ -121,21 +122,21 @@ function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart
     .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : month ? `${Number(r[0].slice(8))}.${Number(mm(r))}.` : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
   const line = (v, col, dash, w = 1.3) => `<line x1="${PL}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
   const curve = `<polyline points="${at(rows.map((r) => [X(r[0]), r[1]]))}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
-  const tone = !trend ? "" : twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
-    return `<polygon points="${up} ${at([...s.pts].reverse().map((q) => [q[0], q[2]]))}" fill="${col}" opacity=".2"/><polyline points="${up}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linejoin="round"/>`; }).join("")
-    + `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+  const tone = twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
+    return `${trend ? `<polygon points="${up} ${at([...s.pts].reverse().map((q) => [q[0], q[2]]))}" fill="${col}" opacity=".2"/>` : ""}<polyline points="${up}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linejoin="round"/>`; }).join("")
+    + (trend ? `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/>` : "");
   const b0 = buys[0]; let flag = "", block = [];
   if (b0 && b0.d >= rows[0][0]) {   // Fähnchen steckt am ersten Kauf; Wimpel nach links, wenn rechts der Platz fehlt
     const fx = X(b0.d), fy = Y(b0.p), left = fx > R - 78, s = left ? -1 : 1;
     const ft = Math.max(4, Math.min(fy - 38, ...rows.filter((r) => Math.abs(X(r[0]) - fx) < 76 && (left ? X(r[0]) <= fx : X(r[0]) >= fx)).map((r) => Y(r[1]) - 30), ...(top && Math.abs(Y(top) - fy) < 60 ? [Y(top) - 26] : [])));
     block = [{ l: Math.min(fx, fx + s * 74), r: Math.max(fx, fx + s * 74), t: ft - 2, b: ft + 23 }];
-    flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text><circle cx="${fx}" cy="${fy}" r="3.6" fill="var(--text)"/>`;
+    flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text>${tradeMark(fx, fy, false)}`;
   }
   const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
     ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
-    <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${trend && isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
+    <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
 // Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich
 function oddsWord(o, all) {   // Schlüssel für Pfeil und Text
