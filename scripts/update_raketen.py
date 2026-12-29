@@ -28,9 +28,13 @@ INFO = {
 }
 
 
-# Beobachtete Aktien (öffentlich, nur Kurse). Neue Aktie: hier eintragen, der Rest geht von selbst
-STOCKS = {"FROG": ("JFrog", "Nasdaq"), "TPC": ("Tutor Perini", "NYSE"), "U": ("Unity", "NYSE")}
-INFO |= {t: {"name": n, "ticker": t, "boerse": b, "waehrung": "USD"} for t, (n, b) in STOCKS.items()}
+# Papiertest "ruhig steigende Aktien", ausgewählt mit den Schlusskursen vom 28.12.2026 aus dem S&P 500:
+# Kurs > 50-Tage-Schnitt > steigender 200-Tage-Schnitt, dazu die zehn gleichmässigsten Anstiege über 3 Monate (Bestimmtheitsmass).
+# Die Liste bleibt fest, sonst wäre der Test nicht ehrlich.
+STOCKS = {"DIS": ("Disney", "NYSE"), "MSI": ("Motorola", "NYSE", "Motorola Solutions"), "DGX": ("Quest", "NYSE", "Quest Diagnostics"), "REGN": ("Regeneron", "Nasdaq"),
+          "SN": ("SharkNinja", "NYSE"), "LYV": ("Live Nation", "NYSE"), "BIIB": ("Biogen", "Nasdaq"), "VRSN": ("Verisign", "Nasdaq"),
+          "TSN": ("Tyson Foods", "NYSE"), "PG": ("P&G", "NYSE", "Procter & Gamble")}   # Anzeigename, Börse, Suchname für Meldungen
+INFO |= {t: {"name": n, "ticker": t, "boerse": b, "waehrung": "USD"} for t, (n, b, *_) in STOCKS.items()}
 
 
 # ── Börsenkalender USA ────────────────────────────────────────
@@ -89,14 +93,14 @@ SOURCES |= {t: (lambda since, t=t: fetch_us(since, t), last_us_close, us_trading
 
 def fetch_news(ticker: str, now: datetime | None = None) -> dict | None:
     """Neuste Meldung, die den Firmennamen im Titel trägt (Yahoo ordnet sonst auch Fremdes zu)."""
-    name = STOCKS[ticker][0]
+    name = STOCKS[ticker][-1] if len(STOCKS[ticker]) == 3 else STOCKS[ticker][0]
     items = json.loads(get("https://query1.finance.yahoo.com/v1/finance/search?" + urlencode({"q": name, "newsCount": 20, "quotesCount": 0})))["news"]
     items += json.loads(get("https://query1.finance.yahoo.com/v1/finance/search?" + urlencode({"q": ticker, "newsCount": 20, "quotesCount": 0})))["news"]
     return pick_news(items, name, ticker, now or datetime.now(timezone.utc))
 
 
 def pick_news(items: list, name: str, ticker: str, now: datetime) -> dict | None:
-    fits = [x for x in items if re.search(rf"\b{re.escape(name)}\b", x.get("title", "")) and ticker in (x.get("relatedTickers") or [])
+    fits = [x for x in items if re.search(rf"\b{re.escape(name)}\b", x.get("title", ""), re.I) and ticker in (x.get("relatedTickers") or [])
             and str(x.get("link", "")).startswith("https://") and 0 <= now.timestamp() - x.get("providerPublishTime", 0) <= NEWS_DAYS * 86400]
     if not fits:
         return None
@@ -186,8 +190,8 @@ def main() -> None:
             print(f"{INFO[key]['ticker']}: nicht nachgeführt ({e})")
         if closes:
             parts[key] = (closes, paid)
-    if parts != old or news != old_news:
-        text = dump(parts, news)
+    text = dump(parts, news)
+    if not OUT.exists() or text != OUT.read_text(encoding="utf-8"):
         json.loads(text)                       # nie eine kaputte Datei schreiben
         tmp = OUT.with_suffix(".tmp")
         tmp.write_text(text, encoding="utf-8")

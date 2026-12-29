@@ -1,4 +1,4 @@
-// Kursraketen (Houston): Zeitstrahl der Börsentage mit Plus- und Minustagen je Börse. Greift nicht auf andere Seiten zu, nur auf logik.js, charts.js und app.js.
+// Houston: Papiertest mit zehn ruhig steigenden Aktien gegen den Welt-ETF, darunter der Zeitstrahl der Börsentage. Greift nicht auf andere Seiten zu, nur auf logik.js, charts.js und app.js.
 "use strict";
 
 const RK_START = 2026;   // erstes Jahr im Zeitstrahl, jedes weitere kommt am 1. Januar von selbst dazu
@@ -6,9 +6,8 @@ const RK_FILTERS = [["all", "Alle Tage"], ["six", "Schweiz"], ["us", "USA"], ["m
 const RK_MODES = [["up", "Plus"], ["dn", "Minus"], ["both", "Beides"]];   // welche Tage farbig sind, gilt für Schweiz, USA und Max
 const RK_SOURCE = { six: "Kurs: Vanguard All-World (VWRA), SIX, CHF.", us: "Kurs: Vanguard Total World (VT), NYSE Arca, USD.", max: "Kurse: VWRA (SIX, CHF) und VT (NYSE Arca, USD)." };
 const RK_HINT = "Kästchen antippen für Datum und Status.";
-const RK_SPANS = [[4, "4 Wochen"], [12, "12 Wochen"], [52, "1 Jahr"]];
-const RK_COLORS = ["var(--yellow)", "var(--accent)", "var(--violet)"];   // je Aktie eine feste Farbe, Grün und Rot bleiben für den Trend
-const rkUi = { filter: "all", mode: "both", pick: "", span: 12, h: 220 };   // h: Höhe des Charts, passt sich dem Bildschirm an
+const RK_BUY = "2026-12-01";   // Kauf zum Schlusskurs, alle zehn Aktien mit gleich viel Geld. Bleibt fest. Ausgewählt wurden sie erst am 28.12.2026
+const rkUi = { filter: "all", mode: "both", pick: "", stock: "", view: "line", h: 220 };   // view: Verlauf oder Quadrant. h: Höhe des Charts, passt sich dem Bildschirm an
 let rkModel = null;   // letzter Stand vom Rahmen, für das Neuzeichnen nach einem Tipp
 const rkData = { six: {}, us: {}, etf: {}, stocks: {}, at: 0, failed: false };   // je Börse: Datum → 1 Plus, -1 Minus, 0 unverändert
 
@@ -25,45 +24,27 @@ function rkGrowth(part) {
   return Object.fromEntries(days.map((d, i) => [d, v *= i ? (closes[d] + (paid[d] || 0)) / closes[days[i - 1]] : 1]));
 }
 
-// Beide Verläufe der letzten Wochen, neu ab 0 %: [Datum, Aktie %, ETF %]
-function rkChase(stock, etf, weeks) {
-  const days = Object.keys(stock).filter((d) => d in etf).sort(), from = days.length ? addDays(days.at(-1), -7 * weeks) : "";
-  const start = days.findLast((d) => d <= from) || days[0];
-  return days.filter((d) => d >= start).map((d) => [d, (stock[d] / stock[start] - 1) * 100, (etf[d] / etf[start] - 1) * 100]);
+// Papiertest einer Aktie: Wert ab Kauf (1 = Einstand). Schliesst sie unter dem 200-Tage-Schnitt, wird am nächsten Handelstag verkauft und der Wert bleibt stehen
+function rkTrade(growth, days) {
+  const all = Object.keys(growth).sort(), v = all.map((d) => growth[d]), buy = growth[days[0]];
+  const below = (d) => { const i = all.indexOf(d); return i >= 199 && v[i] < v.slice(i - 199, i + 1).reduce((a, b) => a + b, 0) / 200; };
+  const signal = days.findIndex(below), out = signal >= 0 && signal + 1 < days.length ? signal + 1 : -1;
+  return { value: days.map((d, i) => growth[out >= 0 && i > out ? days[out] : d] / buy), sold: out >= 0 ? days[out] : "" };
 }
 
-// Vorsprung in %: so viel mehr Geld als mit dem ETF, neu ab 0 % beim Start des Zeitraums
-const rkRel = (rows) => rows.map(([d, a, b]) => [d, ((1 + a / 100) / (1 + b / 100) - 1) * 100]);
-function rkLead(stock, etf, weeks) {
-  const end = rkRel(rkChase(stock, etf, weeks)).at(-1);
-  return end ? Math.round(end[1] * 10) / 10 : null;
+// Ganzer Test: Tage seit Kauf, ETF, Korb (Mittel aller Aktien, Verkauftes liegt als Geld da) und jede Aktie mit ihrem Vorsprung auf den ETF
+function rkTest(stocks, etf) {
+  const keys = Object.keys(stocks), days = Object.keys(etf).filter((d) => d >= RK_BUY && keys.every((k) => d in stocks[k].growth)).sort();
+  if (!keys.length || days[0] !== RK_BUY) return null;
+  const base = days.map((d) => etf[d] / etf[RK_BUY]), n = days.length - 1;
+  const list = keys.map((key) => {
+    const t = rkTrade(stocks[key].growth, days), at = t.sold ? days.indexOf(t.sold) : n;
+    return { key, name: stocks[key].name, ...t, lead: Math.round((t.value[at] / base[at] - 1) * 1000) / 10 };
+  }).sort((a, b) => b.lead - a.lead);
+  return { days, etf: base, basket: days.map((_, i) => list.reduce((a, s) => a + s.value[i], 0) / list.length), list };
 }
 
 const rkDay = (d) => `${Number(d.slice(8))}. ${new Date(d).toLocaleDateString("de-CH", { timeZone: "UTC", month: "long" })}`;
-
-// Verlauf im gewählten Zeitraum gegenüber dem ETF: ein Muster je Aktie, nur aus den Kursen abgeleitet
-function rkCourse(rows) {
-  const r = rkRel(rows).map((x) => 1 + x[1] / 100), n = r.length, end = r[n - 1], days = rows.map((x) => x[0]), pct = (v) => Math.round(Math.abs(v - 1) * 100);
-  if (n < 10) return "Noch zu wenig Kurse";
-  const lo = r.indexOf(Math.min(...r)), hi = r.lastIndexOf(Math.max(...r)), log = r.map(Math.log), move = log.slice(1).map((v, i) => v - log[i]), ahead = r.filter((v) => v > 1).length / (n - 1);
-  let peak = 1, drop = 0;
-  for (const v of r) { peak = Math.max(peak, v); drop = Math.min(drop, v / peak - 1); }
-  const mid = (n - 1) / 2, avg = log.reduce((a, b) => a + b, 0) / n, cov = log.reduce((a, v, i) => a + (i - mid) * (v - avg), 0), fit = cov ** 2 / (log.reduce((a, _, i) => a + (i - mid) ** 2, 0) * log.reduce((a, v) => a + (v - avg) ** 2, 0) || 1);   // 1 = gerade Linie
-  const own = (i) => { const v = Math.round(((1 + rows[i][1] / 100) / (1 + rows[i - 1][1] / 100) - 1) * 100); return `${v > 0 ? "+" : "−"}${Math.abs(v)} %`; };
-  const front = ahead >= 0.9 ? ", fast immer vorne" : "";
-  if (Math.abs(end - 1) < 0.03) return r[hi] - r[lo] < 0.06 ? "Läuft fast gleich wie der ETF" : "Auf und Ab, etwa gleichauf";
-  if (end > 1) {
-    const best = move.indexOf(Math.max(...move)) + 1;
-    if (r[lo] <= 0.7) return `Aufholjagd, lag im ${rkDay(days[lo]).split(" ")[1]} ${pct(r[lo])} % hinten`;
-    if (move[best - 1] >= log[n - 1] / 2 && move[best - 1] > 0.08) return `Grosser Sprung am ${rkDay(days[best])} (${own(best)})`;
-    if (drop > -0.08) return `Stetiger Aufstieg${front}`;
-    if (fit >= 0.6 && end >= r[hi] * 0.97) return `Aufstieg seit dem Tief vom ${rkDay(days[lo])}`;
-    return `Berg und Tal${front || ", unter dem Strich vorne"}`;
-  }
-  const worst = move.indexOf(Math.min(...move)) + 1;
-  if (move[worst - 1] <= log[n - 1] / 2 && move[worst - 1] < -0.08) return `Grosser Absturz am ${rkDay(days[worst])} (${own(worst)})`;
-  return hi > 0 && r[hi] > 1.03 ? `Fällt zurück seit dem Hoch vom ${rkDay(days[hi])}` : `Liegt ${ahead === 0 ? "durchgehend" : "unter dem Strich"} zurück`;
-}
 
 // Läuft der Trend noch? Ein Satz je Aktie, nur aus den Kursen abgeleitet
 const RK_NEW = 20, RK_PAUSE = 5;   // Handelstage: so lange gilt der Trend als frisch, ab dann heisst es Pause
@@ -80,12 +61,8 @@ function rkTrend(growth, etf) {
   if (i > 49 && n - i + 1 < RK_NEW) return out(`aber erst seit ${rkDay(days[i])}`);
   if (v[n] >= Math.max(...v)) return out("höchster Kurs seit einem Jahr");
   const shared = days.filter((d) => d in etf), rel = shared.map((d) => growth[d] / etf[d]), top = rel.lastIndexOf(Math.max(...rel));
-  return out(rel.length - 1 - top >= RK_PAUSE ? `macht seit ${rkDay(shared[top])} Pause` : "nahe am Höchststand gegenüber dem ETF");
-}
-
-// Rangliste: Wer hat den ETF im gewählten Zeitraum am deutlichsten geschlagen?
-function rkRank(stocks, etf, weeks) {
-  return Object.entries(stocks).map(([key, s]) => ({ key, name: s.name, v: rkLead(s.growth, etf, weeks) })).filter((r) => r.v !== null).sort((a, b) => b.v - a.v);
+  if (rel.length - 1 - top > RK_NEW) return out(`letztes Hoch zum ETF am ${rkDay(shared[top])}`);
+  return out(rel.length - 1 - top >= RK_PAUSE ? `macht seit ${rkDay(shared[top])} Pause` : "nahe am Hoch gegenüber dem ETF");
 }
 
 function rkLoad() {
@@ -213,16 +190,57 @@ function rkInfo() {
 
 const rkNum = (v, n = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(n)}`;
 
-// Ein Chart für alle: Vorsprung jeder Aktie auf den ETF in %, die Nulllinie ist der ETF
+// Chart in % seit Kauf. lines: [{ name, color, rows: [[Datum, %], …] }]
 function rkChart(lines) {
-  const W = 360, H = rkUi.h, L = 52, R = 4, T = 8, B = 20, all = lines.flatMap((l) => l.rows.map((r) => r[1])), lo = Math.min(0, ...all), hi = Math.max(0, ...all);
-  const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((s) => (hi - lo) / s <= 6) || 1000, min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step || step;
-  const days = [...new Set(lines.flatMap((l) => l.rows.map((r) => r[0])))].sort(), x = (d) => L + days.indexOf(d) / (days.length - 1) * (W - L - R), y = (v) => T + (max - v) / (max - min) * (H - T - B);
+  const W = 360, H = rkUi.h, L = 46, R = 4, T = 8, B = 20, all = lines.flatMap((l) => l.rows.map((r) => r[1])), lo = Math.min(-1, ...all), hi = Math.max(1, ...all);
+  const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((s) => (hi - lo) / s <= 6) || 1000, min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step;
+  const days = lines[0].rows.map((r) => r[0]), x = (i) => L + (days.length > 1 ? i / (days.length - 1) : 0) * (W - L - R), y = (v) => T + (max - v) / (max - min) * (H - T - B);
   const date = (d) => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}.${d.slice(2, 4)}`, grid = Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => min + i * step);
-  return `<svg class="rk__chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vorsprung auf den Welt-ETF: ${lines.map((l) => `${l.name} ${rkNum(l.rows.at(-1)[1], 0)} %`).join(", ")}">
-    ${grid.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" data-zero="${v === 0}"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end">${v === 0 ? "ETF" : `${rkNum(v, 0)} %`}</text>`).join("")}
-    <text x="${L}" y="${H - 4}">${date(days[0])}</text><text x="${W - R}" y="${H - 4}" text-anchor="end">${date(days.at(-1))}</text>
-    ${lines.map((l) => `<polyline style="stroke:${l.color}" points="${l.rows.map((r) => `${x(r[0]).toFixed(1)},${y(r[1]).toFixed(1)}`).join(" ")}"/>`).join("")}</svg>`;
+  return `<svg class="rk__chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="Seit ${date(days[0])}: ${lines.map((l) => `${l.name} ${rkNum(l.rows.at(-1)[1])} %`).join(", ")}">
+    ${grid.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" data-zero="${v === 0}"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end">${rkNum(v, 0)} %</text>`).join("")}
+    <text x="${L}" y="${H - 4}">${date(days[0])}</text>${days.length > 1 ? `<text x="${W - R}" y="${H - 4}" text-anchor="end">${date(days.at(-1))}</text>` : `<text x="${(W + L) / 2}" y="${y(0) - 12}" text-anchor="middle">Start. Erster Wert nach US-Börsenschluss</text>`}
+    ${lines.map((l) => days.length > 1 ? `<polyline style="stroke:${l.color}" points="${l.rows.map((r, i) => `${x(i).toFixed(1)},${y(r[1]).toFixed(1)}`).join(" ")}"/>` : "").join("")}</svg>`;
+}
+
+// Quadrant: rechts = vor dem ETF seit Kauf, oben = Vorsprung in den letzten 5 Handelstagen gewachsen. Verkaufte Aktien fehlen, ihr Ergebnis steht fest
+const RK_WEEK = 5, RK_VIEWS = [["line", "Verlauf"], ["quad", "Quadrant"]];
+const RK_FIELD = { up: ["läuft", "var(--green)"], warn: ["lässt nach", "var(--yellow)"], back: ["holt auf", "var(--accent)"], dn: ["fällt zurück", "var(--red)"] };
+function rkField(t) {
+  const n = t.days.length - 1, from = Math.max(0, n - RK_WEEK);
+  return t.list.filter((s) => !s.sold).map((s) => {
+    const lead = (i) => s.value[i] / t.etf[i], x = (lead(n) - 1) * 100, y = (lead(n) / lead(from) - 1) * 100;
+    return { key: s.key, name: s.name, x, y, field: x >= 0 ? (y >= 0 ? "up" : "warn") : y >= 0 ? "back" : "dn" };
+  });
+}
+
+function rkQuad(points, sel) {
+  const W = 360, H = rkUi.h, L = 1, R = W - 1, T = 4, B = H - 1, mx = (L + R) / 2, my = (T + B) / 2;
+  const far = points.map((p) => Math.abs(p.x)).sort((a, b) => a - b), reach = far[Math.max(0, Math.ceil(far.length * 0.8) - 1)] || 1;   // Ausreisser kleben am Rand, sonst wären die anderen ein Klumpen
+  const mxv = [5, 10, 20, 30, 50, 100, 200, 500].find((s) => s >= reach) || 1000, myv = Math.max(2, ...points.map((p) => Math.abs(p.y))) * 1.15;
+  const area = (x, y, tx, ty, end, f) => `<rect x="${x}" y="${y}" width="${mx - L}" height="${my - T}" style="fill:${RK_FIELD[f][1]}" opacity=".08"/><text class="rk__field" x="${tx}" y="${ty}"${end ? ' text-anchor="end"' : ""} style="fill:${RK_FIELD[f][1]}">${RK_FIELD[f][0]}</text>`;
+  const taken = [[R - 80, T, R, T + 22], [R - 85, B - 22, R, B], [L, T, L + 70, T + 22], [L, B - 22, L + 90, B], [mx - 3, T, mx + 3, B], [L, my - 2, R, my + 2]];
+  const free = (b) => !taken.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
+  const dots = points.map((p) => {
+    const out = Math.abs(p.x) > mxv, px = Math.min(R - 8, Math.max(L + 8, mx + p.x / mxv * (mx - L))), py = my - p.y / myv * (my - T);
+    taken.push([px - 6, py - 6, px + 6, py + 6]);
+    return { ...p, px, py, label: out ? `${p.name} ${rkNum(p.x, 0)} %` : p.name };
+  });
+  // Namen: nächster freier Platz im Feld des Punkts. Ist keiner frei, bleibt der Name weg (steht in der Liste), statt einen anderen zu überdecken
+  const names = [...dots].sort((a, b) => (b.key === sel) - (a.key === sel) || a.px - b.px).map((p) => {
+    const w = p.label.length * 6.9, x0 = p.px < mx ? L : mx, y0 = p.py < my ? T : my, gap = (a, b) => Math.hypot(Math.max(a - p.px, p.px - a - w, 0), Math.max(Math.abs(b - p.py) - 7, 0) * 1.4);
+    const spots = [[p.px + 9, p.py], [p.px - 9 - w, p.py]];
+    for (let b = y0 + 9; b <= y0 + my - T - 9; b += 3) for (let a = x0 + 4; a + w <= x0 + mx - L - 2; a += 4) spots.push([a, b]);
+    const beside = (m) => m === spots[0] || m === spots[1] ? 0 : 1;   // direkt neben dem Punkt liest es sich am besten
+    const ok = spots.filter(([a, b]) => a > x0 + 3 && a + w < x0 + mx - L && b > y0 + 8 && b < y0 + my - T - 8 && free([a, b - 7, a + w, b + 7])).sort((m, n) => beside(m) - beside(n) || gap(...m) - gap(...n))[0];
+    if (!ok) return "";
+    const [x, y] = ok, cx = Math.max(x, Math.min(x + w, p.px));
+    taken.push([x, y - 7, x + w, y + 7]);
+    return `${Math.hypot(cx - p.px, y - p.py) > 17 ? `<line x1="${p.px.toFixed(1)}" y1="${p.py.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(y + (y < p.py ? 8 : -8)).toFixed(1)}" data-link="true"/>` : ""}<text class="rk__name" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}"${p.key === sel ? ' data-on="true"' : ""}>${esc(p.label)}</text>`;
+  });
+  return `<svg class="rk__chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(points.map((p) => `${p.name} ${RK_FIELD[p.field][0]}`).join(", "))}">
+    ${area(L, T, L + 8, T + 16, false, "back")}${area(mx, T, R - 8, T + 16, true, "up")}${area(L, my, L + 8, B - 8, false, "dn")}${area(mx, my, R - 8, B - 8, true, "warn")}
+    <line x1="${L}" x2="${R}" y1="${my}" y2="${my}" data-zero="true"/><line x1="${mx}" x2="${mx}" y1="${T}" y2="${B}" data-zero="true"/>
+    ${names.join("")}${dots.map((p) => `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.key === sel ? 7 : 5}" style="fill:${RK_FIELD[p.field][1]}"${p.key === sel ? ' data-on="true"' : ""}/>`).join("")}</svg>`;
 }
 
 // Chart so hoch, dass die ganze Kachel ohne Scrollen auf den Bildschirm passt
@@ -237,29 +255,32 @@ function rkFit() {
   return true;
 }
 
-function rkChaseHtml(press, model) {
-  const keys = Object.keys(rkData.stocks), color = (k) => RK_COLORS[keys.indexOf(k) % RK_COLORS.length];
-  const lines = keys.map((k) => ({ name: rkData.stocks[k].name, color: color(k), rows: rkRel(rkChase(rkData.stocks[k].growth, rkData.etf, rkUi.span)) })).filter((l) => l.rows.length > 1);
-  if (!lines.length) return "";
-  return `<section class="card rk rk--top" data-level="${model.overall}" aria-label="Aktien gegen Welt-ETF">
+const RK_LINE = { basket: "var(--yellow)", etf: "#8FA1B8", stock: "var(--accent)" };
+function rkTestHtml(model) {
+  const t = rkTest(rkData.stocks, rkData.etf);
+  if (!t) return "";
+  const pct = (v) => t.days.map((d, i) => [d, (v[i] - 1) * 100]), pick = t.list.find((s) => s.key === rkUi.stock), last = (rows) => `${rkNum(rows.at(-1)[1])} %`;
+  const lines = [{ name: "Welt-ETF", color: RK_LINE.etf, rows: pct(t.etf) }, { name: "Korb", color: RK_LINE.basket, rows: pct(t.basket) }, ...(pick ? [{ name: pick.name, color: RK_LINE.stock, rows: pct(pick.value) }] : [])];
+  const trend = (s) => s.sold ? { level: "dn", word: `Verkauft am ${rkDay(s.sold)}`, text: "unter 200-Tage-Schnitt" } : rkTrend(rkData.stocks[s.key].growth, rkData.etf);
+  const now = pick && trend(pick), m = pick && rkData.stocks[pick.key].news, news = /^https:\/\//.test(m?.link || "") ? m : null;
+  const quad = rkUi.view === "quad", field = quad ? rkField(t) : [], dot = (s) => field.find((p) => p.key === s.key)?.field || trend(s).level;
+  return `<section class="card rk rk--top" data-level="${model.overall}" aria-label="Zehn ruhige Aktien gegen den Welt-ETF">
     <div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
-    <h2 class="rk__title">Wer schlägt den Welt-ETF?<small>mehr als mit dem ETF</small></h2>
-    ${rkChart(lines)}
-    <div class="pranges rk__btns">${press("span", RK_SPANS, rkUi.span)}</div>
-    <ol class="rk__rank">${rkRank(rkData.stocks, rkData.etf, rkUi.span).map((r, i) => {
-      const s = rkData.stocks[r.key], t = rkTrend(s.growth, rkData.etf), m = /^https:\/\//.test(s.news?.link || "") ? s.news : null;
-      return `<li><b style="color:${color(r.key)}">${i + 1}. ${r.name}</b><em class="num" data-dir="${r.v > 0 ? "up" : r.v < 0 ? "dn" : ""}">${rkNum(r.v, 0)} %</em>
-        <p>${RK_SPANS.find((q) => q[0] === rkUi.span)[1]}: ${rkCourse(rkChase(s.growth, rkData.etf, rkUi.span))}</p>
-        <p>Heute: <strong data-dir="${t.level}">${t.word}</strong>${t.text ? `, ${t.text}` : ""}</p>
-        ${m ? `<a href="${esc(m.link)}" target="_blank" rel="noopener" lang="en">${Number(m.datum.slice(8))}.${Number(m.datum.slice(5, 7))}. ${esc(m.titel)}</a>` : ""}</li>`;
-    }).join("")}</ol></section>`;
+    <h2 class="rk__title">Wer schlägt den Welt-ETF?<small>Papiertest</small></h2>
+    <div class="rk__tabs pranges">${RK_VIEWS.map(([k, label]) => `<button type="button" data-rk-view="${k}" aria-pressed="${k === rkUi.view}">${label}</button>`).join("")}</div>
+    <div class="rk__frame" data-view="${rkUi.view}">${quad ? rkQuad(field, rkUi.stock) : rkChart(lines)}
+    <p class="rk__legend num">${quad ? "<span>← hinter dem ETF</span><span>vor dem ETF →</span>" : [lines[1], lines[0], ...lines.slice(2)].map((l) => `<span><i style="background:${l.color}"></i>${l.name} ${last(l.rows)}</span>`).join("")}</p></div>
+    <div class="rk__list num">${t.list.map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${dot(s)}"></i><b>${esc(s.name)}</b><em data-dir="${s.lead > 0 ? "up" : s.lead < 0 ? "dn" : ""}">${rkNum(s.lead)} %</em></button>`).join("")}</div>
+    <div class="rk__now">${pick ? `<p><strong data-dir="${now.level}">${now.word}</strong>${now.text ? `, ${now.text}` : ""}</p>${news ? `<a href="${esc(news.link)}" target="_blank" rel="noopener" lang="en">${Number(news.datum.slice(8))}.${Number(news.datum.slice(5, 7))}. ${esc(news.titel)}</a>` : ""}`
+      : quad ? "<p>Rechts: Vorsprung auf den ETF seit Kauf.</p><p>Oben: Vorsprung in der letzten Woche gewachsen.</p>" : "<p>Zahl: Vorsprung auf den ETF seit Kauf. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
 }
 
 function raketenPage(model, fitted) {
+  if (curPage !== "raketen") [rkUi.stock, rkUi.view] = ["", "line"];   // beim Verlassen zurücksetzen: Die Seite startet immer mit Korb und Welt-ETF
   const today = zurichToday(), press = (kind, list, on) => list.map(([k, label]) => `<button type="button" data-rk-${kind}="${k}" aria-pressed="${k === on}">${label}</button>`).join("");
   rkModel = model;
   rkLoad();
-  $("raketenSheet").innerHTML = `${rkChaseHtml(press, model)}<section class="card rk" aria-label="Zeitstrahl der Börsentage">
+  $("raketenSheet").innerHTML = `${rkTestHtml(model)}<section class="card rk" aria-label="Zeitstrahl der Börsentage">
     <h2 class="rk__title">Börsentage</h2>
     <div class="pranges rk__btns">${press("filter", RK_FILTERS, rkUi.filter)}</div>
     <div class="pranges rk__btns rk__mode">${rkUi.filter === "all" ? "<span>Reiner Kalender, ohne Kurse</span>" : press("mode", RK_MODES, rkUi.mode)}</div>
@@ -270,8 +291,8 @@ function raketenPage(model, fitted) {
 
 $("raketenSheet")?.addEventListener("click", (ev) => {
   const btn = ev.target.closest("button"), day = ev.target.closest("[data-rk-day]");
-  const kind = btn && ["filter", "mode", "span"].find((k) => btn.hasAttribute(`data-rk-${k}`)), value = kind && btn.getAttribute(`data-rk-${kind}`);
-  if (kind) { rkUi[kind] = kind === "span" ? Number(value) : value; if (kind === "filter") rkUi.pick = ""; }
+  const kind = btn && ["filter", "mode", "stock", "view"].find((k) => btn.hasAttribute(`data-rk-${k}`)), value = kind && btn.getAttribute(`data-rk-${kind}`);
+  if (kind) { rkUi[kind] = kind === "stock" && rkUi.stock === value ? "" : value; if (kind === "filter") rkUi.pick = ""; }
   else if (day) rkUi.pick = day.dataset.rkDay;
   else return;
   raketenPage(rkModel);
