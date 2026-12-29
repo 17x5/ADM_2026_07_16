@@ -29,11 +29,18 @@ assert ur.last_us_close(datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)) == "
 # Ausgabe ist gültig und nach Börse und Jahr getrennt
 j = json.loads(ur.dump({"basisindex": ({"2025-12-30": 135.36, **old}, {}), "us": ({"2026-12-23": 150.0}, {"2026-12-23": 0.5})}))
 assert list(j["basisindex"]["schlusskurse"]) == ["2025", "2026"] and j["basisindex"]["stand"] == "2026-12-23" and j["us"]["ausschuettungen"] == {"2026-12-23": 0.5}
+# Meldung: neuste mit Firmennamen im Titel, nichts Fremdes, Altes oder Unsicheres
+now = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
+n = lambda title, days, tick="U", link="https://x.y/z": {"title": title, "publisher": "P", "link": link, "relatedTickers": [tick], "providerPublishTime": int(now.timestamp()) - days * 86400}
+got = ur.pick_news([n("Unity  jumps", 3), n("AT&T community news", 1), n("Unity falls", 1, "XX"), n("Unity old", 40), n("Unity bad", 0, link="javascript:1")], "Unity", "U", now)
+assert got == {"datum": "2026-12-26", "titel": "Unity jumps", "quelle": "P", "link": "https://x.y/z"}, got
+assert ur.pick_news([], "Unity", "U", now) is None
+assert json.loads(ur.dump({"us": ({"2026-12-23": 150.0}, {})}, {"us": got}))["us"]["meldung"] == got
 # Gespeicherte Datei: lückenlos bis zu ihrem Stand, keine Stückzahlen oder Beträge
 f = json.loads((root / "data/raketen.json").read_text(encoding="utf-8"))
 assert set(f) == {"basisindex", "us", *ur.STOCKS}
 for key, (_, _, trading_day) in ur.SOURCES.items():
     closes = {d: c for y in f[key]["schlusskurse"].values() for d, c in y.items()}
     assert ur.missing(closes, f[key]["stand"], trading_day) == [], (key, ur.missing(closes, f[key]["stand"], trading_day))
-    assert set(f[key]) - {"ausschuettungen", "isin"} == {"name", "ticker", "boerse", "waehrung", "stand", "schlusskurse"}
+    assert set(f[key]) - {"ausschuettungen", "isin", "meldung"} == {"name", "ticker", "boerse", "waehrung", "stand", "schlusskurse"}
 print("Kursraketen: alle Tests bestanden")

@@ -6,9 +6,11 @@ Start im Hauptverzeichnis: python3 scripts/update_raketen.py
 """
 import json
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 from update_market import easter, get, last_six_close, six_trading_day
@@ -18,6 +20,7 @@ NY = ZoneInfo("America/New_York")
 START = "2025-12-30"      # Vorjahr als Basis für den ersten Handelstag 2026
 OVERLAP = 30              # letzte Tage nochmals holen, falls ein Kurs korrigiert oder eine Ausschüttung nachgemeldet wird
 MAX_JUMP = 0.25           # grösserer Tagessprung gilt als Datenfehler
+NEWS_DAYS = 30            # ältere Meldungen erklären nichts Aktuelles mehr
 STOCK_JUMP = 1.0          # Einzelaktien springen auch einmal 35 % an einem Tag
 INFO = {
     "basisindex": {"name": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating", "isin": "IE00BK5BQT80", "ticker": "VWRA", "boerse": "SIX", "waehrung": "CHF"},
@@ -84,6 +87,24 @@ SOURCES = {"basisindex": (fetch_six, last_six_close, six_trading_day), "us": (fe
 SOURCES |= {t: (lambda since, t=t: fetch_us(since, t), last_us_close, us_trading_day) for t in STOCKS}
 
 
+def fetch_news(ticker: str, now: datetime | None = None) -> dict | None:
+    """Neuste Meldung, die den Firmennamen im Titel trägt (Yahoo ordnet sonst auch Fremdes zu)."""
+    name = STOCKS[ticker][0]
+    items = json.loads(get("https://query1.finance.yahoo.com/v1/finance/search?" + urlencode({"q": name, "newsCount": 20, "quotesCount": 0})))["news"]
+    items += json.loads(get("https://query1.finance.yahoo.com/v1/finance/search?" + urlencode({"q": ticker, "newsCount": 20, "quotesCount": 0})))["news"]
+    return pick_news(items, name, ticker, now or datetime.now(timezone.utc))
+
+
+def pick_news(items: list, name: str, ticker: str, now: datetime) -> dict | None:
+    fits = [x for x in items if re.search(rf"\b{re.escape(name)}\b", x.get("title", "")) and ticker in (x.get("relatedTickers") or [])
+            and str(x.get("link", "")).startswith("https://") and 0 <= now.timestamp() - x.get("providerPublishTime", 0) <= NEWS_DAYS * 86400]
+    if not fits:
+        return None
+    x = max(fits, key=lambda i: i["providerPublishTime"])
+    return {"datum": datetime.fromtimestamp(x["providerPublishTime"], ZoneInfo("Europe/Zurich")).date().isoformat(),
+            "titel": " ".join(x["title"].split()), "quelle": x.get("publisher", ""), "link": x["link"]}
+
+
 # ── Nachführen ────────────────────────────────────────────────
 def merge(old: dict, new: dict, last: str, trading_day=six_trading_day, max_jump: float = MAX_JUMP) -> dict:
     """Neue Kurse übernehmen: nur abgeschlossene Handelstage, nur plausible Werte."""
@@ -107,13 +128,15 @@ def missing(closes: dict, last: str, trading_day=six_trading_day) -> list[str]:
     return out
 
 
-def dump(parts: dict) -> str:
+def dump(parts: dict, news: dict | None = None) -> str:
     """Je Börse nach Jahren gruppiert, ein Handelstag pro Zeile. parts: {"basisindex": (Kurse, Ausschüttungen), …}"""
     blocks = []
     for key, (closes, paid) in parts.items():
         lines = [f'    "{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in INFO[key].items()] + [f'    "stand": "{max(closes)}"']
         if paid:
             lines.append(f'    "ausschuettungen": {json.dumps(dict(sorted(paid.items())))}')
+        if (news or {}).get(key):
+            lines.append(f'    "meldung": {json.dumps(news[key], ensure_ascii=False)}')
         years = [f'      "{y}": {{\n' + ",\n".join(f'        "{d}": {c:.2f}' for d, c in closes.items() if d[:4] == y) + "\n      }"
                  for y in sorted({d[:4] for d in closes})]
         blocks.append(f'  "{key}": {{\n' + ",\n".join(lines) + ',\n    "schlusskurse": {\n' + ",\n".join(years) + "\n    }\n  }")
@@ -125,8 +148,21 @@ def load() -> dict:
     return {k: ({d: c for y in p["schlusskurse"].values() for d, c in y.items()}, p.get("ausschuettungen", {})) for k, p in j.items() if k in INFO}
 
 
+def load_news() -> dict:
+    j = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    return {k: p["meldung"] for k, p in j.items() if k in STOCKS and p.get("meldung")}
+
+
 def main() -> None:
     old, parts, failed = load(), {}, False
+    old_news, news = load_news(), {}
+    for t in STOCKS:
+        try:
+            news[t] = fetch_news(t)
+        except Exception as e:                 # Meldungen sind Beigabe: die letzte bleibt stehen
+            news[t] = old_news.get(t)
+            print(f"{t}: Meldung nicht geholt ({e})")
+    news = {t: n for t, n in news.items() if n}
     for key, (fetch, last_close, trading_day) in SOURCES.items():
         closes, paid = old.get(key, ({}, {}))
         try:
@@ -150,8 +186,8 @@ def main() -> None:
             print(f"{INFO[key]['ticker']}: nicht nachgeführt ({e})")
         if closes:
             parts[key] = (closes, paid)
-    if parts != old:
-        text = dump(parts)
+    if parts != old or news != old_news:
+        text = dump(parts, news)
         json.loads(text)                       # nie eine kaputte Datei schreiben
         tmp = OUT.with_suffix(".tmp")
         tmp.write_text(text, encoding="utf-8")

@@ -534,6 +534,7 @@
     "boerse": "Nasdaq",
     "waehrung": "USD",
     "stand": "2026-12-28",
+    "meldung": {"datum": "2026-12-26", "titel": "What a KeyBanc Survey Means for JFrog (FROG)", "quelle": "Insider Monkey", "link": "https://finance.yahoo.com/markets/stocks/articles/keybanc-survey-means-jfrog-frog-213025233.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 65.47,
@@ -798,6 +799,7 @@
     "waehrung": "USD",
     "stand": "2026-12-28",
     "ausschuettungen": {"2026-03-10": 0.06, "2026-05-21": 0.06, "2026-08-19": 0.09, "2026-11-19": 0.09},
+    "meldung": {"datum": "2026-12-24", "titel": "Is Most-Watched Stock Tutor Perini Corporation (TPC) Worth Betting on Now?", "quelle": "Zacks", "link": "https://finance.yahoo.com/markets/stocks/articles/most-watched-stock-tutor-perini-130006116.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 67.92,
@@ -1061,6 +1063,7 @@
     "boerse": "NYSE",
     "waehrung": "USD",
     "stand": "2026-12-28",
+    "meldung": {"datum": "2026-12-26", "titel": "Unity (U) Stock Looks About Right Following Fresh AI Ad Growth News", "quelle": "Simply Wall St.", "link": "https://finance.yahoo.com/markets/stocks/articles/unity-u-stock-looks-following-190534191.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 45.13,
