@@ -411,7 +411,7 @@ const CE = vm.runInNewContext(html.slice(html.indexOf("const CRASH_EVENTS = ["),
 test("Crashs: jeder hat einen Wikipedia-Artikel", () => CE.length === 4 && CE.every((c) => c.length === 5 && /^[\w#:~=%-]+$/.test(c[4])) ? "" : "Adresse fehlt");
 
 // Kursraketen (29.12.2026): Börsenkalender und Zeitstrahl
-const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape, rkTone, rkMoves, rkLegend, rkHidden, rkGrowth, rkChase, rkLead, rkGap, rkRank })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
+const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape, rkTone, rkMoves, rkLegend, rkHidden, rkGrowth, rkChase, rkLead, rkChart, rkRank, rkTrend })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
 test("Kursraketen: US-Feiertage 2026 bis 2028 wie von der NYSE publiziert", () => expect([2026, 2027, 2028].map((y) => Object.keys(RK.rkUsHolidays(y)).sort().map((d) => d.slice(5)).join()).join("|"),
   "01-01,01-19,02-16,04-03,05-25,06-19,07-03,09-07,11-26,12-25|01-01,01-18,02-15,03-26,05-31,06-18,07-05,09-06,11-25,12-24|01-17,02-21,04-14,05-29,06-19,07-04,09-04,11-23,12-25"));
 test("Kursraketen: Tage 2026 je Filter", () => expect(["all", "six", "us", "max"].map((f) => RK.rkSum(RK.rkYear(2026), f)).join("|"), "365 Tage|251 Tage offen|251 Tage offen|245 gemeinsame Börsentage in 52 Wochen"));
@@ -428,14 +428,18 @@ test("Kursraketen: Plus und Minus blenden alles andere aus, der Kalender bleibt"
 test("Kursraketen: Zähler decken sich mit den offenen Tagen", () => { for (const f of ["six", "us"]) { const y = RK.rkYear(2026), n = RK.rkLegend(y, f, "both", RKD).map(([, l]) => parseInt(l, 10)), wait = y.flatMap((w) => w.days).filter((x) => x?.[f] && !(x.d in RKD[f])).length; if (n[0] + n[1] + n[2] + wait !== 251 || n[3] !== 114) return `${f}: ${n}, ${wait} ohne Kurs`; } return ""; });
 test("Kursraketen: Kurse nur an Tagen, an denen die Börse offen war", () => { const y = RK.rkYear(2026).flatMap((w) => w.days).filter(Boolean); return ["six", "us"].flatMap((k) => y.filter((x) => !x[k] && x.d in RKD[k]).map((x) => `${k} ${x.d}`)).join(); });
 test("Kursraketen: Abstand zum ETF ist Rendite der Aktie minus Rendite des ETF", () => { const days = Array.from({ length: 41 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)), G = (f) => Object.fromEntries(days.map((d, i) => [d, f(i)]));
-  const L = (a, b) => { const r = RK.rkLead(G(a), G(b), 4); return `${r.v} ${r.dir}`; };
-  return expect([L((i) => i > 12 ? 1.2 : 1, (i) => i > 12 ? 1.1 : 1), L((i) => i > 12 ? 0.9 : 1, () => 1), L((i) => i > 12 ? 1.05 : 1, () => 1), L((i) => i < 12 ? 1 : 2, () => 1)].join("|"), "10 up|-10 dn|5 flat|0 flat"); });
+  const L = (a, b) => { return RK.rkLead(G(a), G(b), 4); };
+  return expect([L((i) => i > 12 ? 1.2 : 1, (i) => i > 12 ? 1.1 : 1), L((i) => i > 12 ? 0.9 : 1, () => 1), L((i) => i > 12 ? 1.05 : 1, () => 1), L((i) => i < 12 ? 1 : 2, () => 1)].join("|"), "10|-10|5|0"); });
 test("Kursraketen: beide Linien starten bei 0 %", () => { const e = RK.rkGrowth(RKJ.us); return ["FROG", "TPC", "U"].flatMap((k) => [4, 12, 52].filter((w) => { const r = RK.rkChase(RK.rkGrowth(RKJ[k]), e, w); return r.length < 15 || r[0][1] !== 0 || r[0][2] !== 0; }).map((w) => `${k} ${w}`)).join(); });
-test("Kursraketen: Streifen zeigt den Abstand, alle Zahlen gültig", () => { const e = RK.rkGrowth(RKJ.us); return ["FROG", "TPC", "U"].flatMap((k) => [4, 12, 52].map((w) => RK.rkGap(RK.rkChase(RK.rkGrowth(RKJ[k]), e, w))).filter((g) => /NaN|undefined|Infinity/.test(g) || !g.includes('data-gap="up"')).map(() => k)).join(); });
+test("Kursraketen: Chart mit allen Aktien, alle Zahlen gültig", () => { const e = RK.rkGrowth(RKJ.us); return [4, 12, 52].filter((w) => { const g = RK.rkChart(["FROG", "TPC", "U"].map((k) => ({ name: k, color: "red", rows: RK.rkChase(RK.rkGrowth(RKJ[k]), e, w).map((r) => [r[0], r[1] - r[2]]) }))); return /NaN|undefined|Infinity/.test(g) || g.split("<polyline").length !== 4; }).join(); });
+test("Kursraketen: Trend-Sätze", () => { const days = Array.from({ length: 240 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)), G = (f) => Object.fromEntries(days.map((d, i) => [d, f(i)])), E = G(() => 1);
+  const T = (f) => { const t = RK.rkTrend(G(f), E); return `${t.level} ${t.text.split(" ").slice(0, 3).join(" ")}`; }, up = (i) => 100 + i;
+  return expect([T(up), T((i) => i > 230 ? 320 : up(i)), T((i) => i > 237 ? 290 : up(i)), T((i) => i > 237 ? 150 : up(i)), T((i) => i > 200 && i < 230 ? 250 : up(i)), RK.rkTrend(Object.fromEntries(Object.entries(G(up)).slice(0, 30)), E).word].join("|"),
+    "up auf dem höchsten|up macht gegenüber dem|warn seit 27. August|dn unter dem 200-Tage-Schnitt|up aber wackelig: erst|Noch zu wenig Kurse"); });
 test("Kursraketen: Rangliste, grösster Vorsprung zuoberst", () => { const D = ["2026-01-05", "2026-01-06"], G = (v) => ({ [D[0]]: 1, [D[1]]: v }), S = { A: { name: "A", growth: G(0.9) }, B: { name: "B", growth: G(1.3) }, C: { name: "C", growth: G(1.1) } };
   return expect(RK.rkRank(S, G(1.1), 4).map((r) => `${r.key} ${r.v}`).join(), "B 20,C 0,A -20"); });
 test("Kursraketen: heute und der angetippte Tag sind umrandet", () => ["data-today", "data-pick"].filter((k) => !new RegExp(`\\.rk__week i\\[${k}\\] \\{ outline`).test(html) || !read("js/raketen.js").includes(k)).join());
-test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
+test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(model\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

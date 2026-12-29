@@ -429,11 +429,10 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .zoom > svg { flex: 1; min-height: 0; }
 #etfSheet .isheet__head + .ecards { padding-top: 4px; }
 /* Kursraketen (29.12.2026): Zeitstrahl. Alle Filter nutzen dasselbe Raster, nur Farbe und Höhe der Kästchen ändern sich */
-#raketenSheet { min-height: 0; } .rk { padding: 10px 12px; } .rk__title { margin: 0; font-size: 16px; line-height: 1.15; }
-.rk__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px 6px 12px; }
-.rk__filters button, .rk__mode button { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text-2); font-size: 14px; }
-.rk__filters button[aria-pressed="true"], .rk__mode button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; box-shadow: 0 0 14px 2px color-mix(in srgb, var(--green) 75%, transparent); }
-.rk__mode { height: 40px; margin: 0 6px 14px; display: flex; gap: 12px; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); } .rk__mode button { flex: 1; min-height: 36px; }
+#raketenSheet { min-height: 0; } .rk { padding: 8px 12px; } .rk--top { padding-top: 0; } .rk .status-bar { margin: 0 -12px 6px; }
+.rk__title { margin: 0; font-size: 16px; line-height: 1.15; font-weight: 700; } .rk__title small { float: right; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--muted); }
+.rk .rk__btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px 0 6px; } .rk .rk__btns button { min-height: 32px; min-width: 0; padding: 2px 1px; font-size: 13px; white-space: nowrap; }
+.rk .rk__mode { height: 42px; align-items: center; } .rk__mode span { font-size: 13px; color: var(--muted); text-align: center; }
 .rk__sum { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
 .rk__legend { display: flex; gap: 12px; margin: 0; height: 26px; align-items: center; font-size: 12px; color: var(--text-2); white-space: nowrap; } .rk__legend span { display: flex; align-items: center; gap: 5px; } .rk__legend i { width: 9px; height: 9px; border-radius: 1px; }
 .rk__row { display: grid; grid-template-columns: 62px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 6px; } .rk__row > span { font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -444,14 +443,9 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .rk i[data-tone="none"] { border: 1px solid #7A8491; }
 .rk__week i[data-today] { outline: 2px solid var(--text); } .rk__week i[data-pick] { outline: 2px solid var(--accent); }
 .rk__info { margin: 10px 0 0; min-height: 40px; font-size: 13px; line-height: 20px; color: var(--text-2); }
-#raketenSheet { gap: var(--gap); } .rk__mode--top { margin: 12px 6px 10px; }
-.rk__rank { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; } .rk__rank button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text-2); font-size: 15px; }
-.rk__rank button[aria-pressed="true"] { border-color: var(--green); color: var(--text); background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--green) 45%, transparent); }
-.rk__rank span { color: var(--muted); } .rk__rank b { flex: 1; text-align: left; font-weight: 600; } .rk__rank em { font-style: normal; font-weight: 700; } .rk__rank em[data-dir="up"] { color: var(--green-text); } .rk__rank em[data-dir="dn"] { color: var(--red-text); }
-.rk__lead { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 18px; line-height: 28px; --k: var(--text); } .rk__lead b { font-weight: 600; } .rk__lead strong { font-size: 24px; } .rk__lead b, .rk__lead strong { color: var(--k); }
-.rk__lead[data-dir="up"] { --k: var(--green-text); } .rk__lead[data-dir="dn"] { --k: var(--red-text); }
-.rk__sub { margin: 0 0 8px; font-size: 13px; line-height: 18px; color: var(--muted); text-align: right; }
-.rk__chart { display: block; width: 100%; height: auto; } .rk__chart text { font-size: 11px; fill: var(--muted); } .rk__chart line { stroke: var(--line-soft); } .rk__chart line[data-zero="true"] { stroke: var(--neutral); }
-.rk__chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; } .rk__chart [data-line="stock"] { stroke: var(--yellow); } .rk__chart [data-line="etf"] { stroke: #8FA1B8; }
-.rk__legend i[data-line="stock"] { background: var(--yellow); height: 3px; } .rk__legend i[data-line="etf"] { background: #8FA1B8; height: 3px; }
-.rk__chart polygon[data-gap="up"] { fill: color-mix(in srgb, var(--green) 35%, transparent); } .rk__chart polygon[data-gap="dn"] { fill: color-mix(in srgb, var(--red) 35%, transparent); } .rk__chart polyline[data-gap="up"] { stroke: var(--green); } .rk__chart polyline[data-gap="dn"] { stroke: var(--red); }
+#raketenSheet { gap: var(--gap); }
+.rk__chart { display: block; width: 100%; height: auto; } .rk__chart text { font-size: 12px; fill: var(--muted); } .rk__chart line { stroke: var(--line-soft); } .rk__chart line[data-zero="true"] { stroke: var(--text-2); }
+.rk__chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.rk__rank { list-style: none; margin: 0; padding: 0; } .rk__rank li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line-soft); }
+.rk__rank b { font-size: 16px; font-weight: 700; } .rk__rank em { font-style: normal; font-weight: 700; font-size: 16px; } .rk__rank p { grid-column: 1 / 3; margin: 0; font-size: 14px; line-height: 1.4; }
+.rk__rank [data-dir="up"] { color: var(--green-text); } .rk__rank [data-dir="warn"] { color: var(--yellow); } .rk__rank [data-dir="dn"] { color: var(--red-text); }

@@ -353,8 +353,8 @@ function renderAlert(model) {
 }
 
 // Fällt die Kursraketen-Seite aus, laufen ETF und Markt weiter
-function renderRaketen() {
-  try { raketenPage(); }
+function renderRaketen(model) {
+  try { raketenPage(model); }
   catch (e) { console.error("Kursraketen:", e); $("raketenSheet").innerHTML = `<p class="loading" style="padding:12px">Kursraketen gerade nicht verfügbar.</p>`; }
 }
 
@@ -367,7 +367,7 @@ function renderAll(model) {
   renderAlert(model);
   if (!$("front").hidden) fitPhaseHeight(model);   // umgeblättert lässt sich die Höhe nicht messen
   if (!etfUi.form) etfPage(model);   // angefangene Eingabe nicht überschreiben
-  renderRaketen();
+  renderRaketen(model);
   if (curPage === "ind") openSheet(model, $("indSheet").dataset.key);   // offenes Smiley-Fenster mit neuen Daten füllen
 }
 
