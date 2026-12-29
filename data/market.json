@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T21:35+00:00",
+  "updated": "2026-12-29T22:07+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 49.2,
@@ -2136,27 +2136,27 @@
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3553.3,
+      "value": 3556.3,
       "prev": 3603.1,
-      "changePct": -1.38,
+      "changePct": -1.3,
       "date": "2026-12-29",
-      "sma50": 3825.94,
-      "diffPct": -7.13
+      "sma50": 3826.0,
+      "diffPct": -7.05
     },
     "oil": {
-      "value": 78.74,
+      "value": 78.78,
       "prev": 79.89,
-      "changePct": -1.44,
+      "changePct": -1.39,
       "date": "2026-12-29",
       "avg1y": 84.64
     },
     "bitcoin": {
-      "value": 47910.4,
+      "value": 48032.07,
       "prev": 48965.03,
-      "changePct": -2.15,
+      "changePct": -1.91,
       "date": "2026-12-29",
-      "pct7d": -0.15,
-      "pct30d": -20.09
+      "pct7d": 0.1,
+      "pct30d": -19.89
     },
     "goldOil": {
       "avg1y": 53.63
@@ -3159,9 +3159,9 @@
       ]
     },
     "yieldCurve": {
-      "value": 0.19,
+      "value": 0.22,
       "prev": 0.19,
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     "hySpread": {
       "value": 3.52,
@@ -5939,20 +5939,20 @@
         [
           "1 Woche",
           1.5,
-          1.2,
-          0.3
+          1.4,
+          0.2
         ],
         [
           "seit Tief 25.11.",
           10.0,
-          5.8,
-          3.9
+          6.0,
+          3.7
         ],
         [
           "2026",
           17.4,
-          7.1,
-          9.7
+          7.2,
+          9.5
         ]
       ]
     }
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47912.87,
-      "sma20": 47063.29,
-      "diffPct": 1.81,
+      "price": 48039.83,
+      "sma20": 47069.64,
+      "diffPct": 2.06,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-29",
-          47913.0,
-          47063.0
+          48040.0,
+          47070.0
         ]
       ]
     }
@@ -10181,11 +10181,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-28",
-    "price": 7418.97,
+    "date": "2026-12-29",
+    "price": 7393.4,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -5.12,
+    "fromPeakPct": -5.44,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer",
@@ -10350,9 +10350,9 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-28",
-      "pct": 4.99,
-      "target": 7404.0,
+      "date": "2026-12-29",
+      "pct": 5.85,
+      "target": 7307.0,
       "active": false,
       "signalDate": "2026-04-13"
     },
@@ -15169,6 +15169,10 @@
       [
         "2026-12-28",
         7419
+      ],
+      [
+        "2026-12-29",
+        7393
       ]
     ]
   },
@@ -15866,17 +15870,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "29.12. 22:23",
+      "source": "Reuters",
+      "title": "Equities end lower as AI worries, rising yields stir caution",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "29.12. 22:02",
       "source": "Bloomberg.com",
       "title": "US Stock Futures Dip Amid AI Chip Tension, US Strikes on Cuba",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSTFvTjF2bkxFOUw5b1g5Q2NXT0xhWl8wX3M3Qk5oS1R5alFILVJNUEM0WHdLalJwSVluQkJlTTctcHoxeWJTamxrWjdsMWVUczgyY3FSc2ZqaXljcjN0d3EzVC1ZTUNLaGhxQU5lLXdKbjBocUtsbmJHZEVEY3NsbG5HUzVWRi1tS3FPSk1LLVVrT0t5dVNKd24xVnJmYUNqSkcxaTMtS1d6OTMyOWIzZg?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "29.12. 22:01",
-      "source": "Reuters",
-      "title": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5"
     },
     {
       "topic": "aktien",
