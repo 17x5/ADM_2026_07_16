@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T09:36+00:00",
+  "updated": "2026-12-29T10:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 52.2,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.79,
+      "value": 15.86,
       "prev": 15.43
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.79
+        "2026-12-29": 15.86
       },
       "putCall": {
         "2026-12-14": 0.865,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.79
+          15.86
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-28"
     },
     "gold": {
-      "value": 3626.7,
+      "value": 3621.5,
       "prev": 3603.1,
-      "changePct": 0.65,
+      "changePct": 0.51,
       "date": "2026-12-29",
-      "sma50": 3827.41,
-      "diffPct": -5.24
+      "sma50": 3827.31,
+      "diffPct": -5.38
     },
     "oil": {
-      "value": 80.96,
+      "value": 80.97,
       "prev": 79.89,
-      "changePct": 1.34,
+      "changePct": 1.35,
       "date": "2026-12-29",
       "avg1y": 84.65
     },
     "bitcoin": {
-      "value": 48681.41,
+      "value": 48610.6,
       "prev": 48965.03,
-      "changePct": -0.58,
+      "changePct": -0.72,
       "date": "2026-12-29",
-      "pct7d": 1.45,
-      "pct30d": -18.81
+      "pct7d": 1.31,
+      "pct30d": -18.93
     },
     "goldOil": {
       "avg1y": 53.62
@@ -4436,9 +4436,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.78,
+      "price": 158.76,
       "prevClose": 158.26,
-      "changePct": 0.33,
+      "changePct": 0.32,
       "date": "2026-12-29",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4446,10 +4446,10 @@
       "expected": "2026-12-28",
       "stale": false,
       "sma200": 151.015,
-      "trendPct": 5.14,
+      "trendPct": 5.13,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.22,
+      "drawdownPct": -2.23,
       "chart": [
         [
           "2025-12-22",
@@ -5708,7 +5708,7 @@
         ],
         [
           "2026-12-29",
-          158.78,
+          158.76,
           151.02
         ]
       ],
@@ -5939,20 +5939,20 @@
         [
           "1 Woche",
           1.4,
-          1.7,
-          -0.2
+          1.5,
+          -0.1
         ],
         [
           "seit Tief 25.11.",
           9.8,
-          6.3,
-          3.3
+          6.1,
+          3.5
         ],
         [
           "2026",
           17.3,
-          7.5,
-          9.1
+          7.4,
+          9.2
         ]
       ]
     }
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48681.41,
-      "sma20": 47101.72,
-      "diffPct": 3.35,
+      "price": 48610.61,
+      "sma20": 47098.18,
+      "diffPct": 3.21,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,20 +7807,20 @@
         ],
         [
           "2026-12-29",
-          48681.0,
-          47102.0
+          48611.0,
+          47098.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.78,
-    "upper": 159.62,
+    "price": 158.76,
+    "upper": 159.61,
     "middle": 154.98,
     "lower": 150.35,
-    "percentB": 0.91,
-    "bandwidthPct": 5.98,
+    "percentB": 0.908,
+    "bandwidthPct": 5.97,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.8,
+      "vix": 15.88,
       "vix3m": 18.25,
       "limit": 17.34,
       "green": true,
@@ -15916,13 +15916,6 @@
       "source": "Yahoo Finance",
       "title": "What if 10-year yields stay above 5%? Key stock sectors to watch",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcHNXNmFWcXlfeFNzSVZJcElNODY4aVJ4QVI3NWx4UGM3cW92enhaTTk5US1feWYxNFBMUXhvQm1IVEI1YnZEZW83NGItLXVZRnNGRGF0TWczVHJvRTBMa0cxdG91T3JrNEQ4LTZhZXl4WHR4cDZKQzlzVVJhMEgzOThlTjZlVDVGR1hjSm40XzM?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "25.12. 01:22",
-      "source": "Yahoo Finance",
-      "title": "The Weekly Bond Spread: Sticky Inflation Keeps Treasuries Boxed In This Week As Fed Rate-Hike Bets Hold Firm",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbVpPaU5CZmd5Q0NqOFZIZUgtZjJEWHZQVlY0VDUyb01nelpDOUhrYXI5MUFXSGpxdkNveUs5OTR2TlZLS1RsS1UwblR6Wk5zLXRISUdiV1BaWUNDQ25Ua0hxQ1BheDFwckc5S1E1cjFnbzZ2WlFlekhnWGE3ekJoVVMtTWNLYVFRbk5GQzJFb2tseHc0TnhoQUZUOTBfX2NVd2c?oc=5"
     },
     {
       "topic": "kredit",
