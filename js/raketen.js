@@ -204,7 +204,7 @@ function rkChart(lines) {
 
 // Quadrant: rechts = vor dem ETF seit Kauf, oben = Vorsprung in den letzten 5 Handelstagen gewachsen. Verkaufte Aktien fehlen, ihr Ergebnis steht fest
 const RK_WEEK = 5, RK_VIEWS = [["line", "Verlauf"], ["quad", "Quadrant"]];
-const RK_FIELD = { up: ["läuft", "var(--green)"], warn: ["lässt nach", "var(--yellow)"], back: ["holt auf", "var(--accent)"], dn: ["fällt zurück", "var(--red)"] };
+const RK_FIELD = { up: ["läuft", "#2DD4A7"], warn: ["lässt nach", "#FFC94A"], back: ["holt auf", "#FFC94A"], dn: ["fällt zurück", "#FF6B81"] };   // grün = beides besser als der ETF, gelb = eines von beiden, rot = keines
 function rkField(t) {
   const n = t.days.length - 1, from = Math.max(0, n - RK_WEEK);
   return t.list.filter((s) => !s.sold).map((s) => {
@@ -223,11 +223,11 @@ function rkQuad(points, sel) {
   const W = 360, H = rkUi.h, L = 1, R = W - 1, T = 4, B = H - 1, mx = (L + R) / 2, my = (T + B) / 2;
   const far = points.map((p) => Math.abs(p.x)).sort((a, b) => a - b), reach = far[Math.max(0, Math.ceil(far.length * 0.8) - 1)] || 1;   // Ausreisser kleben am Rand, sonst wären die anderen ein Klumpen
   const mxv = [5, 10, 20, 30, 50, 100, 200, 500].find((s) => s >= reach) || 1000, myv = Math.max(2, ...points.map((p) => Math.abs(p.y))) * 1.15;
-  const area = (x, y, tx, ty, end, f) => `<rect x="${x}" y="${y}" width="${mx - L}" height="${my - T}" style="fill:${RK_FIELD[f][1]}" opacity=".08"/><text class="rk__field" x="${tx}" y="${ty}"${end ? ' text-anchor="end"' : ""} style="fill:${RK_FIELD[f][1]}">${RK_FIELD[f][0]}</text>`;
+  const area = (x, y, tx, ty, end, f) => `<rect class="rk__area" x="${x + (x === mx ? 2 : 0)}" y="${y + (y === my ? 2 : 0)}" width="${mx - L - 2}" height="${my - T - 2}" rx="8" style="stroke:${RK_FIELD[f][1]}"/><text class="rk__field" x="${tx}" y="${ty}"${end ? ' text-anchor="end"' : ""} style="fill:${RK_FIELD[f][1]}">${RK_FIELD[f][0]}</text>`;
   const taken = [[R - 80, T, R, T + 22], [R - 85, B - 22, R, B], [L, T, L + 70, T + 22], [L, B - 22, L + 90, B], [mx - 3, T, mx + 3, B], [L, my - 2, R, my + 2]];
   const free = (b) => !taken.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
   const dots = points.map((p) => {
-    const out = Math.abs(p.x) > mxv, px = Math.min(R - 8, Math.max(L + 8, mx + p.x / mxv * (mx - L))), py = my - p.y / myv * (my - T);
+    const out = Math.abs(p.x) > mxv, px = Math.min(R - 11, Math.max(L + 11, mx + p.x / mxv * (mx - L))), at = my - p.y / myv * (my - T), py = p.y >= 0 ? Math.min(at, my - 11) : Math.max(at, my + 11);   // Abstand zum Rahmen
     taken.push([px - 6, py - 6, px + 6, py + 6]);
     return { ...p, px, py, label: out ? `${p.name} ${rkNum(p.x, 0)} %` : p.name };
   });
@@ -235,9 +235,9 @@ function rkQuad(points, sel) {
   const names = [...dots].sort((a, b) => (b.key === sel) - (a.key === sel) || a.px - b.px).map((p) => {
     const w = p.label.length * 8, x0 = p.px < mx ? L : mx, y0 = p.py < my ? T : my, gap = (a, b) => Math.hypot(Math.max(a - p.px, p.px - a - w, 0), Math.max(Math.abs(b - p.py) - 7, 0) * 1.4);
     const spots = [[p.px + 9, p.py], [p.px - 9 - w, p.py]];
-    for (let b = y0 + 9; b <= y0 + my - T - 9; b += 3) for (let a = x0 + 4; a + w <= x0 + mx - L - 2; a += 4) spots.push([a, b]);
+    for (let b = y0 + 9; b <= y0 + my - T - 9; b += 3) for (let a = x0 + 8; a + w <= x0 + mx - L - 6; a += 4) spots.push([a, b]);
     const beside = (m) => m === spots[0] || m === spots[1] ? 0 : 1;   // direkt neben dem Punkt liest es sich am besten
-    const ok = spots.filter(([a, b]) => a > x0 + 3 && a + w < x0 + mx - L && b > y0 + 8 && b < y0 + my - T - 8 && free([a, b - 7, a + w, b + 7])).sort((m, n) => beside(m) - beside(n) || gap(...m) - gap(...n))[0];
+    const ok = spots.filter(([a, b]) => a > x0 + 7 && a + w < x0 + mx - L - 5 && b > y0 + 8 && b < y0 + my - T - 8 && free([a, b - 7, a + w, b + 7])).sort((m, n) => beside(m) - beside(n) || gap(...m) - gap(...n))[0];
     if (!ok) return "";
     const [x, y] = ok, cx = Math.max(x, Math.min(x + w, p.px));
     taken.push([x, y - 7, x + w, y + 7]);
@@ -245,7 +245,6 @@ function rkQuad(points, sel) {
   });
   return `<svg class="rk__chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(points.map((p) => `${p.name} ${RK_FIELD[p.field][0]}`).join(", "))}">
     ${area(L, T, L + 8, T + 16, false, "back")}${area(mx, T, R - 8, T + 16, true, "up")}${area(L, my, L + 8, B - 8, false, "dn")}${area(mx, my, R - 8, B - 8, true, "warn")}
-    <line x1="${L}" x2="${R}" y1="${my}" y2="${my}" data-zero="true"/><line x1="${mx}" x2="${mx}" y1="${T}" y2="${B}" data-zero="true"/>
     ${names.join("")}${dots.map((p) => `<circle data-rk-dot="${p.key}" cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.key === sel ? 8 : 6}" style="fill:${RK_FIELD[p.field][1]}"${p.key === sel ? ' data-on="true"' : ""}/>`).join("")}</svg>`;
 }
 
