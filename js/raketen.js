@@ -213,6 +213,12 @@ function rkField(t) {
   });
 }
 
+// Liste: bester Lauf der letzten 5 Handelstage zuoberst, Verkaufte am Schluss
+function rkSorted(t) {
+  const week = Object.fromEntries(rkField(t).map((p) => [p.key, Math.round(p.y * 10) / 10])), rank = (s) => s.sold ? -Infinity : week[s.key];
+  return t.list.map((s) => ({ ...s, week: s.sold ? null : week[s.key] })).sort((a, b) => rank(b) === rank(a) ? 0 : rank(b) - rank(a));
+}
+
 function rkQuad(points, sel) {
   const W = 360, H = rkUi.h, L = 1, R = W - 1, T = 4, B = H - 1, mx = (L + R) / 2, my = (T + B) / 2;
   const far = points.map((p) => Math.abs(p.x)).sort((a, b) => a - b), reach = far[Math.max(0, Math.ceil(far.length * 0.8) - 1)] || 1;   // Ausreisser kleben am Rand, sonst wären die anderen ein Klumpen
@@ -270,9 +276,9 @@ function rkTestHtml(model) {
     <div class="rk__tabs pranges">${RK_VIEWS.map(([k, label]) => `<button type="button" data-rk-view="${k}" aria-pressed="${k === rkUi.view}">${label}</button>`).join("")}</div>
     <div class="rk__frame" data-view="${rkUi.view}">${quad ? rkQuad(field, rkUi.stock) : rkChart(lines)}
     <p class="rk__legend num">${quad ? "<span>← hinter dem ETF</span><span>vor dem ETF →</span>" : [lines[1], lines[0], ...lines.slice(2)].map((l) => `<span><i style="background:${l.color}"></i>${l.name} ${last(l.rows)}</span>`).join("")}</p></div>
-    <div class="rk__list num">${t.list.map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${dot(s)}"></i><b>${esc(s.name)}</b><em data-dir="${s.lead > 0 ? "up" : s.lead < 0 ? "dn" : ""}">${rkNum(s.lead)} %</em></button>`).join("")}</div>
+    <div class="rk__list num">${rkSorted(t).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${dot(s)}"></i><b>${esc(s.name)}</b><em data-dir="${s.week > 0 ? "up" : s.week < 0 ? "dn" : ""}">${s.sold ? "verkauft" : `${rkNum(s.week)} %`}</em></button>`).join("")}</div>
     <div class="rk__now">${pick ? `<p><strong data-dir="${now.level}">${now.word}</strong>${now.text ? `, ${now.text}` : ""}</p>${news ? `<a href="${esc(news.link)}" target="_blank" rel="noopener" lang="en">${Number(news.datum.slice(8))}.${Number(news.datum.slice(5, 7))}. ${esc(news.titel)}</a>` : ""}`
-      : quad ? "<p>Rechts: Vorsprung auf den ETF seit Kauf.</p><p>Oben: Vorsprung in der letzten Woche gewachsen.</p>" : "<p>Zahl: Vorsprung auf den ETF seit Kauf. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
+      : quad ? "<p>Zahl und Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Nach rechts: Vorsprung auf den ETF seit Kauf.</p>" : "<p>Zahl: Lauf zum ETF, letzte 5 Börsentage. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
 }
 
 function raketenPage(model, fitted) {
