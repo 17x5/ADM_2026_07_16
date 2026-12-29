@@ -61,8 +61,8 @@ function rkTrend(growth, etf) {
   if (i > 49 && n - i + 1 < RK_NEW) return out(`aber erst seit ${rkDay(days[i])}`);
   if (v[n] >= Math.max(...v)) return out("höchster Kurs seit einem Jahr");
   const shared = days.filter((d) => d in etf), rel = shared.map((d) => growth[d] / etf[d]), top = rel.lastIndexOf(Math.max(...rel));
-  if (rel.length - 1 - top > RK_NEW) return out(`letztes Hoch zum ETF am ${rkDay(shared[top])}`);
-  return out(rel.length - 1 - top >= RK_PAUSE ? `macht seit ${rkDay(shared[top])} Pause` : "nahe am Hoch gegenüber dem ETF");
+  if (rel.length - 1 - top < RK_PAUSE) return out("nahe am Hoch gegenüber dem ETF");
+  return { level: "warn", word: `Pause seit ${rkDay(shared[top])}`, text: `${rkNum((1 - rel.at(-1) / rel[top]) * 100).replace("+", "")} % unter Hoch zum ETF` };   // kein neues Hoch zum ETF: gelber Punkt
 }
 
 function rkLoad() {
@@ -219,25 +219,38 @@ function rkSorted(t) {
   return t.list.map((s) => ({ ...s, week: s.sold ? null : week[s.key] })).sort((a, b) => rank(b) === rank(a) ? 0 : rank(b) - rank(a));
 }
 
+// Breite eines Namens in der Schrift des Quadranten, ohne Browser (Tests) geschätzt
+let rkPen = null;
+function rkWidth(text) {
+  try { rkPen ||= document.createElement("canvas").getContext("2d"); rkPen.font = `14px ${getComputedStyle(document.body).fontFamily}`; return rkPen.measureText(text).width + 1; }
+  catch { return text.length * 8; }
+}
+
 function rkQuad(points, sel) {
   const W = 360, H = rkUi.h, L = 1, R = W - 1, T = 4, B = H - 1, mx = (L + R) / 2, my = (T + B) / 2;
   const far = points.map((p) => Math.abs(p.x)).sort((a, b) => a - b), reach = far[Math.max(0, Math.ceil(far.length * 0.8) - 1)] || 1;   // Ausreisser kleben am Rand, sonst wären die anderen ein Klumpen
-  const mxv = [5, 10, 20, 30, 50, 100, 200, 500].find((s) => s >= reach) || 1000, myv = Math.max(2, ...points.map((p) => Math.abs(p.y))) * 1.15;
+  const mxv = [5, 10, 20, 30, 50, 100, 200, 500].find((s) => s >= reach) || 1000, myv = Math.max(2, ...points.map((p) => Math.abs(p.y)));   // oben und unten bleibt Platz für die Feldnamen
   const area = (x, y, tx, ty, end, f) => `<rect class="rk__area" x="${x + (x === mx ? 2 : 0)}" y="${y + (y === my ? 2 : 0)}" width="${mx - L - 2}" height="${my - T - 2}" rx="8" style="stroke:${RK_FIELD[f][1]}"/><text class="rk__field" x="${tx}" y="${ty}"${end ? ' text-anchor="end"' : ""} style="fill:${RK_FIELD[f][1]}">${RK_FIELD[f][0]}</text>`;
   const taken = [[R - 80, T, R, T + 22], [R - 85, B - 22, R, B], [L, T, L + 70, T + 22], [L, B - 22, L + 90, B], [mx - 3, T, mx + 3, B], [L, my - 2, R, my + 2]];
   const free = (b) => !taken.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
   const dots = points.map((p) => {
-    const out = Math.abs(p.x) > mxv, px = Math.min(R - 11, Math.max(L + 11, mx + p.x / mxv * (mx - L))), at = my - p.y / myv * (my - T), py = p.y >= 0 ? Math.min(at, my - 11) : Math.max(at, my + 11);   // Abstand zum Rahmen
-    taken.push([px - 6, py - 6, px + 6, py + 6]);
-    return { ...p, px, py, label: out ? `${p.name} ${rkNum(p.x, 0)} %` : p.name };
+    const px = Math.min(R - 11, Math.max(L + 11, mx + p.x / mxv * (mx - L))), at = my - p.y / myv * (my - T - 32), py = p.y >= 0 ? Math.min(at, my - 11) : Math.max(at, my + 11);   // Abstand zum Rahmen
+    return { ...p, px, py, label: p.name };
   });
+  // Liegen zwei Punkte fast auf gleicher Höhe, rücken sie auf eine Zeilenhöhe auseinander, damit jeder Name mittig neben seinem Punkt steht
+  for (let k = 0; k < 40; k++) dots.forEach((a) => dots.forEach((b) => {
+    if (a === b || a.py > b.py || (a.py === b.py && a.key > b.key) || (a.py < my) !== (b.py < my) || Math.abs(a.px - b.px) > 120 || b.py - a.py >= 15) return;
+    const top = a.py < my ? T + 11 : my + 11, end = a.py < my ? my - 11 : B - 11, mid = Math.min(end - 7.6, Math.max(top + 7.6, (a.py + b.py) / 2));
+    [a.py, b.py] = [mid - 7.6, mid + 7.6];
+  }));
+  dots.forEach((p) => taken.push([p.px - 6, p.py - 6, p.px + 6, p.py + 6]));
   // Namen: nächster freier Platz im Feld des Punkts. Ist keiner frei, bleibt der Name weg (steht in der Liste), statt einen anderen zu überdecken
   const names = [...dots].sort((a, b) => (b.key === sel) - (a.key === sel) || a.px - b.px).map((p) => {
-    const w = p.label.length * 8, x0 = p.px < mx ? L : mx, y0 = p.py < my ? T : my, gap = (a, b) => Math.hypot(Math.max(a - p.px, p.px - a - w, 0), Math.max(Math.abs(b - p.py) - 7, 0) * 1.4);
+    const w = rkWidth(p.label), x0 = p.px < mx ? L : mx, y0 = p.py < my ? T : my, gap = (a, b) => Math.hypot(Math.max(a - p.px, p.px - a - w, 0), Math.max(Math.abs(b - p.py) - 7, 0) * 1.4);
     const spots = [[p.px + 9, p.py], [p.px - 9 - w, p.py]];
     for (let b = y0 + 9; b <= y0 + my - T - 9; b += 3) for (let a = x0 + 8; a + w <= x0 + mx - L - 6; a += 4) spots.push([a, b]);
     const beside = (m) => m === spots[0] || m === spots[1] ? 0 : 1;   // direkt neben dem Punkt liest es sich am besten
-    const ok = spots.filter(([a, b]) => a > x0 + 7 && a + w < x0 + mx - L - 5 && b > y0 + 8 && b < y0 + my - T - 8 && free([a, b - 7, a + w, b + 7])).sort((m, n) => beside(m) - beside(n) || gap(...m) - gap(...n))[0];
+    const ok = spots.filter(([a, b]) => a > x0 + 7 && a + w < x0 + mx - L - 2 && b > y0 + 8 && b < y0 + my - T - 8 && free([a, b - 7, a + w, b + 7])).sort((m, n) => beside(m) - beside(n) || gap(...m) - gap(...n))[0];
     if (!ok) return "";
     const [x, y] = ok, cx = Math.max(x, Math.min(x + w, p.px));
     taken.push([x, y - 7, x + w, y + 7]);
@@ -245,7 +258,7 @@ function rkQuad(points, sel) {
   });
   return `<svg class="rk__chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(points.map((p) => `${p.name} ${RK_FIELD[p.field][0]}`).join(", "))}">
     ${area(L, T, L + 8, T + 16, false, "back")}${area(mx, T, R - 8, T + 16, true, "up")}${area(L, my, L + 8, B - 8, false, "dn")}${area(mx, my, R - 8, B - 8, true, "warn")}
-    ${names.join("")}${dots.map((p) => `<circle data-rk-dot="${p.key}" cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.key === sel ? 8 : 6}" style="fill:${RK_FIELD[p.field][1]}"${p.key === sel ? ' data-on="true"' : ""}/>`).join("")}</svg>`;
+    ${names.join("")}${dots.map((p) => `<circle data-rk-dot="${p.key}" cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.key === sel ? 8 : 6}" style="fill:${RK_FIELD[p.dot || p.field][1]}"${p.key === sel ? ' data-on="true"' : ""}/>`).join("")}</svg>`;
 }
 
 // Chart so hoch, dass die ganze Kachel ohne Scrollen auf den Bildschirm passt
@@ -268,16 +281,16 @@ function rkTestHtml(model) {
   const lines = [{ name: "Welt-ETF", color: RK_LINE.etf, rows: pct(t.etf) }, { name: "Korb", color: RK_LINE.basket, rows: pct(t.basket) }, ...(pick ? [{ name: pick.name, color: RK_LINE.stock, rows: pct(pick.value) }] : [])];
   const trend = (s) => s.sold ? { level: "dn", word: `Verkauft am ${rkDay(s.sold)}`, text: "unter 200-Tage-Schnitt" } : rkTrend(rkData.stocks[s.key].growth, rkData.etf);
   const now = pick && trend(pick), m = pick && rkData.stocks[pick.key].news, news = /^https:\/\//.test(m?.link || "") ? m : null;
-  const quad = rkUi.view === "quad", field = quad ? rkField(t) : [], dot = (s) => field.find((p) => p.key === s.key)?.field || trend(s).level;
+  const quad = rkUi.view === "quad", field = quad ? rkField(t).map((p) => ({ ...p, dot: trend(p).level })) : [];   // Rahmen = Stand zum ETF, Punkt = Trend (gelb: macht Pause)
   return `<section class="card rk rk--top" data-level="${model.overall}" aria-label="Zehn ruhige Aktien gegen den Welt-ETF">
     <div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
     <h2 class="rk__title">Wer schlägt den Welt-ETF?<small>Papiertest</small></h2>
     <div class="rk__tabs pranges">${RK_VIEWS.map(([k, label]) => `<button type="button" data-rk-view="${k}" aria-pressed="${k === rkUi.view}">${label}</button>`).join("")}</div>
     <div class="rk__frame" data-view="${rkUi.view}">${quad ? rkQuad(field, rkUi.stock) : rkChart(lines)}
     <p class="rk__legend num">${quad ? "<span>← hinter dem ETF</span><span>vor dem ETF →</span>" : [lines[1], lines[0], ...lines.slice(2)].map((l) => `<span><i style="background:${l.color}"></i>${l.name} ${last(l.rows)}</span>`).join("")}</p></div>
-    ${quad ? "" : `<div class="rk__list num">${rkSorted(t).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${dot(s)}"></i><b>${esc(s.name)}</b><em data-dir="${s.week > 0 ? "up" : s.week < 0 ? "dn" : ""}">${s.sold ? "verkauft" : `${rkNum(s.week)} %`}</em></button>`).join("")}</div>`}
+    ${quad ? "" : `<div class="rk__list num">${rkSorted(t).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${trend(s).level}"></i><b>${esc(s.name)}</b><em data-dir="${s.week > 0 ? "up" : s.week < 0 ? "dn" : ""}">${s.sold ? "verkauft" : `${rkNum(s.week)} %`}</em></button>`).join("")}</div>`}
     <div class="rk__now">${pick ? `<p><strong data-dir="${now.level}">${now.word}</strong>${now.text ? `, ${now.text}` : ""}</p>${news ? `<a href="${esc(news.link)}" target="_blank" rel="noopener" lang="en">${Number(news.datum.slice(8))}.${Number(news.datum.slice(5, 7))}. ${esc(news.titel)}</a>` : ""}`
-      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt antippen für Trend und Meldung.</p>" : "<p>Zahl: Lauf zum ETF, letzte 5 Börsentage. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
+      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt gelb: macht Pause. Antippen für mehr.</p>" : "<p>Zahl: Lauf zum ETF, letzte 5 Börsentage. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
 }
 
 function raketenPage(model, fitted) {

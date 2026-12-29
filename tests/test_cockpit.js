@@ -432,9 +432,9 @@ test("Ruhige Aktien: Vorsprung, Korb und Rangfolge", () => { const S = { A: { na
   return expect([r.days[0], r.days.length, r.basket.at(-1).toFixed(3), r.list.map((s) => `${s.key} ${s.lead}`)].join(), "2026-12-01,12,1.150,A 9.1,B 0"); });
 test("Ruhige Aktien: Verkauf am Tag nach dem Schluss unter dem 200-Tage-Schnitt, danach eingefroren", () => { const g = RKG(262, (i) => i < 3 ? 1 : i === 3 ? 0.9 : i === 4 ? 0.8 : 2), d = Object.keys(g).slice(250), r = RK.rkTrade(g, d); return expect([r.sold, r.value.at(-1)].join(), "2026-12-05,0.8"); });
 test("Ruhige Aktien: ohne Kaufkurs kein Test", () => expect(RK.rkTest({ A: { name: "A", growth: {} } }, RKG(262, () => 1)), null));
-test("Ruhige Aktien: zehn Aktien, alle am Kauftag im Trend, Chart ohne ungültige Zahlen", () => { const keys = Object.keys(RKJ).filter((k) => !["basisindex", "us"].includes(k)), e = RK.rkGrowth(RKJ.us), S = Object.fromEntries(keys.map((k) => [k, { name: RKJ[k].name, growth: RK.rkGrowth(RKJ[k]) }])), r = RK.rkTest(S, e);
+test("Ruhige Aktien: zehn Aktien, keine am Auswahltag im gebrochenen Trend, Chart ohne ungültige Zahlen", () => { const keys = Object.keys(RKJ).filter((k) => !["basisindex", "us"].includes(k)), e = RK.rkGrowth(RKJ.us), S = Object.fromEntries(keys.map((k) => [k, { name: RKJ[k].name, growth: RK.rkGrowth(RKJ[k]) }])), r = RK.rkTest(S, e);
   if (keys.length !== 10 || !r) return `${keys.length} Aktien`;
-  const until = (g) => Object.fromEntries(Object.entries(g).filter(([d]) => d <= "2026-12-28")), off = keys.filter((k) => RK.rkTrend(until(S[k].growth), until(e)).level !== "up");
+  const until = (g) => Object.fromEntries(Object.entries(g).filter(([d]) => d <= "2026-12-28")), off = keys.filter((k) => RK.rkTrend(until(S[k].growth), until(e)).level === "dn");
   return off.join() || (/NaN|undefined|Infinity/.exec(RK.rkChart([{ name: "Korb", color: "red", rows: r.days.map((d, i) => [d, (r.basket[i] - 1) * 100]) }])) || [""])[0]; });
 test("Ruhige Aktien: Quadrant ordnet nach Vorsprung und letzter Woche, Verkauftes fehlt", () => { const days = Array.from({ length: 11 }, (_, i) => `${i}`), S = (name, a, b, c, sold = "") => ({ key: name, name, sold, value: days.map((_, i) => i === 0 ? a : i < 6 ? b : c) });
   const f = RK.rkField({ days, etf: days.map(() => 1), list: [S("A", 1, 1.1, 1.2), S("B", 1, 1.2, 1.1), S("C", 1, 0.8, 0.9), S("D", 1, 0.9, 0.8), S("E", 1, 1.1, 0.7, "9")] });
@@ -449,7 +449,7 @@ test("Ruhige Aktien: Namen im Quadranten überdecken sich nie", () => { const N 
 test("Kursraketen: Trend-Sätze", () => { const days = Array.from({ length: 240 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)), G = (f) => Object.fromEntries(days.map((d, i) => [d, f(i)])), E = G(() => 1);
   const T = (f) => { const t = RK.rkTrend(G(f), E); return `${t.level} ${t.text.split(" ").slice(0, 3).join(" ")}`; }, up = (i) => 100 + i;
   return expect([T(up), T((i) => i > 230 ? 320 : up(i)), T((i) => i > 237 ? 290 : up(i)), T((i) => i > 237 ? 150 : up(i)), T((i) => i > 200 && i < 230 ? 250 : up(i)), RK.rkTrend(Object.fromEntries(Object.entries(G(up)).slice(0, 30)), E).word].join("|"),
-    "up höchster Kurs seit|up macht seit 19.|warn unter 50-Tage-Schnitt seit|dn unter 200-Tage-Schnitt|up aber erst seit|Noch zu wenig Kurse"); });
+    "up höchster Kurs seit|warn 3.0 % unter|warn unter 50-Tage-Schnitt seit|dn unter 200-Tage-Schnitt|up aber erst seit|Noch zu wenig Kurse"); });
 test("Kursraketen: heute und der angetippte Tag sind umrandet", () => ["data-today", "data-pick"].filter((k) => !new RegExp(`\\.rk__week i\\[${k}\\] \\{ outline`).test(html) || !read("js/raketen.js").includes(k)).join());
 test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(model\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
 
