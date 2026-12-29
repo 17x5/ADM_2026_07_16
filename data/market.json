@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T13:05+00:00",
+  "updated": "2026-12-29T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 53.3,
@@ -8,11 +8,11 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.86,
+      "value": 15.81,
       "prev": 15.43
     },
     "putCall": {
-      "value": 0.681,
+      "value": 0.678,
       "prev": 0.71,
       "avg1y": 0.7682
     },
@@ -39,7 +39,7 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.86
+        "2026-12-29": 15.81
       },
       "putCall": {
         "2026-12-15": 0.89,
@@ -51,7 +51,7 @@
         "2026-12-23": 0.747,
         "2026-12-24": 0.69,
         "2026-12-28": 0.71,
-        "2026-12-29": 0.681
+        "2026-12-29": 0.678
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 99.0,
+        "score": 99.2,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.86
+          15.81
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-28"
     },
     "gold": {
-      "value": 3601.8,
+      "value": 3603.9,
       "prev": 3603.1,
-      "changePct": -0.04,
+      "changePct": 0.02,
       "date": "2026-12-29",
-      "sma50": 3826.91,
-      "diffPct": -5.88
+      "sma50": 3826.95,
+      "diffPct": -5.83
     },
     "oil": {
-      "value": 79.88,
+      "value": 79.74,
       "prev": 79.89,
-      "changePct": -0.01,
+      "changePct": -0.19,
       "date": "2026-12-29",
       "avg1y": 84.65
     },
     "bitcoin": {
-      "value": 48263.44,
+      "value": 48213.53,
       "prev": 48965.03,
-      "changePct": -1.43,
+      "changePct": -1.53,
       "date": "2026-12-29",
-      "pct7d": 0.58,
-      "pct30d": -19.51
+      "pct7d": 0.48,
+      "pct30d": -19.59
     },
     "goldOil": {
       "avg1y": 53.63
@@ -4436,9 +4436,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 159.08,
+      "price": 159.16,
       "prevClose": 158.26,
-      "changePct": 0.52,
+      "changePct": 0.57,
       "date": "2026-12-29",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4446,10 +4446,10 @@
       "expected": "2026-12-28",
       "stale": false,
       "sma200": 151.017,
-      "trendPct": 5.34,
+      "trendPct": 5.39,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.03,
+      "drawdownPct": -1.98,
       "chart": [
         [
           "2025-12-22",
@@ -5708,7 +5708,7 @@
         ],
         [
           "2026-12-29",
-          159.08,
+          159.16,
           151.02
         ]
       ],
@@ -5932,27 +5932,27 @@
       "moves": [
         [
           "Tag 29.12.",
-          0.5,
+          0.6,
           null,
           null
         ],
         [
           "1 Woche",
-          1.6,
+          1.7,
           1.5,
           0.1
         ],
         [
           "seit Tief 25.11.",
-          10.0,
-          6.1,
+          10.1,
+          6.2,
           3.7
         ],
         [
           "2026",
-          17.5,
+          17.6,
           7.4,
-          9.4
+          9.5
         ]
       ]
     }
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48263.44,
-      "sma20": 47080.82,
-      "diffPct": 2.51,
+      "price": 48221.8,
+      "sma20": 47078.74,
+      "diffPct": 2.43,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,20 +7807,20 @@
         ],
         [
           "2026-12-29",
-          48263.0,
-          47081.0
+          48222.0,
+          47079.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 159.08,
-    "upper": 159.68,
+    "price": 159.16,
+    "upper": 159.7,
     "middle": 155.0,
-    "lower": 150.32,
-    "percentB": 0.936,
-    "bandwidthPct": 6.04,
+    "lower": 150.31,
+    "percentB": 0.943,
+    "bandwidthPct": 6.06,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.85,
+      "vix": 15.79,
       "vix3m": 18.25,
       "limit": 17.34,
       "green": true,
@@ -15870,10 +15870,24 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "29.12. 14:07",
+      "source": "Yahoo Finance",
+      "title": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQXNLZ3hyTG9NZnRFZ2xiUzVxTlpHYl9zUHktcHotY2ZLS0ZEQ3F2WWpMb3A2RTYtanBaQTYzSkpCeFBrMVZ5UTl2STJoRkN1UDEzdXY0RWFReXQxWUNiV2ZEZDFZSjFYcXZIT3Q3RktkSXI0TFdyX296TUFvYVNiMW5oRnQ5UWg1a0tSbTBHaDdmZw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "29.12. 11:50",
       "source": "Barron's",
       "title": "Flex Spinoff to Join S&P 500 as IonQ Enters Midcap Index",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWWhCZVF6RHNKVGxqR1RVUHp6N3ljeE1FTjhiZDVfUUtzWHl3S1Q4N2FOWWZsNC1FbG1na0I1VUdMdGI3YXVLZkpwQ2dSTFRlVW5jaFpLLXlUUFZscXdMZTkteGY0UW9vU1JCS0lUV1hEdVA3Qko3MlVXSHhpTU9mX3NraXk?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "29.12. 11:44",
+      "source": "Bloomberg",
+      "title": "Stocks Advance on Tech; Treasuries and Dollar Slip: Markets Wrap",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5"
     },
     {
       "topic": "aktien",
@@ -15885,23 +15899,9 @@
     {
       "topic": "aktien",
       "published": "28.12. 22:10",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR0htWE4zaGJ0V292a1pHTktOZG9zUXlHMEFqVmZMSlRIRTZ4Y2FBYUd4dllBWnJuWnFKXzdydGlRdldqVlhreTNWd1J2OVUxRzFoLWlxeHFHNTN1WEpaNTEtVmtOcDFBTHBzX0c2eWFhbU01RlpMeEd0My15b1pGVmpLb2VrRW0tUlROUDVLRnU1VFhyUlpsM0JaUEp5cHFFelNMbTFEUlFTTXpGLVFBTFhpYw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "28.12. 17:20",
-      "source": "Yahoo Finance",
-      "title": "Why USA Rare Earth Stock Is Rising Today While the S&P 500 Falls",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdFBOSzlmV282WmtBWUwzcGpGbW41MW5HczBHMENCcE9UektWODF6WVI0TkozTTQ0NmVhUV9zYWI3WVU4cXFRSlg1MHVHRkV6RGJJVXN2RkNSb1ZrUXpUMUVZaDBWSG1GTkRnVk9wRDRkTmdiWHhUNXJVVi05dFhnVW9FRWxSdW9XVXQ1bHAwRlhqejQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "28.12. 15:33",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPd29RenY5cHdZVEQyT2xwT2QtR0hpck55TmxyRXhZdUc5bjV5Sy02UFB5OXAtU2p3d0Iyb0o3ZWkzVXZlLUdnXzRPRVUzM1VQS1EteGJfZmU5NWEwV0pvaktMR1U0Q09OUFBhVnFMcDlXcERxcmFFX0M4MVFJUHRCMVBVdk0waDhYSHhYMjI0ZWlWT1U?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15916,6 +15916,13 @@
       "source": "Yahoo Finance",
       "title": "What if 10-year yields stay above 5%? Key stock sectors to watch",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcHNXNmFWcXlfeFNzSVZJcElNODY4aVJ4QVI3NWx4UGM3cW92enhaTTk5US1feWYxNFBMUXhvQm1IVEI1YnZEZW83NGItLXVZRnNGRGF0TWczVHJvRTBMa0cxdG91T3JrNEQ4LTZhZXl4WHR4cDZKQzlzVVJhMEgzOThlTjZlVDVGR1hjSm40XzM?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "25.12. 01:22",
+      "source": "Yahoo Finance",
+      "title": "The Weekly Bond Spread: Sticky Inflation Keeps Treasuries Boxed In This Week As Fed Rate-Hike Bets Hold Firm",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbVpPaU5CZmd5Q0NqOFZIZUgtZjJEWHZQVlY0VDUyb01nelpDOUhrYXI5MUFXSGpxdkNveUs5OTR2TlZLS1RsS1UwblR6Wk5zLXRISUdiV1BaWUNDQ25Ua0hxQ1BheDFwckc5S1E1cjFnbzZ2WlFlekhnWGE3ekJoVVMtTWNLYVFRbk5GQzJFb2tseHc0TnhoQUZUOTBfX2NVd2c?oc=5"
     },
     {
       "topic": "kredit",
