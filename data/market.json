@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-29T19:36+00:00",
+  "updated": "2026-12-29T20:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 49.0,
+      "value": 48.7,
       "prev": 52.3,
       "week": 48.9,
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.81,
+      "value": 15.64,
       "prev": 15.43
     },
     "putCall": {
-      "value": 0.723,
+      "value": 0.726,
       "prev": 0.71,
       "avg1y": 0.7682
     },
@@ -27,7 +27,7 @@
         "2026-12-23": 51.7,
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
-        "2026-12-29": 49.0
+        "2026-12-29": 48.7
       },
       "vix": {
         "2026-12-15": 25.4,
@@ -39,7 +39,7 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.81
+        "2026-12-29": 15.64
       },
       "putCall": {
         "2026-12-15": 0.89,
@@ -51,7 +51,7 @@
         "2026-12-23": 0.747,
         "2026-12-24": 0.69,
         "2026-12-28": 0.71,
-        "2026-12-29": 0.723
+        "2026-12-29": 0.726
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 85.0,
+        "score": 82.4,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 15.6,
+        "score": 16.0,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 49.2,
+        "score": 50.2,
         "rating": "neutral"
       }
     },
@@ -99,7 +99,7 @@
       51.7,
       52.4,
       50.7,
-      49.0
+      48.7
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.81
+          15.64
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-29",
-          49.0
+          48.7
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7382.93,
+      "value": 7390.19,
       "prev": 7418.97,
-      "changePct": -0.49,
+      "changePct": -0.39,
       "date": "2026-12-29",
-      "sma200": 7398.82,
+      "sma200": 7398.85,
       "below200": true
     },
     "move": {
-      "value": 89.1,
+      "value": 89.17,
       "prev": 88.69,
-      "changePct": 0.46,
+      "changePct": 0.54,
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3554.0,
+      "value": 3556.0,
       "prev": 3603.1,
-      "changePct": -1.36,
+      "changePct": -1.31,
       "date": "2026-12-29",
-      "sma50": 3825.96,
-      "diffPct": -7.11
+      "sma50": 3825.99,
+      "diffPct": -7.06
     },
     "oil": {
-      "value": 78.87,
+      "value": 78.88,
       "prev": 79.89,
-      "changePct": -1.28,
+      "changePct": -1.26,
       "date": "2026-12-29",
       "avg1y": 84.64
     },
     "bitcoin": {
-      "value": 47782.73,
+      "value": 47855.56,
       "prev": 48965.03,
-      "changePct": -2.41,
+      "changePct": -2.27,
       "date": "2026-12-29",
-      "pct7d": -0.42,
-      "pct30d": -20.31
+      "pct7d": -0.27,
+      "pct30d": -20.19
     },
     "goldOil": {
       "avg1y": 53.63
@@ -5939,19 +5939,19 @@
         [
           "1 Woche",
           1.5,
-          1.3,
+          1.2,
           0.3
         ],
         [
           "seit Tief 25.11.",
           10.0,
-          5.9,
+          5.8,
           3.9
         ],
         [
           "2026",
           17.4,
-          7.1,
+          7.0,
           9.7
         ]
       ]
@@ -5959,15 +5959,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 265.92,
+      "price": 266.33,
       "sma50": 272.11,
-      "diffPct": -2.27,
+      "diffPct": -2.13,
       "red": true
     },
     "breadth": {
-      "price": 216.96,
+      "price": 217.21,
       "sma50": 216.58,
-      "diffPct": 0.17,
+      "diffPct": 0.29,
       "red": false
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47786.42,
-      "sma20": 47056.97,
-      "diffPct": 1.55,
+      "price": 47855.56,
+      "sma20": 47060.42,
+      "diffPct": 1.69,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-29",
-          47786.0,
-          47057.0
+          47856.0,
+          47060.0
         ]
       ]
     }
@@ -7826,14 +7826,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 49.0,
+      "value": 48.7,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 15.76,
-      "vix3m": 18.51,
-      "limit": 17.58,
+      "vix": 15.62,
+      "vix3m": 18.41,
+      "limit": 17.49,
       "green": true,
       "chart": [
         [
@@ -8842,7 +8842,7 @@
         ],
         [
           "2026-12-29",
-          0.851
+          0.848
         ]
       ]
     },
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-29",
-    "price": 7382.99,
+    "price": 7390.17,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -5.58,
-    "sma200": 7398.82,
+    "drawdownPct": -5.48,
+    "sma200": 7398.85,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-29",
-        7383.0,
+        7390.0,
         7399.0
       ]
     ]
@@ -15877,17 +15877,17 @@
     },
     {
       "topic": "aktien",
-      "published": "29.12. 18:27",
-      "source": "Bloomberg.com",
-      "title": "Stocks Churn, Bonds Fall in Run-Up to Fed Minutes: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "29.12. 15:59",
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq trade flat; 10-year Treasury yield tops 5%",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlpidU9vZTQxUk1hcEduYzJhNnNTaVJJb1Z5MU9pNEhpZ1QwMzdMVE91OXVSM3I5cGtWVkZRWUo4dU1zcjhseHcxYThWNktIaWpZT3phcURkV3h4MGRNRmxkb1RJUnJSWDdWYktmNFd2THZCNEFCWG10Q1Qyc25nRndlSmxWN2pPWkVIRmJQN2RDaU9xeV90NXhtazI2NkFwZG9Zdk5OS3BfcFox0gGyAUFVX3lxTE5XNU9IVHZucE9nblpoSC1qZ1JyR21laXF1V0lvY0tzWjZaVG9LUXNibTZIYnJQYzdDZ3dXN3Y5SkwxUWJHcFVqMTgzQURuQU9lNGZ6QUdVTEpEV3d6QW5OZi01XzRqcnVtZm5KUFRKMlRfZjFzNE56djhFYzI1cE1KcUM4M3haNWQ3WDFfSURMQkxLZHR5NDB2aldETTkxYTJsVnRhLVBQNmJkUUZFaTU1RWc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "29.12. 14:38",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today: Major Index Futures Tick Lower After Losing Ground to Start the Week; Chip Stocks Fall",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWE0wZkgtWk1UcEtSZ1hHNnVfaEo3cHQ0SU96cW1oTnA3NmRHZk9MYi04eXNrQUhLRVFZcGZtSHZsQXRxM1hOcnAzbUxBWklzU25EN1pOQnZnbnhIX0JmMUwxVTdTam16dVR4d0F3Q0VZWkc2clN1MFRXWF9FZi1rZ2hwRkVrTmhCaEp3VVNlcnFRcW90OFN3UThoRQ?oc=5"
     },
     {
       "topic": "aktien",
@@ -15898,10 +15898,17 @@
     },
     {
       "topic": "aktien",
-      "published": "29.12. 11:50",
+      "published": "29.12. 12:01",
       "source": "Barron's",
       "title": "Flex Spinoff to Join S&P 500 as IonQ Enters Midcap Index",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWWhCZVF6RHNKVGxqR1RVUHp6N3ljeE1FTjhiZDVfUUtzWHl3S1Q4N2FOWWZsNC1FbG1na0I1VUdMdGI3YXVLZkpwQ2dSTFRlVW5jaFpLLXlUUFZscXdMZTkteGY0UW9vU1JCS0lUV1hEdVA3Qko3MlVXSHhpTU9mX3NraXk?oc=5"
+    },
+    {
+      "topic": "breite",
+      "published": "29.12. 20:41",
+      "source": "MarketWatch",
+      "title": "Dow and S&P 500 are on track for their first ‘death crosses’ since April 2025",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdqWVZ1Z3dsaVZpREhZRDZWc1dJRjIyYWQyZ3FfZDQ0blA4TFdfM2dBWFZuTTNlNGlTZ1VLS3czQ1BQV2RDUkZEWkZKVWZieVFKcUtuVzV1RmJIQ0F5ZV9wbXNKdmdPSXZBNDJSWWppeXpKdUp4ZXk3SXlTNEZ1aVBlQ3R1OGtkNktHZW1xa3F6bzRRRkFMUXhSaFFRbFB3TnFwQ0hBQjRwMl80MkNoM3ltRko1cDl2TGc?oc=5"
     },
     {
       "topic": "zinsen",
