@@ -213,10 +213,12 @@ function rkField(t) {
   });
 }
 
-// Liste: bester Lauf der letzten 5 Handelstage zuoberst, Verkaufte am Schluss
-function rkSorted(t) {
-  const week = Object.fromEntries(rkField(t).map((p) => [p.key, Math.round(p.y * 10) / 10])), rank = (s) => s.sold ? -Infinity : week[s.key];
-  return t.list.map((s) => ({ ...s, week: s.sold ? null : week[s.key] })).sort((a, b) => rank(b) === rank(a) ? 0 : rank(b) - rank(a));
+// Liste: Lauf der letzten 5 Handelstage, gewichtet mit den Ausschlägen (Quotient aus dem Fenster). Ein Plus wird geteilt, ein Minus malgenommen:
+// Unruhe kostet so in beiden Fällen Punkte. Verkaufte am Schluss
+const rkScore = (run, ratio) => { const q = Math.max(ratio || 1, 0.5); return Math.round((run >= 0 ? run / q : run * q) * 10) / 10; };
+function rkSorted(t, stocks = {}, etf = {}) {
+  const pts = Object.fromEntries(rkField(t).map((p) => [p.key, rkScore(p.y, stocks[p.key] && rkSwing(stocks[p.key].growth, etf)?.ratio)])), rank = (s) => s.sold ? -Infinity : pts[s.key];
+  return t.list.map((s) => ({ ...s, score: s.sold ? null : pts[s.key] })).sort((a, b) => rank(b) === rank(a) ? 0 : rank(b) - rank(a));
 }
 
 // Breite eines Namens in der Schrift des Quadranten, ohne Browser (Tests) geschätzt
@@ -288,9 +290,9 @@ function rkTestHtml(model) {
     <div class="rk__tabs pranges">${RK_VIEWS.map(([k, label]) => `<button type="button" data-rk-view="${k}" aria-pressed="${k === rkUi.view}">${label}</button>`).join("")}</div>
     <div class="rk__frame" data-view="${rkUi.view}">${quad ? rkQuad(field, rkUi.stock) : rkChart(lines)}
     <p class="rk__legend num">${quad ? "<span>← hinter dem ETF</span><span>vor dem ETF →</span>" : [lines[1], lines[0], ...lines.slice(2)].map((l) => `<span><i style="background:${l.color}"></i>${l.name} ${last(l.rows)}</span>`).join("")}</p></div>
-    ${quad ? "" : `<div class="rk__list num">${rkSorted(t).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${trend(s).level}"></i><b>${esc(s.name)}</b><em data-dir="${s.week > 0 ? "up" : s.week < 0 ? "dn" : ""}">${s.sold ? "verkauft" : `${rkNum(s.week)} %`}</em></button>`).join("")}</div>`}
+    ${quad ? "" : `<div class="rk__list num">${rkSorted(t, rkData.stocks, rkData.etf).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${trend(s).level}"></i><b>${esc(s.name)}</b><em data-dir="${s.score > 0 ? "up" : s.score < 0 ? "dn" : ""}">${s.sold ? "verkauft" : rkNum(s.score)}</em></button>`).join("")}</div>`}
     <div class="rk__now">${pick ? `<p><strong data-dir="${now.level}">${now.word}</strong>${now.text ? `, ${now.text}` : ""}</p>${news ? `<a href="${esc(news.link)}" target="_blank" rel="noopener" lang="en">${Number(news.datum.slice(8))}.${Number(news.datum.slice(5, 7))}. ${esc(news.titel)}</a>` : ""}`
-      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt gelb: macht Pause. Antippen: letzte 4 Wochen.</p>" : "<p>Zahl: Lauf zum ETF, letzte 5 Börsentage. Punkt: Trend.</p><p>Aktie antippen, dann ihre Linie: letzte 4 Wochen.</p>"}</div></section>`;
+      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt gelb: macht Pause. Antippen: letzte 4 Wochen.</p>" : "<p>Punkte: Lauf über 5 Tage, Ausschläge kosten Punkte.</p><p>Aktie antippen, dann ihre Linie: letzte 4 Wochen.</p>"}</div></section>`;
 }
 
 function raketenPage(model, fitted) {
@@ -322,8 +324,8 @@ function rkSwing(growth, etf) {
   return { days, own, line: line(growth), etf: line(etf), avg: size(own), ref, ratio, word: calm[1], level: calm[2], fall, plus: own.filter((x) => x > 0).length, best: Math.max(...own), worst: Math.min(...own) };
 }
 
-function rkSwingSvg(s, color, low) {   // low: niedriger Bildschirm, alles etwas flacher
-  const W = 360, L = 46, R = 4, T = 8, H1 = low ? 116 : 190, T2 = H1 + 36, H2 = low ? 66 : 110, H = T2 + H2 + 28, n = s.days.length - 1, all = [...s.line, ...s.etf], lo = Math.min(-1, ...all), hi = Math.max(1, ...all);
+function rkSwingSvg(s, color, H = 372) {   // H: Höhe, damit das Fenster genau so hoch wird wie die Kachel
+  const W = 360, L = 46, R = 4, T = 8, H1 = Math.round((H - 64) * 0.63), T2 = H1 + 36, H2 = H - 28 - T2, n = s.days.length - 1, all = [...s.line, ...s.etf], lo = Math.min(-1, ...all), hi = Math.max(1, ...all);
   const step = [1, 2, 5, 10, 20, 50, 100].find((x) => (hi - lo) / x <= 5) || 200, min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step;
   const slot = (W - L - R) / n, x = (i) => L + i * slot, y = (v) => T + (max - v) / (max - min) * H1, mid = T2 + H2 / 2, len = (v) => Math.min(Math.abs(v), RK_BAR) / RK_BAR * H2 / 2;
   const pts = (rows, from = 0) => rows.map((v, i) => `${x(i + from).toFixed(1)},${y(v).toFixed(1)}`).join(" "), date = (d) => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}.`;
@@ -340,7 +342,8 @@ function rkSwingSvg(s, color, low) {   // low: niedriger Bildschirm, alles etwas
     <text x="${L}" y="${H - 1}">${date(s.days[0])}</text><text x="${W - R}" y="${H - 1}" text-anchor="end">${date(s.days.at(-1))}</text></svg>`;
 }
 
-function rkOpen(key) {
+let rkWin = "";   // welche Kurve das Fenster zeigt
+function rkOpen(key, h = 372) {
   const t = rkTest(rkData.stocks, rkData.etf), sheet = $("chartSheet"), stock = rkData.stocks[key];
   if (!t || !sheet) return;
   const name = stock?.name || (key === "etf" ? "Welt-ETF" : "Korb"), growth = stock?.growth || (key === "etf" ? rkData.etf : Object.fromEntries(t.days.map((d, i) => [d, t.basket[i]])));
@@ -351,12 +354,23 @@ function rkOpen(key) {
   sheet.innerHTML = `<div class="sheet__box rk__win" role="dialog" aria-modal="true" aria-label="${esc(name)}, letzte ${s.own.length} Börsentage">
     <div class="sheet__head"><span>${esc(name)} ${rkNum(s.line.at(-1))} % · letzte ${s.own.length} Börsentage</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
     <div class="rk__ratio num" data-level="${s.level}"><b>${s.ratio.toFixed(1)}×</b><p><strong>${key === "etf" ? "Massstab" : s.word}</strong> Ausschläge pro Tag im Schnitt ${s.avg.toFixed(1)} %, beim Welt-ETF ${s.ref.toFixed(1)} %.</p></div>
-    ${rkSwingSvg(s, color, innerHeight < 720)}
+    ${rkSwingSvg(s, color, h)}
     <p class="rk__legend num"><span><i style="background:${color}"></i>${esc(name)}</span>${key === "etf" ? "" : `<span><i style="background:${RK_LINE.etf}"></i>Welt-ETF ${rkNum(s.etf.at(-1))} %</span>`}<span><i style="background:var(--red)"></i>Rückschlag</span></p>
     <div class="rk__facts num">${fact("Max. Rückschlag", `${rkNum(s.fall.pct)} %`)}${fact("Tage im Plus", `${s.plus} von ${s.own.length}`)}${fact("Stärkster Tag", `${rkNum(s.best)} %`)}${fact("Schwächster Tag", `${rkNum(s.worst)} %`)}</div>
     <p class="rk__note">Balken: Veränderung pro Tag. Gestrichelt: üblicher ETF-Tag.</p></div>`;
   sheet.hidden = false;
   document.body.style.overflow = "hidden";
+  rkWin = key;
+  // Fenster deckt die Kachel genau ab, der Chart füllt die Höhe
+  const card = document.querySelector("#raketenSheet .rk--top"), box = sheet.firstElementChild;
+  if (!card) return;
+  if (scrollY) scrollTo(0, 0);
+  const r = card.getBoundingClientRect();
+  box.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  if (h !== 372) return;
+  const at = box.getBoundingClientRect(), end = box.lastElementChild.getBoundingClientRect(), chart = box.querySelector("svg").getBoundingClientRect();
+  const want = Math.round(Math.max(200, (chart.height + at.top + r.height - 12 - end.bottom) * 360 / chart.width));
+  if (want !== 372) rkOpen(key, want);
 }
 
 // Tipp auf eine Kurve im Verlauf: nächste Linie im Umkreis eines Fingers
@@ -390,3 +404,5 @@ $("raketenSheet")?.addEventListener("click", (ev) => {
   raketenPage(rkModel);
   if (kind) document.querySelector(`[data-rk-${kind}="${value}"]`)?.focus({ preventScroll: true });
 });
+// Neue Fenstergrösse am PC oder Handy gedreht: offenes Fenster wieder genau über die Kachel legen
+addEventListener("resize", () => { const sheet = $("chartSheet"); if (rkWin && sheet && !sheet.hidden && sheet.dataset.kind === "raketen") rkOpen(rkWin); });
