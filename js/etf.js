@@ -41,12 +41,6 @@ function etfPhase(m, rows) {   // Trendphase des ETF, Beginn am Wendepunkt (glei
   const ph = m.etfs?.world?.phase;
   return ph?.code in MPHASE && rows.length ? { ...phaseView({ ...ph, chart: rows }), chart: rows } : null;
 }
-function crashMarks(ph, rows, x, y, right, avoid = [], block = [], link = false) {   // rotes Warndreieck für jeden Abwärtstrend, wie im Chart der Marktphase
-  if (!ph) return "";
-  const segs = [];
-  rows.forEach((r, i) => { const code = phaseAt(ph, r[0]) || ""; if (segs.at(-1)?.code === code) segs.at(-1).b = i; else segs.push({ code, a: i, b: i }); });
-  return redMarks(segs, rows, x, y, 18, right, ph.chart, avoid, block, 1.2, link);
-}
 function etfRows(m) {   // langer Verlauf bis zum Beginn der Tageswerte, danach diese
   const long = longCharts?.world || [], avg = Object.fromEntries(long.map((r) => [r[0], r[2]]));
   const cur = (m.etfs?.world?.chart || []).map((r) => isNum(r[2]) ? r : [r[0], r[1], avg[r[0]] ?? null]);   // 200-Tage-Linie auch am Anfang
@@ -186,7 +180,6 @@ function etfZoom(model) {
   if (!longCharts && etfUi.range > 365) loadLongCharts()?.then(() => { if (longCharts && etfZoomOpen()) etfZoom(model); });
 }
 const etfZoomOpen = () => !$("chartSheet").hidden && $("chartSheet").dataset.kind === "etf";
-addEventListener("resize", () => { if (model && etfZoomOpen()) etfZoom(model); });   // Handy gedreht
 function etfPage(model) {
   const e = $("etfSheet"), m = model.raw, w = m.etfs?.world || {}, price = w.price, chg = rd(w.changePct, 1), rows = etfRows(m), buys = etfLs.get(), s = buys.length && isNum(price) ? etfSum(buys, price) : null;
   const pts = buys.length ? buys : etfShared, guest = !buys.length && pts.length > 0;   // guest: fremdes Gerät, nur Punkte ohne Beträge
@@ -303,4 +296,3 @@ document.addEventListener("submit", (ev) => {
   if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
   etfPage(model); etfUi.note = "";
 });
-etfLoadShared();

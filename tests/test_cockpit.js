@@ -54,7 +54,13 @@ for (const fearGreed of [10, 24, 29, 35, 44, 50, 60, 80]) for (const vix of [15,
 const models = all.map((o) => [o, C.buildModel(market(o))]);
 const none = (cond) => { const hit = models.find(([o, m]) => cond(m, o)); return hit ? JSON.stringify(hit[0]) : ""; };
 
-test("Aufteilung: vier Dateien in fester Reihenfolge, app zuletzt", () => expect(FILES.join(), "js/logik.js,js/gemini.js,js/etf.js,js/app.js"));
+test("Aufteilung: feste Reihenfolge, app zuletzt", () => expect(FILES.join(), "js/logik.js,js/gemini.js,js/charts.js,js/etf.js,js/markt.js,js/app.js"));
+// Trennung der Seiten (29.12.2026): Eine Seite nutzt nie Code einer anderen Seite, die gemeinsamen Bausteine kennen keine Seite. Neue Seite: hier eintragen.
+const PAGE_FILES = ["js/etf.js", "js/markt.js"];
+const namesOf = (f) => [...read(f).matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((m) => m[1] || m[2]).filter((n) => n.length > 2);   // kurze Namen kommen auch als lokale Variablen vor
+const usesOf = (f, g) => { const code = read(f).replace(/^\s*\/\/.*$|\s\/\/\s.*$/gm, ""); return namesOf(g).filter((n) => new RegExp(`(?<![\\w.$"'-])${n}(?![\\w"':-])`).test(code)); };
+for (const g of PAGE_FILES) for (const f of ["js/charts.js", ...PAGE_FILES]) if (f !== g)
+  test(`Trennung: ${f} nutzt nichts aus ${g}`, () => usesOf(f, g).join(", "));
 test("Aufteilung: alle Dateien tragen die Version der Seite", () => { const v = page.match(/APP_VERSION = "([^"]*)"/)[1].replace(" | ", "_").replace(":", "");
   return expect([...new Set([...page.matchAll(/(?:css|js)\/[\w-]+\.(?:css|js)\?v=([^"]*)/g)].map((m) => m[1]))].join(), v); });
 test("Aufteilung: Logik zeichnet nichts", () => /document\.(?!createElement)|innerHTML/.exec(read("js/logik.js").replace(/^const \$ = .*$/m, ""))?.[0] || "");

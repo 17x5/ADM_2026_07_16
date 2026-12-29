@@ -38,8 +38,10 @@ Browser  →  index.html + data/*.json
 | `css/cockpit.css` | Design |
 | `js/logik.js` | Rules and calculations, no drawing |
 | `js/gemini.js` | Gemini requests and answer checks |
+| `js/charts.js` | Shared by all pages: colors, icons, charts |
 | `js/etf.js` | ETF page and purchases |
-| `js/app.js` | Market page, charts, tabs, events, start |
+| `js/markt.js` | Market page: smileys, indicators, market phase |
+| `js/app.js` | Frame for all pages: header, page turning, tabs, events, start |
 | `scripts/update_market.py` | Fetches and calculates all market data |
 | `scripts/notify.py` | Push messages |
 | `scripts/release.py` | Backup and version stamp before each upload |

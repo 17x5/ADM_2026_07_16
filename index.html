@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-28 | 10:47";
+<script>const APP_VERSION = "2026-12-29 | 08:37";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -19,7 +19,7 @@ function ladeFehler() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="css/cockpit.css?v=2026-12-28_1047"></head>
+<link rel="stylesheet" href="css/cockpit.css?v=2026-12-29_0837"></head>
 <body>
 <main class="app">
 
@@ -83,10 +83,12 @@ function ladeFehler() {
 
 <div class="sheet" id="chartSheet" hidden></div>
 
-<!-- Reihenfolge zählt: logik, gemini, etf, app -->
-<script src="js/logik.js?v=2026-12-28_1047" onerror="ladeFehler()"></script>
-<script src="js/gemini.js?v=2026-12-28_1047" onerror="ladeFehler()"></script>
-<script src="js/etf.js?v=2026-12-28_1047" onerror="ladeFehler()"></script>
-<script src="js/app.js?v=2026-12-28_1047" onerror="ladeFehler()"></script>
+<!-- Reihenfolge zählt: logik, gemini, charts (gemeinsam), dann je Seite eine Datei, app zuletzt -->
+<script src="js/logik.js?v=2026-12-29_0837" onerror="ladeFehler()"></script>
+<script src="js/gemini.js?v=2026-12-29_0837" onerror="ladeFehler()"></script>
+<script src="js/charts.js?v=2026-12-29_0837" onerror="ladeFehler()"></script>
+<script src="js/etf.js?v=2026-12-29_0837" onerror="ladeFehler()"></script>
+<script src="js/markt.js?v=2026-12-29_0837" onerror="ladeFehler()"></script>
+<script src="js/app.js?v=2026-12-29_0837" onerror="ladeFehler()"></script>
 </body>
 </html>

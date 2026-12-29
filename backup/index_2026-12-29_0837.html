@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-27 | 22:01";
+<script>const APP_VERSION = "2026-12-28 | 10:47";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -120,8 +120,9 @@ button:disabled { cursor: default; }
 .deck__key { width: 24px; height: 24px; border: none; border-radius: 5px; padding: 0; background: #46505C; color: var(--text);   /* hell genug, dass man die Tasten als Tasten erkennt */
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
-.deck__key[aria-pressed="true"] { background: var(--card); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
-.deck__key[data-mode="off"][aria-pressed="true"]  { color: var(--red); }   /* Stopp gedrückt = rot, wie beim Tape-Rekorder */
+/* Aktive Taste (28.12.2026): bleibt als Taste erkennbar, getönt mit farbigem Rand. Gilt für Gemini-Tasten, Chart-Merkmale und Zeiträume */
+.deck__key[aria-pressed="true"], .pranges button[aria-pressed="true"] { --on: var(--green); background: color-mix(in srgb, var(--on) 30%, var(--card)); box-shadow: 0 2px 0 #000, inset 0 0 0 1.5px var(--on); }
+.deck__key[data-mode="off"][aria-pressed="true"]  { --on: var(--red); color: var(--red-text); }   /* Stopp gedrückt = rot, wie beim Tape-Rekorder */
 .deck__key[data-mode="once"][aria-pressed="true"] { color: var(--green-text); }
 .deck__key[data-mode="on"][aria-pressed="true"]   { color: var(--green-text); }
 .deck__key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -150,7 +151,7 @@ button:disabled { cursor: default; }
 .pranges { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 0; }
 .pranges button { font-size: 12px; font-weight: 700; min-width: 44px; min-height: 28px; padding: 2px 10px; border-radius: 5px; border: 0; background: #46505C; color: var(--text);
   box-shadow: 0 2px 0 #000, inset 0 1px 0 #626D7B; transition: transform 0.08s, box-shadow 0.08s, background 0.08s; }
-.pranges button[aria-pressed="true"] { background: var(--card); color: var(--green-text); transform: translateY(1px); box-shadow: inset 0 2px 3px #000; }
+.pranges button[aria-pressed="true"] { color: #A9E2B1; }
 .sheet .pranges { padding: 0; margin-left: auto; margin-right: 4px; }
 .sheet .block h3 { font-size: 13px; margin: 0; color: var(--muted); }
 .odds { display: flex; height: 22px; border-radius: 5px; overflow: hidden; gap: 2px; }
@@ -399,7 +400,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .eodds { display: block; width: 100%; font: inherit; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; text-align: left; }
 .oarrow { width: 15px !important; height: 15px !important; flex: none; } .oline { display: flex; align-items: center; gap: 8px; }
 .eflash { animation: eflash 1.6s ease-out; } @keyframes eflash { 0%, 40% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } }
-.ename { white-space: nowrap; } .ecards .eviews button { white-space: nowrap; padding-left: 1px; padding-right: 1px; font-size: 13px; } .ecards .eviews button[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; } .ecards .legend { font-size: 13px; }
+.ename { white-space: nowrap; } .ecards .eviews button { white-space: nowrap; padding-left: 1px; padding-right: 1px; font-size: 13px; } .ecards .eviews button[aria-pressed="false"] { color: var(--muted); } .ecards .legend { font-size: 13px; }
 .ecards td button { font: inherit; color: var(--accent); background: none; border: 0; padding: 8px 8px 8px 0; min-height: 36px; } .ecards details p { margin-top: 8px; } .ecards details .ebtns { margin-top: 10px; }
 .ecards small a { color: var(--accent); } .elink { background: none; border: 0; padding: 12px 0; text-align: center; font: inherit; font-size: 14px; color: var(--accent); text-decoration: none; }
 .ebtns .edel { grid-column: 1 / 3; border-color: var(--red) !important; color: var(--red-text) !important; }
@@ -428,7 +429,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .eodds { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; } .eodds b { font-size: 13px; white-space: nowrap; } .eodds .odds { flex: 1; height: 22px; } .eodds i { font-style: normal; font-size: 18px; line-height: 1; color: var(--accent); }
 .eact { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 42px; box-sizing: border-box; padding: 5px 10px; font: inherit; text-align: left; color: var(--text); background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; }
 .eact b { font-size: 14px; white-space: nowrap; margin-right: auto; } .eact i { font-style: normal; font-size: 18px; line-height: 1; color: var(--accent); } .eact span { font-size: 12.5px; line-height: 1.3; text-align: right; color: var(--text-2); } .eact[data-buy] { border-color: var(--green); background: var(--green); color: #fff; } .eact[data-buy] span { color: #fff; }
-.ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; } .efacts { font-size: 13px; color: var(--text-2); text-align: center; }
+.ecards .pranges { padding-top: 0; } .ecards .pranges button { min-height: 32px; }
 .eblock h3 { display: flex; justify-content: space-between; align-items: baseline; } .eblock h3 small { font-weight: 400; font-size: 12px; color: var(--muted); } .eblock p { font-size: 14px; margin-top: 6px; } .eblock table { margin-top: 4px; } .ecards .eblock td, .ecards .eblock th { padding: 3px 0; }
 .ecards details .eadd { min-height: 38px; margin-bottom: 6px; } .ecards .elink { padding: 6px 0; font-size: 13px; }
 
@@ -441,6 +442,14 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
   .pcnav:hover { border-color: var(--accent); }
   @media (max-width: 592px) { .app { padding-left: 50px; padding-right: 50px; } }   /* schmales Fenster: Platz für die Pfeile */
 }
+/* ETF-Seite: fünf Zeiträume in einer Reihe, Chart antippen vergrössert */
+#etfRange { grid-template-columns: repeat(5, minmax(0, 1fr)); } #etfRange button { min-width: 0; padding: 2px 4px; }
+#etfChart { cursor: zoom-in; }
+.zoom { position: absolute; left: 0; top: 0; background: var(--card); padding: 6px 12px; box-sizing: border-box; display: flex; flex-direction: column; }
+.zoom[data-turn] { transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
+.zoom__head { display: flex; align-items: center; gap: 12px; height: 44px; flex: none; } .zoom__head .sheet__close { margin-right: 0; }
+.zoom > svg { flex: 1; min-height: 0; }
+#etfSheet .isheet__head + .ecards { padding-top: 4px; }
 </style></head>
 <body>
 <main class="app">
@@ -1680,6 +1689,15 @@ const ETF_NAME = ["Vanguard FTSE All-World", "IE00BK5BQT80"];
 // [steigt > +5 %, seitwärts, fällt < −5 % nach 3 Monaten], höher nach 12 Monaten in %
 const ETF_ODDS = { aufwaerts: [[33, 53, 14], 69], ruecksetzer: [[30, 54, 16], 63], abwaerts: [[39, 33, 28], 57], erholung: [[35, 49, 16], 80], alle: [[34, 50, 16], 71] };
 const ETF_LAYERS = [["buys", "Käufe"], ["trend", "200-Tage"], ["high", "Hoch"], ["crash", "Crashs"]];   // ein- und ausblendbar (27.12.2026)
+const ETF_RANGES = [["1 M", 31], ["6 M", 182], ["1 J", 365], ["3 J", 1095], ["10 J", 3653]];
+// Geteilte Punkte für fremde Geräte: nur Datum, Art und Kurs, nie Stück oder Beträge. t: "k" = Kauf, "v" = Verkauf
+let etfShared = [];
+function etfPoints(v) {
+  return (Array.isArray(v) ? v : []).filter((b) => b && /^\d{4}-\d\d-\d\d$/.test(b.d) && b.p > 0 && ["k", "v"].includes(b.t)).map((b) => ({ d: b.d, p: Number(b.p), t: b.t })).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+}
+function etfLoadShared() {
+  return fetch(`data/trades.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : []).then((j) => { etfShared = etfPoints(j); if (model && etfShared.length && !etfUi.form) etfPage(model); }).catch(() => {});
+}
 const etfUi = { show: etfShow(), form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
 function etfShow(set) {   // sichtbare Ebenen, in diesem Browser gemerkt
   const all = Object.fromEntries(ETF_LAYERS.map(([k]) => [k, true]));
@@ -1702,11 +1720,11 @@ function etfPhase(m, rows) {   // Trendphase des ETF, Beginn am Wendepunkt (glei
   const ph = m.etfs?.world?.phase;
   return ph?.code in MPHASE && rows.length ? { ...phaseView({ ...ph, chart: rows }), chart: rows } : null;
 }
-function crashMarks(ph, rows, x, y, right, avoid = [], block = []) {   // rotes Warndreieck für jeden Abwärtstrend, wie im Chart der Marktphase
+function crashMarks(ph, rows, x, y, right, avoid = [], block = [], link = false) {   // rotes Warndreieck für jeden Abwärtstrend, wie im Chart der Marktphase
   if (!ph) return "";
   const segs = [];
   rows.forEach((r, i) => { const code = phaseAt(ph, r[0]) || ""; if (segs.at(-1)?.code === code) segs.at(-1).b = i; else segs.push({ code, a: i, b: i }); });
-  return redMarks(segs, rows, x, y, 18, right, ph.chart, avoid, block, 1.2);
+  return redMarks(segs, rows, x, y, 18, right, ph.chart, avoid, block, 1.2, link);
 }
 function etfRows(m) {   // langer Verlauf bis zum Beginn der Tageswerte, danach diese
   const long = longCharts?.world || [], avg = Object.fromEntries(long.map((r) => [r[0], r[2]]));
@@ -1763,37 +1781,41 @@ function spread(labels, fixed, gap) {
   p = fixed; for (const l of dn) p = l.at = Math.max(l.y, p + gap);
   return labels;
 }
+// Kauf = Ring mit Plus, Verkauf = gelber Ring mit Minus
+const tradeMark = (x, y, sell) => { const c = sell ? "var(--yellow)" : "var(--text)";
+  return `<g stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="6" fill="var(--card-inset)"/><path d="M${x - 3} ${y}h6${sell ? "" : `M${x} ${y - 3}v6`}" fill="none"/></g>`; };
 let etfH = 300;   // Höhe des ETF-Charts, passt sich dem Bildschirm an
-function etfChart(rows, buys, avg, ph, high) {   // ein Chart, Ebenen nach etfUi.show
-  const on = etfUi.show, W = 280, H = etfH, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
+function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart, Ebenen nach etfUi.show
+  const on = etfUi.show, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  if (!on.buys) { avg = null; buys = []; }
+  if (rows.length < 8) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  // Massstab gilt immer für alle Ebenen, auch ausgeblendete: beim Ein- und Ausblenden springt die Kurve nicht (28.12.2026)
   const PT = buys.length && buys[0].d >= rows[0][0] ? 30 : 14;   // oben Platz für das Fähnchen
+  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(avg, high, isNum(high) ? high * 0.9 : null).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
+  if (!on.buys) { avg = null; buys = []; }
   const top = on.high && isNum(high) ? high : null, trend = on.trend && rows.some((r) => isNum(r[2]));
-  const vals = rows.flatMap((r) => [r[1], trend ? r[2] : null]).concat(avg, top, top && top * 0.9).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
   const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), R = W - PR, X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (R - PL), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
   const at = (a) => a.map(([px, v]) => `${px.toFixed(1)},${Y(v).toFixed(1)}`).join(" "), last = rows.at(-1)[1], ly = Y(last);
-  const years = etfUi.range > 400, decade = etfUi.range > 2000, mm = (r) => r[0].slice(5, 7);
-  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
-    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
+  const years = etfUi.range > 400, decade = etfUi.range > 2000, month = etfUi.range < 60, mm = (r) => r[0].slice(5, 7), wk = (r) => Math.floor((Date.parse(r[0]) / 864e5 + 3) / 7);
+  const ticks = rows.filter((r, i) => i && (years ? r[0].slice(0, 4) !== rows[i - 1][0].slice(0, 4) && (!decade || Number(r[0].slice(0, 4)) % 2 === 0) : month ? wk(r) !== wk(rows[i - 1]) : mm(r) !== mm(rows[i - 1]) && (etfUi.range < 200 ? Number(mm(r)) % 2 === 1 : ["01", "04", "07", "10"].includes(mm(r)))) && X(r[0]) < R - 14 && X(r[0]) > 14)
+    .map((r) => `<line x1="${X(r[0])}" x2="${X(r[0])}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/><text x="${X(r[0])}" y="${H - 6}" font-size="12.5" fill="var(--muted)" text-anchor="middle">${years ? r[0].slice(0, 4) : month ? `${Number(r[0].slice(8))}.${Number(mm(r))}.` : MONTHS[Number(mm(r)) - 1]}</text>`).join("");
   const line = (v, col, dash, w = 1.3) => `<line x1="${PL}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
   const curve = `<polyline points="${at(rows.map((r) => [X(r[0]), r[1]]))}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
-  const tone = !trend ? "" : twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
-    return `<polygon points="${up} ${at([...s.pts].reverse().map((q) => [q[0], q[2]]))}" fill="${col}" opacity=".2"/><polyline points="${up}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linejoin="round"/>`; }).join("")
-    + `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+  const tone = twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
+    return `${trend ? `<polygon points="${up} ${at([...s.pts].reverse().map((q) => [q[0], q[2]]))}" fill="${col}" opacity=".2"/>` : ""}<polyline points="${up}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linejoin="round"/>`; }).join("")
+    + (trend ? `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/>` : "");
   const b0 = buys[0]; let flag = "", block = [];
   if (b0 && b0.d >= rows[0][0]) {   // Fähnchen steckt am ersten Kauf; Wimpel nach links, wenn rechts der Platz fehlt
     const fx = X(b0.d), fy = Y(b0.p), left = fx > R - 78, s = left ? -1 : 1;
     const ft = Math.max(4, Math.min(fy - 38, ...rows.filter((r) => Math.abs(X(r[0]) - fx) < 76 && (left ? X(r[0]) <= fx : X(r[0]) >= fx)).map((r) => Y(r[1]) - 30), ...(top && Math.abs(Y(top) - fy) < 60 ? [Y(top) - 26] : [])));
     block = [{ l: Math.min(fx, fx + s * 74), r: Math.max(fx, fx + s * 74), t: ft - 2, b: ft + 23 }];
-    flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text><circle cx="${fx}" cy="${fy}" r="3.6" fill="var(--text)"/>`;
+    flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text>${tradeMark(fx, fy, false)}`;
   }
   const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
-    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block) : ""}${flag}${(years ? [] : buys.slice(1)).filter((b) => b.d >= rows[0][0]).map((b) => `<circle cx="${X(b.d)}" cy="${Y(b.p)}" r="4.5" fill="var(--card-inset)" stroke="var(--text)" stroke-width="2"/>`).join("")}
-    <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${trend && isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
+    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block, W > 280) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
+    <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
 // Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich
 function oddsWord(o, all) {   // Schlüssel für Pfeil und Text
@@ -1828,31 +1850,47 @@ function etfForm(hit, addBtn) {
     : addBtn}
   ${etfUi.note ? `<p class="elegend" role="status">${esc(etfUi.note)}</p>` : ""}`;
 }
+const etfRangeButtons = () => ETF_RANGES.map(([l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("");
+// ETF-Chart bildschirmfüllend. Hochformat: um 90° gedreht, damit die ganze Bildschirmhöhe zur Zeitachse wird.
+// Nur bei Fingerbedienung (Handy, Tablet): am PC lässt sich der Bildschirm nicht drehen (28.12.2026)
+function etfZoom(model) {
+  const m = model.raw, w = m.etfs?.world || {}, rows = etfRows(m), buys = etfLs.get(), pts = buys.length ? buys : etfShared;
+  const sheet = $("chartSheet"), turn = innerHeight > innerWidth && matchMedia("(pointer: coarse)").matches, L = turn ? innerHeight : innerWidth, S = turn ? innerWidth : innerHeight;
+  const k = Math.max(1.15, Math.min(L / 640, 1.9)), W = Math.round((L - 24) / k), H = Math.round((S - 60) / k);
+  sheet.dataset.kind = "etf";
+  sheet.innerHTML = `<div class="zoom" ${turn ? "data-turn" : ""} style="width:${L}px;height:${S}px" role="dialog" aria-modal="true" aria-label="ETF-Chart gross">
+    <div class="zoom__head"><b>All-World</b><div class="pranges">${etfRangeButtons()}</div><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
+    ${etfChart(rows, pts, buys.length && isNum(w.price) ? etfSum(buys, w.price).avg : null, etfPhase(m, rows), w.high, W, H)}</div>`;
+  sheet.hidden = false; document.body.style.overflow = "hidden";
+  if (!longCharts && etfUi.range > 365) loadLongCharts()?.then(() => { if (longCharts && etfZoomOpen()) etfZoom(model); });
+}
+const etfZoomOpen = () => !$("chartSheet").hidden && $("chartSheet").dataset.kind === "etf";
+addEventListener("resize", () => { if (model && etfZoomOpen()) etfZoom(model); });   // Handy gedreht
 function etfPage(model) {
   const e = $("etfSheet"), m = model.raw, w = m.etfs?.world || {}, price = w.price, chg = rd(w.changePct, 1), rows = etfRows(m), buys = etfLs.get(), s = buys.length && isNum(price) ? etfSum(buys, price) : null;
+  const pts = buys.length ? buys : etfShared, guest = !buys.length && pts.length > 0;   // guest: fremdes Gerät, nur Punkte ohne Beträge
   const day = (d) => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(2, 4)}`, hit = etfUi.d ? etfPriceAt(rows, etfUi.d) : null;
   const more = (id, q, a, body) => `<details data-keep="etf-${id}"${openKeeps.has(`etf-${id}`) ? " open" : ""}><summary><b>${q}</b><span>${a}</span></summary>${body}</details>`;
   const col = (v) => `<td class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${signed(v, 1)}</td>`;
-  const on = etfUi.show, tp = rd(w.trendPct, 1), dd = rd(w.drawdownPct, 1), year = Number(zurichToday().slice(0, 4));
+  const on = etfUi.show, year = Number(zurichToday().slice(0, 4));
   const ph = etfPhase(m, rows), up = ph && PHASE_UP[ph.code], P = ph && MPHASE[ph.code], turn = w.phase?.turn;
-  const facts = [on.trend && isNum(tp) ? `200-Tage ${signed(tp, 1)}\u00a0%` : "", on.high && isNum(dd) ? `Hoch ${signed(dd, 1)}\u00a0%` : ""].filter(Boolean);
   const taxes = [year - 1, year].map((y) => etfTax(buys, y, price)).filter((x) => x.end > 0), tax = taxes.at(-1);
   const odds = ph && ETF_ODDS[ph.code], all = ETF_ODDS.alle, ow = odds && oddsWord(odds[0], all[0]), act = etfAction(currentPlan(model)), addBtn = '<button type="button" class="eadd" data-etf="add">+ Kauf eintragen</button>';
   // Rahmen schliesst direkt unter dem Chart, Details folgen darunter als eigene Kacheln (27.12.2026)
   e.innerHTML = `<div class="card etop" data-level="${model.overall}"><div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
   <div class="isheet__head"><span class="ename">${ETF_NAME[0]}<small class="ekurs num">(${ETF_NAME[1]})${isNum(price) ? `<b>${fmt(price, 2)}</b>${isNum(chg) ? `<em class="${chg > 0 ? "up" : chg < 0 ? "dn" : ""}">${arrow(chg > 0 ? "better" : chg < 0 ? "worse" : "same")}${signed(chg, 1)}\u00a0%</em>` : ""}${w.date && w.date !== zurichToday() ? `<time${w.stale ? " data-stale" : ""}>${isoToDayMonth(w.date)}</time>` : ""}` : ""}</small></span></div>
   <div class="ecards">
-  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
-  ${act.buy ? `<button type="button" class="eact" data-buy data-etf="add">` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
+  ${s ? `<div class="enow num" data-up="${s.gain >= 0}"><b>${s.gain >= 0 ? "+" : "−"}${kilo(Math.abs(s.gain))}<small>CHF</small></b><em>${signed(s.pct, 1)}\u00a0%</em><span>bezahlt ${kilo(s.paid)}<br>heute ${kilo(s.value)}</span></div>` : guest && isNum(price) ? `<div class="enow num" data-up="${price >= pts[0].p}"><b>${signed((price / pts[0].p - 1) * 100, 1)}\u00a0%</b><span>ETF seit Einstieg<br>${ddmmyy(pts[0].d)} bei ${fmt(pts[0].p, 2)}</span></div>` : `<p>Trage deine Käufe ein, dann siehst du hier, ob du im Plus oder Minus bist.</p>`}
+  ${act.buy ? `<button type="button" class="eact" data-buy ${guest ? 'data-tab="action"' : 'data-etf="add"'}>` : '<button type="button" class="eact" data-tab="action" aria-label="Zum Tab Action">'}<b>${act.text}</b><span class="num">${act.info.join("<br>")}</span>${act.buy ? "" : '<i aria-hidden="true">›</i>'}</button>
   ${odds ? `<button type="button" class="eodds" data-etf="odds" aria-label="Aussicht für 3 Monate: ${odds[0][0]} % steigt, ${odds[0][1]} % seitwärts, ${odds[0][2]} % fällt, ${ODDS_TEXT[ow][0]}. Zur Erklärung springen">${oddsArrow(ow)}<b>3\u00a0Monate</b><span class="odds">${["--green", "--neutral", "--red"].map((c, i) => `<span style="flex:${odds[0][i]};background:var(${c});color:#fff">${odds[0][i]}\u00a0%</span>`).join("")}</span><i aria-hidden="true">›</i></button>` : ""}
   <div class="pranges eviews" role="group" aria-label="Im Chart zeigen">${ETF_LAYERS.map(([k, l]) => `<button type="button" data-etf="layer" data-layer="${k}" aria-pressed="${on[k]}">${l}</button>`).join("")}</div>
-  <div id="etfChart">${etfChart(rows, buys, s?.avg, ph, w.high)}</div>
-  <div class="pranges" id="etfRange">${PHASE_RANGES.map(([, l, d]) => `<button type="button" data-etf="range" data-days="${d}" aria-pressed="${etfUi.range === d}">${l}</button>`).join("")}</div>
+  <div id="etfChart" role="button" tabindex="0" data-etf="zoom" aria-label="Chart vergrössern">${etfChart(rows, pts, s?.avg, ph, w.high)}</div>
+  <div class="pranges" id="etfRange">${etfRangeButtons()}</div>
   ${!longCharts && etfUi.range > 365 ? '<p class="elegend">Lade Verlauf…</p>' : ""}
-  ${facts.length ? `<p class="efacts">${esc(facts.join(" · "))}</p>` : ""}
   </div></div>
   <div class="ecards emore">
-  ${s ? "" : etfForm(hit, addBtn)}
+  ${s || guest ? "" : etfForm(hit, addBtn)}
+  ${guest ? `<section class="eblock"><h3><span>Käufe und Verkäufe</span></h3><table class="num"><tr><th>Datum</th><th>Art</th><th>Kurs</th><th>seither</th></tr>${pts.map((b, i) => `<tr><td>${day(b.d)}</td><td>${b.t === "v" ? "Verkauf" : i ? "Kauf" : "Einstieg"}</td><td>${fmt(b.p, 2)}</td>${isNum(price) ? col((price / b.p - 1) * 100) : "<td>–</td>"}</tr>`).join("")}</table><small>«seither» = Kursänderung in %.</small></section>` : ""}
   ${s ? `<section class="eblock"><h3><span>Gewinn und Verlust</span><small>Einstieg ${ddmmyy(buys[0].d)}</small></h3>
     <table class="num"><tr><th></th><th>Ich CHF</th><th>Ich %</th><th>ETF %</th></tr>${etfStats(buys, rows, price, w.date || zurichToday()).map(([l, r, q]) => `<tr><td>${l}</td>${r ? `<td class="${r.gain >= 0 ? "up" : "dn"}">${r.gain >= 0 ? "+" : "−"}${kilo(Math.abs(r.gain))}</td>${col(r.pct)}` : "<td>–</td><td>–</td>"}${isNum(q) ? col(q) : "<td>–</td>"}</tr>`).join("")}</table></section>` : ""}
   ${ph && turn ? `<section class="eblock"><h3><span style="color:${P.color}">${P.label} ${signed((price / turn[1] - 1) * 100, 1)}\u00a0%</span><small>seit ${up ? "Tief" : "Hoch"} ${ddmmyy(turn[0])}</small></h3>
@@ -1872,14 +1910,14 @@ function etfPage(model) {
     <small>Stichtag und Betrag je Anteil sind noch nicht amtlich geprüft. Es gilt die <a href="https://www.ictax.admin.ch/extern/de.html" target="_blank" rel="noopener">Kursliste der Steuerverwaltung</a>, Valor 48616202.</small>`) : ""}
   <a class="elink" href="${etfUrl(w.ticker || ETF.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo ›</a>
   </div>`;
-  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, buys, s?.avg, ph, w.high);
+  if (fitEtfHeight()) $("etfChart").innerHTML = etfChart(rows, pts, s?.avg, ph, w.high);
   if (!longCharts && (etfUi.range > 365 || etfUi.form)) loadLongCharts()?.then(() => { if (longCharts) { etfKeep(); etfPage(model); } });   // langer Verlauf nur bei Bedarf
 }
-// Chart so hoch, dass er samt Zeitraum-Knöpfen und Textzeile auf den ersten Bildschirm passt (27.12.2026)
+// Chart so hoch, dass er samt Zeitraum-Knöpfen auf den ersten Bildschirm passt (27.12.2026)
 function fitEtfHeight() {
   const svg = $("etfChart").querySelector("svg");
   if (!svg || $("etfSheet").hidden || $("book").dataset.turn) return false;   // beim Umblättern lässt sich nicht messen
-  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 46;   // 46: Zeile «200-Tage · Hoch», Rahmen und etwas Luft
+  const box = svg.getBoundingClientRect(), free = screenHeight() - ($("etfRange").getBoundingClientRect().bottom + scrollY) - 22;   // 22: Rahmen und etwas Luft
   const h = Math.round(Math.min(Math.max((box.height + free) * 280 / box.width, 130), 300));
   if (Math.abs(h - etfH) < 2) return false;
   etfH = h;
@@ -1915,6 +1953,7 @@ document.addEventListener("click", (ev) => {
     const el = $("etfOdds"); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el.classList.remove("eflash"); void el.offsetWidth; el.classList.add("eflash"); return;
   }
+  if (a === "zoom") { try { history.pushState({ zoom: true }, ""); } catch { /* Vorschau ohne Verlauf */ } etfZoom(model); return; }   // Zurück-Taste schliesst das Fenster
   etfKeep();
   if (a === "range") etfUi.range = Number(b.dataset.days);
   if (a === "layer") etfUi.show = etfShow({ ...etfUi.show, [b.dataset.layer]: !etfUi.show[b.dataset.layer] });
@@ -1924,6 +1963,7 @@ document.addEventListener("click", (ev) => {
   if (a === "cancel") etfUi.form = false;
   if (a === "delete") { if (!confirm("Diesen Kauf löschen?")) return; etfLs.set(etfLs.get().filter((_, i) => i !== etfUi.edit)); etfUi.form = false; }
   etfPage(model);
+  if (a === "range" && etfZoomOpen()) etfZoom(model);
   if (a === "edit" || a === "add") document.querySelector("#etfSheet [data-etf-form]")?.scrollIntoView({ block: "center" });
 });
 document.addEventListener("change", (ev) => {
@@ -1942,6 +1982,7 @@ document.addEventListener("submit", (ev) => {
   if (etfUi.edit === null && etfCounts(plan, x.d)) { answerBuy(model, true); etfUi.note = "Kauf gespeichert, Tranche auch im Tab Action als gekauft notiert."; }
   etfPage(model); etfUi.note = "";
 });
+etfLoadShared();
 </script>
 <script>
 // Marktseite, Smileys, Charts, Tabs, Ereignisse und Start. Wird zuletzt geladen.
@@ -2454,7 +2495,7 @@ function chartSvg(c) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
     ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
-    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])))}
+    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true)}
     <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 9}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;
@@ -2464,17 +2505,19 @@ function chartSvg(c) {
 const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
 // Stichwort zum Abwärtstrend im Chart-Fenster (22.12.2026): Tiefpunkt im Datumsbereich [von, bis]. Nur belegte Ereignisse, nichts raten.
-// Neue Abwärtstrends bleiben ohne Stichwort, bis es hier nachgetragen wird.
+// Neue Abwärtstrends bleiben ohne Stichwort, bis es hier nachgetragen wird. Letzter Eintrag: Wikipedia-Artikel (englisch), im grossen Chart antippbar (28.12.2026).
+// 2018 hat keinen eigenen Artikel: Sprung in die Zeile der Crash-Liste, cite_ref als Ersatz, falls der Browser die Textsuche nicht kennt.
+const WIKI = "https://en.wikipedia.org/wiki/";
 const CRASH_EVENTS = [
-  ["2018-10-01", "2018-12-31", "Zinsangst & Handelskrieg", "Zinsangst"],   // Fed erhöht Zinsen, Handelsstreit USA–China
-  ["2020-02-20", "2020-04-30", "Corona-Crash", "Corona"],
-  ["2022-01-01", "2022-12-31", "Inflation & Zinswende", "Inflation"],      // Fed erhöht die Zinsen so schnell wie seit 1980 nicht mehr
-  ["2025-04-02", "2025-04-30", "US-Zollschock", "Zollschock"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
+  ["2018-10-01", "2018-12-31", "Zinsangst & Handelskrieg", "Zinsangst", "List_of_stock_market_crashes_and_bear_markets#cite_ref-40:~:text=The%20S%26P%20500%20index%20peaked%20at%202%2C930"],   // Fed erhöht Zinsen, Handelsstreit USA–China
+  ["2020-02-20", "2020-04-30", "Corona-Crash", "Corona", "2020_stock_market_crash"],
+  ["2022-01-01", "2022-12-31", "Inflation & Zinswende", "Inflation", "2022_stock_market_decline"],      // Fed erhöht die Zinsen so schnell wie seit 1980 nicht mehr
+  ["2025-04-02", "2025-04-30", "US-Zollschock", "Zollschock", "2025_stock_market_crash"],   // 2.4.2025 Zölle auf fast alle Handelspartner, 9.4. Pause für 90 Tage
 ];
 const crashEvent = (date) => CRASH_EVENTS.find(([a, b]) => date >= a && date <= b)?.[2] || "";
 // Jeder Abwärtstrend bekommt ein rotes Warndreieck mit Linie zum Tiefpunkt, im Fenster dazu den Rückgang vom Hoch (18.12.2026).
 // Zu nahe beieinander: ein Dreieck für den tiefsten Punkt. Prozentzahl nur, wo sie nichts überdeckt.
-function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k = 1) {   // block: belegte Flächen, z. B. das Fähnchen «Einstieg». k: Schriftgrösse
+function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k = 1, link = false) {   // block: belegte Flächen, z. B. das Fähnchen «Einstieg». k: Schriftgrösse. link: Crash öffnet Wikipedia
   const red = MPHASE.abwaerts.color, boxes = [], hit = (p, q) => p.l < q.r && p.r > q.l && p.t < q.b && p.b > q.t;
   const curve = (l, r) => Math.min(...rows.filter((_, i) => x(i) >= l - 2 && x(i) <= r + 2).map((r) => y(r[1])));
   const marks = segs.filter((g) => g.code === "abwaerts").map(({ a, b }) => {
@@ -2514,20 +2557,23 @@ function redMarks(segs, rows, x, y, sz, right, chart, avoid = [], block = [], k 
       }
     const best = cands.sort((a, b) => a.score - b.score)[0];
     if (!best) continue;
-    boxes.push(best);
+    boxes.push(best); m.box = best;
     const cx = (best.l + best.r) / 2, halo = 'stroke="var(--card)" stroke-linejoin="round" paint-order="stroke"';
     // Abstand zum Dreieck: feine gestrichelte Hilfslinie, damit klar ist, wozu der Text gehört
     const near = best.b >= m.t - 6 && best.t <= m.b + 6 || best.b >= m.t - 8 && best.b <= m.t && best.l < m.r && best.r > m.l;
     const ty = best.b < m.t ? best.b + 1 : best.t > m.b ? best.t - 1 : (best.t + best.b) / 2, tx = Math.min(Math.max(m.x, best.l + 4), best.r - 4);
     const lead = near ? "" : `<line x1="${tx}" y1="${ty}" x2="${m.x}" y2="${best.b < m.t ? m.t + 2 : m.b}" stroke="${red}" stroke-width="1" stroke-dasharray="2 2" opacity="0.8"/>`;
     m.text = lead + `<text x="${cx}" y="${best.t + 11 * k}" text-anchor="middle" font-size="${10.5 * k}" font-weight="700" fill="var(--red-text)" stroke-width="5" ${halo}>${L.pct}</text>`
-      + best.lay.ls.map((t, i) => `<text x="${cx}" y="${best.t + (23 + i * 12) * k}" text-anchor="middle" font-size="${10 * k}" font-weight="600" fill="var(--red-text)" stroke-width="4" ${halo}>${esc(t)}</text>`).join("");
+      + best.lay.ls.map((t, i) => `<text x="${cx}" y="${best.t + (23 + i * 12) * k}" text-anchor="middle" font-size="${10 * k}" font-weight="600" fill="var(--red-text)" stroke-width="4" ${link ? 'text-decoration="underline"' : ""} ${halo}>${esc(t)}</text>`).join("");
   }
   return marks.map((m) => {
-    const text = m.text || "";
-    return `<g class="rm"><!-- 22.12.2026: keine senkrechte Linie zum Tiefpunkt mehr (störte die Kurve) -->
+    const text = m.text || "", date = rows[m.li][0], ev = link && CRASH_EVENTS.find(([a, b]) => date >= a && date <= b);
+    // Unsichtbare Flächen um Dreieck und Text, damit der Finger trifft
+    const pad = (q, d) => `<rect x="${q.l - d}" y="${q.t - d}" width="${q.r - q.l + 2 * d}" height="${q.b - q.t + 2 * d}" fill="transparent"/>`;
+    const [open, close] = ev ? [`<a href="${WIKI}${ev[4]}" target="_blank" rel="noopener" aria-label="${esc(ev[2])}: Artikel auf Wikipedia öffnen (englisch)">${pad(m, 8)}${m.box ? pad(m.box, 4) : ""}`, "</a>"] : ["", ""];
+    return `<g class="rm">${open}<!-- 22.12.2026: keine senkrechte Linie zum Tiefpunkt mehr (störte die Kurve) -->
       <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 1.2 15.2 14.4H.8z" fill="${red}" stroke="${red}" stroke-width="1.4" stroke-linejoin="round"/>
-      <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 5.6v4.2M8 12.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>${text}</g>`;
+      <path transform="translate(${m.l} ${m.t}) scale(${sz / 16})" d="M8 5.6v4.2M8 12.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>${text}${close}</g>`;
   }).join("");
 }
 function phaseChartSvg(mp, rangeKey, today) {
@@ -2574,7 +2620,7 @@ function phaseChartSvg(mp, rangeKey, today) {
   const gap = (c) => Math.min(...taken.map((t) => Math.abs(t - c)));
   const free = spots.filter((c) => gap(c) >= sz / 2 + 9).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0];
   const icon = PHASE_ICON[mp.symbol] && isNum(free) ? `<svg class="wx" x="${W - PR + 12}" y="${free - sz / 2}" width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>` : "";
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)))}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)), [], 1, true)}
     <circle cx="${x(rows.length - 1)}" cy="${lastY}" r="4.5" fill="${cur}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 26}" text-anchor="middle" y="${lastY + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(rows.at(-1)[1], 0)}</text></svg>`;
 }
@@ -3008,6 +3054,7 @@ function bindEvents() {
     e.preventDefault(); swipePage(step, model);
   });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
+    if (etfZoomOpen()) { closeChart(); return; }
     if (curPage === "etf") return;
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
     if ($("book").dataset.turn) { setTimeout(goBack, 700); return; }   // mitten im Umblättern: danach zurück
@@ -3057,7 +3104,7 @@ function bindEvents() {
     }
     const chart = ev.target.closest("[data-action='chart']");
     if (chart && model) { chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
-    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { closeChart(); return; }
+    if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { if (history.state?.zoom) history.back(); else closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
     const buy = ev.target.closest("[data-action='buy-yes'], [data-action='buy-no']");
