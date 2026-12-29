@@ -444,3 +444,11 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .rk i[data-tone="none"] { border: 1px solid #7A8491; }
 .rk__week i[data-today] { outline: 2px solid var(--text); } .rk__week i[data-pick] { outline: 2px solid var(--accent); }
 .rk__info { margin: 10px 0 0; min-height: 40px; font-size: 13px; line-height: 20px; color: var(--text-2); }
+#raketenSheet { gap: var(--gap); } .rk__mode--top { margin: 12px 6px 10px; } .rk__mode--end { margin: 8px 6px 4px; }
+.rk__lead { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 18px; line-height: 28px; --k: var(--text); } .rk__lead b { font-weight: 600; } .rk__lead strong { font-size: 24px; } .rk__lead b, .rk__lead strong { color: var(--k); }
+.rk__lead[data-dir="up"] { --k: var(--green-text); } .rk__lead[data-dir="dn"] { --k: var(--red-text); }
+.rk__sub { margin: 0 0 8px; font-size: 13px; line-height: 18px; color: var(--muted); text-align: right; }
+.rk__chart { display: block; width: 100%; height: auto; } .rk__chart text { font-size: 11px; fill: var(--muted); } .rk__chart line { stroke: var(--line-soft); } .rk__chart line[data-zero="true"] { stroke: var(--neutral); }
+.rk__chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; } .rk__chart [data-line="stock"] { stroke: var(--yellow); } .rk__chart [data-line="etf"] { stroke: #8FA1B8; }
+.rk__legend i[data-line="stock"] { background: var(--yellow); height: 3px; } .rk__legend i[data-line="etf"] { background: #8FA1B8; height: 3px; }
+.rk__chart polygon[data-gap="up"] { fill: color-mix(in srgb, var(--green) 35%, transparent); } .rk__chart polygon[data-gap="dn"] { fill: color-mix(in srgb, var(--red) 35%, transparent); } .rk__chart polyline[data-gap="up"] { stroke: var(--green); } .rk__chart polyline[data-gap="dn"] { stroke: var(--red); }

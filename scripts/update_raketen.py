@@ -1,7 +1,7 @@
-"""Kursraketen: Schlusskurse nachführen. Basisindex VWRA (SIX, CHF) und als US-Gegenstück VT (NYSE Arca, USD).
+"""Kursraketen: Schlusskurse nachführen. Basisindex VWRA (SIX, CHF), als US-Gegenstück VT (NYSE Arca, USD) und die Aktien aus STOCKS.
 
 Schreibt nur data/raketen.json. Läuft getrennt von update_market.py: Ein Fehler hier stoppt ETF und Markt nie.
-Die beiden Kurse sind voneinander unabhängig: Fällt eine Quelle aus, wird die andere trotzdem nachgeführt.
+Die Kurse sind voneinander unabhängig: Fällt eine Quelle aus, wird die andere trotzdem nachgeführt.
 Start im Hauptverzeichnis: python3 scripts/update_raketen.py
 """
 import json
@@ -18,10 +18,16 @@ NY = ZoneInfo("America/New_York")
 START = "2025-12-30"      # Vorjahr als Basis für den ersten Handelstag 2026
 OVERLAP = 30              # letzte Tage nochmals holen, falls ein Kurs korrigiert oder eine Ausschüttung nachgemeldet wird
 MAX_JUMP = 0.25           # grösserer Tagessprung gilt als Datenfehler
+STOCK_JUMP = 1.0          # Einzelaktien springen auch einmal 35 % an einem Tag
 INFO = {
     "basisindex": {"name": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating", "isin": "IE00BK5BQT80", "ticker": "VWRA", "boerse": "SIX", "waehrung": "CHF"},
     "us": {"name": "Vanguard Total World Stock ETF", "isin": "US9220427424", "ticker": "VT", "boerse": "NYSE Arca", "waehrung": "USD"},
 }
+
+
+# Beobachtete Aktien (öffentlich, nur Kurse). Neue Aktie: hier eintragen, der Rest geht von selbst
+STOCKS = {"FROG": ("JFrog", "Nasdaq"), "TPC": ("Tutor Perini", "NYSE"), "U": ("Unity", "NYSE")}
+INFO |= {t: {"name": n, "ticker": t, "boerse": b, "waehrung": "USD"} for t, (n, b) in STOCKS.items()}
 
 
 # ── Börsenkalender USA ────────────────────────────────────────
@@ -64,28 +70,29 @@ def fetch_six(since: str) -> tuple[dict, dict]:
     return {f"{str(d)[:4]}-{str(d)[4:6]}-{str(d)[6:]}": c for d, c in zip(data["Date"], data["Close"])}, {}
 
 
-def fetch_us(since: str) -> tuple[dict, dict]:
-    """Tagesschlusskurse und Ausschüttungen von VT."""
+def fetch_us(since: str, ticker: str = "VT") -> tuple[dict, dict]:
+    """Tagesschlusskurse und Ausschüttungen eines US-Titels."""
     start = int(datetime.fromisoformat(since).replace(tzinfo=NY).timestamp())
     end = int(datetime.now(timezone.utc).timestamp()) + 86400
-    r = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/VT?period1={start}&period2={end}&interval=1d&events=div"))["chart"]["result"][0]
+    r = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={start}&period2={end}&interval=1d&events=div"))["chart"]["result"][0]
     day = lambda t: datetime.fromtimestamp(int(t), NY).date().isoformat()
     paid = {day(x["date"]): round(x["amount"], 4) for x in r.get("events", {}).get("dividends", {}).values()}
     return {day(t): c for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"])}, paid
 
 
 SOURCES = {"basisindex": (fetch_six, last_six_close, six_trading_day), "us": (fetch_us, last_us_close, us_trading_day)}
+SOURCES |= {t: (lambda since, t=t: fetch_us(since, t), last_us_close, us_trading_day) for t in STOCKS}
 
 
 # ── Nachführen ────────────────────────────────────────────────
-def merge(old: dict, new: dict, last: str, trading_day=six_trading_day) -> dict:
+def merge(old: dict, new: dict, last: str, trading_day=six_trading_day, max_jump: float = MAX_JUMP) -> dict:
     """Neue Kurse übernehmen: nur abgeschlossene Handelstage, nur plausible Werte."""
     out = dict(old)
     for day, close in sorted(new.items()):
         if not START <= day <= last or not trading_day(date.fromisoformat(day)) or not close or close <= 0:
             continue
         before = [d for d in out if d < day]
-        if before and abs(close / out[max(before)] - 1) > MAX_JUMP:
+        if before and abs(close / out[max(before)] - 1) > max_jump:
             raise ValueError(f"Kurs vom {day} unplausibel: {close}")
         out[day] = round(float(close), 2)
     return dict(sorted(out.items()))
@@ -127,8 +134,15 @@ def main() -> None:
             gaps = missing(closes, last, trading_day)
             if gaps:
                 since = min(gaps[0], (date.fromisoformat(max(closes)) - timedelta(OVERLAP)).isoformat()) if closes else START
-                new, div = fetch(since)
-                closes = merge(closes, new, last, trading_day)
+                if key in STOCKS:              # immer ganz neu: nach einem Aktiensplit ändern sich auch alte Kurse
+                    new, div = fetch(START)
+                    fresh = merge({}, new, last, trading_day, STOCK_JUMP)
+                    if set(closes) - set(fresh):
+                        raise ValueError("Antwort unvollständig")
+                    closes = fresh
+                else:
+                    new, div = fetch(since)
+                    closes = merge(closes, new, last, trading_day)
                 paid = {**paid, **{d: v for d, v in div.items() if d in closes}}
             print(f"{INFO[key]['ticker']}: {len(closes)} Schlusskurse bis {max(closes)}, fehlend: {missing(closes, last, trading_day) or 'keine'}")
         except Exception as e:

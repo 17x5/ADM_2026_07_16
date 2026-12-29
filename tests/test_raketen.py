@@ -31,9 +31,9 @@ j = json.loads(ur.dump({"basisindex": ({"2025-12-30": 135.36, **old}, {}), "us":
 assert list(j["basisindex"]["schlusskurse"]) == ["2025", "2026"] and j["basisindex"]["stand"] == "2026-12-23" and j["us"]["ausschuettungen"] == {"2026-12-23": 0.5}
 # Gespeicherte Datei: lückenlos bis zu ihrem Stand, keine Stückzahlen oder Beträge
 f = json.loads((root / "data/raketen.json").read_text(encoding="utf-8"))
-assert set(f) == {"basisindex", "us"}
+assert set(f) == {"basisindex", "us", *ur.STOCKS}
 for key, (_, _, trading_day) in ur.SOURCES.items():
     closes = {d: c for y in f[key]["schlusskurse"].values() for d, c in y.items()}
     assert ur.missing(closes, f[key]["stand"], trading_day) == [], (key, ur.missing(closes, f[key]["stand"], trading_day))
-    assert set(f[key]) - {"ausschuettungen"} == {"name", "isin", "ticker", "boerse", "waehrung", "stand", "schlusskurse"}
+    assert set(f[key]) - {"ausschuettungen", "isin"} == {"name", "ticker", "boerse", "waehrung", "stand", "schlusskurse"}
 print("Kursraketen: alle Tests bestanden")
