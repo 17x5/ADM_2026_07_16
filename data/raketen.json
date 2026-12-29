@@ -270,7 +270,7 @@
     "ticker": "VT",
     "boerse": "NYSE Arca",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-03-20": 0.327, "2026-06-18": 0.563, "2026-09-18": 0.408, "2026-12-18": 1.1642},
     "schlusskurse": {
       "2025": {
@@ -525,7 +525,8 @@
         "2026-12-22": 148.80,
         "2026-12-23": 149.89,
         "2026-12-24": 150.92,
-        "2026-12-28": 150.49
+        "2026-12-28": 150.49,
+        "2026-12-29": 150.06
       }
     }
   },
@@ -534,9 +535,9 @@
     "ticker": "DIS",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-06-30": 0.75, "2026-12-16": 1.0},
-    "meldung": {"datum": "2026-12-29", "titel": "Walt Disney Stock Is Priced Ahead Of Its Profits", "quelle": "Trefis", "link": "https://finance.yahoo.com/markets/stocks/articles/walt-disney-stock-priced-ahead-203005579.html"},
+    "meldung": {"datum": "2026-12-29", "titel": "Netflix vs. Disney: valuation comparison and pairs trade thesis", "quelle": "Investing.com", "link": "https://finance.yahoo.com/markets/stocks/articles/netflix-vs-disney-valuation-comparison-212218582.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 114.79,
@@ -790,7 +791,8 @@
         "2026-12-22": 132.15,
         "2026-12-23": 134.94,
         "2026-12-24": 136.27,
-        "2026-12-28": 135.30
+        "2026-12-28": 135.30,
+        "2026-12-29": 135.50
       }
     }
   },
@@ -799,7 +801,7 @@
     "ticker": "MSI",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-03-20": 1.21, "2026-06-17": 1.21, "2026-09-16": 1.21, "2026-12-15": 1.34},
     "meldung": {"datum": "2026-12-22", "titel": "Motorola Solutions vs Ondas: 2 Counter-Drone Contract Wins, 2 Very Different Plays", "quelle": "24/7 Wall St.", "link": "https://finance.yahoo.com/markets/stocks/articles/motorola-solutions-vs-ondas-2-140837785.html"},
     "schlusskurse": {
@@ -1055,7 +1057,8 @@
         "2026-12-22": 566.35,
         "2026-12-23": 564.58,
         "2026-12-24": 568.70,
-        "2026-12-28": 569.80
+        "2026-12-28": 569.80,
+        "2026-12-29": 573.73
       }
     }
   },
@@ -1064,7 +1067,7 @@
     "ticker": "DGX",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-01-13": 0.8, "2026-04-06": 0.86, "2026-07-08": 0.86, "2026-10-06": 0.86},
     "meldung": {"datum": "2026-12-21", "titel": "Is Quest Diagnostics Stock Outperforming the Dow?", "quelle": "Barchart", "link": "https://finance.yahoo.com/markets/stocks/articles/quest-diagnostics-stock-outperforming-dow-141727849.html"},
     "schlusskurse": {
@@ -1320,7 +1323,8 @@
         "2026-12-22": 269.47,
         "2026-12-23": 270.49,
         "2026-12-24": 271.21,
-        "2026-12-28": 271.42
+        "2026-12-28": 271.42,
+        "2026-12-29": 273.31
       }
     }
   },
@@ -1329,7 +1333,7 @@
     "ticker": "REGN",
     "boerse": "Nasdaq",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-02-20": 0.94, "2026-05-20": 0.94, "2026-08-18": 0.94, "2026-11-20": 0.94},
     "meldung": {"datum": "2026-12-29", "titel": "Buying Regeneron Near Its High Is Not Paying Up", "quelle": "Trefis", "link": "https://finance.yahoo.com/markets/stocks/articles/buying-regeneron-near-high-not-184536343.html"},
     "schlusskurse": {
@@ -1585,7 +1589,8 @@
         "2026-12-22": 1032.19,
         "2026-12-23": 1043.34,
         "2026-12-24": 1049.51,
-        "2026-12-28": 1040.00
+        "2026-12-28": 1040.00,
+        "2026-12-29": 1048.05
       }
     }
   },
@@ -1594,7 +1599,7 @@
     "ticker": "SN",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "meldung": {"datum": "2026-12-28", "titel": "Dear SharkNinja Stock Fans, Keep an Eye on This FDA Review", "quelle": "Barchart", "link": "https://finance.yahoo.com/healthcare/articles/dear-sharkninja-stock-fans-keep-162345667.html"},
     "schlusskurse": {
       "2025": {
@@ -1849,7 +1854,8 @@
         "2026-12-22": 235.76,
         "2026-12-23": 244.66,
         "2026-12-24": 245.93,
-        "2026-12-28": 248.53
+        "2026-12-28": 248.53,
+        "2026-12-29": 247.06
       }
     }
   },
@@ -1858,7 +1864,7 @@
     "ticker": "LYV",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "meldung": {"datum": "2026-12-21", "titel": "Is Live Nation Entertainment Stock Outperforming the S&P 500?", "quelle": "Barchart", "link": "https://finance.yahoo.com/markets/stocks/articles/live-nation-entertainment-stock-outperforming-140021390.html"},
     "schlusskurse": {
       "2025": {
@@ -2113,7 +2119,8 @@
         "2026-12-22": 194.39,
         "2026-12-23": 195.89,
         "2026-12-24": 197.50,
-        "2026-12-28": 195.33
+        "2026-12-28": 195.33,
+        "2026-12-29": 194.38
       }
     }
   },
@@ -2122,7 +2129,7 @@
     "ticker": "BIIB",
     "boerse": "Nasdaq",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "meldung": {"datum": "2026-12-29", "titel": "Biogen (BIIB) Upgraded to Buy: Here's Why", "quelle": "Zacks", "link": "https://finance.yahoo.com/markets/stocks/articles/biogen-biib-upgraded-buy-heres-160004453.html"},
     "schlusskurse": {
       "2025": {
@@ -2377,7 +2384,8 @@
         "2026-12-22": 298.19,
         "2026-12-23": 300.63,
         "2026-12-24": 304.43,
-        "2026-12-28": 303.62
+        "2026-12-28": 303.62,
+        "2026-12-29": 305.87
       }
     }
   },
@@ -2386,7 +2394,7 @@
     "ticker": "VRSN",
     "boerse": "Nasdaq",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-02-19": 0.81, "2026-05-19": 0.81, "2026-08-19": 0.81, "2026-11-17": 0.81},
     "meldung": {"datum": "2026-12-18", "titel": "VeriSign Stock: Is VRSN Outperforming the Technology Sector?", "quelle": "Barchart", "link": "https://finance.yahoo.com/markets/stocks/articles/verisign-stock-vrsn-outperforming-technology-101945697.html"},
     "schlusskurse": {
@@ -2642,7 +2650,8 @@
         "2026-12-22": 337.92,
         "2026-12-23": 338.05,
         "2026-12-24": 342.37,
-        "2026-12-28": 343.37
+        "2026-12-28": 343.37,
+        "2026-12-29": 349.15
       }
     }
   },
@@ -2651,7 +2660,7 @@
     "ticker": "TSN",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-02-27": 0.51, "2026-06-01": 0.51, "2026-09-01": 0.51, "2026-12-01": 0.52},
     "meldung": {"datum": "2026-12-24", "titel": "Tyson Foods, ADM and Bunge: valuation risks and trade-relief upside compared", "quelle": "Investing.com", "link": "https://finance.yahoo.com/markets/stocks/articles/tyson-foods-adm-bunge-valuation-122818244.html"},
     "schlusskurse": {
@@ -2907,7 +2916,8 @@
         "2026-12-22": 62.25,
         "2026-12-23": 63.10,
         "2026-12-24": 63.68,
-        "2026-12-28": 64.08
+        "2026-12-28": 64.08,
+        "2026-12-29": 64.55
       }
     }
   },
@@ -2916,7 +2926,7 @@
     "ticker": "PG",
     "boerse": "NYSE",
     "waehrung": "USD",
-    "stand": "2026-12-28",
+    "stand": "2026-12-29",
     "ausschuettungen": {"2026-01-23": 1.057, "2026-04-24": 1.089, "2026-07-24": 1.089, "2026-10-23": 1.089},
     "meldung": {"datum": "2026-12-28", "titel": "Can Procter & Gamble Protect Margins as Commodity Costs Climb?", "quelle": "Zacks", "link": "https://finance.yahoo.com/markets/stocks/articles/procter-gamble-protect-margins-commodity-160800683.html"},
     "schlusskurse": {
@@ -3172,7 +3182,8 @@
         "2026-12-22": 173.94,
         "2026-12-23": 175.13,
         "2026-12-24": 176.49,
-        "2026-12-28": 175.35
+        "2026-12-28": 175.35,
+        "2026-12-29": 175.31
       }
     }
   }
