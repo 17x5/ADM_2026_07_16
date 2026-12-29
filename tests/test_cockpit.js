@@ -443,9 +443,9 @@ test("Ruhige Aktien: Liste nach dem Lauf der letzten Woche, Verkaufte am Schluss
   return expect(RK.rkSorted({ days, etf: days.map(() => 1), list: [S("alt", 1.5, 1.5), S("weg", 2, 2, "9"), S("tief", 1.2, 1.1), S("lauf", 1, 1.1)] }).map((s) => `${s.key} ${s.week}`).join(), "lauf 10,alt 0,tief -8.3,weg null"); });
 test("Ruhige Aktien: Namen im Quadranten überdecken sich nie", () => { const N = ["Disney", "Motorola", "Quest", "Regeneron", "SharkNinja", "Live Nation", "Biogen", "Verisign", "Tyson Foods", "P&G"]; let seed = 7, bad = 0, gone = 0; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647 - 0.4;
   for (let k = 0; k < 150; k++) { const f = N.map((n) => { const x = rnd() * 20, y = rnd() * 8; return { key: n, name: n, x, y, field: x >= 0 ? (y >= 0 ? "up" : "warn") : y >= 0 ? "back" : "dn" }; });
-    const B = [...RK.rkQuad(f, "").matchAll(/class="rk__name" x="([\d.-]+)" y="([\d.-]+)">([^<]+)</g)].map((m) => [+m[1], +m[2], m[3].replace("&amp;", "&").length * 6.9]); gone += 10 - B.length;
+    const B = [...RK.rkQuad(f, "").matchAll(/class="rk__name"[^>]*? x="([\d.-]+)" y="([\d.-]+)">([^<]+)</g)].map((m) => [+m[1], +m[2], m[3].replace("&amp;", "&").length * 8]); gone += 10 - B.length;
     B.forEach((a, i) => B.slice(i + 1).forEach((b) => { if (Math.abs(a[1] - b[1]) < 13.8 && a[0] < b[0] + b[2] && b[0] < a[0] + a[2]) bad++; })); }
-  return bad || gone > 15 ? `${bad} überdeckt, ${gone} von 1500 weggelassen` : ""; });
+  return bad || gone > 45 ? `${bad} überdeckt, ${gone} von 1500 weggelassen` : ""; });
 test("Kursraketen: Trend-Sätze", () => { const days = Array.from({ length: 240 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)), G = (f) => Object.fromEntries(days.map((d, i) => [d, f(i)])), E = G(() => 1);
   const T = (f) => { const t = RK.rkTrend(G(f), E); return `${t.level} ${t.text.split(" ").slice(0, 3).join(" ")}`; }, up = (i) => 100 + i;
   return expect([T(up), T((i) => i > 230 ? 320 : up(i)), T((i) => i > 237 ? 290 : up(i)), T((i) => i > 237 ? 150 : up(i)), T((i) => i > 200 && i < 230 ? 250 : up(i)), RK.rkTrend(Object.fromEntries(Object.entries(G(up)).slice(0, 30)), E).word].join("|"),

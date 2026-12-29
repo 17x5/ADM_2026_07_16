@@ -233,7 +233,7 @@ function rkQuad(points, sel) {
   });
   // Namen: nächster freier Platz im Feld des Punkts. Ist keiner frei, bleibt der Name weg (steht in der Liste), statt einen anderen zu überdecken
   const names = [...dots].sort((a, b) => (b.key === sel) - (a.key === sel) || a.px - b.px).map((p) => {
-    const w = p.label.length * 6.9, x0 = p.px < mx ? L : mx, y0 = p.py < my ? T : my, gap = (a, b) => Math.hypot(Math.max(a - p.px, p.px - a - w, 0), Math.max(Math.abs(b - p.py) - 7, 0) * 1.4);
+    const w = p.label.length * 8, x0 = p.px < mx ? L : mx, y0 = p.py < my ? T : my, gap = (a, b) => Math.hypot(Math.max(a - p.px, p.px - a - w, 0), Math.max(Math.abs(b - p.py) - 7, 0) * 1.4);
     const spots = [[p.px + 9, p.py], [p.px - 9 - w, p.py]];
     for (let b = y0 + 9; b <= y0 + my - T - 9; b += 3) for (let a = x0 + 4; a + w <= x0 + mx - L - 2; a += 4) spots.push([a, b]);
     const beside = (m) => m === spots[0] || m === spots[1] ? 0 : 1;   // direkt neben dem Punkt liest es sich am besten
@@ -241,12 +241,12 @@ function rkQuad(points, sel) {
     if (!ok) return "";
     const [x, y] = ok, cx = Math.max(x, Math.min(x + w, p.px));
     taken.push([x, y - 7, x + w, y + 7]);
-    return `${Math.hypot(cx - p.px, y - p.py) > 17 ? `<line x1="${p.px.toFixed(1)}" y1="${p.py.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(y + (y < p.py ? 8 : -8)).toFixed(1)}" data-link="true"/>` : ""}<text class="rk__name" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}"${p.key === sel ? ' data-on="true"' : ""}>${esc(p.label)}</text>`;
+    return `${Math.hypot(cx - p.px, y - p.py) > 17 ? `<line x1="${p.px.toFixed(1)}" y1="${p.py.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(y + (y < p.py ? 8 : -8)).toFixed(1)}" data-link="true"/>` : ""}<text class="rk__name" data-rk-dot="${p.key}" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}"${p.key === sel ? ' data-on="true"' : ""}>${esc(p.label)}</text>`;
   });
   return `<svg class="rk__chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(points.map((p) => `${p.name} ${RK_FIELD[p.field][0]}`).join(", "))}">
     ${area(L, T, L + 8, T + 16, false, "back")}${area(mx, T, R - 8, T + 16, true, "up")}${area(L, my, L + 8, B - 8, false, "dn")}${area(mx, my, R - 8, B - 8, true, "warn")}
     <line x1="${L}" x2="${R}" y1="${my}" y2="${my}" data-zero="true"/><line x1="${mx}" x2="${mx}" y1="${T}" y2="${B}" data-zero="true"/>
-    ${names.join("")}${dots.map((p) => `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.key === sel ? 7 : 5}" style="fill:${RK_FIELD[p.field][1]}"${p.key === sel ? ' data-on="true"' : ""}/>`).join("")}</svg>`;
+    ${names.join("")}${dots.map((p) => `<circle data-rk-dot="${p.key}" cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.key === sel ? 8 : 6}" style="fill:${RK_FIELD[p.field][1]}"${p.key === sel ? ' data-on="true"' : ""}/>`).join("")}</svg>`;
 }
 
 // Chart so hoch, dass die ganze Kachel ohne Scrollen auf den Bildschirm passt
@@ -255,7 +255,7 @@ function rkFit() {
   if (!svg || $("raketenSheet").hidden) return false;
   const box = svg.getBoundingClientRect(), free = screenHeight() - (card.getBoundingClientRect().bottom + scrollY) - 8;
   if (!box.width) return false;
-  const h = Math.round(Math.min(Math.max((box.height + free) * 360 / box.width, 130), 340));
+  const h = Math.round(Math.min(Math.max((box.height + free) * 360 / box.width, 130), rkUi.view === "quad" ? 600 : 340));
   if (Math.abs(h - rkUi.h) < 2) return false;
   rkUi.h = h;
   return true;
@@ -276,9 +276,9 @@ function rkTestHtml(model) {
     <div class="rk__tabs pranges">${RK_VIEWS.map(([k, label]) => `<button type="button" data-rk-view="${k}" aria-pressed="${k === rkUi.view}">${label}</button>`).join("")}</div>
     <div class="rk__frame" data-view="${rkUi.view}">${quad ? rkQuad(field, rkUi.stock) : rkChart(lines)}
     <p class="rk__legend num">${quad ? "<span>← hinter dem ETF</span><span>vor dem ETF →</span>" : [lines[1], lines[0], ...lines.slice(2)].map((l) => `<span><i style="background:${l.color}"></i>${l.name} ${last(l.rows)}</span>`).join("")}</p></div>
-    <div class="rk__list num">${rkSorted(t).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${dot(s)}"></i><b>${esc(s.name)}</b><em data-dir="${s.week > 0 ? "up" : s.week < 0 ? "dn" : ""}">${s.sold ? "verkauft" : `${rkNum(s.week)} %`}</em></button>`).join("")}</div>
+    ${quad ? "" : `<div class="rk__list num">${rkSorted(t).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${dot(s)}"></i><b>${esc(s.name)}</b><em data-dir="${s.week > 0 ? "up" : s.week < 0 ? "dn" : ""}">${s.sold ? "verkauft" : `${rkNum(s.week)} %`}</em></button>`).join("")}</div>`}
     <div class="rk__now">${pick ? `<p><strong data-dir="${now.level}">${now.word}</strong>${now.text ? `, ${now.text}` : ""}</p>${news ? `<a href="${esc(news.link)}" target="_blank" rel="noopener" lang="en">${Number(news.datum.slice(8))}.${Number(news.datum.slice(5, 7))}. ${esc(news.titel)}</a>` : ""}`
-      : quad ? "<p>Zahl und Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Nach rechts: Vorsprung auf den ETF seit Kauf.</p>" : "<p>Zahl: Lauf zum ETF, letzte 5 Börsentage. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
+      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt antippen für Trend und Meldung.</p>" : "<p>Zahl: Lauf zum ETF, letzte 5 Börsentage. Punkt: Trend.</p><p>Aktie antippen für Linie, Trend und Meldung.</p>"}</div></section>`;
 }
 
 function raketenPage(model, fitted) {
@@ -295,12 +295,23 @@ function raketenPage(model, fitted) {
   if (!fitted && rkFit()) raketenPage(model, true);
 }
 
+// Tipp im Quadranten: Name oder nächster Punkt im Umkreis eines Fingers
+function rkNear(ev) {
+  const svg = ev.target.closest('.rk__frame[data-view="quad"] svg');
+  if (!svg) return "";
+  if (ev.target.dataset.rkDot) return ev.target.dataset.rkDot;
+  const far = (c) => { const b = c.getBoundingClientRect(); return Math.hypot(b.x + b.width / 2 - ev.clientX, b.y + b.height / 2 - ev.clientY); };
+  return [...svg.querySelectorAll("circle")].map((c) => [far(c), c.dataset.rkDot]).filter(([d]) => d < 28).sort((a, b) => a[0] - b[0])[0]?.[1] || "";
+}
+
 $("raketenSheet")?.addEventListener("click", (ev) => {
+  const dot = rkNear(ev);
+  if (dot) { rkUi.stock = rkUi.stock === dot ? "" : dot; raketenPage(rkModel); return; }
   const btn = ev.target.closest("button"), day = ev.target.closest("[data-rk-day]");
   const kind = btn && ["filter", "mode", "stock", "view"].find((k) => btn.hasAttribute(`data-rk-${k}`)), value = kind && btn.getAttribute(`data-rk-${kind}`);
   if (kind) { rkUi[kind] = kind === "stock" && rkUi.stock === value ? "" : value; if (kind === "filter") rkUi.pick = ""; }
   else if (day) rkUi.pick = day.dataset.rkDay;
   else return;
   raketenPage(rkModel);
-  if (kind) document.querySelector(`[data-rk-${kind}="${value}"]`).focus({ preventScroll: true });
+  if (kind) document.querySelector(`[data-rk-${kind}="${value}"]`)?.focus({ preventScroll: true });
 });
