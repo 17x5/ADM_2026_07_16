@@ -86,15 +86,16 @@ function rkShape(x, days, filter) {
   return x === open[0] || x === open.at(-1) ? "edge" : "";
 }
 
-// Farbe je Tag: day = neutral, off = geschlossen, up = Plus, dn = Minus, mix = unterschiedlich, none = unverändert oder noch kein Schlusskurs
+// Farbe je Tag: day = neutral (Kalender oder noch kein Schlusskurs), off = geschlossen, up = Plus, dn = Minus, mix = unterschiedlich, none = unverändert
 // Max mit "Plus / Minus": zwei Farben, zuerst Schweiz, dann USA
-const rkSign = (v) => v > 0 ? "up" : v < 0 ? "dn" : "none";
+const rkSign = (v) => v > 0 ? "up" : v < 0 ? "dn" : v === 0 ? "none" : "day";
 function rkTone(x, filter, mode, data) {
   if (filter === "all") return "day";
   if (!x[filter]) return "off";
   if (filter !== "max") return rkSign(data[filter][x.d]);
   const a = rkSign(data.six[x.d]), b = rkSign(data.us[x.d]);
   if (mode === "pm") return `${a} ${b}`;
+  if (a === "day" || b === "day") return "day";
   return a === "none" || b === "none" ? "none" : a === b ? a : "mix";
 }
 
@@ -102,7 +103,7 @@ function rkLegend(weeks, filter, mode, data) {
   const days = weeks.flatMap((w) => w.days).filter(Boolean), n = {};
   for (const x of days) { const t = rkTone(x, filter, mode, data); n[t] = (n[t] || 0) + 1; }
   if (filter === "all") return [];
-  if (filter !== "max") return [["up", `${n.up || 0} Plus`], ["dn", `${n.dn || 0} Minus`], ["none", `${n.none || 0} ohne`], ["off", `${n.off || 0} zu`]];
+  if (filter !== "max") return [["up", `${n.up || 0} Plus`], ["dn", `${n.dn || 0} Minus`], ["none", `${n.none || 0} unverändert`], ["off", `${n.off || 0} zu`]];
   if (mode === "pm") return [["up", "Plus"], ["dn", "Minus"], ["", "oben Schweiz, unten USA"]];
   return [["up", `${n.up || 0} beide Plus`], ["dn", `${n.dn || 0} beide Minus`], ["mix", `${n.mix || 0} verschieden`]];
 }

@@ -443,6 +443,6 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .rk i[data-tone="day"] { background: #8FA1B8; } .rk i[data-tone="off"] { background: #59626E; } .rk i[data-tone="up"] { background: var(--green); } .rk i[data-tone="dn"] { background: var(--red); } .rk i[data-tone="mix"] { background: var(--yellow); }
 .rk i[data-tone="none"] { border: 1px solid #7A8491; }
 .rk i[data-a] { --a: #4A5460; --b: #4A5460; background: linear-gradient(var(--a) 0 45%, transparent 45% 55%, var(--b) 55%); }   /* geteilt: oben Schweiz, unten USA */
-.rk i[data-a="up"] { --a: var(--green); } .rk i[data-a="dn"] { --a: var(--red); } .rk i[data-b="up"] { --b: var(--green); } .rk i[data-b="dn"] { --b: var(--red); }
+.rk i[data-a="up"] { --a: var(--green); } .rk i[data-a="dn"] { --a: var(--red); } .rk i[data-b="up"] { --b: var(--green); } .rk i[data-b="dn"] { --b: var(--red); } .rk i[data-a="day"] { --a: #8FA1B8; } .rk i[data-b="day"] { --b: #8FA1B8; }
 .rk__week i[data-today] { outline: 2px solid var(--text); } .rk__week i[data-pick] { outline: 2px solid var(--accent); }
 .rk__info { margin: 10px 0 0; min-height: 40px; font-size: 13px; line-height: 20px; color: var(--text-2); }
