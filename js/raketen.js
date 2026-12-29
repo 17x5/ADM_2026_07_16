@@ -3,10 +3,10 @@
 
 const RK_START = 2026;   // erstes Jahr im Zeitstrahl, jedes weitere kommt am 1. Januar von selbst dazu
 const RK_FILTERS = [["all", "Alle Tage"], ["six", "Schweiz (SIX)"], ["us", "USA (NYSE)"], ["max", "Max (beide offen)"]];
-const RK_MODES = [["pm", "Plus / Minus"], ["cmp", "Vergleich"]];   // nur bei Max
-const RK_SOURCE = { all: "Reiner Kalender, ohne Kurse", six: "Kurs: Vanguard All-World (VWRA), SIX, CHF", us: "Kurs: Vanguard Total World (VT), NYSE Arca, USD" };
-const RK_HINT = "Kästchen antippen für Datum und Status. Umrandet: heute.";
-const rkUi = { filter: "all", mode: "pm", pick: "" };
+const RK_MODES = [["up", "Plus"], ["dn", "Minus"], ["both", "Beides"]];   // welche Tage farbig sind, gilt für Schweiz, USA und Max
+const RK_SOURCE = { six: "Kurs: Vanguard All-World (VWRA), SIX, CHF.", us: "Kurs: Vanguard Total World (VT), NYSE Arca, USD.", max: "Kurse: VWRA (SIX, CHF) und VT (NYSE Arca, USD)." };
+const RK_HINT = "Kästchen antippen für Datum und Status.";
+const rkUi = { filter: "all", mode: "both", pick: "" };
 const rkData = { six: {}, us: {}, at: 0, failed: false };   // je Börse: Datum → 1 Plus, -1 Minus, 0 unverändert
 
 // Plus oder Minus gegenüber dem letzten Handelstag derselben Börse. Eine Ausschüttung zählt mit, sonst sähe der Ausschüttungstag wie ein Verlust aus
@@ -78,6 +78,21 @@ function rkSum(weeks, filter) {
   return `${n} Tage offen`;
 }
 
+// Farbe je Tag: day = neutral (Kalender oder noch kein Schlusskurs), off = geschlossen, up = Plus, dn = Minus, mix = unterschiedlich, none = unverändert
+// Max vergleicht beide Börsen: grün oder rot nur, wenn beide gleich lagen
+const rkSign = (v) => v > 0 ? "up" : v < 0 ? "dn" : v === 0 ? "none" : "day";
+function rkTone(x, filter, data) {
+  if (filter === "all") return "day";
+  if (!x[filter]) return "off";
+  if (filter !== "max") return rkSign(data[filter][x.d]);
+  const a = rkSign(data.six[x.d]), b = rkSign(data.us[x.d]);
+  if (a === "day" || b === "day") return "day";
+  return a === "none" || b === "none" ? "none" : a === b ? a : "mix";
+}
+
+// Bei "Plus" oder "Minus" werden alle übrigen Tage zum grauen Strich
+const rkHidden = (tone, filter, mode) => filter !== "all" && mode !== "both" && tone !== mode;
+
 // Form je Tag: "" = Viereck, flat = grauer Strich, edge = Rechteck am Anfang und Ende der Börsenwoche
 function rkShape(x, days, filter) {
   if (filter !== "max") return "";
@@ -86,26 +101,13 @@ function rkShape(x, days, filter) {
   return x === open[0] || x === open.at(-1) ? "edge" : "";
 }
 
-// Farbe je Tag: day = neutral (Kalender oder noch kein Schlusskurs), off = geschlossen, up = Plus, dn = Minus, mix = unterschiedlich, none = unverändert
-// Max mit "Plus / Minus": zwei Farben, zuerst Schweiz, dann USA
-const rkSign = (v) => v > 0 ? "up" : v < 0 ? "dn" : v === 0 ? "none" : "day";
-function rkTone(x, filter, mode, data) {
-  if (filter === "all") return "day";
-  if (!x[filter]) return "off";
-  if (filter !== "max") return rkSign(data[filter][x.d]);
-  const a = rkSign(data.six[x.d]), b = rkSign(data.us[x.d]);
-  if (mode === "pm") return `${a} ${b}`;
-  if (a === "day" || b === "day") return "day";
-  return a === "none" || b === "none" ? "none" : a === b ? a : "mix";
-}
-
 function rkLegend(weeks, filter, mode, data) {
-  const days = weeks.flatMap((w) => w.days).filter(Boolean), n = {};
-  for (const x of days) { const t = rkTone(x, filter, mode, data); n[t] = (n[t] || 0) + 1; }
   if (filter === "all") return [];
-  if (filter !== "max") return [["up", `${n.up || 0} Plus`], ["dn", `${n.dn || 0} Minus`], ["none", `${n.none || 0} unverändert`], ["off", `${n.off || 0} zu`]];
-  if (mode === "pm") return [["up", "Plus"], ["dn", "Minus"], ["", "oben Schweiz, unten USA"]];
-  return [["up", `${n.up || 0} beide Plus`], ["dn", `${n.dn || 0} beide Minus`], ["mix", `${n.mix || 0} verschieden`]];
+  const n = { up: 0, dn: 0, mix: 0, none: 0, off: 0 };
+  for (const x of weeks.flatMap((w) => w.days).filter(Boolean)) n[rkTone(x, filter, data)]++;
+  const list = filter === "max" ? [["up", `${n.up} beide Plus`], ["dn", `${n.dn} beide Minus`], ["mix", `${n.mix} verschieden`]]
+    : [["up", `${n.up} Plus`], ["dn", `${n.dn} Minus`], ["none", `${n.none} unverändert`], ["off", `${n.off} zu`]];
+  return list.filter(([t]) => !rkHidden(t, filter, mode));
 }
 
 function rkText(x) {
@@ -119,8 +121,11 @@ function rkText(x) {
 function rkYearHtml(y, today) {
   const weeks = rkYear(y), rows = [weeks.slice(0, 1)];   // erste Woche allein, danach 4 Wochen pro Zeile
   for (let i = 1; i < weeks.length; i += 4) rows.push(weeks.slice(i, i + 4));
-  const tone = (x) => { const [a, b] = rkTone(x, rkUi.filter, rkUi.mode, rkData).split(" "); return b ? `data-a="${a}" data-b="${b}"` : `data-tone="${a}"`; };
-  const cell = (x, days) => x ? `<i data-rk-day="${x.d}" data-shape="${rkShape(x, days, rkUi.filter)}" ${tone(x)}${x.d === today ? " data-today" : ""}${x.d === rkUi.pick ? " data-pick" : ""}></i>` : "<b></b>";
+  const cell = (x, days) => {
+    if (!x) return "<b></b>";
+    const tone = rkTone(x, rkUi.filter, rkData), hide = rkHidden(tone, rkUi.filter, rkUi.mode);
+    return `<i data-rk-day="${x.d}" data-shape="${hide ? "flat" : rkShape(x, days, rkUi.filter)}" data-tone="${hide ? "off" : tone}"${x.d === today ? " data-today" : ""}${x.d === rkUi.pick ? " data-pick" : ""}></i>`;
+  };
   return `<h3 class="rk__sum num">${y}: ${rkSum(weeks, rkUi.filter)}</h3><p class="rk__legend num">${rkLegend(weeks, rkUi.filter, rkUi.mode, rkData).map(([t, label]) => `<span>${t ? `<i data-tone="${t}"></i>` : ""}${label}</span>`).join("")}</p>${rows.map((r) =>
     `<div class="rk__row"><span class="num">KW ${r[0].kw}${r.length > 1 ? `–${r.at(-1).kw}` : ""}</span>${r.map((w) => `<div class="rk__week">${w.days.map((x) => cell(x, w.days)).join("")}</div>`).join("")}</div>`).join("")}`;
 }
@@ -128,7 +133,7 @@ function rkYearHtml(y, today) {
 function rkInfo() {
   if (rkData.failed) return "Kurse gerade nicht verfügbar, darum fehlen Plus und Minus.";
   const x = rkUi.pick && rkYear(Number(rkUi.pick.slice(0, 4))).flatMap((w) => w.days).find((q) => q?.d === rkUi.pick);
-  return x ? rkText(x) : RK_HINT;
+  return x ? rkText(x) : `${RK_SOURCE[rkUi.filter] || ""} ${RK_HINT}`.trim();
 }
 
 function raketenPage() {
@@ -137,7 +142,7 @@ function raketenPage() {
   $("raketenSheet").innerHTML = `<section class="card rk" aria-label="Zeitstrahl der Börsentage">
     <h2 class="rk__title">Kursraketen</h2>
     <div class="rk__filters">${press("filter", RK_FILTERS, rkUi.filter)}</div>
-    <div class="rk__mode">${rkUi.filter === "max" ? press("mode", RK_MODES, rkUi.mode) : `<span>${RK_SOURCE[rkUi.filter]}</span>`}</div>
+    <div class="rk__mode">${rkUi.filter === "all" ? "<span>Reiner Kalender, ohne Kurse</span>" : press("mode", RK_MODES, rkUi.mode)}</div>
     ${rkYears(today).map((y) => rkYearHtml(y, today)).join("")}
     <p class="rk__info" aria-live="polite">${rkInfo()}</p></section>`;
 }
