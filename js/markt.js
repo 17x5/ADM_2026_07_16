@@ -259,7 +259,7 @@ function fitPhaseHeight(model) {
 const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
 
-function phaseChartSvg(mp, rangeKey, today) {
+function phaseChartSvg(mp, rangeKey, today, grow = 0) {
   const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
@@ -270,8 +270,8 @@ function phaseChartSvg(mp, rangeKey, today) {
   const show = lines.filter(([v]) => v >= lo0 - (hi0 - lo0) * 0.25 && v <= hi0 + (hi0 - lo0) * 0.25);   // Tief nur, wenn es nicht zu weit weg liegt
   const all = vals.concat(show.map((l) => l[0])), pad = (Math.max(...all) - Math.min(...all)) * 0.06;
   const lo = Math.min(...all) - pad, hi = Math.max(...all) + pad;
-  const peak = show.find((l) => l[1] === "Hoch")?.[0], tight = isNum(peak) && (peak - rows.at(-1)[1]) / (hi - lo) * 141 < 26;
-  const PT = tight ? 32 : 12, H = 163 + PT, yb = H - PB;   // Kurs nahe am Hoch: oben Platz für Hoch samt Wert
+  const peak = show.find((l) => l[1] === "Hoch")?.[0], tight = isNum(peak) && (peak - rows.at(-1)[1]) / (hi - lo) * (141 + grow) < 26;
+  const PT = tight ? 32 : 12, H = 163 + PT + grow, yb = H - PB;   // Kurs nahe am Hoch: oben Platz für Hoch samt Wert
   const x = dateX(rows, PL, W - PR), y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (yb - PT);
   // Abschnitte gleicher Phase; jeder Abschnitt beginnt am letzten Punkt des vorherigen, damit die Kurve durchgeht
   const segs = [];
@@ -331,18 +331,15 @@ function openPhaseChart(model) {
   if (!mp) return;
   const P = MPHASE[mp.code], wetter = { sonne: "Sonne", wolke: "Wolke", gewitter: "Gewitter" }[mp.symbol];
   const sig = mp.signals?.length ? ` (${mp.signals.join(", ")})` : "";
-  const sheet = $("chartSheet");
-  sheet.dataset.kind = "phase";
-  sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="Marktphase S&P 500">
+  $("chartSheet").dataset.kind = "phase";
+  showSheet((grow) => `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="Marktphase S&P 500">
     <div class="sheet__head"><span>Marktphase S&P 500</span>${rangeButtons()}<button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
-    ${phaseChartSvg(mp, ui.phaseRange, today)}
+    ${phaseChartSvg(mp, ui.phaseRange, today, grow)}
     <div class="legend">${["aufwaerts", "ruecksetzer", "abwaerts", "erholung"].map((k) => `<span style="--c:${MPHASE[k].color};--s:solid">${MPHASE[k].label}</span>`).join("")}
 </div>
     <p><b style="color:${P.color}">${P.label}:</b> ${daysSince(mp.since, today)} Tage, seit ${longDate(mp.since)}${mp.confirmed !== mp.since ? ` (bestätigt ${longDate(mp.confirmed)})` : ""}${isNum(mp.fromPeakPct) ? ` · ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch` : ""}${wetter ? ` · Wetter: ${wetter}${sig}` : ""}</p>
     ${phaseLevels(mp).length ? `<div class="block"><h3>Worauf achten</h3>${phaseLevels(mp).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
     <div class="block"><h3>Ausblick für die nächsten 3 Monate</h3>${oddsBar(mp.code)}</div>
     <div class="block"><h3>Was bisher folgte (seit 1991)</h3><p>${esc(PHASE_FACTS[mp.code])}</p></div>
-  </div>`;
-  sheet.hidden = false;
-  document.body.style.overflow = "hidden";
+  </div>`);
 }

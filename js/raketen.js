@@ -284,7 +284,7 @@ function rkTestHtml(model) {
   const trend = (s) => s.sold ? { level: "dn", word: `Verkauft am ${rkDay(s.sold)}`, text: "unter 200-Tage-Schnitt" } : rkTrend(rkData.stocks[s.key].growth, rkData.etf);
   const now = pick && trend(pick), m = pick && rkData.stocks[pick.key].news, news = /^https:\/\//.test(m?.link || "") ? m : null;
   const quad = rkUi.view === "quad", field = quad ? rkField(t).map((p) => ({ ...p, dot: trend(p).level })) : [];   // Rahmen = Stand zum ETF, Punkt = Trend (gelb: macht Pause)
-  return `<section class="card rk rk--top" data-level="${model.overall}" aria-label="Zehn ruhige Aktien gegen den Welt-ETF">
+  return `<section class="card rk rk--top" data-window data-level="${model.overall}" aria-label="Zehn ruhige Aktien gegen den Welt-ETF">
     <div class="status-bar" role="button" tabindex="0" data-level="${model.overall}" data-tab="lage" data-focus="lage">${esc($("overallBar").textContent)}</div>
     <h2 class="rk__title">Wer schlägt den Welt-ETF?<small>Papiertest</small></h2>
     <div class="rk__tabs pranges">${RK_VIEWS.map(([k, label]) => `<button type="button" data-rk-view="${k}" aria-pressed="${k === rkUi.view}">${label}</button>`).join("")}</div>
@@ -342,8 +342,7 @@ function rkSwingSvg(s, color, H = 372) {   // H: Höhe, damit das Fenster genau 
     <text x="${L}" y="${H - 1}">${date(s.days[0])}</text><text x="${W - R}" y="${H - 1}" text-anchor="end">${date(s.days.at(-1))}</text></svg>`;
 }
 
-let rkWin = "";   // welche Kurve das Fenster zeigt
-function rkOpen(key, h = 372) {
+function rkOpen(key) {
   const t = rkTest(rkData.stocks, rkData.etf), sheet = $("chartSheet"), stock = rkData.stocks[key];
   if (!t || !sheet) return;
   const name = stock?.name || (key === "etf" ? "Welt-ETF" : "Korb"), growth = stock?.growth || (key === "etf" ? rkData.etf : Object.fromEntries(t.days.map((d, i) => [d, t.basket[i]])));
@@ -351,26 +350,13 @@ function rkOpen(key, h = 372) {
   if (!s) return;
   const fact = (label, value) => `<div><span>${label}</span><b>${value}</b></div>`;
   sheet.dataset.kind = "raketen";
-  sheet.innerHTML = `<div class="sheet__box rk__win" role="dialog" aria-modal="true" aria-label="${esc(name)}, letzte ${s.own.length} Börsentage">
+  showSheet((grow) => `<div class="sheet__box rk__win" role="dialog" aria-modal="true" aria-label="${esc(name)}, letzte ${s.own.length} Börsentage">
     <div class="sheet__head"><span>${esc(name)} ${rkNum(s.line.at(-1))} % · letzte ${s.own.length} Börsentage</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
     <div class="rk__ratio num" data-level="${s.level}"><b>${s.ratio.toFixed(1)}×</b><p><strong>${key === "etf" ? "Massstab" : s.word}</strong> Ausschläge pro Tag im Schnitt ${s.avg.toFixed(1)} %, beim Welt-ETF ${s.ref.toFixed(1)} %.</p></div>
-    ${rkSwingSvg(s, color, h)}
+    ${rkSwingSvg(s, color, 372 + grow)}
     <p class="rk__legend num"><span><i style="background:${color}"></i>${esc(name)}</span>${key === "etf" ? "" : `<span><i style="background:${RK_LINE.etf}"></i>Welt-ETF ${rkNum(s.etf.at(-1))} %</span>`}<span><i style="background:var(--red)"></i>Rückschlag</span></p>
     <div class="rk__facts num">${fact("Max. Rückschlag", `${rkNum(s.fall.pct)} %`)}${fact("Tage im Plus", `${s.plus} von ${s.own.length}`)}${fact("Stärkster Tag", `${rkNum(s.best)} %`)}${fact("Schwächster Tag", `${rkNum(s.worst)} %`)}</div>
-    <p class="rk__note">Balken: Veränderung pro Tag. Gestrichelt: üblicher ETF-Tag.</p></div>`;
-  sheet.hidden = false;
-  document.body.style.overflow = "hidden";
-  rkWin = key;
-  // Fenster deckt die Kachel genau ab, der Chart füllt die Höhe
-  const card = document.querySelector("#raketenSheet .rk--top"), box = sheet.firstElementChild;
-  if (!card) return;
-  if (scrollY) scrollTo(0, 0);
-  const r = card.getBoundingClientRect();
-  box.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-  if (h !== 372) return;
-  const at = box.getBoundingClientRect(), end = box.lastElementChild.getBoundingClientRect(), chart = box.querySelector("svg").getBoundingClientRect();
-  const want = Math.round(Math.max(200, (chart.height + at.top + r.height - 12 - end.bottom) * 360 / chart.width));
-  if (want !== 372) rkOpen(key, want);
+    <p class="rk__note">Balken: Veränderung pro Tag. Gestrichelt: üblicher ETF-Tag.</p></div>`);
 }
 
 // Tipp auf eine Kurve im Verlauf: nächste Linie im Umkreis eines Fingers
@@ -404,5 +390,3 @@ $("raketenSheet")?.addEventListener("click", (ev) => {
   raketenPage(rkModel);
   if (kind) document.querySelector(`[data-rk-${kind}="${value}"]`)?.focus({ preventScroll: true });
 });
-// Neue Fenstergrösse am PC oder Handy gedreht: offenes Fenster wieder genau über die Kachel legen
-addEventListener("resize", () => { const sheet = $("chartSheet"); if (rkWin && sheet && !sheet.hidden && sheet.dataset.kind === "raketen") rkOpen(rkWin); });

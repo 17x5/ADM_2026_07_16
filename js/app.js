@@ -417,7 +417,9 @@ function bindEvents() {
     if ($("book").dataset.turn) { setTimeout(goBack, 700); return; }   // mitten im Umblättern: danach zurück
     goBack();
   });
-  addEventListener("resize", () => {   // nur bei neuer Breite (Drehen); Ein-/Ausblenden der Adresszeile ändert nur die Höhe
+  addEventListener("resize", () => {
+    requestAnimationFrame(fitSheet);   // offenes Fenster bleibt genau über der Kachel
+    // Rest nur bei neuer Breite (Drehen); Ein-/Ausblenden der Adresszeile ändert nur die Höhe
     if (innerWidth === lastW || !model) return;
     lastW = innerWidth; if (curPage === "etf" && !etfUi.form) etfPage(model); if ($("front").hidden) return; renderPhase(model); fitPhaseHeight(model);
   });

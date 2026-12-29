@@ -160,10 +160,10 @@ function dateX(rows, left, right) {
   return (i) => left + ((t[i] - t0) / dt) * (right - left);
 }
 // c = Eintrag aus CHARTS. rows: [Datum, Wert, Schnitt?]
-function chartSvg(c) {
+function chartSvg(c, grow = 0) {   // grow: zusätzliche Höhe, damit das Fenster ausgefüllt ist
   const rows = (c.rows || []).filter((r) => isNum(r[1]));
   if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
-  const W = 360, H = 200, PL = 4, PR = 48, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
+  const W = 360, H = 200 + grow, PL = 4, PR = 48, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
   const lines = (c.lines || []).filter((l) => isNum(l[0]));
   const vals = rows.flatMap((r) => [r[1], r[2]]).concat(lines.map((l) => l[0])).filter(isNum);
   const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
@@ -312,6 +312,29 @@ function rangeRows(rows, kind, rangeKey, today) {
 }
 const chartRangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="chart-range" data-range="${k}" aria-pressed="${k === ui.chartRange}">${t}</button>`).join("")}</div>`;
+// Fenster (29.12.2026): liegt überall genau über der Kachel (Element mit data-window), sonst so breit wie die Seite und hoch bis zum Bildschirmrand.
+// html(grow) liefert den Inhalt, der Chart darin wächst oder schrumpft, bis die Höhe stimmt. Passt es trotzdem nicht, scrollt das Fenster.
+let sheetHtml = null;
+function showSheet(html) {
+  const sheet = $("chartSheet"), card = [...document.querySelectorAll("[data-window]")].find((e) => e.offsetParent);
+  sheetHtml = html;
+  sheet.hidden = false;
+  document.body.style.overflow = "hidden";        // Seite dahinter scrollt nicht mit
+  const r = (card || $("book")).getBoundingClientRect(), top = r.top + scrollY, room = screenHeight() - top - 8, height = card ? Math.min(r.height, room) : Math.min(room, 800);
+  let grow = 0;
+  for (let k = 0; k < 3; k++) {
+    sheet.innerHTML = html(grow);
+    const box = sheet.firstElementChild, svg = box.querySelector(":scope > svg");
+    box.style.cssText = `left:${r.left}px;top:${top}px;width:${r.width}px;height:${height}px`;
+    if (!svg) return;
+    const width = svg.getBoundingClientRect().width, spare = top + height - 12 - box.lastElementChild.getBoundingClientRect().bottom;
+    if (!width || Math.abs(spare) < 2) return;
+    const next = Math.max(-60, Math.floor(grow + spare * 360 / width));
+    if (next === grow) return;
+    grow = next;
+  }
+}
+const fitSheet = () => { if (sheetHtml && !$("chartSheet").hidden) showSheet(sheetHtml); };   // nach Drehen oder neuer Fenstergrösse
 function openChart(model, kind) {
   const c = CHARTS[kind]?.(model.raw);
   if (!c) return;
@@ -324,18 +347,15 @@ function openChart(model, kind) {
     .concat(c.avg ? [[c.avg, "var(--blue)", "dashed"]] : [])
     .concat((c.lines || []).filter((l) => l[3] === "Hoch").map(() => ["Hoch", "var(--red)", "dotted"]))
     .concat(c.legend || []);
-  const sheet = $("chartSheet");
-  sheet.innerHTML = `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
+  showSheet((grow) => `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
     <div class="sheet__head"><span>${esc(c.title)}</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
     ${chartRangeButtons()}
-    ${rr.loading && c.rows.length < 20 ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c)}
+    ${rr.loading && c.rows.length < 20 ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c, grow)}
     <div class="legend">${legend.map(([t, col, s]) => `<span style="--c:${col};--s:${s}">${esc(t)}</span>`).join("")}</div>
     <p>${esc(c.text)}</p>
-  </div>`;
-  sheet.hidden = false;
-  document.body.style.overflow = "hidden";        // Seite dahinter scrollt nicht mit
+  </div>`);
 }
 function closeChart() {
-  $("chartSheet").hidden = true;
+  $("chartSheet").hidden = true; sheetHtml = null;
   document.body.style.overflow = "";
 }
