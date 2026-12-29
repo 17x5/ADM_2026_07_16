@@ -37,6 +37,11 @@ function rkLead(stock, etf, weeks) {
   return { v, dir: v === null ? "" : v > RK_FLAT ? "up" : v < -RK_FLAT ? "dn" : "flat" };
 }
 
+// Rangliste: Wer hat den ETF im gewählten Zeitraum am deutlichsten geschlagen?
+function rkRank(stocks, etf, weeks) {
+  return Object.entries(stocks).map(([key, s]) => ({ key, name: s.name, ...rkLead(s.growth, etf, weeks) })).filter((r) => r.v !== null).sort((a, b) => b.v - a.v);
+}
+
 function rkLoad() {
   if (Date.now() - rkData.at < 3e5) return;
   rkData.at = Date.now();
@@ -190,20 +195,23 @@ function rkGap(rows) {
 function rkChaseHtml(press) {
   const keys = Object.keys(rkData.stocks);
   if (!keys.length) return "";
-  if (!keys.includes(rkUi.stock)) rkUi.stock = keys[0];
+  const rank = rkRank(rkData.stocks, rkData.etf, rkUi.span);
+  if (!keys.includes(rkUi.stock)) rkUi.stock = rank[0]?.key || keys[0];
   const s = rkData.stocks[rkUi.stock], rows = rkChase(s.growth, rkData.etf, rkUi.span), end = rows.at(-1);
   if (rows.length < 2) return "";
   const word = { up: "▲ Abstand wächst", flat: "▬ Abstand bleibt gleich", dn: "▼ Abstand geht zurück" }, a = rkLead(s.growth, rkData.etf, 4), b = rkLead(s.growth, rkData.etf, 12);
   return `<section class="card rk" aria-label="Aktie gegen Welt-ETF">
-    <h2 class="rk__title">${s.name} gegen Welt-ETF</h2>
-    <div class="rk__mode rk__mode--top">${press("stock", keys.map((k) => [k, rkData.stocks[k].name]), rkUi.stock)}</div>
+    <h2 class="rk__title">Wer schlägt den Welt-ETF?</h2>
+    <div class="rk__mode rk__mode--top">${press("span", RK_SPANS, rkUi.span)}</div>
+    <div class="rk__rank num">${rank.map((r, i) => `<button type="button" data-rk-stock="${r.key}" aria-pressed="${r.key === rkUi.stock}"><span>${i + 1}.</span><b>${r.name}</b><em data-dir="${r.v > 0 ? "up" : r.v < 0 ? "dn" : ""}">${rkNum(r.v)}</em></button>`).join("")}</div>
+    <p class="rk__sub num">Vorsprung auf den ETF in Punkten</p>
+    <h3 class="rk__title">${s.name} gegen Welt-ETF</h3>
     <p class="rk__lead num" data-dir="${a.dir}"><b>${word[a.dir]}</b><strong>${rkNum(a.v)}</strong></p>
     <p class="rk__sub num">Punkte in 4 Wochen · in 12 Wochen ${rkNum(b.v)}</p>
     ${rkChart(rows, s.name)}
     <p class="rk__legend num"><span><i data-line="stock"></i>${s.name} ${rkNum(end[1])} %</span><span><i data-line="etf"></i>Welt-ETF (VT) ${rkNum(end[2])} %</span></p>
     <p class="rk__legend num"><span>Abstand ${rkNum(end[1] - end[2])} Punkte</span></p>
-    ${rkGap(rows)}
-    <div class="rk__mode rk__mode--end">${press("span", RK_SPANS, rkUi.span)}</div></section>`;
+    ${rkGap(rows)}</section>`;
 }
 
 function raketenPage() {

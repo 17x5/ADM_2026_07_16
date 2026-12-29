@@ -444,7 +444,10 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .rk i[data-tone="none"] { border: 1px solid #7A8491; }
 .rk__week i[data-today] { outline: 2px solid var(--text); } .rk__week i[data-pick] { outline: 2px solid var(--accent); }
 .rk__info { margin: 10px 0 0; min-height: 40px; font-size: 13px; line-height: 20px; color: var(--text-2); }
-#raketenSheet { gap: var(--gap); } .rk__mode--top { margin: 12px 6px 10px; } .rk__mode--end { margin: 8px 6px 4px; }
+#raketenSheet { gap: var(--gap); } .rk__mode--top { margin: 12px 6px 10px; }
+.rk__rank { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; } .rk__rank button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text-2); font-size: 15px; }
+.rk__rank button[aria-pressed="true"] { border-color: var(--green); color: var(--text); background: color-mix(in srgb, var(--green) 16%, transparent); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--green) 45%, transparent); }
+.rk__rank span { color: var(--muted); } .rk__rank b { flex: 1; text-align: left; font-weight: 600; } .rk__rank em { font-style: normal; font-weight: 700; } .rk__rank em[data-dir="up"] { color: var(--green-text); } .rk__rank em[data-dir="dn"] { color: var(--red-text); }
 .rk__lead { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 18px; line-height: 28px; --k: var(--text); } .rk__lead b { font-weight: 600; } .rk__lead strong { font-size: 24px; } .rk__lead b, .rk__lead strong { color: var(--k); }
 .rk__lead[data-dir="up"] { --k: var(--green-text); } .rk__lead[data-dir="dn"] { --k: var(--red-text); }
 .rk__sub { margin: 0 0 8px; font-size: 13px; line-height: 18px; color: var(--muted); text-align: right; }

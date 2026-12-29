@@ -411,7 +411,7 @@ const CE = vm.runInNewContext(html.slice(html.indexOf("const CRASH_EVENTS = ["),
 test("Crashs: jeder hat einen Wikipedia-Artikel", () => CE.length === 4 && CE.every((c) => c.length === 5 && /^[\w#:~=%-]+$/.test(c[4])) ? "" : "Adresse fehlt");
 
 // Kursraketen (29.12.2026): Börsenkalender und Zeitstrahl
-const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape, rkTone, rkMoves, rkLegend, rkHidden, rkGrowth, rkChase, rkLead, rkGap })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
+const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape, rkTone, rkMoves, rkLegend, rkHidden, rkGrowth, rkChase, rkLead, rkGap, rkRank })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
 test("Kursraketen: US-Feiertage 2026 bis 2028 wie von der NYSE publiziert", () => expect([2026, 2027, 2028].map((y) => Object.keys(RK.rkUsHolidays(y)).sort().map((d) => d.slice(5)).join()).join("|"),
   "01-01,01-19,02-16,04-03,05-25,06-19,07-03,09-07,11-26,12-25|01-01,01-18,02-15,03-26,05-31,06-18,07-05,09-06,11-25,12-24|01-17,02-21,04-14,05-29,06-19,07-04,09-04,11-23,12-25"));
 test("Kursraketen: Tage 2026 je Filter", () => expect(["all", "six", "us", "max"].map((f) => RK.rkSum(RK.rkYear(2026), f)).join("|"), "365 Tage|251 Tage offen|251 Tage offen|245 gemeinsame Börsentage in 52 Wochen"));
@@ -432,6 +432,8 @@ test("Kursraketen: Abstand zum ETF ist Rendite der Aktie minus Rendite des ETF",
   return expect([L((i) => i > 12 ? 1.2 : 1, (i) => i > 12 ? 1.1 : 1), L((i) => i > 12 ? 0.9 : 1, () => 1), L((i) => i > 12 ? 1.05 : 1, () => 1), L((i) => i < 12 ? 1 : 2, () => 1)].join("|"), "10 up|-10 dn|5 flat|0 flat"); });
 test("Kursraketen: beide Linien starten bei 0 %", () => { const e = RK.rkGrowth(RKJ.us); return ["FROG", "TPC", "U"].flatMap((k) => [4, 12, 52].filter((w) => { const r = RK.rkChase(RK.rkGrowth(RKJ[k]), e, w); return r.length < 15 || r[0][1] !== 0 || r[0][2] !== 0; }).map((w) => `${k} ${w}`)).join(); });
 test("Kursraketen: Streifen zeigt den Abstand, alle Zahlen gültig", () => { const e = RK.rkGrowth(RKJ.us); return ["FROG", "TPC", "U"].flatMap((k) => [4, 12, 52].map((w) => RK.rkGap(RK.rkChase(RK.rkGrowth(RKJ[k]), e, w))).filter((g) => /NaN|undefined|Infinity/.test(g) || !g.includes('data-gap="up"')).map(() => k)).join(); });
+test("Kursraketen: Rangliste, grösster Vorsprung zuoberst", () => { const D = ["2026-01-05", "2026-01-06"], G = (v) => ({ [D[0]]: 1, [D[1]]: v }), S = { A: { name: "A", growth: G(0.9) }, B: { name: "B", growth: G(1.3) }, C: { name: "C", growth: G(1.1) } };
+  return expect(RK.rkRank(S, G(1.1), 4).map((r) => `${r.key} ${r.v}`).join(), "B 20,C 0,A -20"); });
 test("Kursraketen: heute und der angetippte Tag sind umrandet", () => ["data-today", "data-pick"].filter((k) => !new RegExp(`\\.rk__week i\\[${k}\\] \\{ outline`).test(html) || !read("js/raketen.js").includes(k)).join());
 test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
 
