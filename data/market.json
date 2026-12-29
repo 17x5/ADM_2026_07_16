@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T09:06+00:00",
+  "updated": "2026-12-29T09:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 52.2,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.66,
+      "value": 15.79,
       "prev": 15.43
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.66
+        "2026-12-29": 15.79
       },
       "putCall": {
         "2026-12-14": 0.865,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.66
+          15.79
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-28"
     },
     "gold": {
-      "value": 3630.1,
+      "value": 3626.7,
       "prev": 3603.1,
-      "changePct": 0.75,
+      "changePct": 0.65,
       "date": "2026-12-29",
-      "sma50": 3827.48,
-      "diffPct": -5.15
+      "sma50": 3827.41,
+      "diffPct": -5.24
     },
     "oil": {
-      "value": 80.85,
+      "value": 80.96,
       "prev": 79.89,
-      "changePct": 1.2,
+      "changePct": 1.34,
       "date": "2026-12-29",
       "avg1y": 84.65
     },
     "bitcoin": {
-      "value": 48700.39,
+      "value": 48681.41,
       "prev": 48965.03,
-      "changePct": -0.54,
+      "changePct": -0.58,
       "date": "2026-12-29",
-      "pct7d": 1.47,
-      "pct30d": -18.8
+      "pct7d": 1.45,
+      "pct30d": -18.81
     },
     "goldOil": {
       "avg1y": 53.62
@@ -4436,26 +4436,21 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.94,
+      "price": 158.78,
       "prevClose": 158.26,
-      "changePct": 0.43,
+      "changePct": 0.33,
       "date": "2026-12-29",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-28",
       "stale": false,
-      "sma200": 150.889,
-      "trendPct": 5.3,
+      "sma200": 151.015,
+      "trendPct": 5.14,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.16,
+      "drawdownPct": -2.22,
       "chart": [
-        [
-          "2025-12-19",
-          134.36,
-          125.17
-        ],
         [
           "2025-12-22",
           134.56,
@@ -5707,15 +5702,20 @@
           150.76
         ],
         [
-          "2026-12-29",
-          158.88,
+          "2026-12-28",
+          158.26,
           150.89
+        ],
+        [
+          "2026-12-29",
+          158.78,
+          151.02
         ]
       ],
       "phase": {
         "code": "erholung",
         "since": "2026-12-02",
-        "date": "2026-12-23",
+        "date": "2026-12-28",
         "turn": [
           "2026-11-25",
           144.56
@@ -5932,26 +5932,26 @@
       "moves": [
         [
           "Tag 29.12.",
-          0.9,
+          0.3,
           null,
           null
         ],
         [
           "1 Woche",
-          1.5,
+          1.4,
           1.7,
           -0.2
         ],
         [
           "seit Tief 25.11.",
-          9.9,
+          9.8,
           6.3,
-          3.4
+          3.3
         ],
         [
           "2026",
-          17.4,
-          7.6,
+          17.3,
+          7.5,
           9.1
         ]
       ]
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48689.92,
-      "sma20": 47102.14,
-      "diffPct": 3.37,
+      "price": 48681.41,
+      "sma20": 47101.72,
+      "diffPct": 3.35,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,7 +7807,7 @@
         ],
         [
           "2026-12-29",
-          48690.0,
+          48681.0,
           47102.0
         ]
       ]
@@ -7815,12 +7815,12 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.88,
-    "upper": 159.5,
-    "middle": 154.56,
-    "lower": 149.61,
-    "percentB": 0.937,
-    "bandwidthPct": 6.4,
+    "price": 158.78,
+    "upper": 159.62,
+    "middle": 154.98,
+    "lower": 150.35,
+    "percentB": 0.91,
+    "bandwidthPct": 5.98,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.66,
+      "vix": 15.8,
       "vix3m": 18.25,
       "limit": 17.34,
       "green": true,
@@ -15916,6 +15916,13 @@
       "source": "Yahoo Finance",
       "title": "What if 10-year yields stay above 5%? Key stock sectors to watch",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcHNXNmFWcXlfeFNzSVZJcElNODY4aVJ4QVI3NWx4UGM3cW92enhaTTk5US1feWYxNFBMUXhvQm1IVEI1YnZEZW83NGItLXVZRnNGRGF0TWczVHJvRTBMa0cxdG91T3JrNEQ4LTZhZXl4WHR4cDZKQzlzVVJhMEgzOThlTjZlVDVGR1hjSm40XzM?oc=5"
+    },
+    {
+      "topic": "kredit",
+      "published": "25.12. 01:22",
+      "source": "Yahoo Finance",
+      "title": "The Weekly Bond Spread: Sticky Inflation Keeps Treasuries Boxed In This Week As Fed Rate-Hike Bets Hold Firm",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbVpPaU5CZmd5Q0NqOFZIZUgtZjJEWHZQVlY0VDUyb01nelpDOUhrYXI5MUFXSGpxdkNveUs5OTR2TlZLS1RsS1UwblR6Wk5zLXRISUdiV1BaWUNDQ25Ua0hxQ1BheDFwckc5S1E1cjFnbzZ2WlFlekhnWGE3ekJoVVMtTWNLYVFRbk5GQzJFb2tseHc0TnhoQUZUOTBfX2NVd2c?oc=5"
     },
     {
       "topic": "kredit",
