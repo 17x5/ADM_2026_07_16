@@ -14,9 +14,10 @@ function renderHeader(model) {
   $("build").textContent = `Build ${APP_VERSION}`;
 }
 
-// Zwei Hauptseiten (27.12.2026): ETF (Start) und Markt, Wischen wechselt hin und her. Ein Smiley auf der Marktseite öffnet
+// Drei Hauptseiten (29.12.2026): ETF (Start), Markt und Kursraketen, Wischen geht im Kreis. Ein Smiley auf der Marktseite öffnet
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
-const PAGES = { etf: "etfSheet", markt: "front", ind: "indSheet" };
+const PAGES = { etf: "etfSheet", markt: "front", raketen: "raketenSheet", ind: "indSheet" };
+const MAIN_PAGES = ["etf", "markt", "raketen"];
 let curPage = "etf", marketScroll = 0, leaveDir = "back";
 // Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
 // dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
@@ -54,7 +55,7 @@ function showPage(next, dir) {
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
-// Eine Ebene zurück: Smiley → Markt, Markt → ETF
+// Eine Ebene zurück: Smiley → Markt, Markt und Kursraketen → ETF
 function goBack() { showPage(curPage === "ind" ? "markt" : "etf", leaveDir); leaveDir = "back"; }
 function leavePage(dir) {
   if ($("book").dataset.turn) return;
@@ -64,8 +65,13 @@ function leavePage(dir) {
 function swipePage(step, model) {
   if ($("book").dataset.turn) return;
   const dir = step > 0 ? "on" : "back";
-  if (curPage === "etf") { if (showPage("markt", dir)) pushPage("markt"); return; }
-  if (curPage === "markt") { leavePage(dir); return; }
+  if (curPage !== "ind") {
+    const n = MAIN_PAGES.length, next = MAIN_PAGES[(MAIN_PAGES.indexOf(curPage) + step + n) % n];
+    if (next === "etf") { leavePage(dir); return; }
+    if (curPage === "etf") { if (showPage(next, dir)) pushPage(next); return; }
+    showPage(next, dir);   // Markt ↔ Kursraketen: gleiche Ebene, die Zurück-Taste führt von beiden zum ETF
+    return;
+  }
   const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
   turnPage(dir, () => { openSheet(model, next); scrollTo(0, 0); });
 }
@@ -346,6 +352,12 @@ function renderAlert(model) {
   runLogo(p.words, p.wordKind);
 }
 
+// Fällt die Kursraketen-Seite aus, laufen ETF und Markt weiter
+function renderRaketen() {
+  try { raketenPage(); }
+  catch (e) { console.error("Kursraketen:", e); $("raketenSheet").innerHTML = `<p class="loading" style="padding:12px">Kursraketen gerade nicht verfügbar.</p>`; }
+}
+
 function renderAll(model) {
   renderHeader(model);
   renderSignals(model);
@@ -355,6 +367,7 @@ function renderAll(model) {
   renderAlert(model);
   if (!$("front").hidden) fitPhaseHeight(model);   // umgeblättert lässt sich die Höhe nicht messen
   if (!etfUi.form) etfPage(model);   // angefangene Eingabe nicht überschreiben
+  renderRaketen();
   if (curPage === "ind") openSheet(model, $("indSheet").dataset.key);   // offenes Smiley-Fenster mit neuen Daten füllen
 }
 

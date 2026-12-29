@@ -40,6 +40,11 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/notify.py
 
+      - name: Basisindex der Kursraketen
+        continue-on-error: true            # ein Fehler hier stoppt ETF und Markt nie
+        timeout-minutes: 3
+        run: python scripts/update_raketen.py
+
       - name: Commit, falls geändert
         run: |
           git config user.name  "github-actions[bot]"
@@ -48,6 +53,7 @@ jobs:
           git add data/charts.json 2>/dev/null || true
           git add data/daily.json 2>/dev/null || true
           git add data/notify.json 2>/dev/null || true
+          git add data/raketen.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Marktdaten aktualisiert"
           git pull --rebase --autostash
           git push

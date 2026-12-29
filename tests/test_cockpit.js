@@ -54,9 +54,9 @@ for (const fearGreed of [10, 24, 29, 35, 44, 50, 60, 80]) for (const vix of [15,
 const models = all.map((o) => [o, C.buildModel(market(o))]);
 const none = (cond) => { const hit = models.find(([o, m]) => cond(m, o)); return hit ? JSON.stringify(hit[0]) : ""; };
 
-test("Aufteilung: feste Reihenfolge, app zuletzt", () => expect(FILES.join(), "js/logik.js,js/gemini.js,js/charts.js,js/etf.js,js/markt.js,js/app.js"));
+test("Aufteilung: feste Reihenfolge, app zuletzt", () => expect(FILES.join(), "js/logik.js,js/gemini.js,js/charts.js,js/etf.js,js/markt.js,js/raketen.js,js/app.js"));
 // Trennung der Seiten (29.12.2026): Eine Seite nutzt nie Code einer anderen Seite, die gemeinsamen Bausteine kennen keine Seite. Neue Seite: hier eintragen.
-const PAGE_FILES = ["js/etf.js", "js/markt.js"];
+const PAGE_FILES = ["js/etf.js", "js/markt.js", "js/raketen.js"];
 const namesOf = (f) => [...read(f).matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((m) => m[1] || m[2]).filter((n) => n.length > 2);   // kurze Namen kommen auch als lokale Variablen vor
 const usesOf = (f, g) => { const code = read(f).replace(/^\s*\/\/.*$|\s\/\/\s.*$/gm, ""); return namesOf(g).filter((n) => new RegExp(`(?<![\\w.$"'-])${n}(?![\\w"':-])`).test(code)); };
 for (const g of PAGE_FILES) for (const f of ["js/charts.js", ...PAGE_FILES]) if (f !== g)
@@ -409,6 +409,17 @@ test("Kaufpunkte: Datei data/trades.json enthält nur Datum, Art und Kurs", () =
 // Crash-Links (28.12.2026): jedes Stichwort hat genau eine Wikipedia-Adresse
 const CE = vm.runInNewContext(html.slice(html.indexOf("const CRASH_EVENTS = ["), html.indexOf("const crashEvent =")) + ";CRASH_EVENTS", {});
 test("Crashs: jeder hat einen Wikipedia-Artikel", () => CE.length === 4 && CE.every((c) => c.length === 5 && /^[\w#:~=%-]+$/.test(c[4])) ? "" : "Adresse fehlt");
+
+// Kursraketen (29.12.2026): Börsenkalender und Zeitstrahl
+const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
+test("Kursraketen: US-Feiertage 2026 bis 2028 wie von der NYSE publiziert", () => expect([2026, 2027, 2028].map((y) => Object.keys(RK.rkUsHolidays(y)).sort().map((d) => d.slice(5)).join()).join("|"),
+  "01-01,01-19,02-16,04-03,05-25,06-19,07-03,09-07,11-26,12-25|01-01,01-18,02-15,03-26,05-31,06-18,07-05,09-06,11-25,12-24|01-17,02-21,04-14,05-29,06-19,07-04,09-04,11-23,12-25"));
+test("Kursraketen: Tage 2026 je Filter", () => expect(["all", "six", "us", "max"].map((f) => RK.rkSum(RK.rkYear(2026), f)).join("|"), "365 Tage|251 Tage offen, 114 geschlossen|251 Tage offen, 114 geschlossen|245 gemeinsame Börsentage in 52 Wochen"));
+test("Kursraketen: neues Jahr kommt am 1. Januar dazu", () => expect([RK.rkYears("2026-12-31"), RK.rkYears("2027-01-01")].join("|"), "2026|2027,2026"));
+test("Kursraketen: jedes Jahr bis 2040 vollständig", () => { for (let y = 2026; y <= 2040; y++) { const n = RK.rkYear(y).flatMap((w) => w.days).filter(Boolean).length; if (n !== (y % 4 ? 365 : 366)) return `${y}: ${n} Tage`; } return ""; });
+test("Kursraketen: Kalenderwochen am Jahreswechsel", () => expect([2026, 2027, 2028].map((y) => { const w = RK.rkYear(y); return [w[0].kw, w[1].kw, w.at(-1).kw].join(); }).join("|"), "1,2,53|53,1,52|52,1,52"));
+test("Kursraketen: Rechteck am ersten und letzten gemeinsamen Tag, Ostermontag ist ein Strich", () => { const w = RK.rkYear(2026).find((q) => q.days[0]?.d === "2026-04-06"); return expect(w.days.map((x) => RK.rkShape(x, w.days, "max")).join(), "flat,edge,,,edge,flat,flat"); });
+test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

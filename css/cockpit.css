@@ -428,3 +428,15 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .zoom__head { display: flex; align-items: center; gap: 12px; height: 44px; flex: none; } .zoom__head .sheet__close { margin-right: 0; }
 .zoom > svg { flex: 1; min-height: 0; }
 #etfSheet .isheet__head + .ecards { padding-top: 4px; }
+/* Kursraketen (29.12.2026): Zeitstrahl. Alle Filter nutzen dasselbe Raster, nur Farbe und Höhe der Kästchen ändern sich */
+#raketenSheet { min-height: 0; } .rk { padding: 10px 12px; } .rk__title { margin: 0; font-size: 16px; line-height: 1.15; }
+.rk__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px 6px 16px; }
+.rk__filters button { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text-2); font-size: 14px; }
+.rk__filters button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; box-shadow: 0 0 14px 2px color-mix(in srgb, var(--green) 75%, transparent); }
+.rk__sum { margin: 0; font-size: 14px; line-height: 20px; padding-bottom: 8px; font-weight: 600; }
+.rk__row { display: grid; grid-template-columns: 62px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 6px; } .rk__row > span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.rk__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; align-items: end; height: 24px; padding: 3px; border-radius: 4px; background: #232A34; }
+.rk__week i { height: 9px; border-radius: 1px; background: var(--green); cursor: pointer; }
+.rk__week i[data-shape="edge"] { height: 17px; } .rk__week i[data-shape="off"] { background: #59626E; } .rk__week i[data-shape="flat"] { height: 3px; background: #6B7480; }
+.rk__week i[data-today] { outline: 2px solid var(--text); } .rk__week i[data-pick] { outline: 2px solid var(--accent); }
+.rk__info { margin: 10px 0 0; min-height: 40px; font-size: 13px; line-height: 20px; color: var(--text-2); }
