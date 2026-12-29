@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-29T18:35+00:00",
+  "updated": "2026-12-29T19:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 49.6,
+      "value": 49.0,
       "prev": 52.3,
       "week": 48.9,
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.79,
+      "value": 16.01,
       "prev": 15.43
     },
     "putCall": {
-      "value": 0.718,
+      "value": 0.723,
       "prev": 0.71,
       "avg1y": 0.7682
     },
@@ -27,7 +27,7 @@
         "2026-12-23": 51.7,
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
-        "2026-12-29": 49.6
+        "2026-12-29": 49.0
       },
       "vix": {
         "2026-12-15": 25.4,
@@ -39,7 +39,7 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.79
+        "2026-12-29": 16.01
       },
       "putCall": {
         "2026-12-15": 0.89,
@@ -51,7 +51,7 @@
         "2026-12-23": 0.747,
         "2026-12-24": 0.69,
         "2026-12-28": 0.71,
-        "2026-12-29": 0.718
+        "2026-12-29": 0.723
       }
     },
     "parts": {
@@ -64,11 +64,11 @@
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 73.0,
+        "score": 72.6,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 87.4,
+        "score": 85.0,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 17.0,
+        "score": 15.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 50.2,
+        "score": 49.6,
         "rating": "neutral"
       }
     },
@@ -99,7 +99,7 @@
       51.7,
       52.4,
       50.7,
-      49.6
+      49.0
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.79
+          16.01
         ]
       ],
       "fearGreed": [
@@ -2115,48 +2115,48 @@
         ],
         [
           "2026-12-29",
-          49.6
+          49.0
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7380.13,
+      "value": 7386.79,
       "prev": 7418.97,
-      "changePct": -0.52,
+      "changePct": -0.43,
       "date": "2026-12-29",
-      "sma200": 7398.8,
+      "sma200": 7398.84,
       "below200": true
     },
     "move": {
-      "value": 89.11,
+      "value": 89.09,
       "prev": 88.69,
-      "changePct": 0.48,
+      "changePct": 0.45,
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3562.9,
+      "value": 3559.0,
       "prev": 3603.1,
-      "changePct": -1.12,
+      "changePct": -1.22,
       "date": "2026-12-29",
-      "sma50": 3826.14,
-      "diffPct": -6.88
+      "sma50": 3826.06,
+      "diffPct": -6.98
     },
     "oil": {
-      "value": 79.14,
+      "value": 79.02,
       "prev": 79.89,
-      "changePct": -0.94,
+      "changePct": -1.09,
       "date": "2026-12-29",
-      "avg1y": 84.65
+      "avg1y": 84.64
     },
     "bitcoin": {
-      "value": 47791.5,
+      "value": 47883.48,
       "prev": 48965.03,
-      "changePct": -2.4,
+      "changePct": -2.21,
       "date": "2026-12-29",
-      "pct7d": -0.42,
-      "pct30d": -20.31
+      "pct7d": -0.21,
+      "pct30d": -20.14
     },
     "goldOil": {
       "avg1y": 53.63
@@ -5939,20 +5939,20 @@
         [
           "1 Woche",
           1.5,
-          1.2,
+          1.3,
           0.3
         ],
         [
           "seit Tief 25.11.",
           10.0,
-          5.8,
+          5.9,
           3.9
         ],
         [
           "2026",
           17.4,
           7.1,
-          9.7
+          9.6
         ]
       ]
     }
@@ -5965,9 +5965,9 @@
       "red": true
     },
     "breadth": {
-      "price": 216.88,
+      "price": 217.01,
       "sma50": 216.58,
-      "diffPct": 0.14,
+      "diffPct": 0.2,
       "red": false
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47780.39,
-      "sma20": 47056.67,
-      "diffPct": 1.54,
+      "price": 47883.48,
+      "sma20": 47061.82,
+      "diffPct": 1.75,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-29",
-          47780.0,
-          47057.0
+          47883.0,
+          47062.0
         ]
       ]
     }
@@ -7826,14 +7826,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 49.6,
+      "value": 49.0,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 15.82,
-      "vix3m": 18.55,
-      "limit": 17.62,
+      "vix": 15.92,
+      "vix3m": 18.64,
+      "limit": 17.71,
       "green": true,
       "chart": [
         [
@@ -8842,7 +8842,7 @@
         ],
         [
           "2026-12-29",
-          0.853
+          0.854
         ]
       ]
     },
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-29",
-    "price": 7379.23,
+    "price": 7386.34,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -5.62,
-    "sma200": 7398.8,
+    "drawdownPct": -5.53,
+    "sma200": 7398.83,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-29",
-        7379.0,
+        7386.0,
         7399.0
       ]
     ]
@@ -15891,17 +15891,17 @@
     },
     {
       "topic": "aktien",
-      "published": "29.12. 14:38",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Major Index Futures Tick Lower After Losing Ground to Start the Week; Chip Stocks Fall",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWE0wZkgtWk1UcEtSZ1hHNnVfaEo3cHQ0SU96cW1oTnA3NmRHZk9MYi04eXNrQUhLRVFZcGZtSHZsQXRxM1hOcnAzbUxBWklzU25EN1pOQnZnbnhIX0JmMUwxVTdTam16dVR4d0F3Q0VZWkc2clN1MFRXWF9FZi1rZ2hwRkVrTmhCaEp3VVNlcnFRcW90OFN3UThoRQ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "29.12. 14:07",
       "source": "Yahoo Finance",
       "title": "US Stock Market Today: S&P 500 Futures Edge Lower As Higher Rates Tighten Screws",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQXNLZ3hyTG9NZnRFZ2xiUzVxTlpHYl9zUHktcHotY2ZLS0ZEQ3F2WWpMb3A2RTYtanBaQTYzSkpCeFBrMVZ5UTl2STJoRkN1UDEzdXY0RWFReXQxWUNiV2ZEZDFZSjFYcXZIT3Q3RktkSXI0TFdyX296TUFvYVNiMW5oRnQ5UWg1a0tSbTBHaDdmZw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "29.12. 11:50",
+      "source": "Barron's",
+      "title": "Flex Spinoff to Join S&P 500 as IonQ Enters Midcap Index",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWWhCZVF6RHNKVGxqR1RVUHp6N3ljeE1FTjhiZDVfUUtzWHl3S1Q4N2FOWWZsNC1FbG1na0I1VUdMdGI3YXVLZkpwQ2dSTFRlVW5jaFpLLXlUUFZscXdMZTkteGY0UW9vU1JCS0lUV1hEdVA3Qko3MlVXSHhpTU9mX3NraXk?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15928,7 +15928,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-29",
-    "breadth": 73.0
+    "breadth": 72.6
   },
   "week": {
     "date": "2026-12-22",
