@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-29T16:35+00:00",
+  "updated": "2026-12-29T17:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 50.1,
+      "value": 50.2,
       "prev": 52.3,
       "week": 48.9,
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.66,
+      "value": 15.6,
       "prev": 15.43
     },
     "putCall": {
@@ -27,7 +27,7 @@
         "2026-12-23": 51.7,
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
-        "2026-12-29": 50.1
+        "2026-12-29": 50.2
       },
       "vix": {
         "2026-12-15": 25.4,
@@ -39,7 +39,7 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.66
+        "2026-12-29": 15.6
       },
       "putCall": {
         "2026-12-15": 0.89,
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 16.0,
+        "score": 17.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 51.4,
+        "score": 51.6,
         "rating": "neutral"
       }
     },
@@ -99,7 +99,7 @@
       51.7,
       52.4,
       50.7,
-      50.1
+      50.2
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.66
+          15.6
         ]
       ],
       "fearGreed": [
@@ -2115,51 +2115,51 @@
         ],
         [
           "2026-12-29",
-          50.1
+          50.2
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7394.73,
+      "value": 7393.57,
       "prev": 7418.97,
-      "changePct": -0.33,
+      "changePct": -0.34,
       "date": "2026-12-29",
-      "sma200": 7398.88,
+      "sma200": 7398.87,
       "below200": true
     },
     "move": {
-      "value": 89.1,
+      "value": 89.11,
       "prev": 88.69,
-      "changePct": 0.46,
+      "changePct": 0.48,
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3575.0,
+      "value": 3568.1,
       "prev": 3603.1,
-      "changePct": -0.78,
+      "changePct": -0.97,
       "date": "2026-12-29",
-      "sma50": 3826.38,
-      "diffPct": -6.57
+      "sma50": 3826.24,
+      "diffPct": -6.75
     },
     "oil": {
-      "value": 79.5,
+      "value": 79.65,
       "prev": 79.89,
-      "changePct": -0.49,
+      "changePct": -0.3,
       "date": "2026-12-29",
       "avg1y": 84.65
     },
     "bitcoin": {
-      "value": 48145.83,
+      "value": 48155.97,
       "prev": 48965.03,
-      "changePct": -1.67,
+      "changePct": -1.65,
       "date": "2026-12-29",
-      "pct7d": 0.34,
-      "pct30d": -19.7
+      "pct7d": 0.36,
+      "pct30d": -19.68
     },
     "goldOil": {
-      "avg1y": 53.63
+      "avg1y": 53.62
     }
   },
   "rates": {
@@ -4436,20 +4436,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.8,
+      "price": 158.96,
       "prevClose": 158.26,
-      "changePct": 0.34,
+      "changePct": 0.44,
       "date": "2026-12-29",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
-      "expected": "2026-12-28",
+      "expected": "2026-12-29",
       "stale": false,
-      "sma200": 151.015,
-      "trendPct": 5.15,
+      "sma200": 151.016,
+      "trendPct": 5.26,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.2,
+      "drawdownPct": -2.11,
       "chart": [
         [
           "2025-12-22",
@@ -5708,14 +5708,14 @@
         ],
         [
           "2026-12-29",
-          158.8,
+          158.96,
           151.02
         ]
       ],
       "phase": {
         "code": "erholung",
         "since": "2026-12-02",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "turn": [
           "2026-11-25",
           144.56
@@ -5932,42 +5932,42 @@
       "moves": [
         [
           "Tag 29.12.",
-          0.3,
+          0.4,
           null,
           null
         ],
         [
           "1 Woche",
-          1.4,
+          1.5,
           1.3,
           0.2
         ],
         [
           "seit Tief 25.11.",
-          9.9,
+          10.0,
           5.9,
           3.8
         ],
         [
           "2026",
-          17.3,
-          7.1,
-          9.5
+          17.4,
+          7.2,
+          9.6
         ]
       ]
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 266.44,
+      "price": 266.6,
       "sma50": 272.12,
-      "diffPct": -2.09,
+      "diffPct": -2.03,
       "red": true
     },
     "breadth": {
-      "price": 216.89,
+      "price": 217.09,
       "sma50": 216.58,
-      "diffPct": 0.14,
+      "diffPct": 0.23,
       "red": false
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48145.83,
-      "sma20": 47074.94,
-      "diffPct": 2.27,
+      "price": 48156.56,
+      "sma20": 47075.47,
+      "diffPct": 2.3,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,7 +7807,7 @@
         ],
         [
           "2026-12-29",
-          48146.0,
+          48157.0,
           47075.0
         ]
       ]
@@ -7815,25 +7815,25 @@
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.8,
-    "upper": 159.62,
-    "middle": 154.98,
-    "lower": 150.35,
-    "percentB": 0.912,
-    "bandwidthPct": 5.98,
+    "price": 158.96,
+    "upper": 159.65,
+    "middle": 154.99,
+    "lower": 150.33,
+    "percentB": 0.926,
+    "bandwidthPct": 6.02,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 50.1,
+      "value": 50.2,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 15.63,
-      "vix3m": 18.42,
-      "limit": 17.5,
+      "vix": 15.6,
+      "vix3m": 18.43,
+      "limit": 17.51,
       "green": true,
       "chart": [
         [
@@ -8842,7 +8842,7 @@
         ],
         [
           "2026-12-29",
-          0.849
+          0.846
         ]
       ]
     },
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-29",
-    "price": 7394.69,
+    "price": 7393.26,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -5.43,
-    "sma200": 7398.88,
+    "drawdownPct": -5.44,
+    "sma200": 7398.87,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-29",
-        7395.0,
+        7393.0,
         7399.0
       ]
     ]
@@ -15870,6 +15870,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "29.12. 15:59",
+      "source": "CNBC TV18",
+      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq trade flat; 10-year Treasury yield tops 5%",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlpidU9vZTQxUk1hcEduYzJhNnNTaVJJb1Z5MU9pNEhpZ1QwMzdMVE91OXVSM3I5cGtWVkZRWUo4dU1zcjhseHcxYThWNktIaWpZT3phcURkV3h4MGRNRmxkb1RJUnJSWDdWYktmNFd2THZCNEFCWG10Q1Qyc25nRndlSmxWN2pPWkVIRmJQN2RDaU9xeV90NXhtazI2NkFwZG9Zdk5OS3BfcFox0gGyAUFVX3lxTE5XNU9IVHZucE9nblpoSC1qZ1JyR21laXF1V0lvY0tzWjZaVG9LUXNibTZIYnJQYzdDZ3dXN3Y5SkwxUWJHcFVqMTgzQURuQU9lNGZ6QUdVTEpEV3d6QW5OZi01XzRqcnVtZm5KUFRKMlRfZjFzNE56djhFYzI1cE1KcUM4M3haNWQ3WDFfSURMQkxLZHR5NDB2aldETTkxYTJsVnRhLVBQNmJkUUZFaTU1RWc?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "29.12. 15:18",
       "source": "Yahoo Finance",
       "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
@@ -15895,13 +15902,6 @@
       "source": "Reuters",
       "title": "Wall Street ends lower as Cuba attack dampens risk appetite",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "28.12. 23:17",
-      "source": "Bloomberg.com",
-      "title": "Stocks Churn, Bonds Fall in Run-Up to Fed Minutes: Markets Wrap",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5"
     },
     {
       "topic": "zinsen",
