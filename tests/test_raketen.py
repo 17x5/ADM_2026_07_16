@@ -16,12 +16,24 @@ try:
     raise SystemExit("Falscher Kurs wurde übernommen")
 except ValueError:
     pass
-# Ausgabe ist gültig und nach Jahren getrennt
-j = json.loads(ur.dump({"2025-12-30": 135.36, **old}))["basisindex"]
-assert list(j["schlusskurse"]) == ["2025", "2026"] and j["stand"] == "2026-12-23" and j["isin"] == "IE00BK5BQT80"
+# US-Feiertage wie von der NYSE publiziert
+from datetime import date, datetime, timezone
+days = lambda y: ",".join(sorted(d.isoformat()[5:] for d in ur.us_holidays(y)))
+assert days(2026) == "01-01,01-19,02-16,04-03,05-25,06-19,07-03,09-07,11-26,12-25", days(2026)
+assert days(2027) == "01-01,01-18,02-15,03-26,05-31,06-18,07-05,09-06,11-25,12-24", days(2027)
+assert days(2028) == "01-17,02-21,04-14,05-29,06-19,07-04,09-04,11-23,12-25", days(2028)
+# Laufender US-Tag zählt erst nach Börsenschluss
+assert ur.last_us_close(datetime(2026, 12, 29, 20, 0, tzinfo=timezone.utc)) == "2026-12-28"
+assert ur.last_us_close(datetime(2026, 12, 29, 21, 45, tzinfo=timezone.utc)) == "2026-12-29"
+assert ur.last_us_close(datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)) == "2026-12-24"
+# Ausgabe ist gültig und nach Börse und Jahr getrennt
+j = json.loads(ur.dump({"basisindex": ({"2025-12-30": 135.36, **old}, {}), "us": ({"2026-12-23": 150.0}, {"2026-12-23": 0.5})}))
+assert list(j["basisindex"]["schlusskurse"]) == ["2025", "2026"] and j["basisindex"]["stand"] == "2026-12-23" and j["us"]["ausschuettungen"] == {"2026-12-23": 0.5}
 # Gespeicherte Datei: lückenlos bis zu ihrem Stand, keine Stückzahlen oder Beträge
-f = json.loads((root / "data/raketen.json").read_text(encoding="utf-8"))["basisindex"]
-closes = {d: c for y in f["schlusskurse"].values() for d, c in y.items()}
-assert ur.missing(closes, f["stand"]) == [], ur.missing(closes, f["stand"])
-assert set(f) == {"name", "isin", "ticker", "boerse", "waehrung", "stand", "schlusskurse"}
+f = json.loads((root / "data/raketen.json").read_text(encoding="utf-8"))
+assert set(f) == {"basisindex", "us"}
+for key, (_, _, trading_day) in ur.SOURCES.items():
+    closes = {d: c for y in f[key]["schlusskurse"].values() for d, c in y.items()}
+    assert ur.missing(closes, f[key]["stand"], trading_day) == [], (key, ur.missing(closes, f[key]["stand"], trading_day))
+    assert set(f[key]) - {"ausschuettungen"} == {"name", "isin", "ticker", "boerse", "waehrung", "stand", "schlusskurse"}
 print("Kursraketen: alle Tests bestanden")

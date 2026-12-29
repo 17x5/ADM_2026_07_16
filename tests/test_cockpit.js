@@ -411,14 +411,21 @@ const CE = vm.runInNewContext(html.slice(html.indexOf("const CRASH_EVENTS = ["),
 test("Crashs: jeder hat einen Wikipedia-Artikel", () => CE.length === 4 && CE.every((c) => c.length === 5 && /^[\w#:~=%-]+$/.test(c[4])) ? "" : "Adresse fehlt");
 
 // Kursraketen (29.12.2026): Börsenkalender und Zeitstrahl
-const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
+const RK = vm.runInNewContext(`${read("js/logik.js")}\n${read("js/raketen.js").replace(/^\$\("raketenSheet"\)[\s\S]*$/m, "")}\n;({ rkUsHolidays, rkYear, rkYears, rkSum, rkShape, rkTone, rkMoves, rkLegend })`, { Intl, Date, console, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, URLSearchParams });
 test("Kursraketen: US-Feiertage 2026 bis 2028 wie von der NYSE publiziert", () => expect([2026, 2027, 2028].map((y) => Object.keys(RK.rkUsHolidays(y)).sort().map((d) => d.slice(5)).join()).join("|"),
   "01-01,01-19,02-16,04-03,05-25,06-19,07-03,09-07,11-26,12-25|01-01,01-18,02-15,03-26,05-31,06-18,07-05,09-06,11-25,12-24|01-17,02-21,04-14,05-29,06-19,07-04,09-04,11-23,12-25"));
-test("Kursraketen: Tage 2026 je Filter", () => expect(["all", "six", "us", "max"].map((f) => RK.rkSum(RK.rkYear(2026), f)).join("|"), "365 Tage|251 Tage offen, 114 geschlossen|251 Tage offen, 114 geschlossen|245 gemeinsame Börsentage in 52 Wochen"));
+test("Kursraketen: Tage 2026 je Filter", () => expect(["all", "six", "us", "max"].map((f) => RK.rkSum(RK.rkYear(2026), f)).join("|"), "365 Tage|251 Tage offen|251 Tage offen|245 gemeinsame Börsentage in 52 Wochen"));
 test("Kursraketen: neues Jahr kommt am 1. Januar dazu", () => expect([RK.rkYears("2026-12-31"), RK.rkYears("2027-01-01")].join("|"), "2026|2027,2026"));
 test("Kursraketen: jedes Jahr bis 2040 vollständig", () => { for (let y = 2026; y <= 2040; y++) { const n = RK.rkYear(y).flatMap((w) => w.days).filter(Boolean).length; if (n !== (y % 4 ? 365 : 366)) return `${y}: ${n} Tage`; } return ""; });
 test("Kursraketen: Kalenderwochen am Jahreswechsel", () => expect([2026, 2027, 2028].map((y) => { const w = RK.rkYear(y); return [w[0].kw, w[1].kw, w.at(-1).kw].join(); }).join("|"), "1,2,53|53,1,52|52,1,52"));
 test("Kursraketen: Rechteck am ersten und letzten gemeinsamen Tag, Ostermontag ist ein Strich", () => { const w = RK.rkYear(2026).find((q) => q.days[0]?.d === "2026-04-06"); return expect(w.days.map((x) => RK.rkShape(x, w.days, "max")).join(), "flat,edge,,,edge,flat,flat"); });
+const RKJ = JSON.parse(fs.readFileSync(path.join(base, "data/raketen.json"), "utf8")), RKD = { six: RK.rkMoves(RKJ.basisindex), us: RK.rkMoves(RKJ.us) };
+test("Kursraketen: Plus und Minus, Ausschüttung zählt mit", () => expect(JSON.stringify(RK.rkMoves({ schlusskurse: { 2025: { "2025-12-30": 100 }, 2026: { "2026-01-05": 101, "2026-01-06": 101, "2026-01-07": 100.5, "2026-01-08": 100.2 } }, ausschuettungen: { "2026-01-08": 0.5 } })), '{"2026-01-05":1,"2026-01-06":0,"2026-01-07":-1,"2026-01-08":1}'));
+test("Kursraketen: Farben je Ansicht", () => { const x = { d: "a", six: true, us: true, max: true }, D = (a, b) => ({ six: { a }, us: { a: b } });
+  return expect([RK.rkTone(x, "all", "pm", D(1, 1)), RK.rkTone(x, "six", "pm", D(1, -1)), RK.rkTone(x, "us", "pm", D(1, -1)), RK.rkTone(x, "max", "pm", D(1, -1)), RK.rkTone(x, "max", "cmp", D(1, -1)), RK.rkTone(x, "max", "cmp", D(1, 1)), RK.rkTone(x, "max", "cmp", D(-1, -1)), RK.rkTone(x, "max", "cmp", D(0, 1)), RK.rkTone(x, "max", "cmp", D(1, undefined)), RK.rkTone({ ...x, us: false, max: false }, "us", "pm", D(1, 1))].join(),
+    "day,up,dn,up dn,mix,up,dn,none,none,off"); });
+test("Kursraketen: Zähler decken sich mit den offenen Tagen", () => { for (const f of ["six", "us"]) { const n = RK.rkLegend(RK.rkYear(2026), f, "pm", RKD).map(([, l]) => parseInt(l, 10)); if (n[0] + n[1] + n[2] !== 251 || n[3] !== 114) return `${f}: ${n}`; } return ""; });
+test("Kursraketen: Kurse nur an Tagen, an denen die Börse offen war", () => { const y = RK.rkYear(2026).flatMap((w) => w.days).filter(Boolean); return ["six", "us"].flatMap((k) => y.filter((x) => !x[k] && x.d in RKD[k]).map((x) => `${k} ${x.d}`)).join(); });
 test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);

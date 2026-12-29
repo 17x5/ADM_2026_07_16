@@ -1,10 +1,28 @@
-// Kursraketen (Houston): Zeitstrahl der Börsentage. Greift nicht auf andere Seiten zu, nur auf logik.js, charts.js und app.js.
+// Kursraketen (Houston): Zeitstrahl der Börsentage mit Plus- und Minustagen je Börse. Greift nicht auf andere Seiten zu, nur auf logik.js, charts.js und app.js.
 "use strict";
 
 const RK_START = 2026;   // erstes Jahr im Zeitstrahl, jedes weitere kommt am 1. Januar von selbst dazu
 const RK_FILTERS = [["all", "Alle Tage"], ["six", "Schweiz (SIX)"], ["us", "USA (NYSE)"], ["max", "Max (beide offen)"]];
+const RK_MODES = [["pm", "Plus / Minus"], ["cmp", "Vergleich"]];   // nur bei Max
+const RK_SOURCE = { all: "Reiner Kalender, ohne Kurse", six: "Kurs: Vanguard All-World (VWRA), SIX, CHF", us: "Kurs: Vanguard Total World (VT), NYSE Arca, USD" };
 const RK_HINT = "Kästchen antippen für Datum und Status. Umrandet: heute.";
-const rkUi = { filter: "all", pick: "" };
+const rkUi = { filter: "all", mode: "pm", pick: "" };
+const rkData = { six: {}, us: {}, at: 0, failed: false };   // je Börse: Datum → 1 Plus, -1 Minus, 0 unverändert
+
+// Plus oder Minus gegenüber dem letzten Handelstag derselben Börse. Eine Ausschüttung zählt mit, sonst sähe der Ausschüttungstag wie ein Verlust aus
+function rkMoves(part) {
+  const closes = Object.assign({}, ...Object.values(part?.schlusskurse || {})), paid = part?.ausschuettungen || {}, days = Object.keys(closes).sort();
+  return Object.fromEntries(days.slice(1).map((d, i) => [d, Math.sign(Math.round((closes[d] + (paid[d] || 0) - closes[days[i]]) * 1e4))]));
+}
+
+function rkLoad() {
+  if (Date.now() - rkData.at < 3e5) return;
+  rkData.at = Date.now();
+  fetch(`data/raketen.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((j) => { rkData.six = rkMoves(j.basisindex); rkData.us = rkMoves(j.us); rkData.failed = false; })
+    .catch(() => { rkData.failed = !Object.keys(rkData.six).length; })
+    .finally(raketenPage);
+}
 
 // Feiertage der US-Börsen. Fällt ein fester Tag auf Samstag, gilt der Freitag davor, bei Sonntag der Montag danach.
 // Ausnahme Neujahr: Fällt es auf Samstag, bleibt die Börse am 31. Dezember offen.
@@ -57,50 +75,78 @@ function rkSum(weeks, filter) {
   const days = weeks.flatMap((w) => w.days).filter(Boolean), n = filter === "all" ? days.length : days.filter((x) => x[filter]).length;
   if (filter === "all") return `${n} Tage`;
   if (filter === "max") return `${n} gemeinsame Börsentage in ${weeks.filter((w) => w.days.some((x) => x?.max)).length} Wochen`;
-  return `${n} Tage offen, ${days.length - n} geschlossen`;
+  return `${n} Tage offen`;
 }
 
-// Form je Tag: "" = grünes Viereck, off = graues Viereck, flat = grauer Strich, edge = Rechteck am Anfang und Ende der Börsenwoche
+// Form je Tag: "" = Viereck, flat = grauer Strich, edge = Rechteck am Anfang und Ende der Börsenwoche
 function rkShape(x, days, filter) {
-  if (filter === "all") return "";
-  if (filter !== "max") return x[filter] ? "" : "off";
+  if (filter !== "max") return "";
   if (!x.max) return "flat";
   const open = days.filter((q) => q?.max);
   return x === open[0] || x === open.at(-1) ? "edge" : "";
 }
 
+// Farbe je Tag: day = neutral, off = geschlossen, up = Plus, dn = Minus, mix = unterschiedlich, none = unverändert oder noch kein Schlusskurs
+// Max mit "Plus / Minus": zwei Farben, zuerst Schweiz, dann USA
+const rkSign = (v) => v > 0 ? "up" : v < 0 ? "dn" : "none";
+function rkTone(x, filter, mode, data) {
+  if (filter === "all") return "day";
+  if (!x[filter]) return "off";
+  if (filter !== "max") return rkSign(data[filter][x.d]);
+  const a = rkSign(data.six[x.d]), b = rkSign(data.us[x.d]);
+  if (mode === "pm") return `${a} ${b}`;
+  return a === "none" || b === "none" ? "none" : a === b ? a : "mix";
+}
+
+function rkLegend(weeks, filter, mode, data) {
+  const days = weeks.flatMap((w) => w.days).filter(Boolean), n = {};
+  for (const x of days) { const t = rkTone(x, filter, mode, data); n[t] = (n[t] || 0) + 1; }
+  if (filter === "all") return [];
+  if (filter !== "max") return [["up", `${n.up || 0} Plus`], ["dn", `${n.dn || 0} Minus`], ["none", `${n.none || 0} ohne`], ["off", `${n.off || 0} zu`]];
+  if (mode === "pm") return [["up", "Plus"], ["dn", "Minus"], ["", "oben Schweiz, unten USA"]];
+  return [["up", `${n.up || 0} beide Plus`], ["dn", `${n.dn || 0} beide Minus`], ["mix", `${n.mix || 0} verschieden`]];
+}
+
 function rkText(x) {
   const day = new Date(x.d).toLocaleDateString("de-CH", { timeZone: "UTC", weekday: "short", day: "numeric", month: "long", year: "numeric" });
   if (x.weekend) return `${day}: Wochenende, beide Börsen geschlossen`;
-  const part = (name, open, why) => `${name} ${open ? "offen" : `geschlossen (${why})`}`;
-  return `${day}: ${part("SIX", x.six, x.sixName)}, ${part("NYSE", x.us, x.usName)}`;
+  const word = (v) => v > 0 ? "im Plus" : v < 0 ? "im Minus" : v === 0 ? "unverändert" : "offen, noch kein Schlusskurs";
+  const part = (name, k, why) => `${name} ${x[k] ? word(rkData[k][x.d]) : `geschlossen (${why})`}`;
+  return `${day}: ${part("SIX", "six", x.sixName)}, ${part("NYSE", "us", x.usName)}`;
 }
 
 function rkYearHtml(y, today) {
   const weeks = rkYear(y), rows = [weeks.slice(0, 1)];   // erste Woche allein, danach 4 Wochen pro Zeile
   for (let i = 1; i < weeks.length; i += 4) rows.push(weeks.slice(i, i + 4));
-  const cell = (x, days) => x ? `<i data-rk-day="${x.d}" data-shape="${rkShape(x, days, rkUi.filter)}"${x.d === today ? " data-today" : ""}${x.d === rkUi.pick ? " data-pick" : ""}></i>` : "<b></b>";
-  return `<h3 class="rk__sum num">${y}: ${rkSum(weeks, rkUi.filter)}</h3>${rows.map((r) =>
+  const tone = (x) => { const [a, b] = rkTone(x, rkUi.filter, rkUi.mode, rkData).split(" "); return b ? `data-a="${a}" data-b="${b}"` : `data-tone="${a}"`; };
+  const cell = (x, days) => x ? `<i data-rk-day="${x.d}" data-shape="${rkShape(x, days, rkUi.filter)}" ${tone(x)}${x.d === today ? " data-today" : ""}${x.d === rkUi.pick ? " data-pick" : ""}></i>` : "<b></b>";
+  return `<h3 class="rk__sum num">${y}: ${rkSum(weeks, rkUi.filter)}</h3><p class="rk__legend num">${rkLegend(weeks, rkUi.filter, rkUi.mode, rkData).map(([t, label]) => `<span>${t ? `<i data-tone="${t}"></i>` : ""}${label}</span>`).join("")}</p>${rows.map((r) =>
     `<div class="rk__row"><span class="num">KW ${r[0].kw}${r.length > 1 ? `–${r.at(-1).kw}` : ""}</span>${r.map((w) => `<div class="rk__week">${w.days.map((x) => cell(x, w.days)).join("")}</div>`).join("")}</div>`).join("")}`;
 }
 
 function rkInfo() {
+  if (rkData.failed) return "Kurse gerade nicht verfügbar, darum fehlen Plus und Minus.";
   const x = rkUi.pick && rkYear(Number(rkUi.pick.slice(0, 4))).flatMap((w) => w.days).find((q) => q?.d === rkUi.pick);
   return x ? rkText(x) : RK_HINT;
 }
 
 function raketenPage() {
-  const today = zurichToday();
+  const today = zurichToday(), press = (kind, list, on) => list.map(([k, label]) => `<button type="button" data-rk-${kind}="${k}" aria-pressed="${k === on}">${label}</button>`).join("");
+  rkLoad();
   $("raketenSheet").innerHTML = `<section class="card rk" aria-label="Zeitstrahl der Börsentage">
     <h2 class="rk__title">Kursraketen</h2>
-    <div class="rk__filters">${RK_FILTERS.map(([k, label]) => `<button type="button" data-rk-filter="${k}" aria-pressed="${k === rkUi.filter}">${label}</button>`).join("")}</div>
+    <div class="rk__filters">${press("filter", RK_FILTERS, rkUi.filter)}</div>
+    <div class="rk__mode">${rkUi.filter === "max" ? press("mode", RK_MODES, rkUi.mode) : `<span>${RK_SOURCE[rkUi.filter]}</span>`}</div>
     ${rkYears(today).map((y) => rkYearHtml(y, today)).join("")}
     <p class="rk__info" aria-live="polite">${rkInfo()}</p></section>`;
 }
 
 $("raketenSheet")?.addEventListener("click", (ev) => {
-  const f = ev.target.closest("[data-rk-filter]"), day = ev.target.closest("[data-rk-day]");
-  if (f) { rkUi.filter = f.dataset.rkFilter; rkUi.pick = ""; } else if (day) rkUi.pick = day.dataset.rkDay; else return;
+  const btn = ev.target.closest("[data-rk-filter], [data-rk-mode]"), day = ev.target.closest("[data-rk-day]");
+  if (btn?.dataset.rkFilter) { rkUi.filter = btn.dataset.rkFilter; rkUi.pick = ""; }
+  else if (btn) rkUi.mode = btn.dataset.rkMode;
+  else if (day) rkUi.pick = day.dataset.rkDay;
+  else return;
   raketenPage();
-  if (f) document.querySelector(`[data-rk-filter="${rkUi.filter}"]`).focus({ preventScroll: true });
+  if (btn) document.querySelector(btn.dataset.rkFilter ? `[data-rk-filter="${rkUi.filter}"]` : `[data-rk-mode="${rkUi.mode}"]`).focus({ preventScroll: true });
 });

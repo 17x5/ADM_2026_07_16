@@ -430,13 +430,19 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 #etfSheet .isheet__head + .ecards { padding-top: 4px; }
 /* Kursraketen (29.12.2026): Zeitstrahl. Alle Filter nutzen dasselbe Raster, nur Farbe und Höhe der Kästchen ändern sich */
 #raketenSheet { min-height: 0; } .rk { padding: 10px 12px; } .rk__title { margin: 0; font-size: 16px; line-height: 1.15; }
-.rk__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px 6px 16px; }
-.rk__filters button { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text-2); font-size: 14px; }
-.rk__filters button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; box-shadow: 0 0 14px 2px color-mix(in srgb, var(--green) 75%, transparent); }
-.rk__sum { margin: 0; font-size: 14px; line-height: 20px; padding-bottom: 8px; font-weight: 600; }
+.rk__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px 6px 12px; }
+.rk__filters button, .rk__mode button { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text-2); font-size: 14px; }
+.rk__filters button[aria-pressed="true"], .rk__mode button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; box-shadow: 0 0 14px 2px color-mix(in srgb, var(--green) 75%, transparent); }
+.rk__mode { height: 40px; margin: 0 6px 14px; display: flex; gap: 12px; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); } .rk__mode button { flex: 1; min-height: 36px; }
+.rk__sum { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+.rk__legend { display: flex; gap: 12px; margin: 0; height: 26px; align-items: center; font-size: 12px; color: var(--text-2); white-space: nowrap; } .rk__legend span { display: flex; align-items: center; gap: 5px; } .rk__legend i { width: 9px; height: 9px; border-radius: 1px; }
 .rk__row { display: grid; grid-template-columns: 62px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 6px; } .rk__row > span { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .rk__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; align-items: end; height: 24px; padding: 3px; border-radius: 4px; background: #232A34; }
-.rk__week i { height: 9px; border-radius: 1px; background: var(--green); cursor: pointer; }
-.rk__week i[data-shape="edge"] { height: 17px; } .rk__week i[data-shape="off"] { background: #59626E; } .rk__week i[data-shape="flat"] { height: 3px; background: #6B7480; }
+.rk__week i { height: 9px; border-radius: 1px; cursor: pointer; }
+.rk__week i[data-shape="edge"] { height: 17px; } .rk__week i[data-shape="flat"] { height: 3px; }
+.rk i[data-tone="day"] { background: #8FA1B8; } .rk i[data-tone="off"] { background: #59626E; } .rk i[data-tone="up"] { background: var(--green); } .rk i[data-tone="dn"] { background: var(--red); } .rk i[data-tone="mix"] { background: var(--yellow); }
+.rk i[data-tone="none"] { border: 1px solid #7A8491; }
+.rk i[data-a] { --a: #4A5460; --b: #4A5460; background: linear-gradient(var(--a) 0 45%, transparent 45% 55%, var(--b) 55%); }   /* geteilt: oben Schweiz, unten USA */
+.rk i[data-a="up"] { --a: var(--green); } .rk i[data-a="dn"] { --a: var(--red); } .rk i[data-b="up"] { --b: var(--green); } .rk i[data-b="dn"] { --b: var(--red); }
 .rk__week i[data-today] { outline: 2px solid var(--text); } .rk__week i[data-pick] { outline: 2px solid var(--accent); }
 .rk__info { margin: 10px 0 0; min-height: 40px; font-size: 13px; line-height: 20px; color: var(--text-2); }

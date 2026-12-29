@@ -1,36 +1,88 @@
-"""Kursraketen: Schlusskurse des Basisindex nachführen (Vanguard FTSE All-World Acc, VWRA, SIX, CHF).
+"""Kursraketen: Schlusskurse nachführen. Basisindex VWRA (SIX, CHF) und als US-Gegenstück VT (NYSE Arca, USD).
 
 Schreibt nur data/raketen.json. Läuft getrennt von update_market.py: Ein Fehler hier stoppt ETF und Markt nie.
+Die beiden Kurse sind voneinander unabhängig: Fällt eine Quelle aus, wird die andere trotzdem nachgeführt.
 Start im Hauptverzeichnis: python3 scripts/update_raketen.py
 """
 import json
 import os
-from datetime import date, timedelta
+import sys
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-from update_market import get, last_six_close, six_trading_day
+from update_market import easter, get, last_six_close, six_trading_day
 
 OUT = Path("data/raketen.json")
-INDEX = {"name": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating", "isin": "IE00BK5BQT80", "ticker": "VWRA",
-         "boerse": "SIX", "waehrung": "CHF"}
-START = "2025-12-30"      # Schlusskurs des Vorjahres, Basis für die Jahresrendite 2026
-OVERLAP = 7               # letzte Tage nochmals holen, falls die SIX einen Kurs korrigiert
+NY = ZoneInfo("America/New_York")
+START = "2025-12-30"      # Vorjahr als Basis für den ersten Handelstag 2026
+OVERLAP = 30              # letzte Tage nochmals holen, falls ein Kurs korrigiert oder eine Ausschüttung nachgemeldet wird
 MAX_JUMP = 0.25           # grösserer Tagessprung gilt als Datenfehler
+INFO = {
+    "basisindex": {"name": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating", "isin": "IE00BK5BQT80", "ticker": "VWRA", "boerse": "SIX", "waehrung": "CHF"},
+    "us": {"name": "Vanguard Total World Stock ETF", "isin": "US9220427424", "ticker": "VT", "boerse": "NYSE Arca", "waehrung": "USD"},
+}
 
 
-def fetch(since: str) -> dict:
-    """Tagesschlusskurse der SIX ab einem Datum: {"2026-01-05": 136.64, …}"""
+# ── Börsenkalender USA ────────────────────────────────────────
+def us_holidays(y: int) -> set[date]:
+    """Gleiche Regeln wie rkUsHolidays in js/raketen.js."""
+    def fix(m: int, d: int) -> date:
+        x = date(y, m, d)
+        return x + timedelta({5: -1, 6: 1}.get(x.weekday(), 0))
+
+    def nth(m: int, wd: int, n: int) -> date:
+        first = date(y, m, 1)
+        return first + timedelta((wd - first.weekday()) % 7 + 7 * (n - 1))
+
+    may = date(y, 5, 31)
+    out = {nth(1, 0, 3), nth(2, 0, 3), easter(y) - timedelta(2), may - timedelta(may.weekday()), fix(6, 19), fix(7, 4),
+           nth(9, 0, 1), nth(11, 3, 4), fix(12, 25)}
+    return out if date(y, 1, 1).weekday() == 5 else out | {fix(1, 1)}
+
+
+def us_trading_day(d: date) -> bool:
+    return d.weekday() < 5 and d not in us_holidays(d.year)
+
+
+def last_us_close(now: datetime | None = None) -> str:
+    """Letzter US-Handelstag mit Schlusskurs (Schluss 16:00, ab 16:30 New Yorker Zeit)."""
+    now = (now or datetime.now(timezone.utc)).astimezone(NY)
+    d = now.date() if (now.hour, now.minute) >= (16, 30) else now.date() - timedelta(1)
+    while not us_trading_day(d):
+        d -= timedelta(1)
+    return d.isoformat()
+
+
+# ── Quellen ───────────────────────────────────────────────────
+def fetch_six(since: str) -> tuple[dict, dict]:
+    """Tagesschlusskurse der SIX ab einem Datum: {"2026-01-05": 136.64, …}. VWRA schüttet nichts aus."""
+    i = INFO["basisindex"]
     url = ("https://www.six-group.com/fqs/charts.json?select=ISIN&columns=Date,Close&netting=1440"
-           f"&where=ValorId={INDEX['isin']}{INDEX['waehrung']}4&fromdate={since.replace('-', '')}")
+           f"&where=ValorId={i['isin']}{i['waehrung']}4&fromdate={since.replace('-', '')}")
     data = json.loads(get(url))["valors"][0]["data"]
-    return {f"{str(d)[:4]}-{str(d)[4:6]}-{str(d)[6:]}": c for d, c in zip(data["Date"], data["Close"])}
+    return {f"{str(d)[:4]}-{str(d)[4:6]}-{str(d)[6:]}": c for d, c in zip(data["Date"], data["Close"])}, {}
 
 
-def merge(old: dict, new: dict, last: str) -> dict:
+def fetch_us(since: str) -> tuple[dict, dict]:
+    """Tagesschlusskurse und Ausschüttungen von VT."""
+    start = int(datetime.fromisoformat(since).replace(tzinfo=NY).timestamp())
+    end = int(datetime.now(timezone.utc).timestamp()) + 86400
+    r = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/VT?period1={start}&period2={end}&interval=1d&events=div"))["chart"]["result"][0]
+    day = lambda t: datetime.fromtimestamp(int(t), NY).date().isoformat()
+    paid = {day(x["date"]): round(x["amount"], 4) for x in r.get("events", {}).get("dividends", {}).values()}
+    return {day(t): c for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"])}, paid
+
+
+SOURCES = {"basisindex": (fetch_six, last_six_close, six_trading_day), "us": (fetch_us, last_us_close, us_trading_day)}
+
+
+# ── Nachführen ────────────────────────────────────────────────
+def merge(old: dict, new: dict, last: str, trading_day=six_trading_day) -> dict:
     """Neue Kurse übernehmen: nur abgeschlossene Handelstage, nur plausible Werte."""
     out = dict(old)
     for day, close in sorted(new.items()):
-        if not START <= day <= last or not six_trading_day(date.fromisoformat(day)) or not close or close <= 0:
+        if not START <= day <= last or not trading_day(date.fromisoformat(day)) or not close or close <= 0:
             continue
         before = [d for d in out if d < day]
         if before and abs(close / out[max(before)] - 1) > MAX_JUMP:
@@ -39,45 +91,58 @@ def merge(old: dict, new: dict, last: str) -> dict:
     return dict(sorted(out.items()))
 
 
-def missing(closes: dict, last: str) -> list[str]:
+def missing(closes: dict, last: str, trading_day=six_trading_day) -> list[str]:
     d, out = date.fromisoformat(START), []
     while d.isoformat() <= last:
-        if six_trading_day(d) and d.isoformat() not in closes:
+        if trading_day(d) and d.isoformat() not in closes:
             out.append(d.isoformat())
         d += timedelta(1)
     return out
 
 
-def dump(closes: dict) -> str:
-    """Nach Jahren gruppiert, ein Handelstag pro Zeile."""
-    head = json.dumps(INDEX, ensure_ascii=False, indent=4)[1:-2].rstrip()
-    years = [f'      "{y}": {{\n' + ",\n".join(f'        "{d}": {c:.2f}' for d, c in closes.items() if d[:4] == y) + "\n      }"
-             for y in sorted({d[:4] for d in closes})]
-    return '{\n  "basisindex": {' + head + f',\n    "stand": "{max(closes)}",\n    "schlusskurse": {{\n' + ",\n".join(years) + "\n    }\n  }\n}\n"
+def dump(parts: dict) -> str:
+    """Je Börse nach Jahren gruppiert, ein Handelstag pro Zeile. parts: {"basisindex": (Kurse, Ausschüttungen), …}"""
+    blocks = []
+    for key, (closes, paid) in parts.items():
+        lines = [f'    "{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in INFO[key].items()] + [f'    "stand": "{max(closes)}"']
+        if paid:
+            lines.append(f'    "ausschuettungen": {json.dumps(dict(sorted(paid.items())))}')
+        years = [f'      "{y}": {{\n' + ",\n".join(f'        "{d}": {c:.2f}' for d, c in closes.items() if d[:4] == y) + "\n      }"
+                 for y in sorted({d[:4] for d in closes})]
+        blocks.append(f'  "{key}": {{\n' + ",\n".join(lines) + ',\n    "schlusskurse": {\n' + ",\n".join(years) + "\n    }\n  }")
+    return "{\n" + ",\n".join(blocks) + "\n}\n"
 
 
 def load() -> dict:
-    if not OUT.exists():
-        return {}
-    years = json.loads(OUT.read_text(encoding="utf-8"))["basisindex"]["schlusskurse"]
-    return {d: c for y in years.values() for d, c in y.items()}
+    j = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    return {k: ({d: c for y in p["schlusskurse"].values() for d, c in y.items()}, p.get("ausschuettungen", {})) for k, p in j.items() if k in INFO}
 
 
 def main() -> None:
-    old, last = load(), last_six_close()
-    gaps = missing(old, last)
-    if old and not gaps:
-        print("Basisindex ist aktuell")
-        return
-    since = min(gaps[0], (date.fromisoformat(max(old)) - timedelta(OVERLAP)).isoformat()) if old else START
-    closes = merge(old, fetch(since), last)
-    if closes != old:
-        text = dump(closes)
+    old, parts, failed = load(), {}, False
+    for key, (fetch, last_close, trading_day) in SOURCES.items():
+        closes, paid = old.get(key, ({}, {}))
+        try:
+            last = last_close()
+            gaps = missing(closes, last, trading_day)
+            if gaps:
+                since = min(gaps[0], (date.fromisoformat(max(closes)) - timedelta(OVERLAP)).isoformat()) if closes else START
+                new, div = fetch(since)
+                closes = merge(closes, new, last, trading_day)
+                paid = {**paid, **{d: v for d, v in div.items() if d in closes}}
+            print(f"{INFO[key]['ticker']}: {len(closes)} Schlusskurse bis {max(closes)}, fehlend: {missing(closes, last, trading_day) or 'keine'}")
+        except Exception as e:
+            failed = True
+            print(f"{INFO[key]['ticker']}: nicht nachgeführt ({e})")
+        if closes:
+            parts[key] = (closes, paid)
+    if parts != old:
+        text = dump(parts)
         json.loads(text)                       # nie eine kaputte Datei schreiben
         tmp = OUT.with_suffix(".tmp")
         tmp.write_text(text, encoding="utf-8")
         os.replace(tmp, OUT)
-    print(f"Basisindex: {len(closes)} Schlusskurse bis {max(closes)}, fehlend: {missing(closes, last) or 'keine'}")
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":
