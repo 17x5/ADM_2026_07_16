@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-29T12:35+00:00",
+  "updated": "2026-12-29T13:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 52.2,
+      "value": 53.3,
       "prev": 52.3,
       "week": 48.9,
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.99,
+      "value": 15.86,
       "prev": 15.43
     },
     "putCall": {
-      "value": 0.71,
-      "prev": 0.69,
-      "avg1y": 0.7684
+      "value": 0.681,
+      "prev": 0.71,
+      "avg1y": 0.7682
     },
     "days": {
       "fearGreed": {
@@ -26,8 +26,8 @@
         "2026-12-22": 48.9,
         "2026-12-23": 51.7,
         "2026-12-24": 52.4,
-        "2026-12-28": 52.2,
-        "2026-12-29": 52.2
+        "2026-12-28": 53.3,
+        "2026-12-29": 53.3
       },
       "vix": {
         "2026-12-15": 25.4,
@@ -39,10 +39,9 @@
         "2026-12-23": 15.68,
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
-        "2026-12-29": 15.99
+        "2026-12-29": 15.86
       },
       "putCall": {
-        "2026-12-14": 0.865,
         "2026-12-15": 0.89,
         "2026-12-16": 0.906,
         "2026-12-17": 0.883,
@@ -51,7 +50,8 @@
         "2026-12-22": 0.771,
         "2026-12-23": 0.747,
         "2026-12-24": 0.69,
-        "2026-12-28": 0.71
+        "2026-12-28": 0.71,
+        "2026-12-29": 0.681
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 91.2,
+        "score": 99.0,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -98,8 +98,8 @@
       48.9,
       51.7,
       52.4,
-      52.2,
-      52.2
+      53.3,
+      53.3
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-29",
-          15.99
+          15.86
         ]
       ],
       "fearGreed": [
@@ -2111,11 +2111,11 @@
         ],
         [
           "2026-12-28",
-          52.2
+          53.3
         ],
         [
           "2026-12-29",
-          52.2
+          53.3
         ]
       ]
     }
@@ -2136,27 +2136,27 @@
       "date": "2026-12-28"
     },
     "gold": {
-      "value": 3603.4,
+      "value": 3601.8,
       "prev": 3603.1,
-      "changePct": 0.01,
+      "changePct": -0.04,
       "date": "2026-12-29",
-      "sma50": 3826.94,
-      "diffPct": -5.84
+      "sma50": 3826.91,
+      "diffPct": -5.88
     },
     "oil": {
-      "value": 80.0,
+      "value": 79.88,
       "prev": 79.89,
-      "changePct": 0.14,
+      "changePct": -0.01,
       "date": "2026-12-29",
       "avg1y": 84.65
     },
     "bitcoin": {
-      "value": 48323.55,
+      "value": 48263.44,
       "prev": 48965.03,
-      "changePct": -1.31,
+      "changePct": -1.43,
       "date": "2026-12-29",
-      "pct7d": 0.71,
-      "pct30d": -19.41
+      "pct7d": 0.58,
+      "pct30d": -19.51
     },
     "goldOil": {
       "avg1y": 53.63
@@ -4436,20 +4436,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 158.9,
+      "price": 159.08,
       "prevClose": 158.26,
-      "changePct": 0.4,
+      "changePct": 0.52,
       "date": "2026-12-29",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-28",
       "stale": false,
-      "sma200": 151.016,
-      "trendPct": 5.22,
+      "sma200": 151.017,
+      "trendPct": 5.34,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.14,
+      "drawdownPct": -2.03,
       "chart": [
         [
           "2025-12-22",
@@ -5708,7 +5708,7 @@
         ],
         [
           "2026-12-29",
-          158.9,
+          159.08,
           151.02
         ]
       ],
@@ -5932,26 +5932,26 @@
       "moves": [
         [
           "Tag 29.12.",
-          0.4,
+          0.5,
           null,
           null
         ],
         [
           "1 Woche",
+          1.6,
           1.5,
-          1.5,
-          0.0
+          0.1
         ],
         [
           "seit Tief 25.11.",
-          9.9,
+          10.0,
           6.1,
-          3.6
+          3.7
         ],
         [
           "2026",
-          17.4,
-          7.3,
+          17.5,
+          7.4,
           9.4
         ]
       ]
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48323.55,
-      "sma20": 47083.82,
-      "diffPct": 2.63,
+      "price": 48263.44,
+      "sma20": 47080.82,
+      "diffPct": 2.51,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,31 +7807,31 @@
         ],
         [
           "2026-12-29",
-          48324.0,
-          47084.0
+          48263.0,
+          47081.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 158.9,
-    "upper": 159.64,
-    "middle": 154.99,
-    "lower": 150.34,
-    "percentB": 0.92,
-    "bandwidthPct": 6.0,
+    "price": 159.08,
+    "upper": 159.68,
+    "middle": 155.0,
+    "lower": 150.32,
+    "percentB": 0.936,
+    "bandwidthPct": 6.04,
     "usualPct": 4.59,
     "returnedIntoBand": false
   },
   "erholung": {
     "fearTurn": {
-      "value": 52.2,
+      "value": 53.3,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 15.99,
+      "vix": 15.85,
       "vix3m": 18.25,
       "limit": 17.34,
       "green": true,
@@ -15923,13 +15923,6 @@
       "source": "Yahoo Finance",
       "title": "When will mortgage rates go down? Why 7% could be the new normal.",
       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQX2I3ZXZjZGZCN1lmZXhCSW8tdFBoUlFDWEFHakJzQjlCM2Ixc0JjblNraVNSM2pYb01ZRVN0T2VwcVRQNm9DU3JkRnVEaTV5RjNpY2x5eDlLOVlETXFaajlhZGJ3LWxJaWV0cFJ5UGhzLUFZdzZSSGN6YkM5X084blBsbjdqdkJNMFZvMmEzZzU4N3o5Ym81bzlNUnhrejVDSk5STFpCYmotV0E1bzl2YUhzRDVzT0FiU21makhySXYwV3FMQVRKMmFpcWR0c2xHczdFVw?oc=5"
-    },
-    {
-      "topic": "kredit",
-      "published": "24.12. 14:00",
-      "source": "Bloomberg.com",
-      "title": "Deep-Junk Bond Spreads at Recession Levels Seen as a False Alarm",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdDRJRnBJVkRVaUZOR0gwdERhREtxVzNxLUdOVGdFVWpxZW9lRTlZVnhHcWhmcjZKUzBvVmF3NWIyQTUzUUs0UWM0Q1J3bExsaW9oTGVVQ250eWlDdUJONzdDbm94X0NHWlVGcEdtSDd4MFg1eVd2QWdyYnRhSDFtYTNnTWh3R1VXZ2xnVXEtSVAtRWVBT3dFVG9GU0JYRjFaQjVkZTlIdG5EenA5ZHlrMW1RTnlBZw?oc=5"
     }
   ],
   "errors": [],
