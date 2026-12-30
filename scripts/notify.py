@@ -36,7 +36,7 @@ TZ = ZoneInfo("Europe/Zurich")
 
 CONFIRM_RUNS = 2            # so viele Läufe muss ein neuer Zustand halten
 MOVE_PCT = 2.0              # Regel 4: Stufen in Prozent pro Tag
-BUY_DAY, BUY_FIRST = 5, "2027-01"   # Regel 10: wie BUY.day und BUY.firstMonth im Cockpit
+BUY_DAY, BUY_FIRST, BUY_FIRST_DAY = 24, "2027-01", "2027-01-05"   # Regel 10: wie BUY.day, firstMonth und firstDay im Cockpit
 BUY_HOUR, BUY_LATE = 8, 3    # ab 8 Uhr; fiel der Lauf aus, bis 3 Tage später
 SERIE_PCT = 5.0             # Regel 5
 SERIE_DAYS = 5              # Regel 5: Handelstage
@@ -176,15 +176,25 @@ def big_move(state: dict, key: str, name: str, move: tuple, now: datetime) -> tu
 
 
 # ── Regel 10: Kauftag ─────────────────────────────────────────
+def shift_month(month: str, n: int) -> str:
+    k = int(month[:4]) * 12 + int(month[5:7]) - 1 + n
+    return f"{k // 12}-{k % 12 + 1:02d}"
+
+
 def buy_day(month: str) -> date:
-    d = date.fromisoformat(f"{month}-{BUY_DAY:02d}")
+    """Kauftag der Tranche "JJJJ-MM": der 24. des Vormonats, sonst der nächste Börsentag."""
+    if month == BUY_FIRST:
+        return date.fromisoformat(BUY_FIRST_DAY)
+    d = date.fromisoformat(f"{shift_month(month, -1)}-{BUY_DAY:02d}")
     while not six_trading_day(d):
         d = date.fromordinal(d.toordinal() + 1)
     return d
 
 
 def buy_line(state: dict, now: datetime, price: float | None) -> tuple[str, int] | None:
-    month, sent = now.strftime("%Y-%m"), state.setdefault("sent", {})
+    month, sent = shift_month(now.strftime("%Y-%m"), 1), state.setdefault("sent", {})
+    while buy_day(month) > now.date():
+        month = shift_month(month, -1)
     if month < BUY_FIRST or sent.get("buy") == month or now.hour < BUY_HOUR:
         return None
     late = (now.date() - buy_day(month)).days

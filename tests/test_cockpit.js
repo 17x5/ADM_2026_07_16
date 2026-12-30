@@ -166,7 +166,14 @@ const OK = { basis: "angespannt", mood: "nervös" }, SICK = { basis: "Krise", mo
 const CALM = { basis: "solide", mood: "ruhig" };
 const plan = (phase, today, ack, ctx = OK) => { const p = C.buyPlan(act(phase, today), ack, today, ctx); return [p.title, p.amount, p.words?.join(" ") || "-", p.pulse ? p.wordKind : "ruhig", p.pulse ? C.buyButtons(p, ack, today).join("+") : "-"].join("|"); };
 test("Ostern 2027 und 2030", () => expect([C.easterSunday(2027), C.easterSunday(2030)].join(), "2027-03-28,2030-04-21"));
-test("Kauftag: 5., Wochenende und Auffahrt/Ostermontag verschieben", () => expect(["2027-01", "2027-06", "2027-12", "2026-12", "2032-05", "2021-04"].map(C.buyDay).join(), "2027-01-05,2027-06-07,2027-12-06,2026-12-07,2032-05-05,2021-04-06"));
+test("Kauftag: 24. des Vormonats, Wochenende und Feiertage verschieben, Januar 2027 am 5.", () => expect(["2027-01", "2027-02", "2027-03", "2027-05", "2028-01", "2030-06"].map(C.buyDay).join(), "2027-01-05,2027-01-25,2027-02-24,2027-04-26,2027-12-27,2030-05-24"));
+test("30.12.2026: jeder Tag 2027/28 kennt genau den nächsten Kauftag, nie einer übersprungen", () => { const seen = [];
+  for (let d = "2026-12-30"; d < "2028-12-31"; d = new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10)) {
+    const p = C.buyPlan(act("HOCH", d), null, d);
+    if (p.next <= d || (seen.length && p.next < seen.at(-1))) return `${d}: nächster Kauf ${p.next}`;
+    if (p.next !== seen.at(-1)) seen.push(p.next);
+  }
+  return expect(`${seen.length}|${seen.slice(0, 4).join()}`, "26|2027-01-05,2027-01-25,2027-02-24,2027-03-24"); });
 test("Vor dem Start (Dezember 2026) ist alles ruhig", () => expect(plan("ABSTIEG", "2026-12-07", null, SICK), "PLAN LÄUFT|Heute: nichts tun|-|ruhig|-"));
 test("3 Tage vorher: Countdown ohne Pulsieren", () => expect(plan("HOCH", "2027-01-02", null), "PLAN LÄUFT|Heute: nichts tun|NÄCHSTER KAUF in 3 Tagen|ruhig|-"));
 test("1 Tag vorher: Einzahl", () => expect(plan("HOCH", "2027-01-04", null).split("|")[2], "NÄCHSTER KAUF in 1 Tag"));
@@ -177,7 +184,7 @@ test("22.12.2026: Krise ohne Kauftag: gelber Rahmen, nichts tun", () => { const 
 test("22.12.2026: Nie HALTEN, auch nicht in der Krise", () => ["2027-01-05", "2027-01-20"].some((d) => /HALTEN/.test(plan("CRASH", d, null, SICK))) ? "HALTEN" : "");
 test("15.12.2026: Kauftag im Abstieg, Fundament angeschlagen: Plan läuft", () => expect(plan("ABSTIEG", "2027-01-05", null), "HEUTE KAUFEN|1 Tranche|HEUTE KAUFEN 1 Tranche|buy|yes+no"));
 test("Quittiert: ruhig bis zum nächsten Termin", () => expect(plan("HOCH", "2027-01-05", { month: "2027-01" }), "PLAN LÄUFT|Heute: nichts tun|-|ruhig|-"));
-test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-02-05", { month: "2027-01" }).split("|")[2], "HEUTE KAUFEN 1 Tranche"));
+test("Nächster Monat meldet sich wieder", () => expect(plan("HOCH", "2027-01-25", { month: "2027-01" }).split("|")[2], "HEUTE KAUFEN 1 Tranche"));
 // 23.12.2026: Zusatztranchen in 5-%-Stufen unter dem Hoch
 const J = { month: "2027-01" }, D = "2027-01-20";
 const dip = (drop, ack = J, day = D, o = {}, c = OK) => C.buyPlan(act("ABSTIEG", day), ack, day, { ...c, etf: etf(drop, day, o) });
@@ -210,8 +217,8 @@ test("Vertippt: Gekauft → Nicht gekauft holt die Meldung zurück", () => { con
   return expect([C.buyButtons(dip(6, k), k, D).join(), dip(6, z).extra, C.buyButtons(dip(6, z), z, D).join("+")].join("|"), "no|1|yes+no"); });
 test("Vertippt: Nicht gekauft → Gekauft", () => { const k = ans(6, J, false), z = C.buyAnswer(dip(6, k), k, true, D);
   return expect([C.buyButtons(dip(6, k), k, D).join(), z.steps.bought, dip(6, z).extra, dip(10.5, z).extra].join("|"), "yes|1|0|1"); });
-test("Ausgelassene Stufe lässt sich Tage später noch als gekauft melden", () => { const k = ans(6, J, false), d = "2027-01-25", z = C.buyAnswer(dip(7, k, d), k, true, d);
-  return expect([C.buyButtons(dip(7, k, d), k, d).join(), z.steps.bought, C.buyButtons(dip(7, z, "2027-01-26"), z, "2027-01-26").join()].join("|"), "yes|1|"); });
+test("Ausgelassene Stufe lässt sich Tage später noch als gekauft melden", () => { const k = ans(6, J, false), d = "2027-01-21", z = C.buyAnswer(dip(7, k, d), k, true, d);
+  return expect([C.buyButtons(dip(7, k, d), k, d).join(), z.steps.bought, C.buyButtons(dip(7, z, "2027-01-22"), z, "2027-01-22").join()].join("|"), "yes|1|"); });
 test("Kauftag mit Stufe: Tranchen zusammengezählt, eine Antwort für beides", () => { const d = "2027-01-05", p = dip(6, null, d), k = C.buyAnswer(p, null, true, d);
   return expect(`${say(p)}|${k.month}|${k.steps.bought}`, "HEUTE ZUKAUFEN|2 Tranchen|2027-01|1"); });
 test("Kauftag Nicht gekauft: Monat ausgelassen, nächster Monat meldet sich", () => { const d = "2027-01-05", k = C.buyAnswer(dip(1, null, d), null, false, d);

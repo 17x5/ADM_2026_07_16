@@ -131,9 +131,11 @@ assert run(market(), s, at(2027, 1, 4, 9, 0)) == []
 assert run(market(), s, at(2027, 1, 5, 6, 30)) == []                    # zu früh am Morgen
 assert run(market(), s, at(2027, 1, 5, 8, 5)) == ["🛒 Heute ist Kauftag: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]
 assert run(market(), s, at(2027, 1, 5, 8, 35)) == run(market(), s, at(2027, 1, 6, 8, 5)) == []   # nur einmal
-assert run(market(), s, at(2027, 2, 8, 8, 5)) == ["🛒 Kauftag war am 05.02.: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]   # Lauf ausgefallen
+assert run(market(), s, at(2027, 1, 27, 8, 5)) == ["🛒 Kauftag war am 25.01.: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]   # Lauf ausgefallen
+assert run(market(), s, at(2027, 2, 5, 8, 5)) == []                     # der 5. gilt nicht mehr
 assert run(market(), s, at(2027, 3, 20, 8, 5)) == []                    # zu spät: still
-assert [f"{buy_day(x)}" for x in ("2027-01", "2027-06", "2027-12", "2032-05", "2021-04")] == ["2027-01-05", "2027-06-07", "2027-12-06", "2032-05-05", "2021-04-06"]   # wie im Cockpit
+assert run(market(), s, at(2027, 12, 27, 8, 5)) == ["🛒 Heute ist Kauftag: 1 Tranche kaufen (letzter Kurs 101.00 CHF)"]   # Weihnachten verschiebt, Jahreswechsel
+assert [f"{buy_day(x)}" for x in ("2027-01", "2027-02", "2027-03", "2027-05", "2028-01", "2030-06")] == ["2027-01-05", "2027-01-25", "2027-02-24", "2027-04-26", "2027-12-27", "2030-05-24"]   # wie im Cockpit
 
 # ── Serie ±5 % in 5 Handelstagen ──────────────────────────────
 s = {}

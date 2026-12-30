@@ -18,8 +18,9 @@ const CONFIG = {
   storage: { phaseRange: "cockpit.phase.range", chartRange: "cockpit.chart.range", style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
-// Kaufplan: Kauftag ist der 5., sonst der nächste Börsentag der SIX
-const BUY = { day: 5, firstMonth: "2027-01", countdownDays: 3, stepPct: 5, maxDataAgeDays: 5 };
+// Kaufplan: Kauftag ist der 24., sonst der nächste Börsentag der SIX (30.12.2026, vorher der 5.: vor dem Monatswechsel ist es meist etwas günstiger).
+// Die Tranche eines Monats wird am 24. des Vormonats gekauft. Einmalige Ausnahme: Tranche Januar 2027 am 5. Januar.
+const BUY = { day: 24, firstMonth: "2027-01", firstDay: "2027-01-05", countdownDays: 3, stepPct: 5, maxDataAgeDays: 5 };
 
 // Gemini-Tasten: off = Stop, nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
 const AI_MODES = ["off", "once", "on"];
@@ -523,8 +524,10 @@ function isTradingDay(iso) {
   return ![-2, 1, 39, 50].some((n) => addDays(easter, n) === iso);   // Karfreitag, Ostermontag, Auffahrt, Pfingstmontag
 }
 
+// Kauftag der Tranche "JJJJ-MM"
 function buyDay(month) {
-  let d = `${month}-${String(BUY.day).padStart(2, "0")}`;
+  if (month === BUY.firstMonth) return BUY.firstDay;
+  let d = `${shiftMonth(month, -1)}-${String(BUY.day).padStart(2, "0")}`;
   while (!isTradingDay(d)) d = addDays(d, 1);
   return d;
 }
@@ -554,8 +557,8 @@ function dipState(etf, steps, today) {
 
 // a = market.json "action", ack = { month, steps, undo } (quittiert), today = "JJJJ-MM-TT", ctx.etf = VWRA aus market.json
 function buyPlan(a, ack, today, ctx = {}) {
-  const month = today.slice(0, 7);
-  const latest = buyDay(month) <= today ? month : shiftMonth(month, -1);           // letzter erreichter Kauftag
+  let latest = shiftMonth(today.slice(0, 7), 1);                                   // Tranche des letzten erreichten Kauftags
+  while (buyDay(latest) > today) latest = shiftMonth(latest, -1);
   const due = latest >= BUY.firstMonth && (ack?.month || "") < latest;
   const upcoming = shiftMonth(latest, 1) < BUY.firstMonth ? BUY.firstMonth : shiftMonth(latest, 1);
   const next = buyDay(upcoming), inDays = daysBetween(today, next);
