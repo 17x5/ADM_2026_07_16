@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T07:05+00:00",
+  "updated": "2026-12-30T07:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 49.1,
@@ -2132,27 +2132,27 @@
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3578.0,
+      "value": 3573.0,
       "prev": 3564.2,
-      "changePct": 0.39,
+      "changePct": 0.25,
       "date": "2026-12-30",
-      "sma50": 3814.52,
-      "diffPct": -6.2
+      "sma50": 3814.42,
+      "diffPct": -6.33
     },
     "oil": {
-      "value": 78.13,
+      "value": 78.01,
       "prev": 78.93,
-      "changePct": -1.01,
+      "changePct": -1.17,
       "date": "2026-12-30",
       "avg1y": 84.72
     },
     "bitcoin": {
-      "value": 48581.74,
-      "prev": 48033.72,
-      "changePct": 1.14,
+      "value": 48537.22,
+      "prev": 48033.08,
+      "changePct": 1.05,
       "date": "2026-12-30",
-      "pct7d": 3.37,
-      "pct30d": -18.4
+      "pct7d": 3.27,
+      "pct30d": -18.47
     },
     "goldOil": {
       "avg1y": 53.51
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48581.74,
-      "sma20": 47154.59,
-      "diffPct": 3.03,
+      "price": 48547.28,
+      "sma20": 47152.83,
+      "diffPct": 2.96,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7798,13 +7798,13 @@
         ],
         [
           "2026-12-29",
-          48034.0,
+          48033.0,
           47069.0
         ],
         [
           "2026-12-30",
-          48582.0,
-          47155.0
+          48547.0,
+          47153.0
         ]
       ]
     }
@@ -15898,13 +15898,6 @@
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq trade flat; 10-year Treasury yield tops 5%",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlpidU9vZTQxUk1hcEduYzJhNnNTaVJJb1Z5MU9pNEhpZ1QwMzdMVE91OXVSM3I5cGtWVkZRWUo4dU1zcjhseHcxYThWNktIaWpZT3phcURkV3h4MGRNRmxkb1RJUnJSWDdWYktmNFd2THZCNEFCWG10Q1Qyc25nRndlSmxWN2pPWkVIRmJQN2RDaU9xeV90NXhtazI2NkFwZG9Zdk5OS3BfcFox0gGyAUFVX3lxTE5XNU9IVHZucE9nblpoSC1qZ1JyR21laXF1V0lvY0tzWjZaVG9LUXNibTZIYnJQYzdDZ3dXN3Y5SkwxUWJHcFVqMTgzQURuQU9lNGZ6QUdVTEpEV3d6QW5OZi01XzRqcnVtZm5KUFRKMlRfZjFzNE56djhFYzI1cE1KcUM4M3haNWQ3WDFfSURMQkxLZHR5NDB2aldETTkxYTJsVnRhLVBQNmJkUUZFaTU1RWc?oc=5"
-    },
-    {
-      "topic": "breite",
-      "published": "30.12. 02:33",
-      "source": "MarketWatch",
-      "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdqWVZ1Z3dsaVZpREhZRDZWc1dJRjIyYWQyZ3FfZDQ0blA4TFdfM2dBWFZuTTNlNGlTZ1VLS3czQ1BQV2RDUkZEWkZKVWZieVFKcUtuVzV1RmJIQ0F5ZV9wbXNKdmdPSXZBNDJSWWppeXpKdUp4ZXk3SXlTNEZ1aVBlQ3R1OGtkNktHZW1xa3F6bzRRRkFMUXhSaFFRbFB3TnFwQ0hBQjRwMl80MkNoM3ltRko1cDl2TGc?oc=5"
     },
     {
       "topic": "zinsen",
