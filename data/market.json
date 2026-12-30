@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T11:35+00:00",
+  "updated": "2026-12-30T12:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 49.1,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.69,
+      "value": 15.66,
       "prev": 15.55
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
-        "2026-12-30": 15.69
+        "2026-12-30": 15.66
       },
       "putCall": {
         "2026-12-15": 0.89,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-30",
-          15.69
+          15.66
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3551.7,
+      "value": 3554.6,
       "prev": 3564.2,
-      "changePct": -0.35,
+      "changePct": -0.27,
       "date": "2026-12-30",
-      "sma50": 3813.99,
-      "diffPct": -6.88
+      "sma50": 3813.91,
+      "diffPct": -6.98
     },
     "oil": {
-      "value": 76.92,
+      "value": 76.68,
       "prev": 78.93,
-      "changePct": -2.55,
+      "changePct": -2.85,
       "date": "2026-12-30",
       "avg1y": 84.72
     },
     "bitcoin": {
-      "value": 48881.99,
+      "value": 48674.43,
       "prev": 48033.08,
-      "changePct": 1.77,
+      "changePct": 1.34,
       "date": "2026-12-30",
-      "pct7d": 4.01,
-      "pct30d": -17.89
+      "pct7d": 3.57,
+      "pct30d": -18.24
     },
     "goldOil": {
       "avg1y": 53.51
@@ -4436,9 +4436,9 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 159.1,
+      "price": 159.2,
       "prevClose": 158.96,
-      "changePct": 0.09,
+      "changePct": 0.15,
       "date": "2026-12-30",
       "ticker": "VWRA.SW",
       "weight": 100,
@@ -4446,10 +4446,10 @@
       "expected": "2026-12-29",
       "stale": false,
       "sma200": 151.149,
-      "trendPct": 5.26,
+      "trendPct": 5.33,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -2.02,
+      "drawdownPct": -1.96,
       "chart": [
         [
           "2025-12-23",
@@ -5708,7 +5708,7 @@
         ],
         [
           "2026-12-30",
-          159.1,
+          159.2,
           151.15
         ]
       ],
@@ -5932,14 +5932,14 @@
       "moves": [
         [
           "Tag 30.12.",
-          0.1,
+          0.2,
           null,
           null
         ],
         [
           "1 Woche",
-          1.0,
-          0.6,
+          1.1,
+          0.7,
           0.4
         ],
         [
@@ -5950,9 +5950,9 @@
         ],
         [
           "2026",
-          17.5,
+          17.6,
           7.2,
-          9.6
+          9.7
         ]
       ]
     }
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48881.99,
-      "sma20": 47169.57,
-      "diffPct": 3.63,
+      "price": 48674.43,
+      "sma20": 47159.19,
+      "diffPct": 3.21,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,20 +7807,20 @@
         ],
         [
           "2026-12-30",
-          48882.0,
-          47170.0
+          48674.0,
+          47159.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 159.1,
-    "upper": 160.06,
+    "price": 159.2,
+    "upper": 160.08,
     "middle": 155.38,
-    "lower": 150.7,
-    "percentB": 0.898,
-    "bandwidthPct": 6.02,
+    "lower": 150.69,
+    "percentB": 0.906,
+    "bandwidthPct": 6.05,
     "usualPct": 4.6,
     "returnedIntoBand": false
   },
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.68,
+      "vix": 15.67,
       "vix3m": 18.45,
       "limit": 17.53,
       "green": true,
@@ -15870,13 +15870,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "30.12. 10:07",
-      "source": "MarketWatch",
-      "title": "Stock Market Today: Nasdaq eyes gains as tech stocks rise, but Dow and S&P 500 called flat as Treasury yields hold recent highs with Fed minutes on tap: live updates",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaURIQ3lGMGowVk0wa1JaZzkyYUV4Y2puTVJvLXc3Y3VXbUpyalBWVmdoQ095TXRqOC1KamZNSTdCSEZCVGpYQ1BSaW8xbzZIWExSZVRHakxCOTBlZl9yYnFUMHBPOHVhUjlOemFiYzZZaU5XZm1OdnI0aWRzcmtrVHZQcDFyZzRZRmh2NHFtalVTTURkRDd1dnBlQVYwc1RLaGNqNzZvRFNFMG5tUVJCQldrN29YdU5UTDJPVG43Vm5fcVd4djZJ?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "30.12. 04:58",
       "source": "Yahoo Finance",
       "title": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus",
@@ -15902,6 +15895,13 @@
       "source": "Yahoo Finance",
       "title": "Moderna Is Having the Best Year of Any S&P 500 Stock This Century",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON3N5bEpzV09QMzdySWt0UGd0RzFseDUxU1J4alB2SUpRZVNzakxRUGtLV3ozaFF0MWtfcTJiQTR1dm4zUERDeWxhYVFYY0tPMVFHZ1NOaEJpNEVTMkt2Q2JZcm81S095TjlNUHZwX1FEYWpTZ1R4VzBRQTBzejU1cDFqMnVjOUZ6aV9TLXMxdGZlWHpL?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "29.12. 15:59",
+      "source": "CNBC TV18",
+      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq trade flat; 10-year Treasury yield tops 5%",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlpidU9vZTQxUk1hcEduYzJhNnNTaVJJb1Z5MU9pNEhpZ1QwMzdMVE91OXVSM3I5cGtWVkZRWUo4dU1zcjhseHcxYThWNktIaWpZT3phcURkV3h4MGRNRmxkb1RJUnJSWDdWYktmNFd2THZCNEFCWG10Q1Qyc25nRndlSmxWN2pPWkVIRmJQN2RDaU9xeV90NXhtazI2NkFwZG9Zdk5OS3BfcFox0gGyAUFVX3lxTE5XNU9IVHZucE9nblpoSC1qZ1JyR21laXF1V0lvY0tzWjZaVG9LUXNibTZIYnJQYzdDZ3dXN3Y5SkwxUWJHcFVqMTgzQURuQU9lNGZ6QUdVTEpEV3d6QW5OZi01XzRqcnVtZm5KUFRKMlRfZjFzNE56djhFYzI1cE1KcUM4M3haNWQ3WDFfSURMQkxLZHR5NDB2aldETTkxYTJsVnRhLVBQNmJkUUZFaTU1RWc?oc=5"
     },
     {
       "topic": "zinsen",
