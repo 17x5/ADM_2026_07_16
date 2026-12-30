@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-30T17:35+00:00",
+  "updated": "2026-12-30T18:06+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 45.3,
+      "value": 45.0,
       "prev": 49.2,
       "week": 51.7,
-      "rating": "neutral"
+      "rating": "fear"
     },
     "vix": {
-      "value": 16.34,
+      "value": 16.62,
       "prev": 15.55
     },
     "putCall": {
-      "value": 0.748,
+      "value": 0.749,
       "prev": 0.725,
       "avg1y": 0.7683
     },
@@ -27,7 +27,7 @@
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
         "2026-12-29": 51.3,
-        "2026-12-30": 45.3
+        "2026-12-30": 45.0
       },
       "vix": {
         "2026-12-16": 23.77,
@@ -39,7 +39,7 @@
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
-        "2026-12-30": 16.34
+        "2026-12-30": 16.62
       },
       "putCall": {
         "2026-12-16": 0.906,
@@ -51,12 +51,12 @@
         "2026-12-24": 0.69,
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
-        "2026-12-30": 0.748
+        "2026-12-30": 0.749
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 16.2,
+        "score": 15.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
@@ -64,11 +64,11 @@
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 74.8,
+        "score": 74.6,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 69.0,
+        "score": 68.4,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 13.8,
+        "score": 13.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 41.6,
+        "score": 40.2,
         "rating": "fear"
       }
     },
@@ -99,7 +99,7 @@
       52.4,
       50.7,
       51.3,
-      45.3
+      45.0
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-30",
-          16.34
+          16.62
         ]
       ],
       "fearGreed": [
@@ -2115,24 +2115,24 @@
         ],
         [
           "2026-12-30",
-          45.3
+          45.0
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7344.99,
+      "value": 7333.3,
       "prev": 7393.4,
-      "changePct": -0.65,
+      "changePct": -0.81,
       "date": "2026-12-30",
-      "sma200": 7402.1,
+      "sma200": 7402.04,
       "below200": true
     },
     "move": {
-      "value": 89.7,
+      "value": 89.67,
       "prev": 89.14,
-      "changePct": 0.63,
+      "changePct": 0.6,
       "date": "2026-12-30"
     },
     "gold": {
@@ -2151,12 +2151,12 @@
       "avg1y": 84.72
     },
     "bitcoin": {
-      "value": 48618.86,
+      "value": 48316.27,
       "prev": 48033.08,
-      "changePct": 1.22,
+      "changePct": 0.59,
       "date": "2026-12-30",
-      "pct7d": 3.42,
-      "pct30d": -18.36
+      "pct7d": 2.8,
+      "pct30d": -18.84
     },
     "goldOil": {
       "avg1y": 53.51
@@ -5951,7 +5951,7 @@
         [
           "2026",
           17.0,
-          6.7,
+          6.6,
           9.7
         ]
       ]
@@ -5959,15 +5959,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 262.58,
+      "price": 262.41,
       "sma50": 271.94,
-      "diffPct": -3.45,
+      "diffPct": -3.5,
       "red": true
     },
     "breadth": {
-      "price": 215.82,
-      "sma50": 216.64,
-      "diffPct": -0.38,
+      "price": 215.73,
+      "sma50": 216.63,
+      "diffPct": -0.42,
       "red": true
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": false
     },
     "bitcoin": {
-      "price": 48602.49,
-      "sma20": 47155.59,
-      "diffPct": 3.07,
+      "price": 48316.38,
+      "sma20": 47141.29,
+      "diffPct": 2.49,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-30",
-          48602.0,
-          47156.0
+          48316.0,
+          47141.0
         ]
       ]
     }
@@ -7826,14 +7826,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 45.3,
+      "value": 45.0,
       "min10": 24.0,
       "green": false
     },
     "vixCurve": {
-      "vix": 16.36,
-      "vix3m": 18.95,
-      "limit": 18.0,
+      "vix": 16.85,
+      "vix3m": 19.23,
+      "limit": 18.27,
       "green": true,
       "chart": [
         [
@@ -8842,7 +8842,7 @@
         ],
         [
           "2026-12-30",
-          0.863
+          0.876
         ]
       ]
     },
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-30",
-    "price": 7345.1,
+    "price": 7333.2,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.06,
-    "sma200": 7402.1,
+    "drawdownPct": -6.21,
+    "sma200": 7402.04,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-30",
-        7345.0,
+        7333.0,
         7402.0
       ]
     ]
@@ -15903,20 +15903,6 @@
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZFlNaWRzdGpxNG9SZXFjOWlkcmE5THdFZUhLX3FJN1cyZUY0ZmotOVhLNENOTVNLOVkzV3dKamgzLW45YXJjREEydE1kcnBaeXVsbVNKbHd4djJwLXJwLU93bnMtVHBUSEZ4XzdTdl9YbVcyS0pCaGRfdkk0SGpoZEZxdEtvbERXRVRhVDhyc21WdXc?oc=5"
     },
     {
-      "topic": "zinsen",
-      "published": "30.12. 15:44",
-      "source": "Yahoo! Finance Canada",
-      "title": "US stocks and Treasurys mixed ahead of the release of Fed minutes",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMno1bGhDVFpISjZ0WnZtaEk4Z0t2UXhzdUN4b2RyQzJWXzVQSG0yT01uZnFvbGszVU5XVExYYzN6Z3h5dHlZclRYUzM1N1JXUzZLdzlOaGdCa25XSmhWUmxveDdoc3lMWFl0QzJxRkd4N2ZqMHFPS25hbFpJN2h2NXBka3RqVmVOSnc?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "30.12. 12:44",
-      "source": "Yahoo Finance",
-      "title": "Stocks rise in thin trading ahead of Fed minutes",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ1VZc0F3a2ZUZldiV3VyVU5WNjVsclBiVUZzazU0anhtTWxWQmllMW5mMEY2MnpZT1hiNGpzOVI2TmhsZGVNbTdrQ0tycUhhaGlZWXJQRGIwN1lhcnF3QU5zMjk5UjlUMkZQeE90NW50M1ZGcVlwMzFyTUUzQkRIMV9tdElVQXo3X0k1Nm9ONmFWLXVKMkNUVFdFWTJQV3RRM29aM0hfUQ?oc=5"
-    },
-    {
       "topic": "kredit",
       "published": "29.12. 14:45",
       "source": "Bloomberg.com",
@@ -15927,7 +15913,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-30",
-    "breadth": 74.8
+    "breadth": 74.6
   },
   "week": {
     "date": "2026-12-23",
