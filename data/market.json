@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:12+00:00",
+  "updated": "2026-12-30T21:36+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 44.4,
@@ -8,11 +8,11 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 16.86,
+      "value": 16.82,
       "prev": 15.55
     },
     "putCall": {
-      "value": 0.752,
+      "value": 0.751,
       "prev": 0.725,
       "avg1y": 0.7683
     },
@@ -39,7 +39,7 @@
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
-        "2026-12-30": 16.86
+        "2026-12-30": 16.82
       },
       "putCall": {
         "2026-12-16": 0.906,
@@ -51,24 +51,24 @@
         "2026-12-24": 0.69,
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
-        "2026-12-30": 0.752
+        "2026-12-30": 0.751
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 15.6,
+        "score": 15.0,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 51.6,
+        "score": 51.2,
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 74.4,
+        "score": 74.0,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 66.6,
+        "score": 67.2,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -76,7 +76,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 12.2,
+        "score": 13.2,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-30",
-          16.86
+          16.82
         ]
       ],
       "fearGreed": [
@@ -2130,9 +2130,9 @@
       "below200": true
     },
     "move": {
-      "value": 89.72,
+      "value": 88.64,
       "prev": 89.14,
-      "changePct": 0.65,
+      "changePct": -0.56,
       "date": "2026-12-30"
     },
     "gold": {
@@ -2144,19 +2144,19 @@
       "diffPct": -7.37
     },
     "oil": {
-      "value": 76.35,
+      "value": 77.07,
       "prev": 78.93,
-      "changePct": -3.27,
+      "changePct": -2.36,
       "date": "2026-12-30",
       "avg1y": 84.72
     },
     "bitcoin": {
-      "value": 48202.11,
+      "value": 48943.78,
       "prev": 48033.08,
-      "changePct": 0.35,
+      "changePct": 1.9,
       "date": "2026-12-30",
-      "pct7d": 2.57,
-      "pct30d": -19.03
+      "pct7d": 4.14,
+      "pct30d": -17.79
     },
     "goldOil": {
       "avg1y": 53.51
@@ -2164,14 +2164,10 @@
   },
   "rates": {
     "us10y": {
-      "value": 5.04,
+      "value": 5.07,
       "prev": 5.04,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "chart": [
-        [
-          "2026-01-02",
-          4.19
-        ],
         [
           "2026-01-05",
           4.17
@@ -3155,6 +3151,10 @@
         [
           "2026-12-28",
           5.04
+        ],
+        [
+          "2026-12-29",
+          5.07
         ]
       ]
     },
@@ -5952,22 +5952,22 @@
           "2026",
           17.0,
           6.6,
-          9.8
+          9.7
         ]
       ]
     }
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 262.43,
+      "price": 262.45,
       "sma50": 271.94,
-      "diffPct": -3.5,
+      "diffPct": -3.49,
       "red": true
     },
     "breadth": {
-      "price": 215.34,
+      "price": 215.38,
       "sma50": 216.63,
-      "diffPct": -0.59,
+      "diffPct": -0.58,
       "red": true
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": false
     },
     "bitcoin": {
-      "price": 48204.36,
-      "sma20": 47135.69,
-      "diffPct": 2.27,
+      "price": 48931.1,
+      "sma20": 47172.02,
+      "diffPct": 3.73,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-30",
-          48204.0,
-          47136.0
+          48931.0,
+          47172.0
         ]
       ]
     }
@@ -7831,9 +7831,9 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 16.88,
-      "vix3m": 19.18,
-      "limit": 18.22,
+      "vix": 16.82,
+      "vix3m": 19.12,
+      "limit": 18.16,
       "green": true,
       "chart": [
         [
@@ -15921,13 +15921,6 @@
     },
     {
       "topic": "kredit",
-      "published": "30.12. 19:54",
-      "source": "Yahoo Finance",
-      "title": "AI’s Build-Out Is “a Credit Problem, Not the Underlying Rate Problem.” Oracle and Meta Holders Should Watch Spreads",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVnpuNkU0R1MzMmZTZEd4SXZLOHJ1M01uaDhuUnR3LWZJWmV5Qm5tMk4wWE9TLWNqRGh3bm0yb0pwREhDaFVqVDg5bmo1eXFaVlFmXzhRVW91MUw3UktKYnlPcmJoMFl3dkJHWlpySERMOFhhTC1nU0lSUVY5YlFPczd3SFU3eEVPeUFVRWVheTN1MUlvUDNz?oc=5"
-    },
-    {
-      "topic": "kredit",
       "published": "29.12. 14:45",
       "source": "Bloomberg",
       "title": "Credit Traders to Traverse a Minefield of Imperiled Debt in 2027",
@@ -15937,7 +15930,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-30",
-    "breadth": 74.4
+    "breadth": 74.0
   },
   "week": {
     "date": "2026-12-23",
