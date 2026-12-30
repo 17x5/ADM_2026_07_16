@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30T01:58+00:00",
+  "updated": "2026-12-30T07:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 49.2,
-      "prev": 52.3,
-      "week": 48.9,
+      "value": 49.1,
+      "prev": 49.2,
+      "week": 51.7,
       "rating": "neutral"
     },
     "vix": {
@@ -18,7 +18,6 @@
     },
     "days": {
       "fearGreed": {
-        "2026-12-15": 24.0,
         "2026-12-16": 28.2,
         "2026-12-17": 37.4,
         "2026-12-18": 44.5,
@@ -27,7 +26,8 @@
         "2026-12-23": 51.7,
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
-        "2026-12-29": 49.2
+        "2026-12-29": 49.1,
+        "2026-12-30": 49.1
       },
       "vix": {
         "2026-12-15": 25.4,
@@ -76,7 +76,7 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 16.6,
+        "score": 16.4,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
@@ -85,7 +85,6 @@
       }
     },
     "fearGreedHistory": [
-      29.3,
       27.9,
       24.5,
       27.8,
@@ -99,7 +98,8 @@
       51.7,
       52.4,
       50.7,
-      49.2
+      49.1,
+      49.1
     ],
     "chart": {
       "vix": [
@@ -2107,7 +2107,11 @@
         ],
         [
           "2026-12-29",
-          49.2
+          49.1
+        ],
+        [
+          "2026-12-30",
+          49.1
         ]
       ]
     }
@@ -2128,30 +2132,30 @@
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3563.1,
+      "value": 3578.0,
       "prev": 3564.2,
-      "changePct": -0.03,
+      "changePct": 0.39,
       "date": "2026-12-30",
-      "sma50": 3814.22,
-      "diffPct": -6.58
+      "sma50": 3814.52,
+      "diffPct": -6.2
     },
     "oil": {
-      "value": 78.45,
+      "value": 78.13,
       "prev": 78.93,
-      "changePct": -0.61,
+      "changePct": -1.01,
       "date": "2026-12-30",
-      "avg1y": 84.62
+      "avg1y": 84.72
     },
     "bitcoin": {
-      "value": 48150.4,
+      "value": 48581.74,
       "prev": 48033.72,
-      "changePct": 0.24,
+      "changePct": 1.14,
       "date": "2026-12-30",
-      "pct7d": 2.45,
-      "pct30d": -19.12
+      "pct7d": 3.37,
+      "pct30d": -18.4
     },
     "goldOil": {
-      "avg1y": 53.59
+      "avg1y": 53.51
     }
   },
   "rates": {
@@ -5968,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48149.37,
-      "sma20": 47132.97,
-      "diffPct": 2.16,
+      "price": 48581.74,
+      "sma20": 47154.59,
+      "diffPct": 3.03,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7799,8 +7803,8 @@
         ],
         [
           "2026-12-30",
-          48149.0,
-          47133.0
+          48582.0,
+          47155.0
         ]
       ]
     }
@@ -7818,7 +7822,7 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 49.2,
+      "value": 49.1,
       "min10": 24.0,
       "green": false
     },
@@ -15862,6 +15866,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "30.12. 04:58",
+      "source": "Yahoo Finance",
+      "title": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaktsVnlaVGNPV3FGSHA2dWY0X09OZGtXdlY3d2JTekE1YjZpQk1nY2ZwWnNDNUd3aVFzTndpZEJTaG1sWk92Q2lrTlNGU3RFU1FIV2lBUkRQV3RyQUtLVlg4b3h0dWYzT21PWS05dno2RENyek1ueHFReDJ5VTZOdGpPYnlTV2VMS1JRVS1vWHZ6dVk?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "30.12. 01:36",
       "source": "Reuters",
       "title": "Equities end lower as AI worries, rising yields stir caution",
@@ -15889,13 +15900,6 @@
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlpidU9vZTQxUk1hcEduYzJhNnNTaVJJb1Z5MU9pNEhpZ1QwMzdMVE91OXVSM3I5cGtWVkZRWUo4dU1zcjhseHcxYThWNktIaWpZT3phcURkV3h4MGRNRmxkb1RJUnJSWDdWYktmNFd2THZCNEFCWG10Q1Qyc25nRndlSmxWN2pPWkVIRmJQN2RDaU9xeV90NXhtazI2NkFwZG9Zdk5OS3BfcFox0gGyAUFVX3lxTE5XNU9IVHZucE9nblpoSC1qZ1JyR21laXF1V0lvY0tzWjZaVG9LUXNibTZIYnJQYzdDZ3dXN3Y5SkwxUWJHcFVqMTgzQURuQU9lNGZ6QUdVTEpEV3d6QW5OZi01XzRqcnVtZm5KUFRKMlRfZjFzNE56djhFYzI1cE1KcUM4M3haNWQ3WDFfSURMQkxLZHR5NDB2aldETTkxYTJsVnRhLVBQNmJkUUZFaTU1RWc?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "29.12. 15:28",
-      "source": "Yahoo Finance",
-      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTFhfdTBfSllaZnFISEtCa09lNDI2YVBsM3U1S1RRNVJBeWJRX2dBSzlwTVhoTXlJdWRSRWpZUUxEeWM5OUdMZHNsQU1WUVYyb2NHazJLbHJ1YnlycjZkcTluaXpfMTA0bHRWcU5CVVRBZkNYVEdjUklJa3k3a1pXSl9qSkRMd0lDMFlqak1MajFySlZLLWc?oc=5"
-    },
-    {
       "topic": "breite",
       "published": "30.12. 02:33",
       "source": "MarketWatch",
@@ -15912,7 +15916,7 @@
     {
       "topic": "kredit",
       "published": "29.12. 14:45",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Credit Traders to Traverse a Minefield of Imperiled Debt in 2027",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0JVVHhDdkdSZ1VNcGRTWWh2c2JlUWhTYWdONjZHRV9CaGc2N1pZcXZTWGtBREVmWFZyc1RKV0JzNE9fRHFuUGR4aXZERVh5VW1PcFhYSm5ScF90dGQ5d2VITll3dXl6VG9hOFZ1NHoxNFQtMzdGTVJUUWpvci1nemhzUURzUndTV0p5aEpwZFdFdTBqb0RacW1qLXhtNVZqQWMwazNzdDZKVUZBNXRlX3lvVHJPZw?oc=5"
     }
