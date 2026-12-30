@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T08:35+00:00",
+  "updated": "2026-12-30T09:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 49.1,
@@ -8,7 +8,7 @@
       "rating": "neutral"
     },
     "vix": {
-      "value": 15.84,
+      "value": 15.78,
       "prev": 15.55
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-24": 14.82,
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
-        "2026-12-30": 15.84
+        "2026-12-30": 15.78
       },
       "putCall": {
         "2026-12-15": 0.89,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-30",
-          15.84
+          15.78
         ]
       ],
       "fearGreed": [
@@ -2136,27 +2136,27 @@
       "date": "2026-12-29"
     },
     "gold": {
-      "value": 3570.2,
+      "value": 3565.0,
       "prev": 3564.2,
-      "changePct": 0.17,
+      "changePct": 0.02,
       "date": "2026-12-30",
-      "sma50": 3814.36,
-      "diffPct": -6.4
+      "sma50": 3814.26,
+      "diffPct": -6.53
     },
     "oil": {
-      "value": 77.92,
+      "value": 78.2,
       "prev": 78.93,
-      "changePct": -1.28,
+      "changePct": -0.92,
       "date": "2026-12-30",
       "avg1y": 84.72
     },
     "bitcoin": {
-      "value": 48622.82,
+      "value": 48763.61,
       "prev": 48033.08,
-      "changePct": 1.23,
+      "changePct": 1.52,
       "date": "2026-12-30",
-      "pct7d": 3.46,
-      "pct30d": -18.33
+      "pct7d": 3.76,
+      "pct30d": -18.09
     },
     "goldOil": {
       "avg1y": 53.51
@@ -4436,20 +4436,20 @@
     "world": {
       "name": "All-World",
       "currency": "CHF",
-      "price": 159.18,
+      "price": 159.14,
       "prevClose": 158.96,
-      "changePct": 0.14,
+      "changePct": 0.11,
       "date": "2026-12-30",
       "ticker": "VWRA.SW",
       "weight": 100,
       "source": "SIX",
       "expected": "2026-12-29",
       "stale": false,
-      "sma200": 151.15,
-      "trendPct": 5.38,
+      "sma200": 151.149,
+      "trendPct": 5.29,
       "high": 162.38,
       "highDate": "2026-10-06",
-      "drawdownPct": -1.91,
+      "drawdownPct": -2.0,
       "chart": [
         [
           "2025-12-23",
@@ -5708,7 +5708,7 @@
         ],
         [
           "2026-12-30",
-          159.28,
+          159.14,
           151.15
         ]
       ],
@@ -5932,25 +5932,25 @@
       "moves": [
         [
           "Tag 30.12.",
-          0.2,
+          0.1,
           null,
           null
         ],
         [
           "1 Woche",
-          1.1,
-          0.8,
-          0.4
+          1.0,
+          0.7,
+          0.3
         ],
         [
           "seit Tief 25.11.",
-          10.2,
+          10.1,
           6.1,
-          3.9
+          3.8
         ],
         [
           "2026",
-          17.7,
+          17.6,
           7.3,
           9.6
         ]
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48628.72,
-      "sma20": 47156.9,
-      "diffPct": 3.12,
+      "price": 48762.73,
+      "sma20": 47163.61,
+      "diffPct": 3.39,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,20 +7807,20 @@
         ],
         [
           "2026-12-30",
-          48629.0,
-          47157.0
+          48763.0,
+          47164.0
         ]
       ]
     }
   },
   "bollinger": {
     "ticker": "VWRA.SW",
-    "price": 159.28,
-    "upper": 160.1,
-    "middle": 155.39,
-    "lower": 150.68,
-    "percentB": 0.913,
-    "bandwidthPct": 6.06,
+    "price": 159.14,
+    "upper": 160.07,
+    "middle": 155.38,
+    "lower": 150.69,
+    "percentB": 0.901,
+    "bandwidthPct": 6.03,
     "usualPct": 4.6,
     "returnedIntoBand": false
   },
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 15.82,
+      "vix": 15.74,
       "vix3m": 18.45,
       "limit": 17.53,
       "green": true,
@@ -15902,6 +15902,13 @@
       "source": "CNBC TV18",
       "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq trade flat; 10-year Treasury yield tops 5%",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORlpidU9vZTQxUk1hcEduYzJhNnNTaVJJb1Z5MU9pNEhpZ1QwMzdMVE91OXVSM3I5cGtWVkZRWUo4dU1zcjhseHcxYThWNktIaWpZT3phcURkV3h4MGRNRmxkb1RJUnJSWDdWYktmNFd2THZCNEFCWG10Q1Qyc25nRndlSmxWN2pPWkVIRmJQN2RDaU9xeV90NXhtazI2NkFwZG9Zdk5OS3BfcFox0gGyAUFVX3lxTE5XNU9IVHZucE9nblpoSC1qZ1JyR21laXF1V0lvY0tzWjZaVG9LUXNibTZIYnJQYzdDZ3dXN3Y5SkwxUWJHcFVqMTgzQURuQU9lNGZ6QUdVTEpEV3d6QW5OZi01XzRqcnVtZm5KUFRKMlRfZjFzNE56djhFYzI1cE1KcUM4M3haNWQ3WDFfSURMQkxLZHR5NDB2aldETTkxYTJsVnRhLVBQNmJkUUZFaTU1RWc?oc=5"
+    },
+    {
+      "topic": "breite",
+      "published": "30.12. 02:33",
+      "source": "MarketWatch",
+      "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdqWVZ1Z3dsaVZpREhZRDZWc1dJRjIyYWQyZ3FfZDQ0blA4TFdfM2dBWFZuTTNlNGlTZ1VLS3czQ1BQV2RDUkZEWkZKVWZieVFKcUtuVzV1RmJIQ0F5ZV9wbXNKdmdPSXZBNDJSWWppeXpKdUp4ZXk3SXlTNEZ1aVBlQ3R1OGtkNktHZW1xa3F6bzRRRkFMUXhSaFFRbFB3TnFwQ0hBQjRwMl80MkNoM3ltRko1cDl2TGc?oc=5"
     },
     {
       "topic": "zinsen",
