@@ -151,17 +151,17 @@ assert run(market(price=94.5, prev=96.0, closes=slide), s) == []   # bleibt: kei
 s = {}
 run(market(dd=-4), s)
 assert run(market(dd=-10.5), s) == []
-assert "Stufe −10 %" in run(market(dd=-10.5), s)[0]
+assert "Stufe −10 % erreicht, 3 Tranchen kaufen:" in run(market(dd=-10.5), s)[0]   # −5 % übersprungen: 1 + 2
 assert run(market(dd=-12), s) == []                       # Stufe 10 schon gemeldet
 assert run(market(dd=-16), s) == []
-assert "Stufe −15 %" in run(market(dd=-16), s)[0]
+assert "Stufe −15 % erreicht, 3 Tranchen kaufen:" in run(market(dd=-16), s)[0]
 assert run(market(dd=-11), s) == []                       # Erholung innerhalb: nichts
 assert "neuem Hoch" in run(market(dd=0), s)[0]
 assert run(market(dd=-10.5), s) == []                     # nach neuem Hoch wieder scharf
 assert "Stufe −10 %" in run(market(dd=-10.5), s)[0]
 s = {}
 run(market(dd=-5), s)
-assert "Stufe −5 %" in run(market(dd=-5), s)[0]            # 23.12.2026: ab −5 %, alle 5 %, ohne Untergrenze
+assert "Stufe −5 % erreicht, 1 Tranche kaufen:" in run(market(dd=-5), s)[0]            # 23.12.2026: ab −5 %, alle 5 %, ohne Untergrenze
 assert run(market(dd=-4), s) == [] and run(market(dd=-5.5), s) == [] and run(market(dd=-5.5), s) == []   # jede Stufe 1×
 assert run(market(dd=-41), s) == []
 assert "Stufe −40 %" in run(market(dd=-41), s)[0]

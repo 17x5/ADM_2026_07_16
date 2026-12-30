@@ -153,7 +153,7 @@ function etfAction(p) {
   if (p.kind === "none") return { buy: false, text: "Kaufplan", info: ["Börsendaten fehlen"] };
   if (p.due || p.extra) return { buy: true, text: `${p.due ? "Kaufen" : "Extra kaufen"}: ${tr((p.due ? 1 : 0) + p.extra)}`,
     info: [p.extra ? `${p.due ? `davon ${p.extra} extra, ` : ""}ETF −${fmt(p.dip.dropPct, 1)}\u00a0%` : "Monatstranche", isTradingDay(p.today) ? "eintragen ›" : "Börse heute zu"] };
-  return { buy: false, text: "Heute: nichts tun", info: [`Tranche in ${p.inDays} ${p.inDays === 1 ? "Tag" : "Tagen"}`, p.dip ? `extra bei ${fmt(Math.floor(p.dip.nextPrice * 100 + 1e-6) / 100, 2)}` : "ETF-Kurs veraltet"] };
+  return { buy: false, text: "Heute: nichts tun", info: [`Tranche in ${p.inDays} ${p.inDays === 1 ? "Tag" : "Tagen"}`, p.dip ? `${p.dip.nextCount} extra bei ${fmt(Math.floor(p.dip.nextPrice * 100 + 1e-6) / 100, 2)}` : "ETF-Kurs veraltet"] };
 }
 // Zählt ein neu eingetragener Kauf für die offene Tranche? Nur frische Käufe, keine nachgetragenen alten.
 const etfCounts = (p, d) => p.kind !== "none" && Boolean(p.due || p.extra) && d <= p.today && (p.due ? d >= buyDay(p.dueMonth) : daysBetween(d, p.today) <= 3);

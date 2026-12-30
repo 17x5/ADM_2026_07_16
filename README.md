@@ -9,7 +9,7 @@ A mobile-first market cockpit for a long-term ETF investor. It starts with one w
 - **ETF page (start):** price, chart with purchases, 200-day line, previous high and crashes, gain and loss, trend phase, historical 3-month outlook, tax figures
 - **Market page:** traffic light, six indicator groups with detail pages, S&P 500 market phase
 - **Tabs on both pages:** situation, action (purchase plan), indicators, question to Gemini
-- **Purchase plan:** monthly tranche plus extra tranches at every 5 % below the high
+- **Purchase plan:** monthly tranche plus extra tranches at every 5 % below the high (1, 2, 3, then 4 per step)
 - **Gemini commentary** in three levels. Numbers and headline references are verified, unusable answers are rejected
 - **Push messages** via ntfy: phase changes, daily moves, purchase day
 - Purchases with quantities are stored only in the browser. `data/trades.json` can hold date, type and price for the chart on other devices, never quantities or amounts

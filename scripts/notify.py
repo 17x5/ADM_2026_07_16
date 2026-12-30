@@ -6,7 +6,7 @@ Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
   3. Erholungs-Radar wird grün / ist nicht mehr grün
   4. Grosse Tagesbewegung: VWRA und S&P 500 je ±2 % zum Vortag, danach bei ±4 %, ±6 % … (jede Stufe 1× pro Tag und Richtung)
   5. Serie: VWRA ±5 % innert 5 Handelstagen (erst wieder, wenn die Bedingung einmal weg war)
-  6. Zukauf-Stufen: VWRA alle 5 % unter dem Hoch, ohne Untergrenze (jede Stufe 1×, bis zum neuen Hoch)
+  6. Zukauf-Stufen: VWRA alle 5 % unter dem Hoch, ohne Untergrenze (jede Stufe 1×, bis zum neuen Hoch); 1, 2, 3, dann je 4 Tranchen (30.12.2026)
   7. Neues Hoch nach einer Korrektur von mindestens 10 %
   8. 200-Tage-Linie: Seitenwechsel, bestätigt durch 2 Schlusskurse
   9. Kursschub: S&P 500 +6 % in 10 Handelstagen nach einem Rücksetzer (1× pro Signal, nur Schlusskurse)
@@ -41,6 +41,7 @@ BUY_HOUR, BUY_LATE = 8, 3    # ab 8 Uhr; fiel der Lauf aus, bis 3 Tage später
 SERIE_PCT = 5.0             # Regel 5
 SERIE_DAYS = 5              # Regel 5: Handelstage
 DD_STEP = 5                 # Regel 6: Stufen in Prozent unter dem Hoch, wie BUY.stepPct im Cockpit
+DD_MAX = 4                  # Regel 6: höchstens so viele Tranchen pro Stufe, wie BUY.stepMax im Cockpit
 CORRECTION_PCT = 10         # Regel 7: ab dann gilt es als Korrektur
 SIX_CLOSE = (17, 35)        # ab dann gilt der heutige Kurs als Schlusskurs (Regel 8)
 
@@ -270,10 +271,11 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
             runs = p["runs"] + 1 if p and p["value"] == stage else 1
             if runs >= CONFIRM_RUNS:
                 state["pending"].pop("dd", None)
+                n = sum(min(k, DD_MAX) for k in range(done // DD_STEP + 1, stage // DD_STEP + 1))   # übersprungene Stufen zählen mit
                 state["ddDone"] = stage
                 state["correction"] = bool(state.get("correction")) or stage >= CORRECTION_PCT
                 limit = f", Kaufgrenze {fmt(int(obs['high'] * (100 - stage) + 1e-6) / 100, 2)} CHF" if "high" in obs else ""
-                lines.append((f"🛒 Zukauf-Stufe −{stage} % erreicht: VWRA {fmt(-obs['dd'])} % unter dem Hoch ({fmt(obs['price'], 2)} CHF{limit})", 5 if stage >= 15 else 4))
+                lines.append((f"🛒 Zukauf-Stufe −{stage} % erreicht, {n} {'Tranche' if n == 1 else 'Tranchen'} kaufen: VWRA {fmt(-obs['dd'])} % unter dem Hoch ({fmt(obs['price'], 2)} CHF{limit})", 5 if stage >= 15 else 4))
             else:
                 state["pending"]["dd"] = {"value": stage, "runs": runs}
         else:

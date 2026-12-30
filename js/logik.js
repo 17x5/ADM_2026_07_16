@@ -20,7 +20,7 @@ const CONFIG = {
 
 // Kaufplan: Kauftag ist der 24., sonst der nächste Börsentag der SIX (30.12.2026, vorher der 5.: vor dem Monatswechsel ist es meist etwas günstiger).
 // Die Tranche eines Monats wird am 24. des Vormonats gekauft. Einmalige Ausnahme: Tranche Januar 2027 am 5. Januar.
-const BUY = { day: 24, firstMonth: "2027-01", firstDay: "2027-01-05", countdownDays: 3, stepPct: 5, maxDataAgeDays: 5 };
+const BUY = { day: 24, firstMonth: "2027-01", firstDay: "2027-01-05", countdownDays: 3, stepPct: 5, stepMax: 4, maxDataAgeDays: 5 };
 
 // Gemini-Tasten: off = Stop, nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
 const AI_MODES = ["off", "once", "on"];
@@ -540,10 +540,12 @@ const MARKET_PHASES = {
   ERHOLUNG: { label: "Erholung", color: "var(--green)" },
 };
 
-// Zusatztranchen (23.12.2026): alle 5 % unter dem Hoch von VWRA (CHF) eine Tranche, ohne Untergrenze. Ein neues Hoch setzt alles zurück.
+// Zusatztranchen (23.12.2026): alle 5 % unter dem Hoch von VWRA (CHF) eine Stufe, ohne Untergrenze. Ein neues Hoch setzt alles zurück.
+// Seit 30.12.2026 wachsen die Käufe mit: −5 % 1 Tranche, −10 % 2, −15 % 3, ab −20 % je 4 pro Stufe.
 // ack.steps = { high: Datum des Hochs, bought: gekaufte Stufen, skip: Stufe mit "Nicht gekauft", skipDate }
 // "Nicht gekauft" macht still, bis der Kurs tiefer fällt oder über die Stufe steigt und sie erneut erreicht.
 const stepOf = (price, high) => Math.max(0, Math.floor((1 - price / high) * 100 / BUY.stepPct + 1e-9));
+const stepTranches = (from, to) => { let n = 0; for (let k = from + 1; k <= to; k++) n += Math.min(k, BUY.stepMax); return n; };   // Summe der Stufen nach "from" bis "to"
 function dipState(etf, steps, today) {
   if (!etf || etf.stale || !(etf.price > 0) || !(etf.high > 0) || !etf.date || daysBetween(etf.date, today) > BUY.maxDataAgeDays) return null;
   const mine = steps?.high === etf.highDate ? steps : null;
@@ -551,8 +553,8 @@ function dipState(etf, steps, today) {
   let skip = mine?.skip || 0;
   if (skip) skip = Math.min(skip, stage, ...(etf.chart || []).filter((x) => x[0] > mine.skipDate && x[1] > 0).map((x) => stepOf(x[1], etf.high)));
   const next = Math.max(stage, bought) + 1;
-  return { stage, bought, skip, open: stage > bought && stage > skip ? stage - bought : 0, silent: stage > bought && stage <= skip,
-    dropPct: Math.max(0, (1 - etf.price / etf.high) * 100), next, nextPrice: etf.high * (1 - next * BUY.stepPct / 100), highDate: etf.highDate };
+  return { stage, bought, skip, open: stage > bought && stage > skip ? stepTranches(bought, stage) : 0, silent: stage > bought && stage <= skip,
+    dropPct: Math.max(0, (1 - etf.price / etf.high) * 100), next, nextPrice: etf.high * (1 - next * BUY.stepPct / 100), nextCount: stepTranches(next - 1, next), highDate: etf.highDate };
 }
 
 // a = market.json "action", ack = { month, steps, undo } (quittiert), today = "JJJJ-MM-TT", ctx.etf = VWRA aus market.json
@@ -632,9 +634,9 @@ function actionReason(p, ctx) {
     : ctx.basis === "solide" ? "Das Fundament hält, der Plan läuft." : "Das Fundament ist angespannt: Der Plan läuft weiter.";
   const d = p.dip, pc = (k) => `−${k * BUY.stepPct} %`;
   if (!d) return `${plan} Der ETF-Kurs fehlt oder ist veraltet: Zusatztranchen nicht geprüft.`;
-  const next = `Nächste Stufe: ${fmt(Math.floor(d.nextPrice * 100 + 1e-6) / 100)} CHF (${pc(d.next)}).`;
+  const next = `Nächste Stufe: ${fmt(Math.floor(d.nextPrice * 100 + 1e-6) / 100)} CHF (${pc(d.next)}, ${d.nextCount} ${d.nextCount === 1 ? "Tranche" : "Tranchen"}).`;
   const now = `ETF ${fmt(d.dropPct, 1)} % unter dem Hoch`;
-  const extra = p.extra ? `Zusatztranche: ${now}, ${p.extra === 1 ? `Stufe ${pc(d.stage)}` : `Stufen ${pc(d.bought + 1)} bis ${pc(d.stage)}`} offen. ${next}`
+  const extra = p.extra ? `Zusatztranche: ${now}, ${d.stage === d.bought + 1 ? `Stufe ${pc(d.stage)}` : `Stufen ${pc(d.bought + 1)} bis ${pc(d.stage)}`} offen. ${next}`
     : d.silent ? `${now}. Stufe ${pc(d.stage)} nicht gekauft, sie bleibt offen. ${next}`
     : d.bought ? `${now}. Bis Stufe ${pc(d.bought)} gekauft. ${next}`
     : `Keine Zusatztranche: ${now}. ${next}`;
