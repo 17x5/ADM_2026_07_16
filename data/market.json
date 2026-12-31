@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:36+00:00",
+  "updated": "2026-12-31T01:46+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 44.4,
@@ -14,7 +14,7 @@
     "putCall": {
       "value": 0.751,
       "prev": 0.725,
-      "avg1y": 0.7683
+      "avg1y": 0.7686
     },
     "days": {
       "fearGreed": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 67.2,
+        "score": 67.4,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -103,10 +103,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-30",
-          14.33
-        ],
         [
           "2025-12-31",
           14.95
@@ -1109,10 +1105,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-30",
-          46.1
-        ],
         [
           "2025-12-31",
           43.3
@@ -2136,30 +2128,30 @@
       "date": "2026-12-30"
     },
     "gold": {
-      "value": 3532.4,
+      "value": 3521.6,
       "prev": 3564.2,
-      "changePct": -0.89,
-      "date": "2026-12-30",
-      "sma50": 3813.61,
+      "changePct": -1.2,
+      "date": "2026-12-31",
+      "sma50": 3801.82,
       "diffPct": -7.37
     },
     "oil": {
-      "value": 77.07,
+      "value": 77.74,
       "prev": 78.93,
-      "changePct": -2.36,
-      "date": "2026-12-30",
-      "avg1y": 84.72
+      "changePct": -1.51,
+      "date": "2026-12-31",
+      "avg1y": 84.7
     },
     "bitcoin": {
-      "value": 48943.78,
-      "prev": 48033.08,
-      "changePct": 1.9,
-      "date": "2026-12-30",
-      "pct7d": 4.14,
-      "pct30d": -17.79
+      "value": 50672.18,
+      "prev": 49941.16,
+      "changePct": 1.46,
+      "date": "2026-12-31",
+      "pct7d": 3.02,
+      "pct30d": -15.01
     },
     "goldOil": {
-      "avg1y": 53.51
+      "avg1y": 53.48
     }
   },
   "rates": {
@@ -3159,9 +3151,9 @@
       ]
     },
     "yieldCurve": {
-      "value": 0.22,
-      "prev": 0.19,
-      "date": "2026-12-29"
+      "value": 0.23,
+      "prev": 0.22,
+      "date": "2026-12-30"
     },
     "hySpread": {
       "value": 3.51,
@@ -5939,20 +5931,20 @@
         [
           "1 Woche",
           0.6,
-          0.1,
-          0.5
+          0.2,
+          0.4
         ],
         [
           "seit Tief 25.11.",
           9.6,
-          5.4,
-          4.0
+          5.5,
+          3.8
         ],
         [
           "2026",
           17.0,
-          6.6,
-          9.7
+          6.7,
+          9.6
         ]
       ]
     }
@@ -5976,20 +5968,15 @@
       "red": false
     },
     "bitcoin": {
-      "price": 48931.1,
-      "sma20": 47172.02,
-      "diffPct": 3.73,
+      "price": 50679.15,
+      "sma20": 47409.96,
+      "diffPct": 6.9,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
       "confirms": 0,
       "red": false,
       "chart": [
-        [
-          "2025-12-31",
-          87509.0,
-          87823.0
-        ],
         [
           "2026-01-01",
           88732.0,
@@ -7807,8 +7794,13 @@
         ],
         [
           "2026-12-30",
-          48931.0,
-          47172.0
+          49941.0,
+          47223.0
+        ],
+        [
+          "2026-12-31",
+          50679.0,
+          47410.0
         ]
       ]
     }
@@ -10181,11 +10173,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-29",
-    "price": 7393.4,
+    "date": "2026-12-30",
+    "price": 7331.44,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -5.44,
+    "fromPeakPct": -6.23,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer"
@@ -10349,11 +10341,11 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-29",
-      "pct": 5.85,
-      "target": 7307.0,
-      "active": false,
-      "signalDate": "2026-04-13"
+      "date": "2026-12-30",
+      "pct": 6.35,
+      "target": 7393.0,
+      "active": true,
+      "signalDate": "2026-12-30"
     },
     "historyFrom": "2017-01-03",
     "chart": [
@@ -15168,6 +15160,10 @@
       [
         "2026-12-29",
         7393
+      ],
+      [
+        "2026-12-30",
+        7331
       ]
     ]
   },
@@ -15860,9 +15856,30 @@
     "value": 38.33,
     "prev": 38.37,
     "date": "2026-12-01",
-    "checked": "2026-12-30"
+    "checked": "2026-12-31"
   },
   "news": [
+    {
+      "topic": "aktien",
+      "published": "31.12. 01:03",
+      "source": "Reuters",
+      "title": "Stocks drop as AI uncertainty mounts",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "31.12. 00:51",
+      "source": "Yahoo Finance",
+      "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation — ANT, UBER, INTC, NVDA, SPCX In Focus",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNV3J5ODRhUXRrc0l5eFBNdHY4cHNqRkhHTmNMYWg1ZGMzcXA5a1RFd09GOHFzcml5SDdDaTBrWlBacGFCZFpLVlVBSGVzYzBodmw1QTZLZ3RsNzNEMzVzdHkza2dVRnlXMHNNekI3U0hubDFob0pGejF4TWw4dXpGQ2ZoQmJ0aGU1RERucmxES3RPQQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "30.12. 21:20",
+      "source": "Yahoo Finance",
+      "title": "The S&P 500 and Dow Are Flirting With a Correction. 3 Blue Chip Stocks Built for Times Like These.",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYnhNUk9nYWVBSERIMnpkTnBTb1RjMEZXUXFvczZnM2xlQ01pekV4MENWNHM5N2g0TmwzaHk5U3dpSWoyNEZNc3podHZ6TGJYaEkybnBMXzQySDlheV9NUVY2NjFwcEltejF3X21FMGk1Yjlqb2dlbVlxSkNmYlg5NElRbVAxdldPU1ZTNUJMWjFKaWdpRWR1X2hn?oc=5"
+    },
     {
       "topic": "aktien",
       "published": "30.12. 16:05",
@@ -15878,51 +15895,23 @@
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQM3VUWHoySXZzN3JEOHBweUpCTmV2WWpzZHNNOWlYRXBNWmZtV2ZMc3JzaFZ1UzRrY09JN0RIZFBMMU1hRkdPYlJUc19ZVHFHMFZoby10b0lXczV0SjFuLWZOSEx1a1h5TWRlVVJsZVVZMlBqVnZiSHdjc1lyTTQyeU9oYVlWQlNncXI1aDlGSmtZRzRhVGFKNTRVUHpjUndfZ2xqU3c3V0VMZmxPcE4zbjIxTC1EcEFwRno5MWxlOU1DYWRkSm4tOUlB0gHPAUFVX3lxTE4zcDRGTURTa0g2ZEdqd2F2STloWVM0Q0JYeVU0bVMwY25OOWhLNFpTWjB3X3JIb1JjSlBhY1Y4bXZhNjBoWTNtZ3Mzdm5uS1VoRUNTUklCUHdwMkp3eXgzR2YxZnQ1YjJ1aEY0X25NWlBWT25POUtCYzdvM1RmVDA1ajJQOE9Hak1yNHZWcFlnVndXY05DS1BhdVZmTmVtemQ4Mko1cU54VTNtU0FZUG5Zc2RsT3pJV2lPTjZ0M2dIbkxuQ2xrZmROOGUxcjJxaw?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "30.12. 15:50",
+      "topic": "zinsen",
+      "published": "30.12. 23:37",
       "source": "Yahoo Finance",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWXllLVFrN3poVkk5enNkc0JmbGxxbm5YQUY1TFRKdFVzYmVObE9JMmJIUm45cW9GNjh6SGNTeC1OSWdhNEs3bkV4NVlSb1pJX1lsODhQLVJmSFlmazRtOHA3eFdiV1RHSzVQUUpKQldabl8yallxOW0yWExyWjF2Uk4xS25pRWV1MmF5WldvZ2N2V0U?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "30.12. 14:48",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: S&P 500, Nasdaq Futures Rise After Two Days of Losses as Traders Await Fed Meeting Minutes",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZFlNaWRzdGpxNG9SZXFjOWlkcmE5THdFZUhLX3FJN1cyZUY0ZmotOVhLNENOTVNLOVkzV3dKamgzLW45YXJjREEydE1kcnBaeXVsbVNKbHd4djJwLXJwLU93bnMtVHBUSEZ4XzdTdl9YbVcyS0pCaGRfdkk0SGpoZEZxdEtvbERXRVRhVDhyc21WdXc?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "30.12. 14:09",
-      "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Edge Up As Traders Parse Fed Minutes",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOGFKdlpUdmNodldjejlCUWVlN3YzTmZ1aF83c0VfSVI5RC1GVnFsQ3RMNjk4Q0VvOERGYnktZGl1WHVvSWtETGctMmF3WVlXbTZWcTF4ci1MUjdCNnBsVFBjTUlqUWV5LXV4ZWpjRllQbmlJZlFPV25BRXZ5U1lYMDlNY3JoMDQwY19Lcm90ck1wUQ?oc=5"
+      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaWRvTEZqaTBodjBmSnFaSHl4WVNoOHcyb0NNTjFSMFRfVnlhZGYzb1ZnenFNb1RFaURheGRjbkpzMVJDUjJYX1RYUTFaU1VOajQ3Z2tleW1UMzRGbFRSdXk2eUJ6SHRoalFSalhrdFNDOEx2aERVR19tcF8wbXlRZmVRUnloWE1CcEF3RE81NDkteFM4Z1E?oc=5"
     },
     {
       "topic": "zinsen",
-      "published": "30.12. 21:02",
-      "source": "BNN Bloomberg",
-      "title": "U.S. stocks slide for third straight day as Wall Street rounds out final days of trading in 2026",
-      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOWHFXOTZYaUVoQXhfeHNlMlM2bnptSUcyalpYVVhTMnFoNV90RGVVSFZmZWE4a1d6ZFBYNmNhLW5FX2VmSlFiTWgtX2hIYjBRMkpCeFZ3U1FsZkVOWWpiVVF5U0hPWHVFLU0wNXhMMC11RXhTeFd5VDNHRHNjVk1JU2JOLV9yWEt3dE1BTzJxdEdIOGVKa3JObFZMSTBYT0VNNEJTY0JWcms4WnNNcFRacHVjYk5fZEQzdTBsbUpIM3ZDLWpmUkRjdHNHQ295bjNpR0xYQ0hpakM1ZDlQNi1sMEt4TkRWVHY2eV9pNnVEOXdrY2s?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "30.12. 20:42",
-      "source": "MarketWatch",
-      "title": "Fed officials backed more aggressive rate hikes in 2027 after inflation fight ‘stalled’",
-      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPU0lzV3d5OUFmTVVIeHBNVFJuVnBSbTZmMjlVTGNVM1gxMU1aRWRIbWhzUG9nMWt2akFWVWx1Z3l2aEhMaVhuVmpwRWYxRkJIXzkyQmZjQWdNNFZHQkgtN05OT0tTTjBMdk16RUVrRnV0S0h5VVEyNVFJMUVRQjdlamZIQkxXZGpHLXViMFhPdjlPY1U4ajloT2NqXy14ZU9QRzl3eU9DalMwRXQ5SUV0NHB3T2lxX1ZaRFlIUEZSQ0JQOXZaX1I3dWprS1haSEtZNVlhTzJPMTF5cmNlcEhQQzNZMUs1eGpfMmVhR2FwZjk2RU5XZ2VCbnYzdXltUlNZYjM1WA?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "30.12. 08:49",
-      "source": "CNBC",
-      "title": "Short-term Treasury yields inch lower as investors assess Fed minutes",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53X1pic05teW5ya0xiYlkzZzNjU1huSjBVX2c2RXdfOUtWaEpsaGFuRnJCUFRhTVZJWUtKTDRXVUZNREdnbk5PdzBDVDVubS02Wi1yRHpPckpGV0hXV3Nia01raG5qMktCYTVVZ3g4WdIBdEFVX3lxTFB0dkZycGdzWjhqQ09kdndzNV9nbnJLQTZ5MnlTNklPZURnaDVyNWhBYjcwTDVGWFZ1cGtidGlwaGo3NERfQmNhSFB5QnZieTRvVHNYLU1NS1RfOEQzX2ctdUdDb2JsSHhJM0xjeEIwTHRua2Zt?oc=5"
+      "published": "30.12. 16:54",
+      "source": "Yahoo Finance Singapore",
+      "title": "Stocks fall as Fed minutes show support for hike",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdzBPRXhOS3pUTHRiSlgzNG9NUG5mVndvbGpOd1BVY2Vscnp4M3BRZlRKSDBicEpwZk41ektnRmx1RGlHcW5HMjlLRFg4TklsZ2ZaU1lkRTR4aXJNZXoxZXlESWUxdTVKRG5XbFZfS3RFT216MUE2UlZHWGZPSTMzRDJ0bw?oc=5"
     },
     {
       "topic": "kredit",
       "published": "29.12. 14:45",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "title": "Credit Traders to Traverse a Minefield of Imperiled Debt in 2027",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0JVVHhDdkdSZ1VNcGRTWWh2c2JlUWhTYWdONjZHRV9CaGc2N1pZcXZTWGtBREVmWFZyc1RKV0JzNE9fRHFuUGR4aXZERVh5VW1PcFhYSm5ScF90dGQ5d2VITll3dXl6VG9hOFZ1NHoxNFQtMzdGTVJUUWpvci1nemhzUURzUndTV0p5aEpwZFdFdTBqb0RacW1qLXhtNVZqQWMwazNzdDZKVUZBNXRlX3lvVHJPZw?oc=5"
     }

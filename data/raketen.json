@@ -1606,7 +1606,7 @@
     "boerse": "NYSE",
     "waehrung": "USD",
     "stand": "2026-12-30",
-    "meldung": {"datum": "2026-12-28", "titel": "Dear SharkNinja Stock Fans, Keep an Eye on This FDA Review", "quelle": "Barchart", "link": "https://finance.yahoo.com/healthcare/articles/dear-sharkninja-stock-fans-keep-162345667.html"},
+    "meldung": {"datum": "2026-12-30", "titel": "SharkNinja, Inc. (SN) Sees a More Significant Dip Than Broader Market: Some Facts to Know", "quelle": "Zacks", "link": "https://finance.yahoo.com/markets/stocks/articles/sharkninja-inc-sn-sees-more-215005561.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 113.69,
@@ -2405,7 +2405,7 @@
     "waehrung": "USD",
     "stand": "2026-12-30",
     "ausschuettungen": {"2026-02-19": 0.81, "2026-05-19": 0.81, "2026-08-19": 0.81, "2026-11-17": 0.81},
-    "meldung": {"datum": "2026-12-18", "titel": "VeriSign Stock: Is VRSN Outperforming the Technology Sector?", "quelle": "Barchart", "link": "https://finance.yahoo.com/markets/stocks/articles/verisign-stock-vrsn-outperforming-technology-101945697.html"},
+    "meldung": {"datum": "2026-12-30", "titel": "Verisign Insider Sold Shares Worth $343,370, According to a Recent SEC Filing", "quelle": "MT Newswires", "link": "https://finance.yahoo.com/markets/stocks/articles/verisign-insider-sold-shares-worth-214657184.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 245.92,
@@ -2672,7 +2672,7 @@
     "waehrung": "USD",
     "stand": "2026-12-30",
     "ausschuettungen": {"2026-02-27": 0.51, "2026-06-01": 0.51, "2026-09-01": 0.51, "2026-12-01": 0.52},
-    "meldung": {"datum": "2026-12-30", "titel": "Market Chatter: Ranchers Turn to Tyson Foods After Independent Beef Plant Put on Hold", "quelle": "MT Newswires", "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-ranchers-turn-tyson-190530362.html"},
+    "meldung": {"datum": "2026-12-30", "titel": "Tyson Foods (TSN) Suffers a Larger Drop Than the General Market: Key Insights", "quelle": "Zacks", "link": "https://finance.yahoo.com/markets/stocks/articles/tyson-foods-tsn-suffers-larger-220006235.html"},
     "schlusskurse": {
       "2025": {
         "2025-12-30": 59.18,
