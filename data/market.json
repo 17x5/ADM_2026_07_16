@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T11:35+00:00",
+  "updated": "2026-12-31T12:06+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 44.4,
@@ -8,7 +8,7 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 17.61,
+      "value": 17.8,
       "prev": 16.82
     },
     "putCall": {
@@ -39,7 +39,7 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 17.61
+        "2026-12-31": 17.8
       },
       "putCall": {
         "2026-12-16": 0.906,
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          17.61
+          17.8
         ]
       ],
       "fearGreed": [
@@ -2151,12 +2151,12 @@
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 51032.81,
+      "value": 50940.47,
       "prev": 49938.2,
-      "changePct": 2.19,
+      "changePct": 2.01,
       "date": "2026-12-31",
-      "pct7d": 3.75,
-      "pct30d": -14.41
+      "pct7d": 3.56,
+      "pct30d": -14.56
     },
     "goldOil": {
       "avg1y": 53.39
@@ -5976,9 +5976,9 @@
       "red": false
     },
     "bitcoin": {
-      "price": 51032.81,
-      "sma20": 47427.5,
-      "diffPct": 7.6,
+      "price": 50940.47,
+      "sma20": 47422.88,
+      "diffPct": 7.42,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          51033.0,
-          47427.0
+          50940.0,
+          47423.0
         ]
       ]
     }
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.65,
+      "vix": 17.81,
       "vix3m": 19.12,
       "limit": 18.16,
       "green": true,
@@ -15883,6 +15883,13 @@
     },
     {
       "topic": "aktien",
+      "published": "31.12. 00:22",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lQ0FHQUVPQTd3ZEV5R1pXZVZqWl9PNEdMX2ZYenh1MUJNNjVVZmQySFBUZE1SQ2dLVldubVlKWHRQRWRCTER1Mk9aRk5ha0VaODFCWjZvb29PUnhtMTZsT0dMMA?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "30.12. 22:05",
       "source": "Bloomberg.com",
       "title": "US Stocks Fall for Third Day as Tech Drops on Mounting AI Worry",
@@ -15896,11 +15903,11 @@
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWEJlQVJmYXNKdVY5eWR0TVo3SGlQMnBZSS1hWmYxS0phSXplVzdUd1lSWm5FdEpLU2oxWDZHOUNMbGtzQm14dmZTZ1ZqWl9FZXlmWjk3QVR5eUtSWkdER045Q1YtNVFjaThLYnpWZnhOS0xWbllKNGF3WGxPbjhydkMxMm9SX045Q2psN21fQXp2UlE?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "30.12. 21:20",
-      "source": "Yahoo Finance",
-      "title": "The S&P 500 and Dow Are Flirting With a Correction. 3 Blue Chip Stocks Built for Times Like These.",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYnhNUk9nYWVBSERIMnpkTnBTb1RjMEZXUXFvczZnM2xlQ01pekV4MENWNHM5N2g0TmwzaHk5U3dpSWoyNEZNc3podHZ6TGJYaEkybnBMXzQySDlheV9NUVY2NjFwcEltejF3X21FMGk1Yjlqb2dlbVlxSkNmYlg5NElRbVAxdldPU1ZTNUJMWjFKaWdpRWR1X2hn?oc=5"
+      "topic": "zinsen",
+      "published": "31.12. 12:52",
+      "source": "WSJ",
+      "title": "Week Ahead for FX, Bonds: U.S. Jobs Data in Focus in First Trading Week of 2027",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcExMcFNZVW0zb3dWTlZyMEY4NkpsaFRXUmFKWUJNcHRNVk8zWHU0clNDdmRtYkd3dHhWbV9zN3ltd2FOYTBVWUc4RW5ZX0tWMF9od1lSZ0w1MmxzaGVjTHBvXzh0Y2dtZTFfY1ZQQThFdHNyRXc1SkdmcGFmUVJKQS1CTGpHS3ZBSFA0WU1BLWZSeS1ZZ0M5d3NteTNTR2UtQ1dBUV9VekxUODlZaTYxYUVMWWJrOXhnSUZpVE1uZElyRmU0Ulg1Nw?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15908,6 +15915,13 @@
       "source": "Yahoo Finance",
       "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaWRvTEZqaTBodjBmSnFaSHl4WVNoOHcyb0NNTjFSMFRfVnlhZGYzb1ZnenFNb1RFaURheGRjbkpzMVJDUjJYX1RYUTFaU1VOajQ3Z2tleW1UMzRGbFRSdXk2eUJ6SHRoalFSalhrdFNDOEx2aERVR19tcF8wbXlRZmVRUnloWE1CcEF3RE81NDkteFM4Z1E?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "30.12. 22:41",
+      "source": "BNN Bloomberg",
+      "title": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNMGhjdW11SXFHSVNEWjZWMlF4Y0Y5Y3lScW5lQjhTLWdkcEpESWZqRVNFZ2wyNkZkQzR2eGhqTC1NOG01U1Q3QUV3aUl6UndGUDdpcXZOOGhoZHlIMnhvQkUtNGpZbHlkQURoRjBYR0piZjhmbG9sazFXUG43Y285c0NSNTBKeTJzQkhEWmxrSmZIRlp5NTlGS2R5QTBGMzRuUE9lcjliSDdsY2RtbjlQNDV0Qk5xWldnXzI3OWpxejFJb3ktTkhaa1RYU082c252d01xdnA3SWlRczREMHBVUklEV2loaXdLMEdyeGdkcw?oc=5"
     },
     {
       "topic": "zinsen",
