@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T12:36+00:00",
+  "updated": "2026-12-31T13:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 44.4,
@@ -8,13 +8,13 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 17.79,
+      "value": 17.87,
       "prev": 16.82
     },
     "putCall": {
-      "value": 0.751,
-      "prev": 0.725,
-      "avg1y": 0.7686
+      "value": 0.752,
+      "prev": 0.751,
+      "avg1y": 0.7685
     },
     "days": {
       "fearGreed": {
@@ -39,10 +39,9 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 17.79
+        "2026-12-31": 17.87
       },
       "putCall": {
-        "2026-12-16": 0.906,
         "2026-12-17": 0.883,
         "2026-12-18": 0.837,
         "2026-12-21": 0.804,
@@ -51,7 +50,8 @@
         "2026-12-24": 0.69,
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
-        "2026-12-30": 0.751
+        "2026-12-30": 0.751,
+        "2026-12-31": 0.752
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 67.4,
+        "score": 67.0,
         "rating": "greed"
       },
       "market_volatility_vix": {
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          17.79
+          17.87
         ]
       ],
       "fearGreed": [
@@ -2151,12 +2151,12 @@
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 50908.27,
+      "value": 50891.84,
       "prev": 49938.2,
-      "changePct": 1.94,
+      "changePct": 1.91,
       "date": "2026-12-31",
-      "pct7d": 3.5,
-      "pct30d": -14.61
+      "pct7d": 3.46,
+      "pct30d": -14.64
     },
     "goldOil": {
       "avg1y": 53.39
@@ -5976,9 +5976,9 @@
       "red": false
     },
     "bitcoin": {
-      "price": 50904.76,
-      "sma20": 47421.09,
-      "diffPct": 7.35,
+      "price": 50891.84,
+      "sma20": 47420.45,
+      "diffPct": 7.32,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          50905.0,
-          47421.0
+          50892.0,
+          47420.0
         ]
       ]
     }
@@ -7831,7 +7831,7 @@
       "green": false
     },
     "vixCurve": {
-      "vix": 17.91,
+      "vix": 18.03,
       "vix3m": 19.12,
       "limit": 18.16,
       "green": true,
@@ -15869,10 +15869,10 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "31.12. 12:30",
+      "published": "31.12. 03:05",
       "source": "Yahoo Finance",
-      "title": "Warren Buffett was known for beating the S&P 500 for years — but since 2009, he actually lagged the index",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNlF2cGFmc1dpUVg4X0NGaWN0XzdVT1NvaEhYdTAtNlBHaVh5N0xmOFFqeU5PMHRuMGFGeEt1NjVRTm9FdnlRdWVlVVBXOU5RcWhlcXY5TDY4YnRyaEdYWEpYdmFRU2dNTUdkeVI4eF9Zck93TlMyaVQ4X2tXbUxEN09BelBvTTlwNk5PalRMSHVRZllmTXIzbm41bw?oc=5"
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "aktien",
@@ -15890,17 +15890,17 @@
     },
     {
       "topic": "aktien",
+      "published": "31.12. 00:22",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lQ0FHQUVPQTd3ZEV5R1pXZVZqWl9PNEdMX2ZYenh1MUJNNjVVZmQySFBUZE1SQ2dLVldubVlKWHRQRWRCTER1Mk9aRk5ha0VaODFCWjZvb29PUnhtMTZsT0dMMA?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "30.12. 22:05",
       "source": "Bloomberg.com",
       "title": "US Stocks Fall for Third Day as Tech Drops on Mounting AI Worry",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb0l1U0dsTjBQWjlqUVdRWWF4aHpXQ0FvNDNfMy1Za1lDeWhPczlNQU1yeENMYXZHR1ZxMURWcGkzU3JscmlTYW9LeXNQZUxtbWUtMVd1Z3ozNTdtUGpSRlFweVFVaU9yN05fb21waXFwWHpHNzBGMnM3T0lwX2h2Qk1mRnNXcTQ2bXB3SDJjRlZPX2JkZmI5SXo3bS1hc24xQjBLZ0lrZE5TY2pjN0JxVXJKWQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "30.12. 21:39",
-      "source": "Yahoo Finance",
-      "title": "The S&P 500 just flashed a ‘death cross’ for the first time since Trump’s tariff Liberation Day",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWEJlQVJmYXNKdVY5eWR0TVo3SGlQMnBZSS1hWmYxS0phSXplVzdUd1lSWm5FdEpLU2oxWDZHOUNMbGtzQm14dmZTZ1ZqWl9FZXlmWjk3QVR5eUtSWkdER045Q1YtNVFjaThLYnpWZnhOS0xWbllKNGF3WGxPbjhydkMxMm9SX045Q2psN21fQXp2UlE?oc=5"
     },
     {
       "topic": "zinsen",
