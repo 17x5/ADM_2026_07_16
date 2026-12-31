@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-31T20:05+00:00",
+  "updated": "2026-12-31T20:35+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 40.5,
+      "value": 40.9,
       "prev": 44.4,
       "week": 52.4,
       "rating": "fear"
     },
     "vix": {
-      "value": 18.42,
+      "value": 17.99,
       "prev": 16.82
     },
     "putCall": {
-      "value": 0.794,
+      "value": 0.787,
       "prev": 0.751,
       "avg1y": 0.7685
     },
@@ -27,7 +27,7 @@
         "2026-12-28": 50.7,
         "2026-12-29": 51.3,
         "2026-12-30": 47.2,
-        "2026-12-31": 40.5
+        "2026-12-31": 40.9
       },
       "vix": {
         "2026-12-17": 20.38,
@@ -39,7 +39,7 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 18.42
+        "2026-12-31": 17.99
       },
       "putCall": {
         "2026-12-17": 0.883,
@@ -51,24 +51,24 @@
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
         "2026-12-30": 0.751,
-        "2026-12-31": 0.794
+        "2026-12-31": 0.787
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 12.4,
+        "score": 13.6,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 45.4,
+        "score": 45.2,
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 71.0,
+        "score": 71.2,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 46.2,
+        "score": 47.8,
         "rating": "neutral"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 18.8,
+        "score": 17.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 39.4,
+        "score": 40.4,
         "rating": "fear"
       }
     },
@@ -99,7 +99,7 @@
       50.7,
       51.3,
       47.2,
-      40.5
+      40.9
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          18.42
+          17.99
         ]
       ],
       "fearGreed": [
@@ -2115,18 +2115,18 @@
         ],
         [
           "2026-12-31",
-          40.5
+          40.9
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7252.37,
+      "value": 7259.61,
       "prev": 7331.44,
-      "changePct": -1.08,
+      "changePct": -0.98,
       "date": "2026-12-31",
-      "sma200": 7404.71,
+      "sma200": 7404.75,
       "below200": true
     },
     "move": {
@@ -2136,27 +2136,27 @@
       "date": "2026-12-31"
     },
     "gold": {
-      "value": 3590.3,
+      "value": 3587.8,
       "prev": 3533.6,
-      "changePct": 1.6,
+      "changePct": 1.53,
       "date": "2026-12-31",
-      "sma50": 3802.58,
-      "diffPct": -5.58
+      "sma50": 3802.53,
+      "diffPct": -5.65
     },
     "oil": {
-      "value": 80.98,
+      "value": 80.7,
       "prev": 76.36,
-      "changePct": 6.05,
+      "changePct": 5.68,
       "date": "2026-12-31",
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 49209.11,
+      "value": 49238.66,
       "prev": 49938.2,
-      "changePct": -1.46,
+      "changePct": -1.4,
       "date": "2026-12-31",
-      "pct7d": 0.04,
-      "pct30d": -17.46
+      "pct7d": 0.1,
+      "pct30d": -17.41
     },
     "goldOil": {
       "avg1y": 53.39
@@ -5959,15 +5959,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 259.45,
-      "sma50": 271.62,
-      "diffPct": -4.48,
+      "price": 260.16,
+      "sma50": 271.63,
+      "diffPct": -4.22,
       "red": true
     },
     "breadth": {
-      "price": 212.88,
+      "price": 213.25,
       "sma50": 216.57,
-      "diffPct": -1.7,
+      "diffPct": -1.54,
       "red": true
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49209.11,
-      "sma20": 47336.31,
-      "diffPct": 3.96,
+      "price": 49238.66,
+      "sma20": 47337.79,
+      "diffPct": 4.02,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          49209.0,
-          47336.0
+          49239.0,
+          47338.0
         ]
       ]
     }
@@ -7826,14 +7826,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 40.5,
+      "value": 40.9,
       "min10": 28.2,
       "green": false
     },
     "vixCurve": {
-      "vix": 18.39,
-      "vix3m": 20.08,
-      "limit": 19.08,
+      "vix": 17.87,
+      "vix3m": 19.81,
+      "limit": 18.82,
       "green": true,
       "chart": [
         [
@@ -8842,7 +8842,7 @@
         ],
         [
           "2026-12-31",
-          0.916
+          0.902
         ]
       ]
     },
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-31",
-    "price": 7252.42,
+    "price": 7259.76,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -7.25,
-    "sma200": 7404.71,
+    "drawdownPct": -7.15,
+    "sma200": 7404.75,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-31",
-        7252.0,
+        7260.0,
         7405.0
       ]
     ]
@@ -15935,7 +15935,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-31",
-    "breadth": 71.0
+    "breadth": 71.2
   },
   "week": {
     "date": "2026-12-24",
