@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-31T18:35+00:00",
+  "updated": "2026-12-31T19:06+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 39.3,
+      "value": 39.7,
       "prev": 44.4,
       "week": 52.4,
       "rating": "fear"
     },
     "vix": {
-      "value": 19.27,
+      "value": 18.67,
       "prev": 16.82
     },
     "putCall": {
-      "value": 0.808,
+      "value": 0.802,
       "prev": 0.751,
       "avg1y": 0.7685
     },
@@ -27,7 +27,7 @@
         "2026-12-28": 50.7,
         "2026-12-29": 51.3,
         "2026-12-30": 47.2,
-        "2026-12-31": 39.3
+        "2026-12-31": 39.7
       },
       "vix": {
         "2026-12-17": 20.38,
@@ -39,7 +39,7 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 19.27
+        "2026-12-31": 18.67
       },
       "putCall": {
         "2026-12-17": 0.883,
@@ -51,7 +51,7 @@
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
         "2026-12-30": 0.751,
-        "2026-12-31": 0.808
+        "2026-12-31": 0.802
       }
     },
     "parts": {
@@ -64,11 +64,11 @@
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 70.6,
+        "score": 70.8,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 40.6,
+        "score": 42.8,
         "rating": "fear"
       },
       "market_volatility_vix": {
@@ -76,11 +76,11 @@
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 19.0,
+        "score": 19.6,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 36.4,
+        "score": 37.4,
         "rating": "fear"
       }
     },
@@ -99,7 +99,7 @@
       50.7,
       51.3,
       47.2,
-      39.3
+      39.7
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          19.27
+          18.67
         ]
       ],
       "fearGreed": [
@@ -2115,24 +2115,24 @@
         ],
         [
           "2026-12-31",
-          39.3
+          39.7
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7242.27,
+      "value": 7242.52,
       "prev": 7331.44,
-      "changePct": -1.22,
+      "changePct": -1.21,
       "date": "2026-12-31",
       "sma200": 7404.66,
       "below200": true
     },
     "move": {
-      "value": 99.32,
+      "value": 100.3,
       "prev": 88.64,
-      "changePct": 12.05,
+      "changePct": 13.15,
       "date": "2026-12-31"
     },
     "gold": {
@@ -2151,12 +2151,12 @@
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 49026.71,
+      "value": 49106.4,
       "prev": 49938.2,
-      "changePct": -1.83,
+      "changePct": -1.67,
       "date": "2026-12-31",
-      "pct7d": -0.33,
-      "pct30d": -17.77
+      "pct7d": -0.16,
+      "pct30d": -17.64
     },
     "goldOil": {
       "avg1y": 53.39
@@ -5959,15 +5959,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 258.94,
-      "sma50": 271.6,
-      "diffPct": -4.66,
+      "price": 259.25,
+      "sma50": 271.61,
+      "diffPct": -4.55,
       "red": true
     },
     "breadth": {
-      "price": 212.77,
-      "sma50": 216.56,
-      "diffPct": -1.75,
+      "price": 212.82,
+      "sma50": 216.57,
+      "diffPct": -1.73,
       "red": true
     },
     "credit": {
@@ -5976,9 +5976,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49026.71,
-      "sma20": 47327.19,
-      "diffPct": 3.59,
+      "price": 49106.4,
+      "sma20": 47331.18,
+      "diffPct": 3.75,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          49027.0,
-          47327.0
+          49106.0,
+          47331.0
         ]
       ]
     }
@@ -7826,14 +7826,14 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 39.3,
+      "value": 39.7,
       "min10": 28.2,
       "green": false
     },
     "vixCurve": {
-      "vix": 19.15,
-      "vix3m": 20.42,
-      "limit": 19.4,
+      "vix": 18.7,
+      "vix3m": 20.17,
+      "limit": 19.16,
       "green": true,
       "chart": [
         [
@@ -8842,7 +8842,7 @@
         ],
         [
           "2026-12-31",
-          0.938
+          0.927
         ]
       ]
     },
@@ -8909,7 +8909,7 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-31",
-    "price": 7242.38,
+    "price": 7242.45,
     "high": 7818.93,
     "highDate": "2026-10-06",
     "drawdownPct": -7.37,
@@ -15870,10 +15870,24 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "31.12. 19:59",
+      "source": "BNN Bloomberg",
+      "title": "Markets dip, oil prices soar and U.S. Treasury yields rise to close out a turbulent 2026",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeVJnVkRIZ2p3NDhweGlOejhiZzlicDN1ZEJLcU10RzhtMElGMWkwZTZHSXQ3SDNxNlVPaWQ0aXZBb2gtWHNOOEtqMktHcS1zQkZjZE9xazg2cVVKRGhOMld1QnRkdmotUVBIQThuUVVCRl8ya3l0MEFMQUxKMkpFZ19ydV9PaFkzU2VFLTc2X1RtUm5kTGJUdXFTWU95ekRGbFFFS2JrVlhjTEVZS2EwVEZDS05oVnEwZXVWYlhhSWlENExoSEp4RlZQZEV6Y0E?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "31.12. 17:43",
       "source": "Barron's",
       "title": "AppLovin Is on Track to Be the S&P 500’s Top Stock in the Fourth Quarter. It May Not Be a Fluke.",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0dGSlFEalp2LXM4MHBBS1h6d05mUE1jRS14VEQzRXdjWUhfekhwVkl4RnJMSHM0Nld1MTZlXzVYeVNKSnF2c0t2aS1FMV9HM0NCZkl1ZUduMDZHWndGR0R5cUVoY1V5VXhCSEF1LUtNY2Z2b3ZPdzdtOFFqRV9MSU01N19kYUZ3Wm1XTV9Ba01EZmc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "31.12. 17:37",
+      "source": "Yahoo Finance",
+      "title": "Can the S&P 500 (SPX) Hit 8,800 in 2027? Here’s Why Evercore Sees Growth Stocks and NVDA Leading",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB5cmpFeTJHWXlKaW4wM2FfNWVjQ2k5dVhKTl9DVHhPZnJfUFl4dVZMTVB2Y2xqT2ItLVJCUHpVTFhqUlJEaVBxREdIMEtpYmVYalFsN25wd3J4LVRLblNNQ3pNMV9qcFByNkIxUF93?oc=5"
     },
     {
       "topic": "aktien",
@@ -15888,20 +15902,6 @@
       "source": "Yahoo Finance",
       "title": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNGZYT1NGYWxVeGVydjNjTkFiYndQYXRHOHNwa1hMUm1nb3RodEhSQl9aSGRQLVhUWF9GMVZaSmtZVWljY3JyS1dVZ282emhySnlkSjNDbFJkcFlob0paMVotOGxIWUtON3BnRDFyOV9nb1d3X2tnYTF6M1c1Q21ZOGUwdmhiMjc4S3ZPUHE1WUJPZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "31.12. 11:27",
-      "source": "Yahoo Finance",
-      "title": "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPX0hGc0RCSTYwSUdqX0VSMU92SlBtdk9ISzNlRXJaQ29NX19MbTM1MlI0dWk4alpNWm5RV3Fxci1YUUUwSS01am9wV3NRX0h1WXIwby1YSUVxY1NESm9icHZwQk9GWkZYbTk2YlVXOVdUODFZdmpQODZiT2JrZzlmZjJvQUZwUV9Bc1ln?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "31.12. 01:03",
-      "source": "Reuters",
-      "title": "Stocks drop as AI uncertainty mounts",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
     },
     {
       "topic": "zinsen",
@@ -15919,10 +15919,24 @@
     },
     {
       "topic": "zinsen",
-      "published": "30.12. 16:54",
-      "source": "Yahoo Finance Singapore",
-      "title": "Stocks fall as Fed minutes show support for hike",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdzBPRXhOS3pUTHRiSlgzNG9NUG5mVndvbGpOd1BVY2Vscnp4M3BRZlRKSDBicEpwZk41ektnRmx1RGlHcW5HMjlLRFg4TklsZ2ZaU1lkRTR4aXJNZXoxZXlESWUxdTVKRG5XbFZfS3RFT216MUE2UlZHWGZPSTMzRDJ0bw?oc=5"
+      "published": "30.12. 22:41",
+      "source": "BNN Bloomberg",
+      "title": "Wall Street’s losses mount in final stretch of 2026 as U.S. stocks fall for third straight day",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNMGhjdW11SXFHSVNEWjZWMlF4Y0Y5Y3lScW5lQjhTLWdkcEpESWZqRVNFZ2wyNkZkQzR2eGhqTC1NOG01U1Q3QUV3aUl6UndGUDdpcXZOOGhoZHlIMnhvQkUtNGpZbHlkQURoRjBYR0piZjhmbG9sazFXUG43Y285c0NSNTBKeTJzQkhEWmxrSmZIRlp5NTlGS2R5QTBGMzRuUE9lcjliSDdsY2RtbjlQNDV0Qk5xWldnXzI3OWpxejFJb3ktTkhaa1RYU082c252d01xdnA3SWlRczREMHBVUklEV2loaXdLMEdyeGdkcw?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "30.12. 21:50",
+      "source": "Reuters",
+      "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "30.12. 20:42",
+      "source": "Yahoo Finance",
+      "title": "World shares stay down after Fed minutes, oil drops as US inventories rise",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQczdydE5nZE5rQTNNNENCcm5fNmhTZWZXSDRTbV95QlRnOWExVGs2dTBUM1IwZTEtS0ExdEVheGpuRF9EejlGWmVYSHJrdDROQzk2MXYteUpSODYwUGd0X01CTU1Jc0JIUXJ6WFc0aFNIekdhLWtZdi0zTlhhZlR2ZG9MMTJtc1ZJQXFfNkZ4ZWd2VnFBMmlIZDN4c01fRWxoRXFkQldzUFg?oc=5"
     },
     {
       "topic": "kredit",
@@ -15935,7 +15949,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-31",
-    "breadth": 70.6
+    "breadth": 70.8
   },
   "week": {
     "date": "2026-12-24",
