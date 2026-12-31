@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-31T14:35+00:00",
+  "updated": "2026-12-31T15:05+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 47.7,
+      "value": 42.4,
       "prev": 44.4,
       "week": 52.4,
-      "rating": "neutral"
+      "rating": "fear"
     },
     "vix": {
-      "value": 17.53,
+      "value": 18.06,
       "prev": 16.82
     },
     "putCall": {
-      "value": 0.72,
+      "value": 0.768,
       "prev": 0.751,
       "avg1y": 0.7685
     },
@@ -26,8 +26,8 @@
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
         "2026-12-29": 51.3,
-        "2026-12-30": 47.7,
-        "2026-12-31": 47.7
+        "2026-12-30": 47.2,
+        "2026-12-31": 42.4
       },
       "vix": {
         "2026-12-17": 20.38,
@@ -39,7 +39,7 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 17.53
+        "2026-12-31": 18.06
       },
       "putCall": {
         "2026-12-17": 0.883,
@@ -51,36 +51,36 @@
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
         "2026-12-30": 0.751,
-        "2026-12-31": 0.72
+        "2026-12-31": 0.768
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 15.0,
+        "score": 13.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 51.2,
+        "score": 48.0,
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 74.0,
+        "score": 71.4,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 86.6,
-        "rating": "extreme greed"
+        "score": 55.4,
+        "rating": "greed"
       },
       "market_volatility_vix": {
         "score": 50.0,
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 13.2,
+        "score": 19.0,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 44.0,
+        "score": 40.4,
         "rating": "fear"
       }
     },
@@ -98,8 +98,8 @@
       52.4,
       50.7,
       51.3,
-      47.7,
-      47.7
+      47.2,
+      42.4
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          17.53
+          18.06
         ]
       ],
       "fearGreed": [
@@ -2111,28 +2111,28 @@
         ],
         [
           "2026-12-30",
-          47.7
+          47.2
         ],
         [
           "2026-12-31",
-          47.7
+          42.4
         ]
       ]
     }
   },
   "quotes": {
     "sp500": {
-      "value": 7296.81,
+      "value": 7300.21,
       "prev": 7331.44,
-      "changePct": -0.47,
+      "changePct": -0.43,
       "date": "2026-12-31",
-      "sma200": 7404.93,
+      "sma200": 7404.95,
       "below200": true
     },
     "move": {
-      "value": 93.47,
+      "value": 93.39,
       "prev": 88.64,
-      "changePct": 5.45,
+      "changePct": 5.36,
       "date": "2026-12-31"
     },
     "gold": {
@@ -2151,12 +2151,12 @@
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 50857.69,
+      "value": 50670.0,
       "prev": 49938.2,
-      "changePct": 1.84,
+      "changePct": 1.47,
       "date": "2026-12-31",
-      "pct7d": 3.46,
-      "pct30d": -14.64
+      "pct7d": 3.01,
+      "pct30d": -15.01
     },
     "goldOil": {
       "avg1y": 53.39
@@ -5959,15 +5959,15 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 260.97,
-      "sma50": 271.65,
-      "diffPct": -3.93,
+      "price": 260.3,
+      "sma50": 271.63,
+      "diffPct": -4.17,
       "red": true
     },
     "breadth": {
-      "price": 214.24,
-      "sma50": 216.59,
-      "diffPct": -1.09,
+      "price": 214.35,
+      "sma50": 216.6,
+      "diffPct": -1.04,
       "red": true
     },
     "credit": {
@@ -5976,12 +5976,12 @@
       "red": false
     },
     "bitcoin": {
-      "price": 50890.5,
-      "sma20": 47420.38,
-      "diffPct": 7.32,
+      "price": 50670.0,
+      "sma20": 47409.36,
+      "diffPct": 6.88,
       "below": false,
       "vixConfirm": false,
-      "fearConfirm": false,
+      "fearConfirm": true,
       "confirms": 0,
       "red": false,
       "chart": [
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          50890.0,
-          47420.0
+          50670.0,
+          47409.0
         ]
       ]
     }
@@ -7826,20 +7826,16 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 47.7,
+      "value": 42.4,
       "min10": 28.2,
       "green": false
     },
     "vixCurve": {
-      "vix": 17.53,
-      "vix3m": 19.12,
-      "limit": 18.16,
+      "vix": 17.94,
+      "vix3m": 19.8,
+      "limit": 18.81,
       "green": true,
       "chart": [
-        [
-          "2025-12-30",
-          0.806
-        ],
         [
           "2025-12-31",
           0.822
@@ -8843,6 +8839,10 @@
         [
           "2026-12-30",
           0.88
+        ],
+        [
+          "2026-12-31",
+          0.906
         ]
       ]
     },
@@ -8881,7 +8881,7 @@
     },
     {
       "date": "2026-12-30",
-      "fearGreed": 47.7,
+      "fearGreed": 47.2,
       "vix": 16.82,
       "putCall": 0.751,
       "breadth": 74.0,
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-31",
-    "price": 7294.69,
+    "price": 7301.04,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.7,
-    "sma200": 7404.92,
+    "drawdownPct": -6.62,
+    "sma200": 7404.95,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-31",
-        7295.0,
+        7301.0,
         7405.0
       ]
     ]
@@ -15876,6 +15876,13 @@
     },
     {
       "topic": "aktien",
+      "published": "31.12. 13:35",
+      "source": "Barron's",
+      "title": "Stock Market Oil Prices Treasury Yields | December 31 Barron’s Daily",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWHpSOGpVeThqSVRMTWpCd29VNHo4Y2pyYkw4MFR6djFCbElaUDdhaFpTclYzLVprX2hYX2RkNmsxWFZKbE9GaUl4SVZlSHlsa2F5NFRIdmxxLTBsQjVzWW1DZVg1M0ZUMS1TMGJNQ1RXd3Z6cWdldkJRQWdNM2ZFTw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "31.12. 12:30",
       "source": "Yahoo Finance",
       "title": "Warren Buffett was known for beating the S&P 500 for years — but since 2009, he actually lagged the index",
@@ -15896,15 +15903,8 @@
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "30.12. 22:05",
-      "source": "Bloomberg",
-      "title": "US Stocks Fall for Third Day as Tech Drops on Mounting AI Worry",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb0l1U0dsTjBQWjlqUVdRWWF4aHpXQ0FvNDNfMy1Za1lDeWhPczlNQU1yeENMYXZHR1ZxMURWcGkzU3JscmlTYW9LeXNQZUxtbWUtMVd1Z3ozNTdtUGpSRlFweVFVaU9yN05fb21waXFwWHpHNzBGMnM3T0lwX2h2Qk1mRnNXcTQ2bXB3SDJjRlZPX2JkZmI5SXo3bS1hc24xQjBLZ0lrZE5TY2pjN0JxVXJKWQ?oc=5"
-    },
-    {
       "topic": "zinsen",
-      "published": "31.12. 12:52",
+      "published": "31.12. 15:45",
       "source": "WSJ",
       "title": "Week Ahead for FX, Bonds: U.S. Jobs Data in Focus in First Trading Week of 2027",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcExMcFNZVW0zb3dWTlZyMEY4NkpsaFRXUmFKWUJNcHRNVk8zWHU0clNDdmRtYkd3dHhWbV9zN3ltd2FOYTBVWUc4RW5ZX0tWMF9od1lSZ0w1MmxzaGVjTHBvXzh0Y2dtZTFfY1ZQQThFdHNyRXc1SkdmcGFmUVJKQS1CTGpHS3ZBSFA0WU1BLWZSeS1ZZ0M5d3NteTNTR2UtQ1dBUV9VekxUODlZaTYxYUVMWWJrOXhnSUZpVE1uZElyRmU0Ulg1Nw?oc=5"
@@ -15934,7 +15934,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-31",
-    "breadth": 74.0
+    "breadth": 71.4
   },
   "week": {
     "date": "2026-12-24",
