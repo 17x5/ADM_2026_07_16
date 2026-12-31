@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T15:13+00:00",
+  "updated": "2026-12-31T15:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 42.7,
@@ -8,11 +8,11 @@
       "rating": "fear"
     },
     "vix": {
-      "value": 17.84,
+      "value": 17.49,
       "prev": 16.82
     },
     "putCall": {
-      "value": 0.772,
+      "value": 0.768,
       "prev": 0.751,
       "avg1y": 0.7685
     },
@@ -39,7 +39,7 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 17.84
+        "2026-12-31": 17.49
       },
       "putCall": {
         "2026-12-17": 0.883,
@@ -51,36 +51,36 @@
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
         "2026-12-30": 0.751,
-        "2026-12-31": 0.772
+        "2026-12-31": 0.768
       }
     },
     "parts": {
       "market_momentum_sp500": {
-        "score": 14.2,
+        "score": 13.8,
         "rating": "extreme fear"
       },
       "stock_price_strength": {
-        "score": 47.4,
+        "score": 47.2,
         "rating": "neutral"
       },
       "stock_price_breadth": {
-        "score": 71.2,
+        "score": 72.0,
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 53.8,
-        "rating": "neutral"
+        "score": 56.0,
+        "rating": "greed"
       },
       "market_volatility_vix": {
         "score": 50.0,
         "rating": "neutral"
       },
       "junk_bond_demand": {
-        "score": 19.4,
+        "score": 18.8,
         "rating": "extreme fear"
       },
       "safe_haven_demand": {
-        "score": 43.0,
+        "score": 40.8,
         "rating": "fear"
       }
     },
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          17.84
+          17.49
         ]
       ],
       "fearGreed": [
@@ -2122,41 +2122,41 @@
   },
   "quotes": {
     "sp500": {
-      "value": 7300.85,
+      "value": 7271.73,
       "prev": 7331.44,
-      "changePct": -0.42,
+      "changePct": -0.81,
       "date": "2026-12-31",
-      "sma200": 7404.95,
+      "sma200": 7404.81,
       "below200": true
     },
     "move": {
-      "value": 93.39,
+      "value": 93.41,
       "prev": 88.64,
-      "changePct": 5.36,
+      "changePct": 5.38,
       "date": "2026-12-31"
     },
     "gold": {
-      "value": 3583.6,
+      "value": 3603.2,
       "prev": 3533.6,
-      "changePct": 1.41,
+      "changePct": 1.97,
       "date": "2026-12-31",
-      "sma50": 3802.45,
-      "diffPct": -5.76
+      "sma50": 3802.84,
+      "diffPct": -5.25
     },
     "oil": {
-      "value": 80.39,
+      "value": 81.27,
       "prev": 76.36,
-      "changePct": 5.28,
+      "changePct": 6.43,
       "date": "2026-12-31",
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 50447.23,
+      "value": 50233.32,
       "prev": 49938.2,
-      "changePct": 1.02,
+      "changePct": 0.59,
       "date": "2026-12-31",
-      "pct7d": 2.56,
-      "pct30d": -15.39
+      "pct7d": 2.13,
+      "pct30d": -15.75
     },
     "goldOil": {
       "avg1y": 53.39
@@ -3164,20 +3164,15 @@
       "date": "2026-12-30"
     },
     "hySpread": {
-      "value": 3.51,
-      "prev": 3.52,
-      "date": "2026-12-29",
-      "sma50": 3.511,
+      "value": 3.56,
+      "prev": 3.51,
+      "date": "2026-12-30",
+      "sma50": 3.515,
       "chart": [
-        [
-          "2026-01-14",
-          2.76,
-          null
-        ],
         [
           "2026-01-15",
           2.71,
-          2.94
+          null
         ],
         [
           "2026-01-16",
@@ -4428,6 +4423,11 @@
           "2026-12-29",
           3.51,
           3.51
+        ],
+        [
+          "2026-12-30",
+          3.56,
+          3.52
         ]
       ]
     }
@@ -5959,26 +5959,26 @@
   },
   "fruehwarner": {
     "smallCaps": {
-      "price": 260.6,
-      "sma50": 271.64,
-      "diffPct": -4.07,
+      "price": 259.99,
+      "sma50": 271.63,
+      "diffPct": -4.28,
       "red": true
     },
     "breadth": {
-      "price": 214.44,
-      "sma50": 216.6,
-      "diffPct": -0.99,
+      "price": 213.75,
+      "sma50": 216.58,
+      "diffPct": -1.31,
       "red": true
     },
     "credit": {
-      "value": 3.51,
-      "sma50": 3.511,
-      "red": false
+      "value": 3.56,
+      "sma50": 3.515,
+      "red": true
     },
     "bitcoin": {
-      "price": 50447.23,
-      "sma20": 47398.22,
-      "diffPct": 6.43,
+      "price": 50209.89,
+      "sma20": 47386.35,
+      "diffPct": 5.96,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          50447.0,
-          47398.0
+          50210.0,
+          47386.0
         ]
       ]
     }
@@ -7832,8 +7832,8 @@
     },
     "vixCurve": {
       "vix": 17.7,
-      "vix3m": 19.7,
-      "limit": 18.71,
+      "vix3m": 19.62,
+      "limit": 18.64,
       "green": true,
       "chart": [
         [
@@ -8842,13 +8842,13 @@
         ],
         [
           "2026-12-31",
-          0.898
+          0.902
         ]
       ]
     },
     "credit": {
-      "value": 3.51,
-      "sma10": 3.642,
+      "value": 3.56,
+      "sma10": 3.607,
       "green": true
     }
   },
@@ -8909,11 +8909,11 @@
   "action": {
     "phase": "ABSTIEG",
     "date": "2026-12-31",
-    "price": 7301.14,
+    "price": 7271.52,
     "high": 7818.93,
     "highDate": "2026-10-06",
-    "drawdownPct": -6.62,
-    "sma200": 7404.95,
+    "drawdownPct": -7.0,
+    "sma200": 7404.81,
     "extra": "2024-08-08",
     "chart": [
       [
@@ -10173,7 +10173,7 @@
       ],
       [
         "2026-12-31",
-        7301.0,
+        7272.0,
         7405.0
       ]
     ]
@@ -10188,7 +10188,8 @@
     "fromPeakPct": -6.23,
     "symbol": "wolke",
     "signals": [
-      "kleine Firmen schwächer"
+      "kleine Firmen schwächer",
+      "Credit Spreads steigen"
     ],
     "history": [
       [
@@ -15934,7 +15935,7 @@
   "errors": [],
   "today": {
     "date": "2026-12-31",
-    "breadth": 71.2
+    "breadth": 72.0
   },
   "week": {
     "date": "2026-12-24",
