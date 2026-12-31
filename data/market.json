@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-31T13:35+00:00",
+  "updated": "2026-12-31T14:06+00:00",
   "sentiment": {
     "fearGreed": {
-      "value": 48.0,
+      "value": 47.2,
       "prev": 44.4,
       "week": 52.4,
       "rating": "neutral"
     },
     "vix": {
-      "value": 17.89,
+      "value": 17.87,
       "prev": 16.82
     },
     "putCall": {
-      "value": 0.707,
+      "value": 0.719,
       "prev": 0.751,
       "avg1y": 0.7685
     },
@@ -26,8 +26,8 @@
         "2026-12-24": 52.4,
         "2026-12-28": 50.7,
         "2026-12-29": 51.3,
-        "2026-12-30": 48.0,
-        "2026-12-31": 48.0
+        "2026-12-30": 47.2,
+        "2026-12-31": 47.2
       },
       "vix": {
         "2026-12-17": 20.38,
@@ -39,7 +39,7 @@
         "2026-12-28": 15.43,
         "2026-12-29": 15.55,
         "2026-12-30": 16.82,
-        "2026-12-31": 17.89
+        "2026-12-31": 17.87
       },
       "putCall": {
         "2026-12-17": 0.883,
@@ -51,7 +51,7 @@
         "2026-12-28": 0.71,
         "2026-12-29": 0.725,
         "2026-12-30": 0.751,
-        "2026-12-31": 0.707
+        "2026-12-31": 0.719
       }
     },
     "parts": {
@@ -68,7 +68,7 @@
         "rating": "greed"
       },
       "put_call_options": {
-        "score": 92.4,
+        "score": 87.0,
         "rating": "extreme greed"
       },
       "market_volatility_vix": {
@@ -98,8 +98,8 @@
       52.4,
       50.7,
       51.3,
-      48.0,
-      48.0
+      47.2,
+      47.2
     ],
     "chart": {
       "vix": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "2026-12-31",
-          17.89
+          17.87
         ]
       ],
       "fearGreed": [
@@ -2111,11 +2111,11 @@
         ],
         [
           "2026-12-30",
-          48.0
+          47.2
         ],
         [
           "2026-12-31",
-          48.0
+          47.2
         ]
       ]
     }
@@ -2151,12 +2151,12 @@
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 50813.52,
+      "value": 50870.51,
       "prev": 49938.2,
-      "changePct": 1.75,
+      "changePct": 1.87,
       "date": "2026-12-31",
-      "pct7d": 3.31,
-      "pct30d": -14.77
+      "pct7d": 3.42,
+      "pct30d": -14.68
     },
     "goldOil": {
       "avg1y": 53.39
@@ -5976,9 +5976,9 @@
       "red": false
     },
     "bitcoin": {
-      "price": 50814.48,
-      "sma20": 47416.58,
-      "diffPct": 7.17,
+      "price": 50870.51,
+      "sma20": 47419.38,
+      "diffPct": 7.28,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": false,
@@ -7807,8 +7807,8 @@
         ],
         [
           "2026-12-31",
-          50814.0,
-          47417.0
+          50871.0,
+          47419.0
         ]
       ]
     }
@@ -7826,12 +7826,12 @@
   },
   "erholung": {
     "fearTurn": {
-      "value": 48.0,
+      "value": 47.2,
       "min10": 28.2,
       "green": false
     },
     "vixCurve": {
-      "vix": 17.94,
+      "vix": 17.68,
       "vix3m": 19.12,
       "limit": 18.16,
       "green": true,
@@ -15876,10 +15876,17 @@
     },
     {
       "topic": "aktien",
-      "published": "31.12. 03:05",
+      "published": "31.12. 12:30",
       "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+      "title": "Warren Buffett was known for beating the S&P 500 for years — but since 2009, he actually lagged the index",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNlF2cGFmc1dpUVg4X0NGaWN0XzdVT1NvaEhYdTAtNlBHaVh5N0xmOFFqeU5PMHRuMGFGeEt1NjVRTm9FdnlRdWVlVVBXOU5RcWhlcXY5TDY4YnRyaEdYWEpYdmFRU2dNTUdkeVI4eF9Zck93TlMyaVQ4X2tXbUxEN09BelBvTTlwNk5PalRMSHVRZllmTXIzbm41bw?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "31.12. 11:27",
+      "source": "Yahoo Finance",
+      "title": "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPX0hGc0RCSTYwSUdqX0VSMU92SlBtdk9ISzNlRXJaQ29NX19MbTM1MlI0dWk4alpNWm5RV3Fxci1YUUUwSS01am9wV3NRX0h1WXIwby1YSUVxY1NESm9icHZwQk9GWkZYbTk2YlVXOVdUODFZdmpQODZiT2JrZzlmZjJvQUZwUV9Bc1ln?oc=5"
     },
     {
       "topic": "aktien",
@@ -15890,17 +15897,10 @@
     },
     {
       "topic": "aktien",
-      "published": "31.12. 00:51",
-      "source": "Yahoo Finance",
-      "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation — ANT, UBER, INTC, NVDA, SPCX In Focus",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNV3J5ODRhUXRrc0l5eFBNdHY4cHNqRkhHTmNMYWg1ZGMzcXA5a1RFd09GOHFzcml5SDdDaTBrWlBacGFCZFpLVlVBSGVzYzBodmw1QTZLZ3RsNzNEMzVzdHkza2dVRnlXMHNNekI3U0hubDFob0pGejF4TWw4dXpGQ2ZoQmJ0aGU1RERucmxES3RPQQ?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "31.12. 00:22",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lQ0FHQUVPQTd3ZEV5R1pXZVZqWl9PNEdMX2ZYenh1MUJNNjVVZmQySFBUZE1SQ2dLVldubVlKWHRQRWRCTER1Mk9aRk5ha0VaODFCWjZvb29PUnhtMTZsT0dMMA?oc=5"
+      "published": "30.12. 22:05",
+      "source": "Bloomberg",
+      "title": "US Stocks Fall for Third Day as Tech Drops on Mounting AI Worry",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb0l1U0dsTjBQWjlqUVdRWWF4aHpXQ0FvNDNfMy1Za1lDeWhPczlNQU1yeENMYXZHR1ZxMURWcGkzU3JscmlTYW9LeXNQZUxtbWUtMVd1Z3ozNTdtUGpSRlFweVFVaU9yN05fb21waXFwWHpHNzBGMnM3T0lwX2h2Qk1mRnNXcTQ2bXB3SDJjRlZPX2JkZmI5SXo3bS1hc24xQjBLZ0lrZE5TY2pjN0JxVXJKWQ?oc=5"
     },
     {
       "topic": "zinsen",
