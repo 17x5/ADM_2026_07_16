@@ -2,7 +2,7 @@
   "confirmed": {
     "blitz": "off",
     "er": "no",
-    "fw": "ok",
+    "fw": "red",
     "gewitter": "off",
     "phase": "ruecksetzer",
     "serie": "no",
@@ -10,12 +10,7 @@
     "us10y": "above",
     "wave": "A"
   },
-  "pending": {
-    "fw": {
-      "runs": 1,
-      "value": "red"
-    }
-  },
+  "pending": {},
   "sent": {
     "thrust": "2026-12-30"
   }
