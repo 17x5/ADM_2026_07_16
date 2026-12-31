@@ -56,7 +56,7 @@ The Gemini API key is never exposed to the client. The worker validates the requ
 
 ## Development Process
 
-The project started with a single traffic light and a handful of data sources. It then grew step by step: more indicators, one common data pipeline, market phases and a purchase plan, automated tests, push messages, and finally the ETF as the start page.
+The project started with a single traffic light and a handful of data sources. It then grew step by step: more indicators, one common data pipeline, market phases and a purchase plan, automated tests, push messages, the ETF page, and finally the market mood as the start page.
 
 ## Lessons Learned: API Key Exposure Incident
 

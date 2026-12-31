@@ -19,7 +19,7 @@ function etfPoints(v) {
 function etfLoadShared() {
   return fetch(`data/trades.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : []).then((j) => { etfShared = etfPoints(j); if (model && etfShared.length && !etfUi.form) etfPage(model); }).catch(() => {});
 }
-const etfUi = { show: etfShow(), form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
+const etfUi = { show: etfShow(), form: false, edit: null, range: 182, d: "", n: "", p: "", note: "" };
 function etfShow(set) {   // sichtbare Ebenen, in diesem Browser gemerkt
   const all = Object.fromEntries(ETF_LAYERS.map(([k]) => [k, true]));
   try { if (set) localStorage.setItem("etfShow", JSON.stringify(set)); const s = JSON.parse(localStorage.getItem("etfShow")); for (const k in all) if (typeof s?.[k] === "boolean") all[k] = s[k]; } catch { return set || all; }

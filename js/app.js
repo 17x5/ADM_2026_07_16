@@ -14,11 +14,11 @@ function renderHeader(model) {
   $("build").textContent = `Build ${APP_VERSION}`;
 }
 
-// Drei Hauptseiten (29.12.2026): ETF (Start), Markt und Kursraketen, Wischen geht im Kreis. Ein Smiley auf der Marktseite öffnet
+// Drei Hauptseiten: Markt (Start seit 30.12.2026), ETF und Kursraketen, Wischen geht im Kreis. Ein Smiley auf der Marktseite öffnet
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
 const PAGES = { etf: "etfSheet", markt: "front", raketen: "raketenSheet", ind: "indSheet" };
-const MAIN_PAGES = ["etf", "markt", "raketen"];
-let curPage = "etf", marketScroll = 0, leaveDir = "back";
+const MAIN_PAGES = ["markt", "etf", "raketen"], HOME = MAIN_PAGES[0];
+let curPage = HOME, marketScroll = 0, leaveDir = "back";
 // Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
 // dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
 function pageCopy(cls) {
@@ -44,6 +44,7 @@ function showPage(next, dir) {
   if ($("book").dataset.turn || next === curPage) return false;
   const home = curPage === "ind" && next === "markt";
   if (next === "ind") marketScroll = scrollY;
+  resetRanges();
   turnPage(dir, () => {
     $(PAGES[curPage]).hidden = true; $(PAGES[next]).hidden = false;
     curPage = next;
@@ -55,8 +56,10 @@ function showPage(next, dir) {
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
-// Eine Ebene zurück: Smiley → Markt, Markt und Kursraketen → ETF
-function goBack() { showPage(curPage === "ind" ? "markt" : "etf", leaveDir); leaveDir = "back"; }
+// Alle Charts starten beim Öffnen und beim Blättern mit 6 Monaten (30.12.2026)
+function resetRanges() { ui.phaseRange = ui.chartRange = PHASE_RANGES[0][0]; etfUi.range = ETF_RANGES[1][1]; }
+// Eine Ebene zurück: Smiley, ETF und Kursraketen → Markt
+function goBack() { showPage(HOME, leaveDir); leaveDir = "back"; }
 function leavePage(dir) {
   if ($("book").dataset.turn) return;
   leaveDir = dir;
@@ -67,9 +70,9 @@ function swipePage(step, model) {
   const dir = step > 0 ? "on" : "back";
   if (curPage !== "ind") {
     const n = MAIN_PAGES.length, next = MAIN_PAGES[(MAIN_PAGES.indexOf(curPage) + step + n) % n];
-    if (next === "etf") { leavePage(dir); return; }
-    if (curPage === "etf") { if (showPage(next, dir)) pushPage(next); return; }
-    showPage(next, dir);   // Markt ↔ Kursraketen: gleiche Ebene, die Zurück-Taste führt von beiden zum ETF
+    if (next === HOME) { leavePage(dir); return; }
+    if (curPage === HOME) { if (showPage(next, dir)) pushPage(next); return; }
+    showPage(next, dir);   // ETF ↔ Kursraketen: gleiche Ebene, die Zurück-Taste führt von beiden zum Markt
     return;
   }
   const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
@@ -412,7 +415,7 @@ function bindEvents() {
   });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
     if (etfZoomOpen()) { closeChart(); return; }
-    if (curPage === "etf") return;
+    if (curPage === HOME) { if (!$("chartSheet").hidden) closeChart(); return; }
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
     if ($("book").dataset.turn) { setTimeout(goBack, 700); return; }   // mitten im Umblättern: danach zurück
     goBack();
@@ -442,14 +445,12 @@ function bindEvents() {
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
-      store.set(CONFIG.storage.phaseRange, ui.phaseRange);
       renderPhase(model);
       return;
     }
     const rng = ev.target.closest("[data-action='phase-range']");
     if (rng && model) {   // Knopf 6 M / 1 J / 3 J: gilt für Kachel und Fenster
       ui.phaseRange = rng.dataset.range;
-      store.set(CONFIG.storage.phaseRange, ui.phaseRange);
       renderPhase(model);
       if (!$("chartSheet").hidden && $("chartSheet").dataset.kind === "phase") openPhaseChart(model);
       return;
@@ -457,12 +458,11 @@ function bindEvents() {
     const crng = ev.target.closest("[data-action='chart-range']");
     if (crng && model) {   // Zeitraum in den übrigen Chart-Fenstern (22.12.2026), gilt für alle
       ui.chartRange = crng.dataset.range;
-      store.set(CONFIG.storage.chartRange, ui.chartRange);
       openChart(model, $("chartSheet").dataset.kind);
       return;
     }
     const chart = ev.target.closest("[data-action='chart']");
-    if (chart && model) { chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
+    if (chart && model) { if (chart.dataset.chart !== "phase") ui.chartRange = PHASE_RANGES[0][0]; chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
     if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { if (history.state?.zoom) history.back(); else closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
@@ -550,8 +550,8 @@ const ui = {
   askJob: null,              // laufende Frage
   analysisJob: null,         // laufendes Fazit
   style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
-  phaseRange: ["6M", "12M", "3J", "10J"].includes(store.get(CONFIG.storage.phaseRange)) ? store.get(CONFIG.storage.phaseRange) : "12M",   // Zeitleiste Marktphase
-  chartRange: ["6M", "12M", "3J", "10J"].includes(store.get(CONFIG.storage.chartRange)) ? store.get(CONFIG.storage.chartRange) : "12M",   // übrige Chart-Fenster (22.12.2026)
+  phaseRange: "6M",          // Zeitleiste Marktphase, startet immer mit 6 Monaten (30.12.2026)
+  chartRange: "6M",          // übrige Chart-Fenster
   aiMode: "off",             // Gemini startet nie von selbst: beim Öffnen/Neuladen immer Stop
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
@@ -645,8 +645,8 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
-try { localStorage.removeItem("pushTopic"); } catch { /* gesperrt */ }   // Kanalname des entfernten Push-Schalters aufräumen (27.12.2026)
-try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
+try { ["pushTopic", "cockpit.phase.range", "cockpit.chart.range"].forEach((k) => localStorage.removeItem(k)); } catch { /* gesperrt */ }   // alte Einträge aufräumen
+try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der Marktseite
 bindEvents();
 addEventListener("resize", () => { if (model && etfZoomOpen()) etfZoom(model); });   // Handy gedreht
 etfLoadShared();

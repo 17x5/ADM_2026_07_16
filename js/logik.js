@@ -15,7 +15,7 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
-  storage: { phaseRange: "cockpit.phase.range", chartRange: "cockpit.chart.range", style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
+  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
 // Kaufplan: Kauftag ist der 24., sonst der nächste Börsentag der SIX (30.12.2026, vorher der 5.: vor dem Monatswechsel ist es meist etwas günstiger).

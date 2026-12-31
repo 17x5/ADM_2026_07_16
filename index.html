@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-30 | 18:30";
+<script>const APP_VERSION = "2026-12-31 | 06:34";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -19,7 +19,7 @@ function ladeFehler() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="css/cockpit.css?v=2026-12-30_1830"></head>
+<link rel="stylesheet" href="css/cockpit.css?v=2026-12-31_0634"></head>
 <body>
 <main class="app">
 
@@ -44,8 +44,8 @@ function ladeFehler() {
 
   <div class="pull" id="pull" aria-hidden="true"><i>↓</i><span id="pullText"></span></div>
   <div class="book" id="book">
-  <section class="isheet" id="etfSheet" aria-label="Mein ETF"><p class="loading" style="padding:12px">Lade Kurse…</p></section>
-  <div class="front" id="front" hidden>
+  <section class="isheet" id="etfSheet" aria-label="Mein ETF" hidden><p class="loading" style="padding:12px">Lade Kurse…</p></section>
+  <div class="front" id="front">
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
     <div class="status-bar" id="overallBar" role="status" data-tab="lage" data-focus="lage">Gesamt: –</div>
     <button type="button" class="weekbar" id="weekBar" data-tab="ind" data-open="weitere" data-focus="Wochencheck" aria-label="Verlauf 26 Wochen, öffnet die Indikatoren"></button>
@@ -85,12 +85,12 @@ function ladeFehler() {
 <div class="sheet" id="chartSheet" hidden></div>
 
 <!-- Reihenfolge zählt: logik, gemini, charts (gemeinsam), dann je Seite eine Datei, app zuletzt -->
-<script src="js/logik.js?v=2026-12-30_1830" onerror="ladeFehler()"></script>
-<script src="js/gemini.js?v=2026-12-30_1830" onerror="ladeFehler()"></script>
-<script src="js/charts.js?v=2026-12-30_1830" onerror="ladeFehler()"></script>
-<script src="js/etf.js?v=2026-12-30_1830" onerror="ladeFehler()"></script>
-<script src="js/markt.js?v=2026-12-30_1830" onerror="ladeFehler()"></script>
-<script src="js/raketen.js?v=2026-12-30_1830"></script>
-<script src="js/app.js?v=2026-12-30_1830" onerror="ladeFehler()"></script>
+<script src="js/logik.js?v=2026-12-31_0634" onerror="ladeFehler()"></script>
+<script src="js/gemini.js?v=2026-12-31_0634" onerror="ladeFehler()"></script>
+<script src="js/charts.js?v=2026-12-31_0634" onerror="ladeFehler()"></script>
+<script src="js/etf.js?v=2026-12-31_0634" onerror="ladeFehler()"></script>
+<script src="js/markt.js?v=2026-12-31_0634" onerror="ladeFehler()"></script>
+<script src="js/raketen.js?v=2026-12-31_0634"></script>
+<script src="js/app.js?v=2026-12-31_0634" onerror="ladeFehler()"></script>
 </body>
 </html>
