@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T08:05+00:00",
+  "updated": "2027-01-01T08:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 49358.0,
+      "value": 49337.82,
       "prev": 49323.19,
-      "changePct": 0.07,
+      "changePct": 0.03,
       "date": "2027-01-01",
-      "pct7d": -1.0,
-      "pct30d": -16.15
+      "pct7d": -1.04,
+      "pct30d": -16.19
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49358.0,
-      "sma20": 47429.81,
-      "diffPct": 4.07,
+      "price": 49337.82,
+      "sma20": 47428.8,
+      "diffPct": 4.03,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          49358.0,
-          47430.0
+          49338.0,
+          47429.0
         ]
       ]
     }
@@ -15927,7 +15927,7 @@
     {
       "topic": "kredit",
       "published": "29.12. 14:45",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Credit Traders to Traverse a Minefield of Imperiled Debt in 2027",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0JVVHhDdkdSZ1VNcGRTWWh2c2JlUWhTYWdONjZHRV9CaGc2N1pZcXZTWGtBREVmWFZyc1RKV0JzNE9fRHFuUGR4aXZERVh5VW1PcFhYSm5ScF90dGQ5d2VITll3dXl6VG9hOFZ1NHoxNFQtMzdGTVJUUWpvci1nemhzUURzUndTV0p5aEpwZFdFdTBqb0RacW1qLXhtNVZqQWMwazNzdDZKVUZBNXRlX3lvVHJPZw?oc=5"
     }
