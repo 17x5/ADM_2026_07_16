@@ -174,6 +174,26 @@ const crossMarks = (list, from, place, r = 6) => (list || []).filter(([d, k]) =>
 const LINE50 = ["50-Tage-Linie", "var(--text)", "solid"], LINE200 = ["200-Tage-Linie", "var(--blue)", "dashed"];
 const avgLines = (rows, px, py, w = 1.5) => [[2, LINE200[1], ` stroke-dasharray="${STROKE.dashed}"`], [3, LINE50[1], ""]].map(([c, col, dash]) => { const a = rows.map((r, i) => isNum(r[c]) ? `${px(i).toFixed(1)},${py(r[c]).toFixed(1)}` : null).filter(Boolean);
   return a.length > 1 ? `<polyline points="${a.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash}/>` : ""; }).join("");
+// Beschriftung direkt an der Linie (01.01.2027): sucht je Linie die freiste Stelle, weit weg von Kurs, anderer Linie und Marken.
+// box = Zeichenfläche {l, r, t, b}, marks = belegte Punkte [[x, y], ...]. Bleibt weniger als 1 px frei, entfällt die Beschriftung
+function avgLabels(rows, px, py, box, marks = [], fs = 11) {
+  const pts = [1, 2, 3].map((c) => rows.map((r, i) => isNum(r[c]) ? [px(i), py(r[c])] : null).filter(Boolean)), used = [];
+  return [[2, "200 Tage", LINE200[1]], [3, "50 Tage", LINE50[1]]].map(([c, text, col]) => {
+    const w = text.length * fs * 0.56, h = fs, own = pts[c - 1]; let best = null;
+    const gap = (b, [x, y]) => Math.hypot(Math.max(b.l - x, 0, x - b.r), Math.max(b.t - y, 0, y - b.b));
+    for (const [x, y] of own.filter((_, i) => i % Math.max(1, Math.round(own.length / 120)) === 0)) for (const up of [true, false]) {
+      const b = { l: x - w / 2, r: x + w / 2 }, near = own.filter((p) => p[0] >= b.l && p[0] <= b.r).map((p) => p[1]).concat(y);
+      b.t = up ? Math.min(...near) - 4 - h : Math.max(...near) + 4; b.b = b.t + h;
+      if (b.l < box.l || b.r > box.r || b.t < box.t || b.b > box.b) continue;
+      const far = Math.min(...pts.flatMap((p, k) => k === c - 1 ? [] : p).filter((p) => p[0] > b.l - 30 && p[0] < b.r + 30).map((p) => gap(b, p)), ...marks.concat(used).map((p) => gap(b, p) - 9), 30);
+      const score = far - Math.abs(b.t + h / 2 - y) * 0.3;   // nahe an der eigenen Linie bleiben
+      if (far >= 1 && (!best || score > best.score)) best = { score, x, y: b.b - fs * 0.16, b };
+    }
+    if (!best) return "";
+    used.push([best.b.l, best.b.t], [best.b.r, best.b.t], [best.b.l, best.b.b], [best.b.r, best.b.b], [best.x, best.y]);
+    return `<text class="lname" x="${best.x.toFixed(1)}" y="${best.y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}" stroke="var(--card)" stroke-width="3" stroke-opacity=".7" paint-order="stroke">${text}</text>`;
+  }).join("");
+}
 const avgAt = (rows, d) => rows.reduce((a, r) => r[0] <= d && isNum(r[2]) ? r[2] : a, null);   // 200-Tage-Linie am Tag d
 // x-Position für ein Datum auf einer Kurve, die nach dateX gezeichnet ist (dort kann der genaue Tag fehlen)
 const dayX = (rows, x, d) => { const a = Date.parse(rows[0][0]), b = Date.parse(rows.at(-1)[0]); return x(0) + (Math.min(Date.parse(d), b) - a) / (b - a || 1) * (x(rows.length - 1) - x(0)); };

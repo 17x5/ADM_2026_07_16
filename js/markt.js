@@ -194,6 +194,8 @@ function phaseMiniSvg(mp, rangeKey, today, H = 92) {
   const cur = MPHASE[segs.at(-1).code].color;
   out.push(avgLines(rows, x, y), redMarks(segs, rows, x, y, 14, W - PR));
   out.push(crossMarks(mp.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)], 6.5));
+  const marks = (mp.crosses || []).filter(([d]) => d >= rows[0][0]).map(([d]) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)]).concat([...out.join("").matchAll(/class="rm">.*?translate\(([\d.-]+) ([\d.-]+)\)/gs)].map((m) => [Number(m[1]) + 7, Number(m[2]) + 7]));
+  out.push(avgLabels(rows, x, y, { l: PL + 2, r: W - PR - 2, t: 2, b: yb - 2 }, marks));
   out.push(`<circle cx="${x(rows.length - 1)}" cy="${y(rows.at(-1)[1])}" r="3.5" fill="${cur}" stroke="var(--card)" stroke-width="1.2"/>`);
   if (mp.symbol && PHASE_ICON[mp.symbol]) out.push(`<svg x="${W - 26}" y="${(yb - 24) / 2}" width="24" height="24" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>`);
   if (mp.symbol) out.push(["S&amp;P", "500"].map((t, i) => `<text class="idx" x="${W - 14}" y="${(yb + 24) / 2 + 14 + i * 13}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-2)">${t}</text>`).join(""));   // Indexname unter dem Wetter-Symbol
