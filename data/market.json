@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:35+00:00",
+  "updated": "2027-01-01T18:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 49214.33,
+      "value": 49131.61,
       "prev": 49323.19,
-      "changePct": -0.22,
+      "changePct": -0.39,
       "date": "2027-01-01",
-      "pct7d": -1.29,
-      "pct30d": -16.4
+      "pct7d": -1.45,
+      "pct30d": -16.54
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49214.33,
-      "sma20": 47422.63,
-      "diffPct": 3.78,
+      "price": 49130.65,
+      "sma20": 47418.45,
+      "diffPct": 3.61,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          49214.0,
-          47423.0
+          49131.0,
+          47418.0
         ]
       ]
     }
@@ -15909,6 +15909,13 @@
       "source": "Yahoo! Finance Canada",
       "title": "Markets are closed in Asia, set to reopen next week for the new year",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeUp1bUhYQ3VRYm45NmxnOWFxX1k2N01WR0Q0SXg4dWJzcEZGZ2JnOTA0VUstWEFEUGs1NXpCT0Yxbmh3ckVOYy05bndVXzRuRUpyQXJyOExCSkgtVHRMRlZLWFlDbkdOWTdvSGJBUGJqak85bEU4YnJEcUstRGU0dFpVZmNadw?oc=5"
+    },
+    {
+      "topic": "zinsen",
+      "published": "31.12. 19:42",
+      "source": "Yahoo Finance",
+      "title": "When will mortgage rates go down? Relief from 7% rates is unlikely in the new year.",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOMmFqekpUYWhma2FyWjl5X2YyOWo4THh4dHM4SjNpQTVXMl8yeVM4SnU1UkRsRC1lR3dUVTNzOUEtR01TOE1hdktFdThVREZvXzJ5dV84TERkZTNwUlVkZ2tTMkdLdXRoQ2trUVVqVlNsMm4wejdyM1Nya2pQUzJEUGpqTmxEV18xTDdEMzg0ZjlJV1ZKNzBpREZ0WkkzeERDTlI0OGk1cEJ6c0tZOGg2amtJemxYeHBIUk9qVFRWbE1XdUZMZ3l4Qzd1b3ZhX2hrZ0d5RnU1bmRqSTMzcVBPMDZoY2NvR0NRSVFBOQ?oc=5"
     },
     {
       "topic": "zinsen",
