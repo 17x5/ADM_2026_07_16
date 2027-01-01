@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:05+00:00",
+  "updated": "2027-01-01T15:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 48968.54,
+      "value": 48889.1,
       "prev": 49323.19,
-      "changePct": -0.72,
+      "changePct": -0.88,
       "date": "2027-01-01",
-      "pct7d": -1.78,
-      "pct30d": -16.82
+      "pct7d": -1.94,
+      "pct30d": -16.95
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48967.54,
-      "sma20": 47410.29,
-      "diffPct": 3.28,
+      "price": 48889.1,
+      "sma20": 47406.37,
+      "diffPct": 3.13,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          48968.0,
-          47410.0
+          48889.0,
+          47406.0
         ]
       ]
     }
@@ -15905,7 +15905,7 @@
     },
     {
       "topic": "zinsen",
-      "published": "01.01. 04:04",
+      "published": "01.01. 04:11",
       "source": "Yahoo! Finance Canada",
       "title": "Markets are closed in Asia, set to reopen next week for the new year",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeUp1bUhYQ3VRYm45NmxnOWFxX1k2N01WR0Q0SXg4dWJzcEZGZ2JnOTA0VUstWEFEUGs1NXpCT0Yxbmh3ckVOYy05bndVXzRuRUpyQXJyOExCSkgtVHRMRlZLWFlDbkdOWTdvSGJBUGJqak85bEU4YnJEcUstRGU0dFpVZmNadw?oc=5"
