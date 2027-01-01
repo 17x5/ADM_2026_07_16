@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T21:36+00:00",
+  "updated": "2027-01-01T01:57+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.8,
@@ -14,7 +14,7 @@
     "putCall": {
       "value": 0.786,
       "prev": 0.751,
-      "avg1y": 0.7685
+      "avg1y": 0.7688
     },
     "days": {
       "fearGreed": {
@@ -103,10 +103,6 @@
     ],
     "chart": {
       "vix": [
-        [
-          "2025-12-31",
-          14.95
-        ],
         [
           "2026-01-02",
           14.51
@@ -1109,10 +1105,6 @@
         ]
       ],
       "fearGreed": [
-        [
-          "2025-12-31",
-          43.3
-        ],
         [
           "2026-01-02",
           45.2
@@ -2136,27 +2128,27 @@
       "date": "2026-12-31"
     },
     "gold": {
-      "value": 3584.8,
+      "value": 3588.9,
       "prev": 3533.6,
-      "changePct": 1.45,
+      "changePct": 1.56,
       "date": "2026-12-31",
-      "sma50": 3802.47,
-      "diffPct": -5.72
+      "sma50": 3802.56,
+      "diffPct": -5.62
     },
     "oil": {
-      "value": 80.63,
+      "value": 80.64,
       "prev": 76.36,
-      "changePct": 5.59,
+      "changePct": 5.61,
       "date": "2026-12-31",
       "avg1y": 84.81
     },
     "bitcoin": {
-      "value": 49358.93,
-      "prev": 49938.2,
-      "changePct": -1.16,
-      "date": "2026-12-31",
-      "pct7d": 0.35,
-      "pct30d": -17.21
+      "value": 49152.4,
+      "prev": 49322.44,
+      "changePct": -0.34,
+      "date": "2027-01-01",
+      "pct7d": -1.41,
+      "pct30d": -16.5
     },
     "goldOil": {
       "avg1y": 53.39
@@ -3160,8 +3152,8 @@
     },
     "yieldCurve": {
       "value": 0.23,
-      "prev": 0.22,
-      "date": "2026-12-30"
+      "prev": 0.23,
+      "date": "2026-12-31"
     },
     "hySpread": {
       "value": 3.56,
@@ -5976,20 +5968,15 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49358.93,
-      "sma20": 47343.8,
-      "diffPct": 4.26,
+      "price": 49151.16,
+      "sma20": 47419.43,
+      "diffPct": 3.65,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
       "confirms": 0,
       "red": false,
       "chart": [
-        [
-          "2026-01-01",
-          88732.0,
-          87746.0
-        ],
         [
           "2026-01-02",
           89945.0,
@@ -7807,8 +7794,13 @@
         ],
         [
           "2026-12-31",
-          49359.0,
-          47344.0
+          49322.0,
+          47342.0
+        ],
+        [
+          "2027-01-01",
+          49151.0,
+          47419.0
         ]
       ]
     }
@@ -10181,11 +10173,11 @@
   "phase": {
     "code": "ruecksetzer",
     "since": "2026-11-19",
-    "date": "2026-12-30",
-    "price": 7331.44,
+    "date": "2026-12-31",
+    "price": 7265.61,
     "peak": 7818.93,
     "low": 6343.72,
-    "fromPeakPct": -6.23,
+    "fromPeakPct": -7.08,
     "symbol": "wolke",
     "signals": [
       "kleine Firmen schwächer",
@@ -10350,10 +10342,10 @@
       ]
     ],
     "thrust": {
-      "date": "2026-12-30",
-      "pct": 6.35,
-      "target": 7393.0,
-      "active": true,
+      "date": "2026-12-31",
+      "pct": 4.18,
+      "target": 7628.0,
+      "active": false,
       "signalDate": "2026-12-30"
     },
     "historyFrom": "2017-01-03",
@@ -15173,6 +15165,10 @@
       [
         "2026-12-30",
         7331
+      ],
+      [
+        "2026-12-31",
+        7266
       ]
     ]
   },
@@ -15865,22 +15861,29 @@
     "value": 38.33,
     "prev": 38.37,
     "date": "2026-12-01",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
   },
   "news": [
     {
       "topic": "aktien",
-      "published": "31.12. 19:59",
-      "source": "BNN Bloomberg",
-      "title": "Markets dip, oil prices soar and U.S. Treasury yields rise to close out a turbulent 2026",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeVJnVkRIZ2p3NDhweGlOejhiZzlicDN1ZEJLcU10RzhtMElGMWkwZTZHSXQ3SDNxNlVPaWQ0aXZBb2gtWHNOOEtqMktHcS1zQkZjZE9xazg2cVVKRGhOMld1QnRkdmotUVBIQThuUVVCRl8ya3l0MEFMQUxKMkpFZ19ydV9PaFkzU2VFLTc2X1RtUm5kTGJUdXFTWU95ekRGbFFFS2JrVlhjTEVZS2EwVEZDS05oVnEwZXVWYlhhSWlENExoSEp4RlZQZEV6Y0E?oc=5"
+      "published": "31.12. 22:49",
+      "source": "Yahoo Finance",
+      "title": "Stock Market Today, Dec. 31: Dow, S&P 500, and Nasdaq Tumble as Oil Surges and Copper Tariffs Shake Wall Street on 2026's Final Trading Day",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOS3c4Wm9QVTBGUzBsdVNEN3NxQWE5YTV4cjVlclZSeXVVX2ZuR3Vjb1NWWlBabHp0eUM3NDZMekxTaTVCV2NrRGZsNjdvSFo1Nk4xVnN4Y2lTOGkxYzRxNHppcTllUjZHc1FTWFBwR0IxemM4azNJNlhxRTdYSklkMV9ZRTI2Y0VqeHJDTW9UWHdwWHZX?oc=5"
     },
     {
       "topic": "aktien",
-      "published": "31.12. 17:42",
+      "published": "31.12. 22:41",
       "source": "Barron's",
-      "title": "AppLovin Is on Track to Be the S&P 500’s Top Stock in the Fourth Quarter. It May Not Be a Fluke.",
+      "title": "AppLovin Stock Leads the S&P 500 in the Fourth Quarter. Why It Could Keep Rising.",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0dGSlFEalp2LXM4MHBBS1h6d05mUE1jRS14VEQzRXdjWUhfekhwVkl4RnJMSHM0Nld1MTZlXzVYeVNKSnF2c0t2aS1FMV9HM0NCZkl1ZUduMDZHWndGR0R5cUVoY1V5VXhCSEF1LUtNY2Z2b3ZPdzdtOFFqRV9MSU01N19kYUZ3Wm1XTV9Ba01EZmc?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "31.12. 20:31",
+      "source": "BNN Bloomberg",
+      "title": "Markets dip, oil prices soar and U.S. Treasury yields rise to close out a turbulent 2026",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeVJnVkRIZ2p3NDhweGlOejhiZzlicDN1ZEJLcU10RzhtMElGMWkwZTZHSXQ3SDNxNlVPaWQ0aXZBb2gtWHNOOEtqMktHcS1zQkZjZE9xazg2cVVKRGhOMld1QnRkdmotUVBIQThuUVVCRl8ya3l0MEFMQUxKMkpFZ19ydV9PaFkzU2VFLTc2X1RtUm5kTGJUdXFTWU95ekRGbFFFS2JrVlhjTEVZS2EwVEZDS05oVnEwZXVWYlhhSWlENExoSEp4RlZQZEV6Y0E?oc=5"
     },
     {
       "topic": "aktien",
@@ -15891,17 +15894,10 @@
     },
     {
       "topic": "aktien",
-      "published": "31.12. 14:07",
+      "published": "31.12. 15:18",
       "source": "Yahoo Finance",
-      "title": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNGZYT1NGYWxVeGVydjNjTkFiYndQYXRHOHNwa1hMUm1nb3RodEhSQl9aSGRQLVhUWF9GMVZaSmtZVWljY3JyS1dVZ282emhySnlkSjNDbFJkcFlob0paMVotOGxIWUtON3BnRDFyOV9nb1d3X2tnYTF6M1c1Q21ZOGUwdmhiMjc4S3ZPUHE1WUJPZw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "31.12. 11:27",
-      "source": "Yahoo Finance",
-      "title": "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPX0hGc0RCSTYwSUdqX0VSMU92SlBtdk9ISzNlRXJaQ29NX19MbTM1MlI0dWk4alpNWm5RV3Fxci1YUUUwSS01am9wV3NRX0h1WXIwby1YSUVxY1NESm9icHZwQk9GWkZYbTk2YlVXOVdUODFZdmpQODZiT2JrZzlmZjJvQUZwUV9Bc1ln?oc=5"
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
     },
     {
       "topic": "zinsen",
