@@ -126,10 +126,15 @@ function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH, crosses = model?
     block = [{ l: Math.min(fx, fx + s * 74), r: Math.max(fx, fx + s * 74), t: ft - 2, b: ft + 23 }];
     flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text>${tradeMark(fx, fy, false)}`;
   }
-  const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"], trend && isNum(rows.at(-1)[3]) && [rows.at(-1)[3], "50 T", "var(--text)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
+  // Linien direkt beschriftet wie beim S&P 500 (01.01.2027). Findet sich keine freie Stelle, steht der Name rechts am Rand
+  const crash = on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block, W > 280) : "", place = (d) => [X(d), Y(avgAt(rows, d) ?? rows[0][1])];
+  const busy = busySpots(crash, [avg, top, top && top * 0.9].filter(isNum).map(Y), PL, R).concat(crossAt(crosses, rows[0][0], place), buys.filter((b) => b.d >= rows[0][0]).map((b) => [X(b.d), Y(b.p)]),
+    block.flatMap((b) => [0, 1, 2, 3, 4].flatMap((i) => [[b.l + (b.r - b.l) * i / 4, b.t], [b.l + (b.r - b.l) * i / 4, b.b]])));
+  const names = trend ? avgLabels(rows, (i) => X(rows[i][0]), Y, { l: PL + 2, r: R - 2, t: 2, b: H - PB - 2 }, busy, W > 280 ? 11 : 10) : "";
+  const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && !names.includes("200 Tage") && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"], trend && !names.includes(">50 Tage") && isNum(rows.at(-1)[3]) && [rows.at(-1)[3], "50 T", "var(--text)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
-    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block, W > 280) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
+    ${crash}${names}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
     ${trend ? crossMarks(crosses, rows[0][0], (d) => [X(d), Y(rows.reduce((a, r) => r[0] <= d && isNum(r[2]) ? r[2] : a, rows[0][2] ?? rows[0][1]))]) : ""}
     <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }

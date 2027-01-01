@@ -477,5 +477,13 @@ test("31.12.2026: Alle Charts bieten 1 M an", () => expect([/PHASE_RANGES = \[\[
 test("Kreuze: nur im gezeigten Zeitraum, fehlende Daten stören nicht", () => { const f = vm.runInNewContext("const longDate = (d) => d;" + html.slice(html.indexOf("const CROSS = {"), html.indexOf("// x-Position für ein Datum auf")) + ";crossMarks", {});
   const n = (l) => (f(l, "2026-01-01", () => [5, 5]).match(/data-kreuz="(gold|tod)"/g) || []).join(); return expect([n([["2025-07-01", "gold"], ["2026-12-29", "tod"]]), n(undefined)].join("|"), 'data-kreuz="tod"|'); });
 
+test("Kurven: 50 und 200 Tage in allen vier Charts direkt beschriftet", () => expect([(read("js/markt.js").match(/avgLabels\(/g) || []).length, /c\.avg2 \? avgLabels\(/.test(read("js/charts.js")), /trend \? avgLabels\(/.test(read("js/etf.js"))].join(), "2,true,true"));
+test("Kurven: kein lokaler Name verdeckt eine gemeinsame Chart-Funktion", () => { const names = [...read("js/charts.js").matchAll(/^function (\w+)\(/gm)].map((m) => m[1]);
+  return ["js/markt.js", "js/etf.js", "js/charts.js"].flatMap((f) => names.filter((n) => new RegExp(`[ ,(]${n} = (?!=)`).test(read(f))).map((n) => `${f}: ${n}`)).join(); });
+test("Wochencheck rot: Satz nur bei offener Zusatztranche", () => { const t = (drop, weekRed) => { const p = dip(drop, J, D, {}, { ...OK, weekRed }); return /Wochencheck rot: trotzdem kaufen, Warten war bisher nicht günstiger\./.test(C.actionReason(p, p.ctx)); };
+  return expect([t(6, true), t(6, false), t(3, true)].join(), "true,false,false"); });
+test("Wochencheck rot: nur 0 von 3 und nicht älter als 10 Tage", () => { const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), r = (weekcheck) => C.actionContext({ diag: { parts: [] }, raw: { weekcheck } }).weekRed;
+  return expect([r({ date: day(2), score: 0 }), r({ date: day(2), score: 1 }), r({ date: day(20), score: 0 }), r(undefined)].join(), "true,false,false,false"); });
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

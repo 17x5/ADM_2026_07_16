@@ -194,6 +194,19 @@ function avgLabels(rows, px, py, box, marks = [], fs = 11) {
     return `<text class="lname" x="${best.x.toFixed(1)}" y="${best.y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}" stroke="var(--card)" stroke-width="3" stroke-opacity=".7" paint-order="stroke">${text}</text>`;
   }).join("");
 }
+// Belegte Stellen aus fertig gezeichneten Teilen: Texte, Warndreiecke, waagrechte Linien. Für avgLabels
+function busySpots(svg, lines = [], l = 0, r = 0) {
+  const out = lines.flatMap((y) => Array.from({ length: Math.ceil((r - l) / 12) + 1 }, (_, i) => [l + i * 12, y]));
+  for (const [, a, t] of svg.matchAll(/<text([^>]*)>([^<]*)/g)) {
+    const n = (k) => Number(a.match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]), x = n("x"), y = n("y"), fs = n("font-size") || 11;
+    if (!isNum(x) || !isNum(y)) continue;
+    const w = t.length * fs * 0.56, x0 = /anchor="middle"/.test(a) ? x - w / 2 : /anchor="end"/.test(a) ? x - w : x;
+    for (let i = 0; i <= 6; i++) out.push([x0 + w * i / 6, y - fs * 0.35]);
+  }
+  for (const m of svg.matchAll(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)/g)) out.push([Number(m[1]) + 8 * m[3], Number(m[2]) + 8 * m[3]]);
+  return out;
+}
+const crossAt = (list, from, place) => (list || []).filter(([d]) => d >= from).map(([d]) => place(d));
 const avgAt = (rows, d) => rows.reduce((a, r) => r[0] <= d && isNum(r[2]) ? r[2] : a, null);   // 200-Tage-Linie am Tag d
 // x-Position für ein Datum auf einer Kurve, die nach dateX gezeichnet ist (dort kann der genaue Tag fehlen)
 const dayX = (rows, x, d) => { const a = Date.parse(rows[0][0]), b = Date.parse(rows.at(-1)[0]); return x(0) + (Math.min(Date.parse(d), b) - a) / (b - a || 1) * (x(rows.length - 1) - x(0)); };
@@ -225,11 +238,13 @@ function chartSvg(c, grow = 0) {   // grow: zusätzliche Höhe, damit das Fenste
       && (!decade || Number(d.slice(0, 4)) % 2 === 0) && x(i) < W - PR - 14)
     .map(([i, d]) => tick([i, decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`])).join("");
   const last = rows.at(-1);
+  const crash = crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true), place = (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? rows[0][1])];
+  const names = c.avg2 ? avgLabels(rows, x, y, { l: PL + 2, r: W - PR - 2, t: 2, b: H - PB - 2 }, busySpots(crash, lines.map((l) => y(l[0])), PL, W - PR).concat(crossAt(c.crosses, rows[0][0], place))) : "";
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
     ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
     ${c.avg2 ? `<polyline points="${path(3)}" fill="none" stroke="var(--text)" stroke-width="1.5" opacity=".75"/>` : ""}
-    <polyline points="${path(1)}" fill="none" stroke="${c.avg2 ? "var(--green)" : "var(--text)"}" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true)}${crossMarks(c.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? rows[0][1])])}
+    <polyline points="${path(1)}" fill="none" stroke="${c.avg2 ? "var(--green)" : "var(--text)"}" stroke-width="1.6" stroke-linejoin="round"/>${crash}${names}${crossMarks(c.crosses, rows[0][0], place)}
     <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 9}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;

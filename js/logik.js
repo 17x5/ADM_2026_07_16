@@ -623,9 +623,9 @@ function actionContext(model) {
   const basis = d.level === "none" ? null : d.title === "Bärenmarkt-Gefahr" ? "Krise"
     : fund === "wackelt" || wirt === "schwächelt" ? "angespannt" : "solide";
   const mood = (d.parts || []).find((p) => p.q === LAGE_Q.boerse)?.word || null;
-  const pb = b?.ticker === "VWRA.SW" ? b.percentB : null;
+  const pb = b?.ticker === "VWRA.SW" ? b.percentB : null, w = model.raw.weekcheck;
   return { basis, mood, er: model.erLevel, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand),
-    etf: model.raw.etfs?.world || null };
+    etf: model.raw.etfs?.world || null, weekRed: w?.score === 0 && Boolean(w.date) && daysBetween(w.date, zurichToday()) <= 10 };
 }
 // Begründung in einem Satz, passend zur Entscheidung
 function actionReason(p, ctx) {
@@ -640,7 +640,9 @@ function actionReason(p, ctx) {
     : d.silent ? `${now}. Stufe ${pc(d.stage)} nicht gekauft, sie bleibt offen. ${next}`
     : d.bought ? `${now}. Bis Stufe ${pc(d.bought)} gekauft. ${next}`
     : `Keine Zusatztranche: ${now}. ${next}`;
-  return `${plan} ${extra}`;
+  // Test seit Juli 2008 (01.01.2027): Zusatztranchen bei Rot aufzuschieben war im Schnitt teurer (S&P 500 1.4 %, VT in CHF 0.5 %)
+  const red = p.extra && ctx.weekRed ? " Wochencheck rot: trotzdem kaufen, Warten war bisher nicht günstiger." : "";
+  return `${plan} ${extra}${red}`;
 }
 
 function buyReason(a) {
