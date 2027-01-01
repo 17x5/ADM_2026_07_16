@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:43+00:00",
+  "updated": "2027-01-01T16:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 48945.33,
+      "value": 49023.85,
       "prev": 49323.19,
-      "changePct": -0.77,
+      "changePct": -0.61,
       "date": "2027-01-01",
-      "pct7d": -1.83,
-      "pct30d": -16.86
+      "pct7d": -1.67,
+      "pct30d": -16.72
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48945.33,
-      "sma20": 47409.18,
-      "diffPct": 3.24,
+      "price": 49023.85,
+      "sma20": 47413.11,
+      "diffPct": 3.4,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          48945.0,
-          47409.0
+          49024.0,
+          47413.0
         ]
       ]
     }
@@ -15923,13 +15923,6 @@
       "source": "Yahoo Finance",
       "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaWRvTEZqaTBodjBmSnFaSHl4WVNoOHcyb0NNTjFSMFRfVnlhZGYzb1ZnenFNb1RFaURheGRjbkpzMVJDUjJYX1RYUTFaU1VOajQ3Z2tleW1UMzRGbFRSdXk2eUJ6SHRoalFSalhrdFNDOEx2aERVR19tcF8wbXlRZmVRUnloWE1CcEF3RE81NDkteFM4Z1E?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "30.12. 16:54",
-      "source": "Yahoo Finance Singapore",
-      "title": "Stocks fall as Fed minutes show support for hike",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdzBPRXhOS3pUTHRiSlgzNG9NUG5mVndvbGpOd1BVY2Vscnp4M3BRZlRKSDBicEpwZk41ektnRmx1RGlHcW5HMjlLRFg4TklsZ2ZaU1lkRTR4aXJNZXoxZXlESWUxdTVKRG5XbFZfS3RFT216MUE2UlZHWGZPSTMzRDJ0bw?oc=5"
     },
     {
       "topic": "kredit",
