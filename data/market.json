@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T20:35+00:00",
+  "updated": "2027-01-01T21:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 48864.55,
+      "value": 48703.45,
       "prev": 49323.19,
-      "changePct": -0.93,
+      "changePct": -1.26,
       "date": "2027-01-01",
-      "pct7d": -1.99,
-      "pct30d": -16.99
+      "pct7d": -2.31,
+      "pct30d": -17.27
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 48864.55,
-      "sma20": 47405.14,
-      "diffPct": 3.08,
+      "price": 48709.06,
+      "sma20": 47397.37,
+      "diffPct": 2.77,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          48865.0,
-          47405.0
+          48709.0,
+          47397.0
         ]
       ]
     }
@@ -15902,13 +15902,6 @@
       "source": "Barron's",
       "title": "These 2 S&P 500 Stocks Battled It Out for the 2026 Booby Prize. FICO Won.",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWTdSQy1FM2NaOVNEbnh5QXhmVnJhQ0U0Sm5aQlVMOS1vMEN0al9vRTFmNXl5d2hadjhXRThnWVBjc3o1NTV2bUNhT0JxSmw3WDZ3RjBtSjBnUjdNUzhMQm5MbElwVVhDb2UtTXpSOVlqUVg2UktkQnc5SjQxUGR5cWxWM3BGZWt6TFE?oc=5"
-    },
-    {
-      "topic": "breite",
-      "published": "30.12. 02:33",
-      "source": "MarketWatch",
-      "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdqWVZ1Z3dsaVZpREhZRDZWc1dJRjIyYWQyZ3FfZDQ0blA4TFdfM2dBWFZuTTNlNGlTZ1VLS3czQ1BQV2RDUkZEWkZKVWZieVFKcUtuVzV1RmJIQ0F5ZV9wbXNKdmdPSXZBNDJSWWppeXpKdUp4ZXk3SXlTNEZ1aVBlQ3R1OGtkNktHZW1xa3F6bzRRRkFMUXhSaFFRbFB3TnFwQ0hBQjRwMl80MkNoM3ltRko1cDl2TGc?oc=5"
     },
     {
       "topic": "zinsen",
