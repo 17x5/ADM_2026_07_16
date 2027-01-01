@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T21:35+00:00",
+  "updated": "2027-01-01T22:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 47994.86,
+      "value": 47733.4,
       "prev": 49323.19,
-      "changePct": -2.69,
+      "changePct": -3.22,
       "date": "2027-01-01",
-      "pct7d": -3.73,
-      "pct30d": -18.47
+      "pct7d": -4.26,
+      "pct30d": -18.91
     },
     "goldOil": {
       "avg1y": 53.3
@@ -6266,9 +6266,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47994.86,
-      "sma20": 47361.66,
-      "diffPct": 1.34,
+      "price": 47733.4,
+      "sma20": 47348.58,
+      "diffPct": 0.81,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -8097,8 +8097,8 @@
         ],
         [
           "2027-01-01",
-          47995.0,
-          47362.0
+          47733.0,
+          47349.0
         ]
       ]
     }
@@ -18864,6 +18864,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "01.01. 13:16",
+      "source": "Yahoo Finance UK",
+      "title": "Micron Technology, Inc. (MU) stock price, news, quote and history",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VU1ZudlZhZ29kQUxYcFdCdU1LaEgza1V3eUh4aVFaU3l0cEpqd2I1eTNqN3lCVWlNTHZNM2JXRGVhWmpEVEdxTHRfU3ZZWlU?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "01.01. 01:46",
       "source": "Reuters",
       "title": "US stocks stumble to end 2026, down for fourth straight day",
@@ -18878,31 +18885,17 @@
     },
     {
       "topic": "aktien",
+      "published": "31.12. 23:53",
+      "source": "Yahoo Finance",
+      "title": "Your S&P 500 Index Fund Doesn't Own SpaceX or Anthropic. Here's My Estimate of the Cost So Far on Every $10,000.",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUGhJRXJra2Q3bzJpSlRsaVFBcjRzVkM5V1RKemJSSkJmRWJGcE5wT192ampxSzZKekNIVWk3UlNnMGRTcG9FYzdfR1FVblgxTlBJSWg3OG91SEtYNkhDZ192N3NLb29ZTXNBc05XVUNkTXhMcjBRNXVmSlVHOEw1bkI0alVTMjUxblFCU2RIemtoZw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "31.12. 23:30",
       "source": "CNN",
       "title": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FY3RIZHFpVTdUUW90TDVfMVNRV1hCSWRUMU5LdEhqSl8yNzB1N1hQQzBZY1hYLXAyeU9NQ3pDbm94MWFoaFMwSmhuS2l3X2FZa2hxWWhUV2M5U2duQUZ3TXdDeGRDem80YXRGektB?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "31.12. 22:57",
-      "source": "Yahoo Finance",
-      "title": "These Were the Hottest S&P 500 Stocks of 2026",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUFg1SmlLWGEtbGtMcl9wQ2d3OG53em1Ob3NYajNPVlp3bE5rLUtaTGp0RXZrMjc3VFpwMHZ6Tk1WQzM4TzdILU9mTjFlcVdoWUN2WmQ4LTdwVHRkbmtaSV9vRkhqVzdmWjl6a09wM0dXaWZ1WThXdVZrUHJnSGcyWThMNngybWNaeC1NcUk1SEI2bVVi?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "31.12. 22:49",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today, Dec. 31: Dow, S&P 500, and Nasdaq Tumble as Oil Surges and Copper Tariffs Shake Wall Street on 2026's Final Trading Day",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOS3c4Wm9QVTBGUzBsdVNEN3NxQWE5YTV4cjVlclZSeXVVX2ZuR3Vjb1NWWlBabHp0eUM3NDZMekxTaTVCV2NrRGZsNjdvSFo1Nk4xVnN4Y2lTOGkxYzRxNHppcTllUjZHc1FTWFBwR0IxemM4azNJNlhxRTdYSklkMV9ZRTI2Y0VqeHJDTW9UWHdwWHZX?oc=5"
-    },
-    {
-      "topic": "breite",
-      "published": "30.12. 02:33",
-      "source": "MarketWatch",
-      "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdqWVZ1Z3dsaVZpREhZRDZWc1dJRjIyYWQyZ3FfZDQ0blA4TFdfM2dBWFZuTTNlNGlTZ1VLS3czQ1BQV2RDUkZEWkZKVWZieVFKcUtuVzV1RmJIQ0F5ZV9wbXNKdmdPSXZBNDJSWWppeXpKdUp4ZXk3SXlTNEZ1aVBlQ3R1OGtkNktHZW1xa3F6bzRRRkFMUXhSaFFRbFB3TnFwQ0hBQjRwMl80MkNoM3ltRko1cDl2TGc?oc=5"
     },
     {
       "topic": "zinsen",
