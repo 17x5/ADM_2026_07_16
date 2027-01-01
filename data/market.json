@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T12:05+00:00",
+  "updated": "2027-01-01T12:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 49447.01,
+      "value": 49381.27,
       "prev": 49323.19,
-      "changePct": 0.25,
+      "changePct": 0.12,
       "date": "2027-01-01",
-      "pct7d": -0.82,
-      "pct30d": -16.0
+      "pct7d": -0.95,
+      "pct30d": -16.12
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49447.02,
-      "sma20": 47434.26,
-      "diffPct": 4.24,
+      "price": 49381.27,
+      "sma20": 47430.98,
+      "diffPct": 4.11,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          49447.0,
-          47434.0
+          49381.0,
+          47431.0
         ]
       ]
     }
@@ -15870,17 +15870,17 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "01.01. 10:28",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_QUOTE",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "01.01. 00:47",
       "source": "Reuters",
       "title": "S&P 500 advances for 2026 despite losses in final four months",
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3ZyTDhjSXQ3UmVoR01JcjA0SXBLdVNrd0FrSWtTQUpCUU1qWHpBV05vT1ZpZlpjQUM3aDNkYUdfVUl2Q0lOcldSVU5PLXdHeVpWVFA5NWh6bWUtQl9mUUxwUGJKN1R5eE5DbUQ3M1A1NE4wa0ctQTNDcjRWUUxYX1dOTEV6Ml92TUUxaWdXb2lGN2ZXSHpiYS1rUDVudzQ?oc=5"
+    },
+    {
+      "topic": "aktien",
+      "published": "31.12. 23:36",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lQ0FHQUVPQTd3ZEV5R1pXZVZqWl9PNEdMX2ZYenh1MUJNNjVVZmQySFBUZE1SQ2dLVldubVlKWHRQRWRCTER1Mk9aRk5ha0VaODFCWjZvb29PUnhtMTZsT0dMMA?oc=5"
     },
     {
       "topic": "aktien",
