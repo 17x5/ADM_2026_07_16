@@ -47,12 +47,15 @@ function rkTest(stocks, etf) {
 const rkDay = (d) => `${Number(d.slice(8))}. ${new Date(d).toLocaleDateString("de-CH", { timeZone: "UTC", month: "long" })}`;
 
 // Läuft der Trend noch? Ein Satz je Aktie, nur aus den Kursen abgeleitet
+const RK_FALL = [5, 20];   // Handelstage: in beiden Zeiträumen im Minus heisst "Fällt", roter Punkt (01.01.2027). Verkauft wird weiterhin nur unter dem 200-Tage-Schnitt
 const RK_NEW = 20, RK_PAUSE = 5;   // Handelstage: so lange gilt der Trend als frisch, ab dann heisst es Pause
 function rkTrend(growth, etf) {
   const days = Object.keys(growth).sort(), v = days.map((d) => growth[d]), n = v.length - 1;
   const avg = (len, i) => i + 1 < len ? null : v.slice(i + 1 - len, i + 1).reduce((a, b) => a + b, 0) / len, a50 = avg(50, n), a200 = avg(200, n);
   if (a50 === null) return { level: "", word: "Noch zu wenig Kurse", text: "" };
   if (a200 !== null && v[n] < a200) return { level: "dn", word: "Trend gebrochen", text: "unter 200-Tage-Schnitt" };
+  const run = RK_FALL.map((k) => Math.round((v[n] / v[n - k] - 1) * 1000) / 10);   // gerundet wie angezeigt, damit nie "−0.0 %" als fallend gilt
+  if (run.every((x) => x < 0)) return { level: "dn", word: "Fällt", text: `${rkNum(run[1])} % in ${RK_FALL[1]} Börsentagen` };
   let i = n;
   const above = v[n] >= a50;
   while (i > 49 && (v[i - 1] >= avg(50, i - 1)) === above) i--;
@@ -292,7 +295,7 @@ function rkTestHtml(model) {
     <p class="rk__legend num">${quad ? "<span>← hinter dem ETF</span><span>vor dem ETF →</span>" : [lines[1], lines[0], ...lines.slice(2)].map((l) => `<span><i style="background:${l.color}"></i>${l.name} ${last(l.rows)}</span>`).join("")}</p></div>
     ${quad ? "" : `<div class="rk__list num">${rkSorted(t, rkData.stocks, rkData.etf).map((s) => `<button type="button" data-rk-stock="${s.key}" aria-pressed="${s.key === rkUi.stock}"><i data-dir="${trend(s).level}"></i><b>${esc(s.name)}</b><em data-dir="${s.score > 0 ? "up" : s.score < 0 ? "dn" : ""}">${s.sold ? "verkauft" : rkNum(s.score)}</em></button>`).join("")}</div>`}
     <div class="rk__now">${pick ? `<p><strong data-dir="${now.level}">${now.word}</strong>${now.text ? `, ${now.text}` : ""}</p>${news ? `<a href="${esc(news.link)}" target="_blank" rel="noopener" lang="en">${Number(news.datum.slice(8))}.${Number(news.datum.slice(5, 7))}. ${esc(news.titel)}</a>` : ""}`
-      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt gelb: macht Pause. Antippen: letzte 4 Wochen.</p>" : "<p>Punkte: Lauf über 5 Tage, Ausschläge kosten Punkte.</p><p>Aktie antippen, dann ihre Linie: letzte 4 Wochen.</p>"}</div></section>`;
+      : quad ? "<p>Höhe: Lauf zum ETF, letzte 5 Börsentage.</p><p>Punkt gelb: Pause, rot: fällt. Antippen: letzte 4 Wochen.</p>" : "<p>Punkte: Lauf über 5 Tage, Ausschläge kosten Punkte.</p><p>Aktie antippen, dann ihre Linie: letzte 4 Wochen.</p>"}</div></section>`;
 }
 
 function raketenPage(model, fitted) {

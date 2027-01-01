@@ -465,7 +465,7 @@ test("Ruhige Aktien: Namen im Quadranten überdecken sich nie", () => { const N 
   return bad || gone > 45 ? `${bad} überdeckt, ${gone} von 1500 weggelassen` : ""; });
 test("Kursraketen: Trend-Sätze", () => { const days = Array.from({ length: 240 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)), G = (f) => Object.fromEntries(days.map((d, i) => [d, f(i)])), E = G(() => 1);
   const T = (f) => { const t = RK.rkTrend(G(f), E); return `${t.level} ${t.text.split(" ").slice(0, 3).join(" ")}`; }, up = (i) => 100 + i;
-  return expect([T(up), T((i) => i > 230 ? 320 : up(i)), T((i) => i > 237 ? 290 : up(i)), T((i) => i > 237 ? 150 : up(i)), T((i) => i > 200 && i < 230 ? 250 : up(i)), RK.rkTrend(Object.fromEntries(Object.entries(G(up)).slice(0, 30)), E).word].join("|"),
+  return expect([T(up), T((i) => i > 230 ? 320 : up(i)), T((i) => i > 225 ? 280 + i - 225 : up(i)), T((i) => i > 237 ? 150 : up(i)), T((i) => i > 200 && i < 230 ? 250 : up(i)), RK.rkTrend(Object.fromEntries(Object.entries(G(up)).slice(0, 30)), E).word].join("|"),
     "up höchster Kurs seit|warn 3.0 % unter|warn unter 50-Tage-Schnitt seit|dn unter 200-Tage-Schnitt|up aber erst seit|Noch zu wenig Kurse"); });
 test("Kursraketen: heute und der angetippte Tag sind umrandet", () => ["data-today", "data-pick"].filter((k) => !new RegExp(`\\.rk__week i\\[${k}\\] \\{ outline`).test(html) || !read("js/raketen.js").includes(k)).join());
 test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(model\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
@@ -498,6 +498,10 @@ test("Reserve: später doch gekauft", () => { const c = ans(6, L(10), false), t 
 test("Reserve: Texte", () => { const t = (x, n) => { const p = dip(x, L(n)); return `${p.title}|${C.actionReason(p, p.ctx)}`; };
   return expect([/^RESERVE HALTEN\|.*Reserve gesperrt: .*Die letzten 3 Tranchen erst ab −20 %.*Nächste Stufe: 160(\.00)? CHF \(−20 %, 1 Tranche\)/.test(t(6, 3)), /ZUKAUFEN\|.*Reserve: .*1 Tranche frei\. Nächste Stufe: 140/.test(t(21, 3)), /^INVESTIERT\|.*nur noch halten\.$/.test(t(21, 0)), /Die letzte Tranche erst/.test(t(6, 1))].join(), "true,true,true,true"); });
 test("Reserve: Tranchen-Zeile auf der ETF-Seite", () => expect([eRow(dip(6, L(3)), D), eRow(dip(21, L(3)), D), eRow(dip(6, L(0)), D)].join(" # "), "false|Heute: nichts tun|Reserve: 3 Tranchen|1 extra bei 160.00 # true|Extra kaufen: 1 Tranche|Reserve, ETF −21.0 %|eintragen › # false|Heute: nichts tun|alles investiert|halten"));
+
+test("Kursraketen: rot nur, wenn 5 und 20 Börsentage im Minus sind", () => { const G = (f) => Object.fromEntries(Array.from({ length: 240 }, (_, i) => [new Date(Date.UTC(2026, 0, 1) + i * 864e5).toISOString().slice(0, 10), f(i)])), E = G(() => 1), up = (i) => 100 + i;
+  const T = (f) => { const t = RK.rkTrend(G(f), E); return `${t.level} ${t.word}`; };
+  return expect([T((i) => i > 237 ? 290 : up(i)), RK.rkTrend(G((i) => i > 237 ? 290 : up(i)), E).text, T((i) => i > 236 ? up(i) - 8 : up(i)).startsWith("dn"), T((i) => i > 222 ? 290 + i / 10 : up(i)).startsWith("dn"), T((i) => i > 200 ? 300 - (i - 200) * 0.0001 : up(i)).slice(0, 2) === "dn"].join("|"), "dn Fällt|−9.1 % in 20 Börsentagen|false|false|false"); });
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);
