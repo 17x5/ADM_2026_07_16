@@ -20,7 +20,7 @@ const CONFIG = {
 
 // Kaufplan: Kauftag ist der 24., sonst der nächste Börsentag der SIX (30.12.2026, vorher der 5.: vor dem Monatswechsel ist es meist etwas günstiger).
 // Die Tranche eines Monats wird am 24. des Vormonats gekauft. Einmalige Ausnahme: Tranche Januar 2027 am 5. Januar.
-const BUY = { day: 24, firstMonth: "2027-01", firstDay: "2027-01-05", countdownDays: 3, stepPct: 5, stepMax: 4, maxDataAgeDays: 5 };
+const BUY = { day: 24, firstMonth: "2027-01", firstDay: "2027-01-05", countdownDays: 3, stepPct: 5, stepMax: 4, reserve: 3, reserveFrom: 20, reserveStep: 10, maxDataAgeDays: 5 };
 
 // Gemini-Tasten: off = Stop, nie automatisch, once = einmal abfragen und danach aus, on = bei jeden neuen Marktdaten
 const AI_MODES = ["off", "once", "on"];
@@ -545,32 +545,48 @@ const MARKET_PHASES = {
 // ack.steps = { high: Datum des Hochs, bought: gekaufte Stufen, skip: Stufe mit "Nicht gekauft", skipDate }
 // "Nicht gekauft" macht still, bis der Kurs tiefer fällt oder über die Stufe steigt und sie erneut erreicht.
 const stepOf = (price, high) => Math.max(0, Math.floor((1 - price / high) * 100 / BUY.stepPct + 1e-9));
-const stepTranches = (from, to) => { let n = 0; for (let k = from + 1; k <= to; k++) n += Math.min(k, BUY.stepMax); return n; };   // Summe der Stufen nach "from" bis "to"
-function dipState(etf, steps, today) {
+// Reserve (01.01.2027): Sind nur noch 3 Tranchen übrig, ruht der Monatsplan. Diese 3 gibt es einzeln, je 10 % Rückgang eine, frühestens ab −20 %.
+// left = übrige Tranchen (ack.left, nur auf dem Gerät gespeichert), null = nicht eingetragen, dann gelten nur die normalen Stufen
+// Ergebnis: Summe der Stufen nach "from" bis "to", res = davon aus der Reserve
+function stepTranches(from, to, left = null) {
+  let free = left === null ? Infinity : Math.max(0, left - BUY.reserve), locked = left === null ? 0 : Math.min(left, BUY.reserve), n = 0, res = 0;
+  for (let k = from + 1; k <= to; k++) {
+    const drop = k * BUY.stepPct, x = Math.min(k, BUY.stepMax, free);
+    free -= x; n += x;
+    if (!x && locked && drop >= BUY.reserveFrom && drop % BUY.reserveStep === 0) { locked--; n++; res++; }
+  }
+  return { n, res };
+}
+const ackLeft = (ack) => Number.isInteger(ack?.left) && ack.left >= 0 ? ack.left : null;
+function dipState(etf, steps, today, left = null) {
   if (!etf || etf.stale || !(etf.price > 0) || !(etf.high > 0) || !etf.date || daysBetween(etf.date, today) > BUY.maxDataAgeDays) return null;
   const mine = steps?.high === etf.highDate ? steps : null;
   const stage = stepOf(etf.price, etf.high), bought = mine?.bought || 0;
   let skip = mine?.skip || 0;
   if (skip) skip = Math.min(skip, stage, ...(etf.chart || []).filter((x) => x[0] > mine.skipDate && x[1] > 0).map((x) => stepOf(x[1], etf.high)));
-  const next = Math.max(stage, bought) + 1;
-  return { stage, bought, skip, open: stage > bought && stage > skip ? stepTranches(bought, stage) : 0, silent: stage > bought && stage <= skip,
-    dropPct: Math.max(0, (1 - etf.price / etf.high) * 100), next, nextPrice: etf.high * (1 - next * BUY.stepPct / 100), nextCount: stepTranches(next - 1, next), highDate: etf.highDate };
+  const sum = stepTranches(bought, stage, left), rest = left === null ? null : left - sum.n;
+  let next = Math.max(stage, bought) + 1;
+  while (next < 20 && !stepTranches(next - 1, next, rest).n) next++;      // Stufen ohne Kauf überspringen (Reserve gesperrt)
+  if (next >= 20) next = null;
+  return { stage, bought, skip, count: sum.n, res: sum.res, open: stage > skip ? sum.n : 0, silent: sum.n > 0 && stage <= skip,
+    dropPct: Math.max(0, (1 - etf.price / etf.high) * 100), next, nextPrice: next && etf.high * (1 - next * BUY.stepPct / 100), nextCount: next ? stepTranches(next - 1, next, rest).n : 0, highDate: etf.highDate };
 }
 
 // a = market.json "action", ack = { month, steps, undo } (quittiert), today = "JJJJ-MM-TT", ctx.etf = VWRA aus market.json
 function buyPlan(a, ack, today, ctx = {}) {
   let latest = shiftMonth(today.slice(0, 7), 1);                                   // Tranche des letzten erreichten Kauftags
   while (buyDay(latest) > today) latest = shiftMonth(latest, -1);
-  const due = latest >= BUY.firstMonth && (ack?.month || "") < latest;
+  const left = ackLeft(ack), locked = left !== null && left <= BUY.reserve;          // nur noch Reserve: keine Monatstranche mehr
+  const due = !locked && latest >= BUY.firstMonth && (ack?.month || "") < latest;
   const upcoming = shiftMonth(latest, 1) < BUY.firstMonth ? BUY.firstMonth : shiftMonth(latest, 1);
   const next = buyDay(upcoming), inDays = daysBetween(today, next);
   const valid = Boolean(a && a.phase in MARKET_PHASES && a.date && daysBetween(a.date, today) <= BUY.maxDataAgeDays);
-  const base = { due, dueMonth: latest, next, inDays, phase: valid ? a.phase : null, ctx };
+  const base = { due, left, locked, dueMonth: latest, next, inDays, phase: valid ? a.phase : null, ctx };
   if (!valid) return { ...base, kind: "none", title: "KEINE DATEN", amount: "", words: null, pulse: false };
 
   // Pyramide (15.12.2026): Fundament → Stimmung → Kurs. Seit 22.12.2026 setzt die Monatstranche nie aus.
   // 22.12.2026: Monatstranche läuft immer, auch in der Krise (buy the dip, kein Market-Timing). Begriffe solide · angespannt · Krise.
-  const dip = dipState(ctx.etf, ack?.steps, today), extra = dip?.open || 0;   // Anzahl Zusatztranchen
+  const dip = dipState(ctx.etf, ack?.steps, today, left === null ? null : left - (due ? 1 : 0)), extra = dip?.open || 0;   // Anzahl Zusatztranchen
   const hold = false;                // HALTEN gibt es nicht mehr (22.12.2026)
   const crisis = ctx.basis === "Krise";
   const count = (due && !hold ? 1 : 0) + extra, tr = (n) => `${n} ${n === 1 ? "Tranche" : "Tranchen"}`;
@@ -580,11 +596,11 @@ function buyPlan(a, ack, today, ctx = {}) {
     kind: crisis && !due && !extra ? "hold" : "buy",   // Krise ohne Kauf heute: gelber Rahmen
     // 15.12.2026: Handlung immer mit Zeitpunkt. Ohne fälligen Kauf kein "KAUFEN", sondern die Lage + "Heute: nichts tun"
     title: hold ? "HALTEN" : extra ? (isTradingDay(today) ? "HEUTE ZUKAUFEN" : "ZUKAUFEN") : due ? `${when} KAUFEN`
-      : ctx.basis === "solide" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
+      : left === 0 ? "INVESTIERT" : locked ? "RESERVE HALTEN" : ctx.basis === "solide" ? "KAUFLAGE GUT" : "PLAN LÄUFT",
     amount: hold ? "0 Tranchen" : extra ? (due ? tr(count) : `${tr(extra)} extra`) : due ? "1 Tranche" : "Heute: nichts tun",
     // Meldung im Logo: [Zeile gross, Zeile klein]
     words: extra ? ["ZUKAUFEN", due ? tr(count) : `${tr(extra)} extra`] : due ? [`${when} ${hold ? "HALTEN" : "KAUFEN"}`, "1 Tranche"]
-      : inDays <= BUY.countdownDays ? ["NÄCHSTER KAUF", inDays === 1 ? "in 1 Tag" : `in ${inDays} Tagen`] : null,
+      : !locked && inDays <= BUY.countdownDays ? ["NÄCHSTER KAUF", inDays === 1 ? "in 1 Tag" : `in ${inDays} Tagen`] : null,
     wordKind: due && hold ? "hold" : "buy",
     pulse: due || Boolean(extra),
   };
@@ -593,18 +609,20 @@ function buyPlan(a, ack, today, ctx = {}) {
 // Quittung. "Gekauft" und "Nicht gekauft" gelten für alles, was gerade offen ist (Monats- und Zusatztranche).
 // Danach bleibt am selben Tag der andere Knopf sichtbar, falls man sich vertippt hat.
 function buyAnswer(p, ack, bought, today) {
-  const { undo, ...prev } = ack || {};
+  const { undo, ...prev } = ack || {}, n = (p.due ? 1 : 0) + (p.extra || 0);
+  const pay = (x) => p.left === null || p.left === undefined ? {} : { left: Math.max(0, p.left - x) };   // gekaufte Tranchen abziehen
   if (p.due || p.extra) {
     const next = { ...prev };
     if (p.due) next.month = p.dueMonth;
     if (p.extra) next.steps = bought ? { high: p.dip.highDate, bought: p.dip.stage, skip: 0 }
       : { high: p.dip.highDate, bought: p.dip.bought, skip: p.dip.stage, skipDate: today };
-    return { ...next, undo: { date: today, bought, prev, stage: p.extra ? p.dip.stage : 0, high: p.dip?.highDate } };
+    if (bought) Object.assign(next, pay(n));
+    return { ...next, undo: { date: today, bought, n, prev, stage: p.extra ? p.dip.stage : 0, high: p.dip?.highDate } };
   }
   if (!bought) return undo?.date === today && undo.bought ? undo.prev : ack;          // doch nicht gekauft: Meldung kommt wieder
   if (undo?.date === today && !undo.bought)                                           // doch gekauft
-    return { ...prev, ...(undo.stage ? { steps: { high: undo.high, bought: undo.stage, skip: 0 } } : {}), undo: { ...undo, bought: true } };
-  if (p.dip?.silent) return { ...prev, steps: { high: p.dip.highDate, bought: p.dip.stage, skip: 0 }, undo: { date: today, bought: true, prev, stage: p.dip.stage, high: p.dip.highDate } };
+    return { ...prev, ...(undo.stage ? { steps: { high: undo.high, bought: undo.stage, skip: 0 } } : {}), ...pay(undo.n || 0), undo: { ...undo, bought: true } };
+  if (p.dip?.silent) return { ...prev, ...pay(p.dip.count), steps: { high: p.dip.highDate, bought: p.dip.stage, skip: 0 }, undo: { date: today, bought: true, prev, stage: p.dip.stage, high: p.dip.highDate } };
   return ack;
 }
 // Welche Knöpfe sind sichtbar?
@@ -630,13 +648,17 @@ function actionContext(model) {
 // Begründung in einem Satz, passend zur Entscheidung
 function actionReason(p, ctx) {
   if (!p.phase) return "Die Börsendaten fehlen oder sind veraltet. Heute nicht nach dem Cockpit richten.";
-  const plan = ctx.basis === "Krise" ? "Fundament: Krise – Gefahr eines Bärenmarkts, die Kurse können weiter fallen. Monatstranche trotzdem kaufen. Nicht verkaufen."
+  const plan = p.locked && ctx.basis === "Krise" ? "Fundament: Krise – Gefahr eines Bärenmarkts, die Kurse können weiter fallen. Nicht verkaufen."
+    : ctx.basis === "Krise" ? "Fundament: Krise – Gefahr eines Bärenmarkts, die Kurse können weiter fallen. Monatstranche trotzdem kaufen. Nicht verkaufen."
     : ctx.basis === "solide" ? "Das Fundament hält, der Plan läuft." : "Das Fundament ist angespannt: Der Plan läuft weiter.";
   const d = p.dip, pc = (k) => `−${k * BUY.stepPct} %`;
   if (!d) return `${plan} Der ETF-Kurs fehlt oder ist veraltet: Zusatztranchen nicht geprüft.`;
-  const next = `Nächste Stufe: ${fmt(Math.floor(d.nextPrice * 100 + 1e-6) / 100)} CHF (${pc(d.next)}, ${d.nextCount} ${d.nextCount === 1 ? "Tranche" : "Tranchen"}).`;
+  const next = !d.next ? "Keine weitere Stufe offen." : `Nächste Stufe: ${fmt(Math.floor(d.nextPrice * 100 + 1e-6) / 100)} CHF (${pc(d.next)}, ${d.nextCount} ${d.nextCount === 1 ? "Tranche" : "Tranchen"}).`;
   const now = `ETF ${fmt(d.dropPct, 1)} % unter dem Hoch`;
-  const extra = p.extra ? `Zusatztranche: ${now}, ${d.stage === d.bought + 1 ? `Stufe ${pc(d.stage)}` : `Stufen ${pc(d.bought + 1)} bis ${pc(d.stage)}`} offen. ${next}`
+  const extra = p.left === 0 ? `${now}. Alle Tranchen sind gekauft, jetzt nur noch halten.`
+    : p.extra && d.res === p.extra ? `Reserve: ${now}, ${p.extra} ${p.extra === 1 ? "Tranche" : "Tranchen"} frei. ${next}`
+    : p.locked && !d.silent ? `Reserve gesperrt: ${now}. Die letzten ${p.left === 1 ? "Tranche" : `${p.left} Tranchen`} erst ab −${BUY.reserveFrom} %, je 10 % Rückgang eine. ${next}`.replace("Die letzten Tranche", "Die letzte Tranche")
+    : p.extra ? `Zusatztranche: ${now}, ${d.stage === d.bought + 1 ? `Stufe ${pc(d.stage)}` : `Stufen ${pc(d.bought + 1)} bis ${pc(d.stage)}`} offen. ${next}`
     : d.silent ? `${now}. Stufe ${pc(d.stage)} nicht gekauft, sie bleibt offen. ${next}`
     : d.bought ? `${now}. Bis Stufe ${pc(d.bought)} gekauft. ${next}`
     : `Keine Zusatztranche: ${now}. ${next}`;

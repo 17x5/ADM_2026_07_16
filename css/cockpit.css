@@ -284,6 +284,9 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .buy__bar[data-kind="buy"]  { background: var(--green); }
 .buy__bar[data-kind="hold"] { background: var(--yellow); }
 .buy__bar b { font-size: 15px; }
+.buy__left small { display: block; font-size: 12px; color: var(--muted); }
+.buy__left input { width: 62px; min-height: 40px; background: var(--card-inset); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-align: center; }
+.kv.buy__left > :last-child { color: var(--text); }
 /* 15.12.2026: gefüllt = heute handeln, nur Rahmen = Lage, aber nichts zu tun */
 .buy__bar[data-now="false"] { background: transparent; border: 2px solid var(--neutral); color: var(--text); padding: 4px 10px; }
 .buy__bar[data-now="false"][data-kind="buy"]  { border-color: var(--green); }

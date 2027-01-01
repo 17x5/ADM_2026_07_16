@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <!-- VERSION: scripts/release.py setzt sie hier und bei allen Dateien (?v=), damit nie alte und neue Teile gemischt werden -->
-<script>const APP_VERSION = "2026-12-30 | 16:30";
+<script>const APP_VERSION = "2027-01-01 | 23:04";
 // Fehlt ein Teil (schlechtes Netz), sagt die Seite es, statt leer zu bleiben
 function ladeFehler() {
   if (document.getElementById("ladeFehler")) return;
@@ -322,13 +322,13 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .sheet__box { position: fixed; box-sizing: border-box; background: var(--card); border: 1px solid var(--frame); border-radius: 16px;
   padding: 8px 14px 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overscroll-behavior: contain; }   /* liegt genau über der Kachel, Lage und Masse setzt showSheet (29.12.2026) */
 .sheet__box { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
-.sheet__head .pranges { gap: 4px; margin-right: 0; } .sheet__head .pranges button { min-width: 36px; padding: 2px 5px; } .sheet__head > span { white-space: nowrap; }
+.sheet__head .pranges { gap: 4px; margin-right: 0; } .sheet__head .pranges button { min-width: 32px; padding: 2px 4px; } .sheet__head > span { white-space: nowrap; }
 .sheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
 /* Schmales Handy: Titel und ✕ oben, Zeitraum-Knöpfe in eigener Zeile, damit nichts breiter als das Fenster ist (24.12.2026) */
-@media (max-width: 380px) {
+@media (max-width: 410px) {
   .sheet__head { flex-wrap: wrap; row-gap: 4px; }
   .sheet__head > span { flex: 1; min-width: 0; white-space: normal; }
-  .sheet__head .pranges { order: 3; flex: 0 0 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sheet__head .pranges { order: 3; flex: 0 0 100%; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
 .sheet__close { background: none; border: none; color: var(--muted); font-size: 22px; min-width: 44px; min-height: 44px; margin-right: -10px; }
 .sheet__box > * { flex-shrink: 0; }   /* sonst staucht die Maximalhöhe die Kurve (18.12.2026) */
@@ -482,6 +482,7 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .rk__list i { flex: none; width: 9px; height: 9px; border-radius: 999px; background: var(--neutral); } .rk__list i[data-dir="up"] { background: var(--green); } .rk__list i[data-dir="warn"] { background: var(--yellow); } .rk__list i[data-dir="back"] { background: var(--accent); } .rk__list i[data-dir="dn"] { background: var(--red); }
 .rk__now { height: 46px; margin-top: 6px; } .rk__now p, .rk__now a { display: block; margin: 0; font-size: 14px; line-height: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rk__now a { font-size: 13px; color: var(--accent); text-decoration: none; }
 .rk__list em[data-dir="up"], .rk__now [data-dir="up"] { color: var(--green-text); } .rk__now [data-dir="warn"] { color: var(--yellow); } .rk__list em[data-dir="dn"], .rk__now [data-dir="dn"] { color: var(--red-text); }
+.legend .legend__x::before { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--c); content: "✕"; color: #fff; font-size: 8px; font-weight: 700; line-height: 12px; text-align: center; }   /* Kreuze in der Legende (01.01.2027) */
 </style></head>
 <body>
 <main class="app">
@@ -507,8 +508,8 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 
   <div class="pull" id="pull" aria-hidden="true"><i>↓</i><span id="pullText"></span></div>
   <div class="book" id="book">
-  <section class="isheet" id="etfSheet" aria-label="Mein ETF"><p class="loading" style="padding:12px">Lade Kurse…</p></section>
-  <div class="front" id="front" hidden>
+  <section class="isheet" id="etfSheet" aria-label="Mein ETF" hidden><p class="loading" style="padding:12px">Lade Kurse…</p></section>
+  <div class="front" id="front">
   <section class="card" id="signalsCard" aria-label="Signale nach Zeithorizont">
     <div class="status-bar" id="overallBar" role="status" data-tab="lage" data-focus="lage">Gesamt: –</div>
     <button type="button" class="weekbar" id="weekBar" data-tab="ind" data-open="weitere" data-focus="Wochencheck" aria-label="Verlauf 26 Wochen, öffnet die Indikatoren"></button>
@@ -566,7 +567,7 @@ const CONFIG = {
   maxAgeHours: 24,                      // älter als das: immer gelb und "veraltet"
   bottomFinderUrl: "https://de.tradingview.com/script/9iof2PC9/",
   tradingViewUrl: "https://www.tradingview.com/chart/NQ4ANQk2/?symbol=SIX%3AVWRA",
-  storage: { phaseRange: "cockpit.phase.range", chartRange: "cockpit.chart.range", style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
+  storage: { style: "analyseStyleLevel", aiMode: "cockpit.gemini.mode", buy: "cockpit.buy", analysis: "cockpit.fazit.v1" },
 };
 
 // Kaufplan: Kauftag ist der 24., sonst der nächste Börsentag der SIX (30.12.2026, vorher der 5.: vor dem Monatswechsel ist es meist etwas günstiger).
@@ -1174,9 +1175,9 @@ function actionContext(model) {
   const basis = d.level === "none" ? null : d.title === "Bärenmarkt-Gefahr" ? "Krise"
     : fund === "wackelt" || wirt === "schwächelt" ? "angespannt" : "solide";
   const mood = (d.parts || []).find((p) => p.q === LAGE_Q.boerse)?.word || null;
-  const pb = b?.ticker === "VWRA.SW" ? b.percentB : null;
+  const pb = b?.ticker === "VWRA.SW" ? b.percentB : null, w = model.raw.weekcheck;
   return { basis, mood, er: model.erLevel, price: !isNum(pb) ? null : pb < 0 ? "günstig" : pb > 1 ? "teuer" : "normal", turn: Boolean(b?.returnedIntoBand),
-    etf: model.raw.etfs?.world || null };
+    etf: model.raw.etfs?.world || null, weekRed: w?.score === 0 && Boolean(w.date) && daysBetween(w.date, zurichToday()) <= 10 };
 }
 // Begründung in einem Satz, passend zur Entscheidung
 function actionReason(p, ctx) {
@@ -1191,7 +1192,9 @@ function actionReason(p, ctx) {
     : d.silent ? `${now}. Stufe ${pc(d.stage)} nicht gekauft, sie bleibt offen. ${next}`
     : d.bought ? `${now}. Bis Stufe ${pc(d.bought)} gekauft. ${next}`
     : `Keine Zusatztranche: ${now}. ${next}`;
-  return `${plan} ${extra}`;
+  // Test seit Juli 2008 (01.01.2027): Zusatztranchen bei Rot aufzuschieben war im Schnitt teurer (S&P 500 1.4 %, VT in CHF 0.5 %)
+  const red = p.extra && ctx.weekRed ? " Wochencheck rot: trotzdem kaufen, Warten war bisher nicht günstiger." : "";
+  return `${plan} ${extra}${red}`;
 }
 
 function buyReason(a) {
@@ -1756,8 +1759,9 @@ const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap
 
 const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
 
-// Marktphase (17.12.2026): Kopfzeile mit Phase und Dauer, Zeitleiste 6 M / 12 M / 3 J (Antippen wechselt), Symbol im aktuellen Block
-const PHASE_RANGES = [["6M", "6 M", 182], ["12M", "1 J", 365], ["3J", "3 J", 1095], ["10J", "10 J", 3653]];
+// Marktphase (17.12.2026): Kopfzeile mit Phase und Dauer, Zeitleiste 1 M / 6 M / 12 M / 3 J (Antippen wechselt), Symbol im aktuellen Block
+const RANGE_START = "6M";   // jeder Chart beginnt mit 6 Monaten
+const PHASE_RANGES = [["1M", "1 M", 31], ["6M", "6 M", 182], ["12M", "1 J", 365], ["3J", "3 J", 1095], ["10J", "10 J", 3653]];
 
 function screenHeight() {   // sichtbare Höhe bei eingeblendeter Adresszeile
   const probe = document.createElement("div");
@@ -1816,7 +1820,7 @@ const CHARTS = {
     const a = m.action || {};
     const crash = isNum(a.high) ? a.high * 0.8 : null;
     const low = Math.min(...(a.chart || []).map((r) => r[1]).filter(isNum));
-    return { title: "S&P 500 · 1 Jahr", rows: a.chart, avg: "200-Tage-Linie", digits: 0,
+    return { title: "S&P 500 · 1 Jahr", rows: a.chart, crosses: m.phase?.crosses, avg: "200-Tage-Linie", avg2: "50-Tage-Linie", digits: 0,
       lines: [[a.high, "var(--red)", "dotted", "Hoch"], [isNum(a.high) ? a.high * 0.95 : null, "var(--muted)", "dashed", "−5 %"]]
         .concat(isNum(crash) && low < a.high * 0.85 ? [[crash, "var(--red)", "dashed", "−20 %"]] : []),
       legend: [["Grenze Hoch −5 %", "var(--muted)", "dashed"]],
@@ -1877,12 +1881,61 @@ function dateX(rows, left, right) {
   return (i) => left + ((t[i] - t0) / dt) * (right - left);
 }
 // c = Eintrag aus CHARTS. rows: [Datum, Wert, Schnitt?]
+// 1 Monat (31.12.2026): rund 20 Handelstage, Beschriftung je Woche ("7.12."). Weniger als MIN_ROWS Werte: kein Chart, kein Knopf
+const MIN_ROWS = 10;
+const isMonth = (rows) => (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5 < 45;
+const weekNo = (iso) => Math.floor((Date.parse(iso) / 864e5 + 3) / 7);   // Woche beginnt am Montag
+const weekTicks = (rows) => rows.map((r, i) => [i, `${Number(r[0].slice(8))}.${Number(r[0].slice(5, 7))}.`]).filter(([i]) => i > 0 && weekNo(rows[i][0]) !== weekNo(rows[i - 1][0]));
+// Goldenes Kreuz und Todeskreuz (01.01.2027): runde Marke mit ✕ am Tag der Kreuzung, grün = golden, rot = Todeskreuz. list: [[Datum, "gold"|"tod"], ...]
+const CROSS = { gold: ["Goldenes Kreuz", "var(--green)"], tod: ["Todeskreuz", "var(--red)"] };
+const crossMarks = (list, from, place, r = 6) => (list || []).filter(([d, k]) => d >= from && CROSS[k]).map(([d, k]) => { const [x, y] = place(d), a = r * 0.42;
+  return `<g class="kreuz" data-kreuz="${k}"><title>${CROSS[k][0]} ${longDate(d)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${CROSS[k][1]}" stroke="var(--card)" stroke-width="1.4"/><path d="M${(x - a).toFixed(1)} ${(y - a).toFixed(1)}l${2 * a} ${2 * a}m0 ${-2 * a}l${-2 * a} ${2 * a}" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></g>`; }).join("");
+// 50- und 200-Tage-Linie (01.01.2027), rows: [Datum, Kurs, 200 Tage, 50 Tage]. Wo sie sich schneiden, sitzt das Kreuz
+const LINE50 = ["50-Tage-Linie", "var(--text)", "solid"], LINE200 = ["200-Tage-Linie", "var(--blue)", "dashed"];
+const avgLines = (rows, px, py, w = 1.5) => [[2, LINE200[1], ` stroke-dasharray="${STROKE.dashed}"`], [3, LINE50[1], ""]].map(([c, col, dash]) => { const a = rows.map((r, i) => isNum(r[c]) ? `${px(i).toFixed(1)},${py(r[c]).toFixed(1)}` : null).filter(Boolean);
+  return a.length > 1 ? `<polyline points="${a.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash}/>` : ""; }).join("");
+// Beschriftung direkt an der Linie (01.01.2027): sucht je Linie die freiste Stelle, weit weg von Kurs, anderer Linie und Marken.
+// box = Zeichenfläche {l, r, t, b}, marks = belegte Punkte [[x, y], ...]. Bleibt weniger als 1 px frei, entfällt die Beschriftung
+function avgLabels(rows, px, py, box, marks = [], fs = 11) {
+  const pts = [1, 2, 3].map((c) => rows.map((r, i) => isNum(r[c]) ? [px(i), py(r[c])] : null).filter(Boolean)), used = [];
+  return [[2, "200 Tage", LINE200[1]], [3, "50 Tage", LINE50[1]]].map(([c, text, col]) => {
+    const w = text.length * fs * 0.56, h = fs, own = pts[c - 1]; let best = null;
+    const gap = (b, [x, y]) => Math.hypot(Math.max(b.l - x, 0, x - b.r), Math.max(b.t - y, 0, y - b.b));
+    for (const [x, y] of own.filter((_, i) => i % Math.max(1, Math.round(own.length / 120)) === 0)) for (const up of [true, false]) {
+      const b = { l: x - w / 2, r: x + w / 2 }, near = own.filter((p) => p[0] >= b.l && p[0] <= b.r).map((p) => p[1]).concat(y);
+      b.t = up ? Math.min(...near) - 4 - h : Math.max(...near) + 4; b.b = b.t + h;
+      if (b.l < box.l || b.r > box.r || b.t < box.t || b.b > box.b) continue;
+      const far = Math.min(...pts.flatMap((p, k) => k === c - 1 ? [] : p).filter((p) => p[0] > b.l - 30 && p[0] < b.r + 30).map((p) => gap(b, p)), ...marks.concat(used).map((p) => gap(b, p) - 9), 30);
+      const score = far - Math.abs(b.t + h / 2 - y) * 0.3;   // nahe an der eigenen Linie bleiben
+      if (far >= 1 && (!best || score > best.score)) best = { score, x, y: b.b - fs * 0.16, b };
+    }
+    if (!best) return "";
+    used.push([best.b.l, best.b.t], [best.b.r, best.b.t], [best.b.l, best.b.b], [best.b.r, best.b.b], [best.x, best.y]);
+    return `<text class="lname" x="${best.x.toFixed(1)}" y="${best.y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}" stroke="var(--card)" stroke-width="3" stroke-opacity=".7" paint-order="stroke">${text}</text>`;
+  }).join("");
+}
+// Belegte Stellen aus fertig gezeichneten Teilen: Texte, Warndreiecke, waagrechte Linien. Für avgLabels
+function busySpots(svg, lines = [], l = 0, r = 0) {
+  const out = lines.flatMap((y) => Array.from({ length: Math.ceil((r - l) / 12) + 1 }, (_, i) => [l + i * 12, y]));
+  for (const [, a, t] of svg.matchAll(/<text([^>]*)>([^<]*)/g)) {
+    const n = (k) => Number(a.match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]), x = n("x"), y = n("y"), fs = n("font-size") || 11;
+    if (!isNum(x) || !isNum(y)) continue;
+    const w = t.length * fs * 0.56, x0 = /anchor="middle"/.test(a) ? x - w / 2 : /anchor="end"/.test(a) ? x - w : x;
+    for (let i = 0; i <= 6; i++) out.push([x0 + w * i / 6, y - fs * 0.35]);
+  }
+  for (const m of svg.matchAll(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)/g)) out.push([Number(m[1]) + 8 * m[3], Number(m[2]) + 8 * m[3]]);
+  return out;
+}
+const crossAt = (list, from, place) => (list || []).filter(([d]) => d >= from).map(([d]) => place(d));
+const avgAt = (rows, d) => rows.reduce((a, r) => r[0] <= d && isNum(r[2]) ? r[2] : a, null);   // 200-Tage-Linie am Tag d
+// x-Position für ein Datum auf einer Kurve, die nach dateX gezeichnet ist (dort kann der genaue Tag fehlen)
+const dayX = (rows, x, d) => { const a = Date.parse(rows[0][0]), b = Date.parse(rows.at(-1)[0]); return x(0) + (Math.min(Date.parse(d), b) - a) / (b - a || 1) * (x(rows.length - 1) - x(0)); };
 function chartSvg(c, grow = 0) {   // grow: zusätzliche Höhe, damit das Fenster ausgefüllt ist
   const rows = (c.rows || []).filter((r) => isNum(r[1]));
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  if (rows.length < MIN_ROWS) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   const W = 360, H = 200 + grow, PL = 4, PR = 48, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
   const lines = (c.lines || []).filter((l) => isNum(l[0]));
-  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(lines.map((l) => l[0])).filter(isNum);
+  const vals = rows.flatMap((r) => r.slice(1, 4)).concat(lines.map((l) => l[0])).filter(isNum);
   const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
   const [lo, hi] = c.range || [Math.min(...vals) - pad, Math.max(...vals) + pad];
   const x = dateX(rows, PL, W - PR);   // nach Datum: ältere Werte sind wöchentlich (22.12.2026)
@@ -1899,15 +1952,19 @@ function chartSvg(c, grow = 0) {   // grow: zusätzliche Höhe, damit das Fenste
   const days = (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5;
   const long = days > 500, decade = days > 2000;   // über 1,5 Jahre: nur Januar; über 5 Jahre: jedes zweite Jahr, nur Jahreszahl
   const MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
-  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)]
+  const tick = ([i, t]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${t}</text>`;
+  const ticks = isMonth(rows) ? weekTicks(rows).filter(([i]) => x(i) < W - PR - 14).map(tick).join("") : rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)]
       && (!decade || Number(d.slice(0, 4)) % 2 === 0) && x(i) < W - PR - 14)
-    .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
-      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`}</text>`).join("");
+    .map(([i, d]) => tick([i, decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`])).join("");
   const last = rows.at(-1);
+  const crash = crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true), place = (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? rows[0][1])];
+  const names = c.avg2 ? avgLabels(rows, x, y, { l: PL + 2, r: W - PR - 2, t: 2, b: H - PB - 2 }, busySpots(crash, lines.map((l) => y(l[0])), PL, W - PR).concat(crossAt(c.crosses, rows[0][0], place))) : "";
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
     ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
-    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true)}
+    ${c.avg2 ? `<polyline points="${path(3)}" fill="none" stroke="var(--text)" stroke-width="1.5" opacity=".75"/>` : ""}
+    <polyline points="${path(1)}" fill="none" stroke="${c.avg2 ? "var(--green)" : "var(--text)"}" stroke-width="1.6" stroke-linejoin="round"/>${crash}${names}${crossMarks(c.crosses, rows[0][0], place)}
     <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 9}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;
@@ -2022,12 +2079,13 @@ function unpackRows(s) {
 function rangeRows(rows, kind, rangeKey, today) {
   const long = longCharts?.[LONG_KEY[kind]] || [], cur = rows || [];
   const all = cur.length ? long.filter((r) => r[0] < cur[0][0]).concat(cur) : long;
-  const span = (PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1])[2];
+  const span = (PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2])[2];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const out = all.filter((r) => r[0] >= from);
   return { rows: out, short: out.length && out[0][0] > addDays(from, 45) ? out[0][0].slice(0, 4) : null, loading: !longCharts && span > 365 };
 }
-const chartRangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
+// month: false bei Wochen- und Monatswerten, dort ergibt 1 M keinen Chart
+const chartRangeButtons = (month) => `<div class="pranges">${PHASE_RANGES.filter(([k]) => month || k !== "1M").map(([k, t]) =>
   `<button type="button" data-action="chart-range" data-range="${k}" aria-pressed="${k === ui.chartRange}">${t}</button>`).join("")}</div>`;
 // Fenster (29.12.2026): liegt überall genau über der Kachel (Element mit data-window), sonst so breit wie die Seite und hoch bis zum Bildschirmrand.
 // html(grow) liefert den Inhalt, der Chart darin wächst oder schrumpft, bis die Höhe stimmt. Passt es trotzdem nicht, scrollt das Fenster.
@@ -2056,18 +2114,19 @@ function openChart(model, kind) {
   const c = CHARTS[kind]?.(model.raw);
   if (!c) return;
   if (!longCharts) loadLongCharts()?.then(() => { if (!$("chartSheet").hidden && $("chartSheet").dataset.kind === kind) openChart(model, kind); });
+  const month = rangeRows(c.rows, kind, "1M", zurichToday()).rows.filter((r) => isNum(r[1])).length >= MIN_ROWS;
   const rr = rangeRows(c.rows, kind, ui.chartRange, zurichToday());
   c.rows = rr.rows;
   c.title = c.title.replace(/ · \d+ (Jahre|Jahr)/, "") + (rr.short ? ` · ab ${rr.short}` : "");
   $("chartSheet").dataset.kind = kind;
-  const legend = [["Verlauf", "var(--text)", "solid"]]
+  const legend = [["Verlauf", c.avg2 ? "var(--green)" : "var(--text)", "solid"]].concat(c.avg2 ? [[c.avg2, "var(--text)", "solid"]] : [])
     .concat(c.avg ? [[c.avg, "var(--blue)", "dashed"]] : [])
     .concat((c.lines || []).filter((l) => l[3] === "Hoch").map(() => ["Hoch", "var(--red)", "dotted"]))
     .concat(c.legend || []);
   showSheet((grow) => `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
     <div class="sheet__head"><span>${esc(c.title)}</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
-    ${chartRangeButtons()}
-    ${rr.loading && c.rows.length < 20 ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c, grow)}
+    ${chartRangeButtons(month)}
+    ${rr.loading && c.rows.length < MIN_ROWS ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c, grow)}
     <div class="legend">${legend.map(([t, col, s]) => `<span style="--c:${col};--s:${s}">${esc(t)}</span>`).join("")}</div>
     <p>${esc(c.text)}</p>
   </div>`);
@@ -2089,7 +2148,7 @@ const ETF_NAME = ["Vanguard FTSE All-World", "IE00BK5BQT80"];
 // Welt-Aktien in CHF, Sept 2003 bis Dez 2026, ohne Dividenden, alle Börsentage der Phase (27.12.2026):
 // [steigt > +5 %, seitwärts, fällt < −5 % nach 3 Monaten], höher nach 12 Monaten in %
 const ETF_ODDS = { aufwaerts: [[33, 53, 14], 69], ruecksetzer: [[30, 54, 16], 63], abwaerts: [[39, 33, 28], 57], erholung: [[35, 49, 16], 80], alle: [[34, 50, 16], 71] };
-const ETF_LAYERS = [["buys", "Käufe"], ["trend", "200-Tage"], ["high", "Hoch"], ["crash", "Crashs"]];   // ein- und ausblendbar (27.12.2026)
+const ETF_LAYERS = [["buys", "Käufe"], ["trend", "50/200 T"], ["high", "Hoch"], ["crash", "Crashs"]];   // ein- und ausblendbar (27.12.2026)
 const ETF_RANGES = [["1 M", 31], ["6 M", 182], ["1 J", 365], ["3 J", 1095], ["10 J", 3653]];
 // Geteilte Punkte für fremde Geräte: nur Datum, Art und Kurs, nie Stück oder Beträge. t: "k" = Kauf, "v" = Verkauf
 let etfShared = [];
@@ -2099,7 +2158,7 @@ function etfPoints(v) {
 function etfLoadShared() {
   return fetch(`data/trades.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : []).then((j) => { etfShared = etfPoints(j); if (model && etfShared.length && !etfUi.form) etfPage(model); }).catch(() => {});
 }
-const etfUi = { show: etfShow(), form: false, edit: null, range: 365, d: "", n: "", p: "", note: "" };
+const etfUi = { show: etfShow(), form: false, edit: null, range: 182, d: "", n: "", p: "", note: "" };
 function etfShow(set) {   // sichtbare Ebenen, in diesem Browser gemerkt
   const all = Object.fromEntries(ETF_LAYERS.map(([k]) => [k, true]));
   try { if (set) localStorage.setItem("etfShow", JSON.stringify(set)); const s = JSON.parse(localStorage.getItem("etfShow")); for (const k in all) if (typeof s?.[k] === "boolean") all[k] = s[k]; } catch { return set || all; }
@@ -2123,7 +2182,7 @@ function etfPhase(m, rows) {   // Trendphase des ETF, Beginn am Wendepunkt (glei
 }
 function etfRows(m) {   // langer Verlauf bis zum Beginn der Tageswerte, danach diese
   const long = longCharts?.world || [], avg = Object.fromEntries(long.map((r) => [r[0], r[2]]));
-  const cur = (m.etfs?.world?.chart || []).map((r) => isNum(r[2]) ? r : [r[0], r[1], avg[r[0]] ?? null]);   // 200-Tage-Linie auch am Anfang
+  const cur = (m.etfs?.world?.chart || []).map((r) => isNum(r[2]) ? r : [r[0], r[1], avg[r[0]] ?? null, r[3]]);   // 200-Tage-Linie auch am Anfang
   return (cur.length ? long.filter((r) => r[0] < cur[0][0]).concat(cur) : long).filter((r) => isNum(r[1]));
 }
 function etfPriceAt(rows, d) {   // Schlusskurs des Tages, sonst der letzte davor (höchstens 7 Tage)
@@ -2180,13 +2239,13 @@ function spread(labels, fixed, gap) {
 const tradeMark = (x, y, sell) => { const c = sell ? "var(--yellow)" : "var(--text)";
   return `<g stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="6" fill="var(--card-inset)"/><path d="M${x - 3} ${y}h6${sell ? "" : `M${x} ${y - 3}v6`}" fill="none"/></g>`; };
 let etfH = 300;   // Höhe des ETF-Charts, passt sich dem Bildschirm an
-function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart, Ebenen nach etfUi.show
+function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH, crosses = model?.raw.etfs?.world?.crosses) {   // ein Chart, Ebenen nach etfUi.show
   const on = etfUi.show, PL = 2, PR = 48, PB = 24, from = rows.length ? addDays(rows.at(-1)[0], -etfUi.range) : "";
   rows = rows.filter((r) => r[0] >= from);
   if (rows.length < 8) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   // Massstab gilt immer für alle Ebenen, auch ausgeblendete: beim Ein- und Ausblenden springt die Kurve nicht (28.12.2026)
   const PT = buys.length && buys[0].d >= rows[0][0] ? 30 : 14;   // oben Platz für das Fähnchen
-  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(avg, high, isNum(high) ? high * 0.9 : null).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
+  const vals = rows.flatMap((r) => r.slice(1, 4)).concat(avg, high, isNum(high) ? high * 0.9 : null).filter(isNum), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * 0.04, lo = lo0 - pad, hi = hi0 + pad;
   if (!on.buys) { avg = null; buys = []; }
   const top = on.high && isNum(high) ? high : null, trend = on.trend && rows.some((r) => isNum(r[2]));
   const t0 = Date.parse(rows[0][0]), t1 = Date.parse(rows.at(-1)[0]), R = W - PR, X = (d) => PL + (Math.min(Date.parse(d), t1) - t0) / (t1 - t0) * (R - PL), Y = (v) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
@@ -2198,7 +2257,7 @@ function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart
   const curve = `<polyline points="${at(rows.map((r) => [X(r[0]), r[1]]))}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
   const tone = twoTone(rows.map((r) => [X(r[0]), r[1], r[2]])).map((s) => { const col = s.up ? "var(--green)" : "var(--red)", up = at(s.pts);
     return `${trend ? `<polygon points="${up} ${at([...s.pts].reverse().map((q) => [q[0], q[2]]))}" fill="${col}" opacity=".2"/>` : ""}<polyline points="${up}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linejoin="round"/>`; }).join("")
-    + (trend ? `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/>` : "");
+    + (trend ? `<polyline points="${at(rows.filter((r) => isNum(r[2])).map((r) => [X(r[0]), r[2]]))}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4"/><polyline points="${at(rows.filter((r) => isNum(r[3])).map((r) => [X(r[0]), r[3]]))}" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linejoin="round"/>` : "");
   const b0 = buys[0]; let flag = "", block = [];
   if (b0 && b0.d >= rows[0][0]) {   // Fähnchen steckt am ersten Kauf; Wimpel nach links, wenn rechts der Platz fehlt
     const fx = X(b0.d), fy = Y(b0.p), left = fx > R - 78, s = left ? -1 : 1;
@@ -2206,10 +2265,16 @@ function etfChart(rows, buys, avg, ph, high, W = 280, H = etfH) {   // ein Chart
     block = [{ l: Math.min(fx, fx + s * 74), r: Math.max(fx, fx + s * 74), t: ft - 2, b: ft + 23 }];
     flag = `<line x1="${fx}" x2="${fx}" y1="${ft}" y2="${fy}" stroke="var(--text)" stroke-width="1.8"/><path d="M${fx} ${ft}h${s * 72}l${s * -7} 10l${s * 7} 10h${s * -72}z" fill="var(--text)"/><text x="${fx + s * 33}" y="${ft + 14.8}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--bg)">Einstieg</text>${tradeMark(fx, fy, false)}`;
   }
-  const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
+  // Linien direkt beschriftet wie beim S&P 500 (01.01.2027). Findet sich keine freie Stelle, steht der Name rechts am Rand
+  const crash = on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block, W > 280) : "", place = (d) => [X(d), Y(avgAt(rows, d) ?? rows[0][1])];
+  const busy = busySpots(crash, [avg, top, top && top * 0.9].filter(isNum).map(Y), PL, R).concat(crossAt(crosses, rows[0][0], place), buys.filter((b) => b.d >= rows[0][0]).map((b) => [X(b.d), Y(b.p)]),
+    block.flatMap((b) => [0, 1, 2, 3, 4].flatMap((i) => [[b.l + (b.r - b.l) * i / 4, b.t], [b.l + (b.r - b.l) * i / 4, b.b]])));
+  const names = trend ? avgLabels(rows, (i) => X(rows[i][0]), Y, { l: PL + 2, r: R - 2, t: 2, b: H - PB - 2 }, busy, W > 280 ? 11 : 10) : "";
+  const lab = [avg && [avg, `Ø ${fmt(avg, 0)}`, "var(--text-2)"], top && [top, "Hoch", "var(--text-2)"], top && [top * 0.9, "−10 %", "var(--yellow)"], trend && !names.includes("200 Tage") && isNum(rows.at(-1)[2]) && [rows.at(-1)[2], "200 T", "var(--blue)"], trend && !names.includes(">50 Tage") && isNum(rows.at(-1)[3]) && [rows.at(-1)[3], "50 T", "var(--text)"]].filter(Boolean).map(([v, text, col]) => ({ y: Y(v), text, col }));
   const labels = spread(lab, ly, 15).map((l) => `<text x="${R + 9}" y="${l.at + 4.5}" font-size="13" fill="${l.col}">${l.text}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs All-World in CHF">${ticks}${top ? line(top, "var(--text-2)", "1.5 3") + line(top * 0.9, "var(--yellow)", "6 4") : ""}${curve}${tone}${avg ? line(avg, "var(--text)", "3 4") : ""}
-    ${on.crash ? crashMarks(ph, rows, (i) => X(rows[i][0]), Y, R, [avg, top, top && top * 0.9].filter(isNum).map(Y), block, W > 280) : ""}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
+    ${crash}${names}${flag}${buys.slice(1).filter((b) => b.d >= rows[0][0] && (!years || (!decade && b.t === "v"))).map((b) => tradeMark(X(b.d), Y(b.p), b.t === "v")).join("")}
+    ${trend ? crossMarks(crosses, rows[0][0], (d) => [X(d), Y(rows.reduce((a, r) => r[0] <= d && isNum(r[2]) ? r[2] : a, rows[0][2] ?? rows[0][1]))]) : ""}
     <circle cx="${X(rows.at(-1)[0])}" cy="${ly}" r="5" fill="${isNum(rows.at(-1)[2]) ? last >= rows.at(-1)[2] ? "var(--green)" : "var(--red)" : "var(--text)"}"/><text x="${R + 9}" y="${ly + 4.8}" font-size="14" font-weight="700" fill="var(--text)">${fmt(last, 1)}</text>${labels}</svg>`;
 }
 // Aussicht der Phase gegen den Durchschnitt aller Tage: bis 3 Punkte Unterschied gilt als gleich
@@ -2519,7 +2584,7 @@ const PHASE_ICON = {   // schlicht und einfarbig, Farbe wie die Schrift im Balke
 const PHASE_SYMBOL_NAME = { sonne: "Sonne: ruhig, keine Warnsignale", wolke: "Wolke: getrübt", gewitter: "Gewitter: stürmisch" };
 // Zeitleiste als Strich (18.12.2026): Name über dem Strich, aktuelle Phase volle Farbe, vergangene blass, Wetter-Symbol rechts am Ende
 function phaseTimeline(mp, rangeKey, today) {
-  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2];
   const W = 388, x0 = 4, x1 = W - 4, xe = mp.symbol ? x1 - 30 : x1, ly = 24, lw = 8, t = (iso) => new Date(`${iso}T12:00:00Z`).getTime();
   const end = t(today), start = end - span * 864e5, X = (ms) => x0 + (Math.max(ms, start) - start) / (end - start) * (xe - x0);
   const segs = mp.history.map(([d, code], i) => ({ code, a: t(d), b: i + 1 < mp.history.length ? t(mp.history[i + 1][0]) : end }))
@@ -2552,12 +2617,12 @@ function phaseTimeline(mp, rangeKey, today) {
 
 // Kachel als kleine Kurskurve (18.12.2026): Kurve und Fläche in der Phasenfarbe, Wetter-Symbol rechts
 function phaseMiniSvg(mp, rangeKey, today, H = 92) {
-  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
-  if (rows.length < 20) return phaseTimeline(mp, rangeKey, today);
+  if (rows.length < MIN_ROWS) return phaseTimeline(mp, rangeKey, today);
   const W = 388, PL = 4, PR = mp.symbol ? 34 : 4, PT = 6, PB = 16, yb = H - PB;
-  const vals = rows.map((r) => r[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
+  const vals = rows.flatMap((r) => r.slice(1, 4)).filter(isNum), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
   const x = dateX(rows, PL, W - PR), y = (v) => PT + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (yb - PT);
   const segs = [];
   rows.forEach((r, i) => {
@@ -2572,11 +2637,17 @@ function phaseMiniSvg(mp, rangeKey, today, H = 92) {
       + `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`;
   });
   const cur = MPHASE[segs.at(-1).code].color;
-  out.push(redMarks(segs, rows, x, y, 14, W - PR));
+  out.push(avgLines(rows, x, y), redMarks(segs, rows, x, y, 14, W - PR));
+  out.push(crossMarks(mp.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)], 6.5));
+  out.push(avgLabels(rows, x, y, { l: PL + 2, r: W - PR - 2, t: 2, b: yb - 2 }, busySpots(out.join("")).concat(crossAt(mp.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)]))));
   out.push(`<circle cx="${x(rows.length - 1)}" cy="${y(rows.at(-1)[1])}" r="3.5" fill="${cur}" stroke="var(--card)" stroke-width="1.2"/>`);
   if (mp.symbol && PHASE_ICON[mp.symbol]) out.push(`<svg x="${W - 26}" y="${(yb - 24) / 2}" width="24" height="24" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>`);
   if (mp.symbol) out.push(["S&amp;P", "500"].map((t, i) => `<text class="idx" x="${W - 14}" y="${(yb + 24) / 2 + 14 + i * 13}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-2)">${t}</text>`).join(""));   // Indexname unter dem Wetter-Symbol
-  for (let i = 1; i < rows.length; i++) {          // Monate: 6 M jeden, 1 J jeden zweiten, 3 J nur Januar
+  const month = isMonth(rows);
+  if (month) weekTicks(rows).forEach(([i, t]) => { const xm = x(i);
+    out.push(`<line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${yb}" y2="${yb + 3}" stroke="#5A636E"/>`);
+    if (xm < W - PR - 40 && xm > PL + 8) out.push(`<text x="${xm.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="9.5" fill="#9AA3AE">${t}</text>`); });
+  for (let i = 1; i < rows.length && !month; i++) {          // Monate: 6 M jeden, 1 J jeden zweiten, 3 J nur Januar
     const d = rows[i][0], m = Number(d.slice(5, 7)) - 1;
     if (d.slice(5, 7) === rows[i - 1][0].slice(5, 7)) continue;
     const show = rangeKey === "6M" ? true : rangeKey === "3J" ? m === 0 : rangeKey === "10J" ? m === 0 && Number(d.slice(0, 4)) % 2 === 0 : m % 2 === 0, xm = x(i);
@@ -2640,15 +2711,15 @@ const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
 
 function phaseChartSvg(mp, rangeKey, today, grow = 0) {
-  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  if (rows.length < MIN_ROWS) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   const W = 360, PL = 4, PR = 48, PB = 22;
   const vals = rows.map((r) => r[1]), lines = [[mp.peak, "Hoch", "dotted"], [mp.low, "Tief", "dashed"]].filter(([v]) => isNum(v));
   const lo0 = Math.min(...vals), hi0 = Math.max(...vals);
   const show = lines.filter(([v]) => v >= lo0 - (hi0 - lo0) * 0.25 && v <= hi0 + (hi0 - lo0) * 0.25);   // Tief nur, wenn es nicht zu weit weg liegt
-  const all = vals.concat(show.map((l) => l[0])), pad = (Math.max(...all) - Math.min(...all)) * 0.06;
+  const all = vals.concat(rows.flatMap((r) => r.slice(2, 4)).filter(isNum), show.map((l) => l[0])), pad = (Math.max(...all) - Math.min(...all)) * 0.06;
   const lo = Math.min(...all) - pad, hi = Math.max(...all) + pad;
   const peak = show.find((l) => l[1] === "Hoch")?.[0], tight = isNum(peak) && (peak - rows.at(-1)[1]) / (hi - lo) * (141 + grow) < 26;
   const PT = tight ? 32 : 12, H = 163 + PT + grow, yb = H - PB;   // Kurs nahe am Hoch: oben Platz für Hoch samt Wert
@@ -2672,9 +2743,10 @@ function phaseChartSvg(mp, rangeKey, today, grow = 0) {
     + (label === "Hoch" ? [["Hoch", hb - 11.5], [fmt(v, 0), hb]].map(([t, ty]) => `<text x="${W - PR + 26}" text-anchor="middle" y="${ty}" font-size="10.5" fill="var(--muted)">${t}</text>`).join("")
       : Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 26}" text-anchor="middle" y="${y(v) + 4}" font-size="10.5" fill="var(--muted)">${label}</text>`)).join("");
   const long = span > 500, decade = span > 2000, MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
-  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)] && (!decade || Number(d.slice(0, 4)) % 2 === 0))
-    .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${yb}" stroke="var(--line-soft)"/>
-      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`}</text>`).join("");
+  const tick = ([i, t]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${yb}" stroke="var(--line-soft)"/>
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${t}</text>`;
+  const ticks = isMonth(rows) ? weekTicks(rows).filter(([i]) => x(i) < W - PR - 14).map(tick).join("") : rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)] && (!decade || Number(d.slice(0, 4)) % 2 === 0))
+    .map(([i, d]) => tick([i, decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`])).join("");
   const cur = MPHASE[segs.at(-1).code].color;
   // Beschriftungen rechts mittig auf das Wetter-Symbol ausgerichtet (Mitte W - PR + 26, 18.12.2026)
   // Wetter-Symbol im rechten Rand: freie Stelle möglichst nahe der Mitte, nie auf Hoch, Tief oder Kurswert (18.12.2026)
@@ -2683,7 +2755,9 @@ function phaseChartSvg(mp, rangeKey, today, grow = 0) {
   const gap = (c) => Math.min(...taken.map((t) => Math.abs(t - c)));
   const free = spots.filter((c) => gap(c) >= sz / 2 + 9).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0];
   const icon = PHASE_ICON[mp.symbol] && isNum(free) ? `<svg class="wx" x="${W - PR + 12}" y="${free - sz / 2}" width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>` : "";
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)), [], 1, true)}
+  const red = redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)), [], 1, true), place = (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)];
+  const names = avgLabels(rows, x, y, { l: PL + 2, r: W - PR - 2, t: 2, b: yb - 2 }, busySpots(red, show.map(([v]) => y(v)), PL, W - PR).concat(crossAt(mp.crosses, rows[0][0], place)));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${avgLines(rows, x, y)}${hl}${icon}${red}${names}${crossMarks(mp.crosses, rows[0][0], place)}
     <circle cx="${x(rows.length - 1)}" cy="${lastY}" r="4.5" fill="${cur}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 26}" text-anchor="middle" y="${lastY + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(rows.at(-1)[1], 0)}</text></svg>`;
 }
@@ -2716,7 +2790,7 @@ function openPhaseChart(model) {
     <div class="sheet__head"><span>Marktphase S&P 500</span>${rangeButtons()}<button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
     ${phaseChartSvg(mp, ui.phaseRange, today, grow)}
     <div class="legend">${["aufwaerts", "ruecksetzer", "abwaerts", "erholung"].map((k) => `<span style="--c:${MPHASE[k].color};--s:solid">${MPHASE[k].label}</span>`).join("")}
-</div>
+${[LINE50, LINE200].map(([t, col, st]) => `<span style="--c:${col};--s:${st}">${t}</span>`).join("")}${Object.values(CROSS).map(([t, col]) => `<span class="legend__x" style="--c:${col}">${t}</span>`).join("")}</div>
     <p><b style="color:${P.color}">${P.label}:</b> ${daysSince(mp.since, today)} Tage, seit ${longDate(mp.since)}${mp.confirmed !== mp.since ? ` (bestätigt ${longDate(mp.confirmed)})` : ""}${isNum(mp.fromPeakPct) ? ` · ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch` : ""}${wetter ? ` · Wetter: ${wetter}${sig}` : ""}</p>
     ${phaseLevels(mp).length ? `<div class="block"><h3>Worauf achten</h3>${phaseLevels(mp).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
     <div class="block"><h3>Ausblick für die nächsten 3 Monate</h3>${oddsBar(mp.code)}</div>
@@ -3135,11 +3209,11 @@ function renderHeader(model) {
   $("build").textContent = `Build ${APP_VERSION}`;
 }
 
-// Drei Hauptseiten (29.12.2026): ETF (Start), Markt und Kursraketen, Wischen geht im Kreis. Ein Smiley auf der Marktseite öffnet
+// Drei Hauptseiten: Markt (Start seit 30.12.2026), ETF und Kursraketen, Wischen geht im Kreis. Ein Smiley auf der Marktseite öffnet
 // seine Seite, dort blättert Wischen durch die sechs Smileys, ✕ und die Zurück-Taste führen zum Markt zurück.
 const PAGES = { etf: "etfSheet", markt: "front", raketen: "raketenSheet", ind: "indSheet" };
-const MAIN_PAGES = ["etf", "markt", "raketen"];
-let curPage = "etf", marketScroll = 0, leaveDir = "back";
+const MAIN_PAGES = ["markt", "etf", "raketen"], HOME = MAIN_PAGES[0];
+let curPage = HOME, marketScroll = 0, leaveDir = "back";
 // Umblättern über das ganze sichtbare Bild (27.12.2026): Kopien liegen auf einer eigenen Bühne, darunter ist sofort die neue Seite.
 // dir "on": die alte Seite dreht weg. dir "back": die neue Seite dreht sich über die alte herein.
 function pageCopy(cls) {
@@ -3165,6 +3239,7 @@ function showPage(next, dir) {
   if ($("book").dataset.turn || next === curPage) return false;
   const home = curPage === "ind" && next === "markt";
   if (next === "ind") marketScroll = scrollY;
+  resetRanges();
   turnPage(dir, () => {
     $(PAGES[curPage]).hidden = true; $(PAGES[next]).hidden = false;
     curPage = next;
@@ -3176,8 +3251,10 @@ function showPage(next, dir) {
   return true;
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
-// Eine Ebene zurück: Smiley → Markt, Markt und Kursraketen → ETF
-function goBack() { showPage(curPage === "ind" ? "markt" : "etf", leaveDir); leaveDir = "back"; }
+// Alle Charts starten beim Öffnen und beim Blättern mit 6 Monaten (30.12.2026)
+function resetRanges() { ui.phaseRange = ui.chartRange = RANGE_START; etfUi.range = ETF_RANGES[1][1]; }
+// Eine Ebene zurück: Smiley, ETF und Kursraketen → Markt
+function goBack() { showPage(HOME, leaveDir); leaveDir = "back"; }
 function leavePage(dir) {
   if ($("book").dataset.turn) return;
   leaveDir = dir;
@@ -3188,9 +3265,9 @@ function swipePage(step, model) {
   const dir = step > 0 ? "on" : "back";
   if (curPage !== "ind") {
     const n = MAIN_PAGES.length, next = MAIN_PAGES[(MAIN_PAGES.indexOf(curPage) + step + n) % n];
-    if (next === "etf") { leavePage(dir); return; }
-    if (curPage === "etf") { if (showPage(next, dir)) pushPage(next); return; }
-    showPage(next, dir);   // Markt ↔ Kursraketen: gleiche Ebene, die Zurück-Taste führt von beiden zum ETF
+    if (next === HOME) { leavePage(dir); return; }
+    if (curPage === HOME) { if (showPage(next, dir)) pushPage(next); return; }
+    showPage(next, dir);   // ETF ↔ Kursraketen: gleiche Ebene, die Zurück-Taste führt von beiden zum Markt
     return;
   }
   const keys = Object.keys(SHEET), next = keys[(keys.indexOf($("indSheet").dataset.key) + step + keys.length) % keys.length];
@@ -3533,7 +3610,7 @@ function bindEvents() {
   });
   addEventListener("popstate", () => {   // Zurück-Taste: zuerst den Chart schliessen, dann zurückblättern
     if (etfZoomOpen()) { closeChart(); return; }
-    if (curPage === "etf") return;
+    if (curPage === HOME) { if (!$("chartSheet").hidden) closeChart(); return; }
     if (!$("chartSheet").hidden) { closeChart(); pushPage(curPage); return; }
     if ($("book").dataset.turn) { setTimeout(goBack, 700); return; }   // mitten im Umblättern: danach zurück
     goBack();
@@ -3560,17 +3637,15 @@ function bindEvents() {
     if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
-    if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
+    if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J → 1 M
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
-      store.set(CONFIG.storage.phaseRange, ui.phaseRange);
       renderPhase(model);
       return;
     }
     const rng = ev.target.closest("[data-action='phase-range']");
     if (rng && model) {   // Knopf 6 M / 1 J / 3 J: gilt für Kachel und Fenster
       ui.phaseRange = rng.dataset.range;
-      store.set(CONFIG.storage.phaseRange, ui.phaseRange);
       renderPhase(model);
       if (!$("chartSheet").hidden && $("chartSheet").dataset.kind === "phase") openPhaseChart(model);
       return;
@@ -3578,12 +3653,11 @@ function bindEvents() {
     const crng = ev.target.closest("[data-action='chart-range']");
     if (crng && model) {   // Zeitraum in den übrigen Chart-Fenstern (22.12.2026), gilt für alle
       ui.chartRange = crng.dataset.range;
-      store.set(CONFIG.storage.chartRange, ui.chartRange);
       openChart(model, $("chartSheet").dataset.kind);
       return;
     }
     const chart = ev.target.closest("[data-action='chart']");
-    if (chart && model) { chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
+    if (chart && model) { if (chart.dataset.chart !== "phase") ui.chartRange = RANGE_START; chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
     if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { if (history.state?.zoom) history.back(); else closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }
@@ -3671,8 +3745,8 @@ const ui = {
   askJob: null,              // laufende Frage
   analysisJob: null,         // laufendes Fazit
   style: Number.isInteger(store.get(CONFIG.storage.style)) ? store.get(CONFIG.storage.style) : 1,
-  phaseRange: ["6M", "12M", "3J", "10J"].includes(store.get(CONFIG.storage.phaseRange)) ? store.get(CONFIG.storage.phaseRange) : "12M",   // Zeitleiste Marktphase
-  chartRange: ["6M", "12M", "3J", "10J"].includes(store.get(CONFIG.storage.chartRange)) ? store.get(CONFIG.storage.chartRange) : "12M",   // übrige Chart-Fenster (22.12.2026)
+  phaseRange: "6M",          // Zeitleiste Marktphase, startet immer mit 6 Monaten (30.12.2026)
+  chartRange: "6M",          // übrige Chart-Fenster
   aiMode: "off",             // Gemini startet nie von selbst: beim Öffnen/Neuladen immer Stop
   geminiState: null,         // ok | fail nach dem letzten Aufruf
   geminiOkAt: null,
@@ -3766,8 +3840,8 @@ async function manualRefresh() {
 
 const savedFazit = store.get(CONFIG.storage.analysis);
 if (savedFazit?.v?.texts?.length === 3) Object.assign(ui, { analysis: savedFazit.v, analysisAt: savedFazit.at, analysisFor: savedFazit.for });
-try { localStorage.removeItem("pushTopic"); } catch { /* gesperrt */ }   // Kanalname des entfernten Push-Schalters aufräumen (27.12.2026)
-try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der ETF-Seite
+try { ["pushTopic", "cockpit.phase.range", "cockpit.chart.range"].forEach((k) => localStorage.removeItem(k)); } catch { /* gesperrt */ }   // alte Einträge aufräumen
+try { history.scrollRestoration = "manual"; history.replaceState(null, ""); } catch { /* Vorschau ohne Verlauf */ }   // Start immer auf der Marktseite
 bindEvents();
 addEventListener("resize", () => { if (model && etfZoomOpen()) etfZoom(model); });   // Handy gedreht
 etfLoadShared();

@@ -182,9 +182,10 @@ const PANELS = {
     const p = currentPlan(model), ctx = p.ctx;
     const d = (iso) => dayDate(new Date(`${iso}T12:00:00Z`));
     return `${TEST_MODE ? `<p class="error-text">Testansicht, nichts wird gespeichert</p>` : ""}
-      <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
+      <div class="buy__next"><span>${p.due ? `<b>Kauftag ${d(buyDay(p.dueMonth))}</b>` : p.locked ? `${p.left ? "Nächster Kauf" : "Kein Kauf mehr offen"}` : `Nächster Kauf: ${d(p.next)}`}</span><b>${p.due ? "offen" : p.locked ? (p.extra ? "jetzt" : p.dip?.next ? `bei −${p.dip.next * BUY.stepPct}\u00a0%` : "") : p.inDays === 1 ? "in 1 Tag" : `in ${p.inDays} Tagen`}</b></div>
       <div class="buy__bar" data-kind="${p.kind}" data-now="${p.pulse}"><b>${p.title}</b><span>${p.amount}</span></div>
       <p>${esc(actionReason(p, ctx))}</p>
+      <label class="kv buy__left">${dot(p.left === null ? "none" : p.locked && p.left ? "yellow" : "green")}<span>Tranchen übrig<small>${p.left === null ? "eintragen, damit die Reserve geschützt ist" : !p.left ? "alles gekauft" : `die letzten ${BUY.reserve} erst ab −${BUY.reserveFrom} %`}</small></span><input type="number" inputmode="numeric" min="0" max="99" step="1" value="${p.left ?? ""}" placeholder="–" data-buy-left aria-label="Tranchen übrig"></label>
       <div class="kv">${dot({ solide: "green", angespannt: "yellow", Krise: "red" }[ctx.basis] || "none")}<span>Fundament</span><span>${ctx.basis || "keine Daten"}</span></div>
       <div class="kv">${dot({ ruhig: "green", nervös: "yellow", Panik: "red", überhitzt: "yellow", "dünn getragen": "yellow" }[ctx.mood] || "none")}<span>Stimmung</span><span>${ctx.mood || "keine Daten"}</span></div>
       <details class="lage" data-keep="boll"${keepOpen("boll")}><summary>${dot({ günstig: "green", teuer: "yellow" }[ctx.price] || "none")}<span>Kurs (Bollinger)</span><span>${ctx.price || "keine Daten"}${ctx.turn ? ", zurück im Band" : ""}</span></summary>
@@ -310,6 +311,11 @@ function currentPlan(model) {
 }
 
 function saveAck(ack) { if (TEST_MODE) ui.testAck = ack; else store.set(CONFIG.storage.buy, ack); }
+// Übrige Tranchen von Hand setzen. Bleibt nur auf diesem Gerät, kommt nie ins Repository
+function setLeft(value) {
+  const { undo, left, ...ack } = currentAck() || {}, n = Math.round(Number(value));
+  saveAck(value.trim() === "" || !(n >= 0 && n <= 99) ? ack : { ...ack, left: n });
+}
 function answerBuy(model, bought) {
   const p = currentPlan(model);
   saveAck(buyAnswer(p, currentAck(), bought, p.today));
@@ -528,6 +534,7 @@ function bindEvents() {
     ui.askJob = null; renderPanel(model);
   });
 
+  document.addEventListener("change", (ev) => { if (ev.target.matches("[data-buy-left]")) { setLeft(ev.target.value); if (model) renderAll(model); } });
   document.addEventListener("input", (ev) => { if (ev.target.matches(".ask input")) ui.draft = ev.target.value; });
 }
 

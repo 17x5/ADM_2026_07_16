@@ -485,5 +485,19 @@ test("Wochencheck rot: Satz nur bei offener Zusatztranche", () => { const t = (d
 test("Wochencheck rot: nur 0 von 3 und nicht älter als 10 Tage", () => { const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), r = (weekcheck) => C.actionContext({ diag: { parts: [] }, raw: { weekcheck } }).weekRed;
   return expect([r({ date: day(2), score: 0 }), r({ date: day(2), score: 1 }), r({ date: day(20), score: 0 }), r(undefined)].join(), "true,false,false,false"); });
 
+// Reserve (01.01.2027): letzte 3 Tranchen gesperrt
+const L = (left, x = {}) => ({ month: "2027-01", left, ...x });
+test("Reserve: ohne Eintrag oder mit viel Rest bleiben die Stufen wie bisher", () => expect([5, 10, 15, 30].map((x) => `${dip(x).extra}/${dip(x, L(30)).extra}`).join(), "1/1,3/3,6/6,18/18"));
+test("Reserve: letzte 3 erst ab −20 %, je 10 % eine", () => expect([5, 10, 15, 19.9, 20, 25, 30, 40, 50].map((x) => dip(x, L(3)).extra).join(), "0,0,0,0,1,1,2,3,3"));
+test("Reserve: nacheinander gekauft", () => { let k = L(3); const n = [20, 25, 30, 40, 50].map((x) => { const e = dip(x, k).extra; k = ans(x, k, true); return `${e}:${k.left}`; }); return expect(n.join(), "1:2,0:2,1:1,1:0,0:0"); });
+test("Reserve: heutiger Crash mit 18 übrig, normale Stufen lassen 3 stehen", () => { let k = L(18, { steps: { high: etf(10, D).highDate, bought: 1, skip: 0 } }); const n = [10, 15, 20, 25, 30, 35, 40, 50].map((x) => { const e = dip(x, k).extra; k = ans(x, k, true); return `${e}:${k.left}`; }); return expect(n.join(), "2:16,3:13,4:9,4:5,2:3,0:3,1:2,1:1"); });
+test("Reserve: Monatstranche ruht bei 3, läuft bei 4", () => expect([C.buyPlan(act("HOCH", "2027-01-05"), { left: 3 }, "2027-01-05", OK).due, C.buyPlan(act("HOCH", "2027-01-05"), { left: 4 }, "2027-01-05", OK).due].join(), "false,true"));
+test("Reserve: Kauftag mit 5 übrig und −10 %: nie mehr als 2", () => { const p = dip(10, { left: 5 }, "2027-01-05"); return expect([p.due, p.extra, p.amount, C.buyAnswer(p, { left: 5 }, true, "2027-01-05").left].join(), "true,1,2 Tranchen,3"); });
+test("Reserve: Rückgängig und doch gekauft zählen richtig", () => { const a = ans(6, L(10), true), b = C.buyAnswer(dip(6, a), a, false, D), c = ans(6, L(10), false), d = C.buyAnswer(dip(6, c), c, true, D); return expect([a.left, b.left, c.left, d.left].join(), "9,10,10,9"); });
+test("Reserve: später doch gekauft", () => { const c = ans(6, L(10), false), t = "2027-01-21", d = C.buyAnswer(dip(6, c, t), c, true, t); return expect([dip(6, c, t).dip.silent, d.left].join(), "true,9"); });
+test("Reserve: Texte", () => { const t = (x, n) => { const p = dip(x, L(n)); return `${p.title}|${C.actionReason(p, p.ctx)}`; };
+  return expect([/^RESERVE HALTEN\|.*Reserve gesperrt: .*Die letzten 3 Tranchen erst ab −20 %.*Nächste Stufe: 160(\.00)? CHF \(−20 %, 1 Tranche\)/.test(t(6, 3)), /ZUKAUFEN\|.*Reserve: .*1 Tranche frei\. Nächste Stufe: 140/.test(t(21, 3)), /^INVESTIERT\|.*nur noch halten\.$/.test(t(21, 0)), /Die letzte Tranche erst/.test(t(6, 1))].join(), "true,true,true,true"); });
+test("Reserve: Tranchen-Zeile auf der ETF-Seite", () => expect([eRow(dip(6, L(3)), D), eRow(dip(21, L(3)), D), eRow(dip(6, L(0)), D)].join(" # "), "false|Heute: nichts tun|Reserve: 3 Tranchen|1 extra bei 160.00 # true|Extra kaufen: 1 Tranche|Reserve, ETF −21.0 %|eintragen › # false|Heute: nichts tun|alles investiert|halten"));
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);
