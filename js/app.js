@@ -356,7 +356,7 @@ function renderAlert(model) {
   const p = currentPlan(model), title = $("appTitle");
   rememberRise(p);
   if (p.pulse) document.body.dataset.alert = p.wordKind; else delete document.body.dataset.alert;
-  if (p.words) title.dataset.tab = "action"; else delete title.dataset.tab;       // Tipp aufs Logo öffnet Action
+  title.dataset.tab = "action";       // Tipp aufs Logo: auf der Hauptseite zum Tab Action, sonst zurück zur Hauptseite (02.01.2027)
   title.setAttribute("aria-label", p.words ? `Markt-Cockpit: ${p.words.join(" ").toLowerCase()}` : "Markt-Cockpit");
   runLogo(p.words, p.wordKind);
 }
@@ -446,6 +446,7 @@ function bindEvents() {
     }
     const nav = ev.target.closest(".pcnav");
     if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
+    if (ev.target.closest("#appTitle") && curPage !== HOME) { if (!$("chartSheet").hidden) closeChart(); leavePage("back"); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
     if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J → 1 M

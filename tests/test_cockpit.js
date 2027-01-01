@@ -503,5 +503,9 @@ test("Kursraketen: rot nur, wenn 5 und 20 Börsentage im Minus sind", () => { co
   const T = (f) => { const t = RK.rkTrend(G(f), E); return `${t.level} ${t.word}`; };
   return expect([T((i) => i > 237 ? 290 : up(i)), RK.rkTrend(G((i) => i > 237 ? 290 : up(i)), E).text, T((i) => i > 236 ? up(i) - 8 : up(i)).startsWith("dn"), T((i) => i > 222 ? 290 + i / 10 : up(i)).startsWith("dn"), T((i) => i > 200 ? 300 - (i - 200) * 0.0001 : up(i)).slice(0, 2) === "dn"].join("|"), "dn Fällt|−9.1 % in 20 Börsentagen|false|false|false"); });
 
+test("Kursraketen: jede Aktie hat einen kurzen Satz, was die Firma macht", () => { const src = read("js/raketen.js"), box = src.slice(src.indexOf("const RK_ABOUT = {"), src.indexOf("const RK_LINE = {")), about = vm.runInNewContext(`${box};RK_ABOUT`, {});
+  return Object.keys(JSON.parse(read("data/raketen.json"))).filter((k) => !["basisindex", "us"].includes(k) && !(about[k]?.length > 20 && about[k].length <= 90)).join(); });
+test("Logo: führt von jeder Seite zur Hauptseite, dort zum Tab Action", () => expect([/closest\("#appTitle"\) && curPage !== HOME\)[^\n]*leavePage\("back"\)/.test(read("js/app.js")), /title\.dataset\.tab = "action";/.test(read("js/app.js"))].join(), "true,true"));
+
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

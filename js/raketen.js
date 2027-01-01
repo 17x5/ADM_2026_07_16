@@ -278,6 +278,20 @@ function rkFit() {
   return true;
 }
 
+// Was die Firma macht, ein Satz im Detailfenster (02.01.2027). Fehlt eine neue Aktie hier, bleibt die Zeile weg
+const RK_ABOUT = {
+  DIS: "Filme, Streaming (Disney+), Sportsender ESPN und Freizeitparks.",
+  MSI: "Motorola Solutions: Funkgeräte und Leitstellen für Polizei und Rettung. Keine Handys.",
+  DGX: "Quest Diagnostics: Labortests für Ärzte und Spitäler in den USA.",
+  REGN: "Biotech: Medikamente gegen Augenleiden, Entzündungen und Krebs.",
+  SN: "Staubsauger (Shark) und Küchengeräte (Ninja).",
+  LYV: "Grösster Konzertveranstalter der Welt, dazu der Ticketverkauf Ticketmaster.",
+  BIIB: "Biotech: Medikamente gegen Multiple Sklerose, Alzheimer und seltene Krankheiten.",
+  VRSN: "Verwaltet die Internet-Adressen .com und .net und verdient an jeder mit.",
+  TSN: "Grosser US-Fleischkonzern: Poulet, Rind, Schwein und Fertigprodukte.",
+  PG: "Procter & Gamble: Alltagsmarken wie Pampers, Gillette, Ariel und Oral-B.",
+};
+
 const RK_LINE = { basket: "var(--yellow)", etf: "#8FA1B8", stock: "var(--accent)" };
 function rkTestHtml(model) {
   const t = rkTest(rkData.stocks, rkData.etf);
@@ -355,6 +369,7 @@ function rkOpen(key) {
   sheet.dataset.kind = "raketen";
   showSheet((grow) => `<div class="sheet__box rk__win" role="dialog" aria-modal="true" aria-label="${esc(name)}, letzte ${s.own.length} Börsentage">
     <div class="sheet__head"><span>${esc(name)} ${rkNum(s.line.at(-1))} % · letzte ${s.own.length} Börsentage</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
+    ${RK_ABOUT[key] ? `<p class="rk__about">${esc(RK_ABOUT[key])}</p>` : ""}
     <div class="rk__ratio num" data-level="${s.level}"><b>${s.ratio.toFixed(1)}×</b><p><strong>${key === "etf" ? "Massstab" : s.word}</strong> Ausschläge pro Tag im Schnitt ${s.avg.toFixed(1)} %, beim Welt-ETF ${s.ref.toFixed(1)} %.</p></div>
     ${rkSwingSvg(s, color, 372 + grow)}
     <p class="rk__legend num"><span><i style="background:${color}"></i>${esc(name)}</span>${key === "etf" ? "" : `<span><i style="background:${RK_LINE.etf}"></i>Welt-ETF ${rkNum(s.etf.at(-1))} %</span>`}<span><i style="background:var(--red)"></i>Rückschlag</span></p>
