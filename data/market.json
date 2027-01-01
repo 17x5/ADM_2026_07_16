@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T09:05+00:00",
+  "updated": "2027-01-01T09:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 49403.33,
+      "value": 49495.55,
       "prev": 49323.19,
-      "changePct": 0.16,
+      "changePct": 0.35,
       "date": "2027-01-01",
-      "pct7d": -0.91,
-      "pct30d": -16.08
+      "pct7d": -0.72,
+      "pct30d": -15.92
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49403.33,
-      "sma20": 47432.08,
-      "diffPct": 4.16,
+      "price": 49498.75,
+      "sma20": 47436.85,
+      "diffPct": 4.35,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          49403.0,
-          47432.0
+          49499.0,
+          47437.0
         ]
       ]
     }
@@ -15870,6 +15870,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "01.01. 09:28",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_QUOTE",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "01.01. 00:47",
       "source": "Reuters",
       "title": "S&P 500 advances for 2026 despite losses in final four months",
@@ -15897,11 +15904,11 @@
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeVJnVkRIZ2p3NDhweGlOejhiZzlicDN1ZEJLcU10RzhtMElGMWkwZTZHSXQ3SDNxNlVPaWQ0aXZBb2gtWHNOOEtqMktHcS1zQkZjZE9xazg2cVVKRGhOMld1QnRkdmotUVBIQThuUVVCRl8ya3l0MEFMQUxKMkpFZ19ydV9PaFkzU2VFLTc2X1RtUm5kTGJUdXFTWU95ekRGbFFFS2JrVlhjTEVZS2EwVEZDS05oVnEwZXVWYlhhSWlENExoSEp4RlZQZEV6Y0E?oc=5"
     },
     {
-      "topic": "aktien",
-      "published": "31.12. 16:02",
-      "source": "Yahoo Finance",
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMFh3YzdTRjhXT1plWHlic3hUUy1kbkJBRVdlR05DTEJ5VjVEdTRESXhiUmduZjlaU2pRLVdGREFIRVlvQVBua0w5N3lCc2FyT1RwRUtaVzl4SUhVVXd0MkhnM3gtNHVQZzRiQkctZnBFcmNqbnREWEVZNE50ME9DZ21xZFl3empCMTV5ZUF5bEhaXzg?oc=5"
+      "topic": "zinsen",
+      "published": "01.01. 04:04",
+      "source": "Yahoo! Finance Canada",
+      "title": "Markets are closed in Asia, set to reopen next week for the new year",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeUp1bUhYQ3VRYm45NmxnOWFxX1k2N01WR0Q0SXg4dWJzcEZGZ2JnOTA0VUstWEFEUGs1NXpCT0Yxbmh3ckVOYy05bndVXzRuRUpyQXJyOExCSkgtVHRMRlZLWFlDbkdOWTdvSGJBUGJqak85bEU4YnJEcUstRGU0dFpVZmNadw?oc=5"
     },
     {
       "topic": "zinsen",
