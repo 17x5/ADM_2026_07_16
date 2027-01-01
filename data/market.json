@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:05+00:00",
+  "updated": "2027-01-01T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 49416.62,
+      "value": 49493.37,
       "prev": 49323.19,
-      "changePct": 0.19,
+      "changePct": 0.35,
       "date": "2027-01-01",
-      "pct7d": -0.88,
-      "pct30d": -16.06
+      "pct7d": -0.73,
+      "pct30d": -15.92
     },
     "goldOil": {
       "avg1y": 53.3
@@ -5972,9 +5972,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 49416.62,
-      "sma20": 47432.74,
-      "diffPct": 4.18,
+      "price": 49493.37,
+      "sma20": 47436.58,
+      "diffPct": 4.34,
       "below": false,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -7803,8 +7803,8 @@
         ],
         [
           "2027-01-01",
-          49417.0,
-          47433.0
+          49493.0,
+          47437.0
         ]
       ]
     }
@@ -15870,7 +15870,7 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "01.01. 10:28",
+      "published": "01.01. 12:32",
       "source": "Yahoo Finance",
       "title": "META_TITLE_QUOTE",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5"
