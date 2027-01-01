@@ -1,7 +1,7 @@
 """Tests für die Push-Meldungen. Start: python3 tests/test_notify.py"""
 import copy
 import sys
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -204,5 +204,41 @@ m = market(price=90, prev=100)
 m["etfs"]["world"]["stale"] = True
 assert run(m, s) == [] and run(m, s) == []
 assert run({}, s) == []
+
+# ── Kreuze: Abstand 50/200 in Stufen, dann das Kreuz ──────────
+def lines(gaps, crosses=(), etf=False, m=None):
+    """Ein Wert pro Kalendertag bis zum 17.12.; Abstand in Prozent."""
+    first = date(2026, 12, 17) - timedelta(days=len(gaps) - 1)
+    rows = [[(first + timedelta(days=i)).isoformat(), 100.0, 100.0, 100.0 + g] for i, g in enumerate(gaps)]
+    m = m or market()
+    box = m["etfs"]["world"] if etf else m["phase"]
+    box["chart"], box["crosses"] = rows, [list(c) for c in crosses]
+    return m
+
+
+NIGHT = datetime(2026, 12, 17, 22, 35, tzinfo=TZ)
+OLD = ("2026-07-01", "gold")
+kreuz = lambda m, s, now=NIGHT: [t for t in run(m, s, now) if "50" in t and "Tage" in t and "VWRA" not in t]  # noqa: E731
+s = {}
+assert kreuz(lines([6.5] * 9, [OLD]), s) == []                                      # erster Lauf still
+assert kreuz(lines([5.4] + [5.0] * 7 + [4.9], [OLD]), s, datetime(2026, 12, 17, 20, 0, tzinfo=TZ)) == []   # US-Börse noch offen
+out = kreuz(lines([6.0, 5.4] + [5.0] * 6 + [4.9], [OLD]), s)
+assert out == ["⚠️ S&P 500: Abstand 50/200 Tage noch 4.9 %, vor einer Woche 5.4 %. Todeskreuz möglich"], out
+assert kreuz(lines([5.4] * 8 + [4.9], [OLD]), s) == []                              # nicht doppelt
+assert kreuz(lines([5.4] * 8 + [5.3], [OLD]), s) == [] and kreuz(lines([5.4] * 8 + [4.8], [OLD]), s) == []   # Flattern um 5 %
+assert "noch 2.9 %" in kreuz(lines([3.5] * 8 + [2.9], [OLD]), s)[0]
+assert "steht kurz bevor" in kreuz(lines([1.5] * 8 + [0.9], [OLD]), s)[0]
+TOD = ("2026-12-17", "tod")
+assert kreuz(lines([0.5] * 8 + [-0.1], [OLD, TOD]), s, datetime(2026, 12, 17, 20, 0, tzinfo=TZ)) == []      # Kreuz zählt erst mit Schlusskurs
+out = kreuz(lines([0.5] * 8 + [-0.1], [OLD, TOD]), s)
+assert out == ["❌ S&P 500: TODESKREUZ am 17.12. – 50-Tage-Linie unter die 200-Tage-Linie gefallen"], out
+assert kreuz(lines([0.5] * 8 + [-0.2], [OLD, TOD]), s) == []
+assert kreuz(lines([-5] * 8 + [-6.5], [OLD, TOD]), s) == []                         # weit weg: Stufen wieder scharf
+out = kreuz(lines([-6] * 8 + [-2.5], [OLD, TOD]), s)
+assert len(out) == 1 and "Goldenes Kreuz möglich" in out[0], out                    # zwei Stufen auf einmal: eine Meldung
+assert "GOLDENES KREUZ" in kreuz(lines([-0.5] * 8 + [0.1], [OLD, TOD, ("2026-12-17", "gold")]), s)[0]
+s = {}
+kreuz(lines([4.0] * 9, [OLD], etf=True), s)
+assert "Mein ETF: Abstand" in kreuz(lines([3.2] * 8 + [2.8], [OLD], etf=True), s)[0]
 
 print("test_notify: alle Tests bestanden")

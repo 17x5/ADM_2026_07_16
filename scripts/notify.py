@@ -11,6 +11,8 @@ Läuft nach update_market.py, liest data/market.json und meldet nur Wechsel:
   8. 200-Tage-Linie: Seitenwechsel, bestätigt durch 2 Schlusskurse
   9. Kursschub: S&P 500 +6 % in 10 Handelstagen nach einem Rücksetzer (1× pro Signal, nur Schlusskurse)
  10. Kauftag: Monatstranche, 1× pro Monat am Morgen (27.12.2026)
+ 11. Goldenes Kreuz / Todeskreuz: Abstand der 50- zur 200-Tage-Linie unter 5, 3 und 1 %, dann das Kreuz selbst,
+     für S&P 500 und VWRA, nur Schlusskurse. Jede Stufe 1× pro Annäherung (01.01.2027)
 
 Gegen Flattern: Ein neuer Zustand zählt erst, wenn er 2 Läufe hintereinander hält (Regel 8: 2 Schlusskurse).
 Alle Ereignisse eines Laufs kommen gebündelt in EINER Meldung.
@@ -22,7 +24,7 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -43,6 +45,9 @@ SERIE_DAYS = 5              # Regel 5: Handelstage
 DD_STEP = 5                 # Regel 6: Stufen in Prozent unter dem Hoch, wie BUY.stepPct im Cockpit
 DD_MAX = 4                  # Regel 6: höchstens so viele Tranchen pro Stufe, wie BUY.stepMax im Cockpit
 CORRECTION_PCT = 10         # Regel 7: ab dann gilt es als Korrektur
+CROSS_STAGES = (5, 3, 1)    # Regel 11: Abstand der beiden Linien in Prozent
+CROSS_REARM = 1             # Regel 11: Stufe meldet erst wieder, wenn der Abstand so viele Punkte darüber lag
+NY, NY_CLOSE = ZoneInfo("America/New_York"), (16, 15)   # Regel 11: Schlusskurs der US-Börse
 SIX_CLOSE = (17, 35)        # ab dann gilt der heutige Kurs als Schlusskurs (Regel 8)
 
 PHASE_NAMES = {"aufwaerts": "Aufwärtstrend", "ruecksetzer": "Rücksetzer", "abwaerts": "Abwärtstrend", "erholung": "Erholung"}
@@ -84,6 +89,9 @@ def observe(m: dict, now: datetime) -> dict:
     th = ph.get("thrust") or {}
     if th.get("pct") is not None:
         obs["thrust"], obs["thrustPct"] = th.get("signalDate") if th.get("active") else None, th["pct"]
+    ny = now.astimezone(NY)                                # Regel 11: heutiger Tag erst nach Börsenschluss
+    obs["spGaps"] = line_gaps(ph.get("chart"), lambda d: d < ny.strftime("%Y-%m-%d") or (ny.hour, ny.minute) >= NY_CLOSE)
+    obs["spCrosses"] = ph.get("crosses")
     fw = fruehwarner_level(m.get("fruehwarner"))
     if fw != "none":
         obs["fw"] = "red" if fw == "red" else "ok"
@@ -126,6 +134,8 @@ def observe(m: dict, now: datetime) -> dict:
 
     # Regel 8: nur Schlusskurse. Der heutige Kurs zählt erst nach Börsenschluss SIX.
     closed = day < now.strftime("%Y-%m-%d") or (now.hour, now.minute) >= SIX_CLOSE
+    obs["etfGaps"] = line_gaps(chart, lambda d: d < day or closed)
+    obs["etfCrosses"] = w.get("crosses")
     rows = [r for r in chart if r[1] is not None and r[2] is not None and (r[0] < day or closed)]
     if len(rows) >= 2:
         sides = ["above" if r[1] >= r[2] else "below" for r in rows[-2:]]
@@ -174,6 +184,34 @@ def big_move(state: dict, key: str, name: str, move: tuple, now: datetime) -> tu
     sent[key] = {**done, side: stage}
     when = "heute" if day == now.strftime("%Y-%m-%d") else f"am {day[8:]}.{day[5:7]}."
     return f"{'📈' if side == 'up' else '📉'} {name} {pct(chg)} {when} ({price})", (5 if side == "down" else 4) if stage >= 4 else 3
+
+
+# ── Regel 11: goldenes Kreuz und Todeskreuz ───────────────────
+def line_gaps(chart: list | None, closed) -> list[tuple[str, float]]:
+    """[(Datum, Abstand der 50- zur 200-Tage-Linie in %)], nur fertige Handelstage. Zeile: [Datum, Schluss, 200, 50]"""
+    return [(r[0], (r[3] / r[2] - 1) * 100) for r in chart or [] if len(r) > 3 and r[2] and r[3] and closed(r[0])]
+
+
+def cross_line(state: dict, key: str, name: str, gaps: list[tuple[str, float]], crosses: list | None) -> tuple[str, int] | None:
+    day, gap = gaps[-1]
+    last = next((list(c) for c in reversed(crosses or []) if c[0] <= day), None)
+    box, old = state.setdefault("kreuz", {}), state.get("kreuz", {}).get(key)
+    done = {s for s in (old["done"] if old else []) if abs(gap) <= s + CROSS_REARM}
+    hit = {s for s in CROSS_STAGES if abs(gap) < s} - done
+    crossed = bool(old and last and old.get("cross") and last[1] != old["cross"][1])
+    box[key] = {"done": sorted(CROSS_STAGES if crossed else done | hit), "cross": last}
+    if not old:                                            # erster Lauf: Stand übernehmen ohne Meldung
+        return None
+    if crossed:
+        return (f"❌ {name}: TODESKREUZ am {last[0][8:]}.{last[0][5:7]}. – 50-Tage-Linie unter die 200-Tage-Linie gefallen", 4) if last[1] == "tod" \
+            else (f"✨ {name}: GOLDENES KREUZ am {last[0][8:]}.{last[0][5:7]}. – 50-Tage-Linie über die 200-Tage-Linie gestiegen", 4)
+    if not hit:
+        return None
+    week = (date.fromisoformat(day) - timedelta(days=7)).isoformat()
+    before = next((g for d, g in reversed(gaps) if d <= week), None)
+    ago = f", vor einer Woche {fmt(abs(before))} %" if before is not None and (before > 0) == (gap > 0) else ""
+    what = "Todeskreuz" if gap > 0 else "Goldenes Kreuz"
+    return f"{'⚠️' if gap > 0 else '🌤'} {name}: Abstand 50/200 Tage noch {fmt(abs(gap))} %{ago}. {what} {'steht kurz bevor' if min(hit) == 1 else 'möglich'}", 4 if min(hit) == 1 else 3
 
 
 # ── Regel 10: Kauftag ─────────────────────────────────────────
@@ -250,6 +288,11 @@ def evaluate(m: dict, state: dict, now: datetime) -> list[tuple[str, int]]:
 
     for key, name in (("etfMove", "Mein ETF"), ("spMove", "S&P 500")):
         line = big_move(state, key, name, obs[key], now) if key in obs else None
+        if line:
+            lines.append(line)
+
+    for key, name in (("etf", "Mein ETF"), ("sp", "S&P 500")):
+        line = cross_line(state, key, name, obs[f"{key}Gaps"], obs[f"{key}Crosses"]) if obs.get(f"{key}Gaps") else None
         if line:
             lines.append(line)
 
