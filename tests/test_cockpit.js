@@ -153,7 +153,7 @@ test("Beträge kurz: Grenzen bei 1000, 100k und 1 Mio", () => expect([355, 999.4
 test("Dezimalpunkt: Zahlen, Prozent und Gemini-Texte", () => { const f = vm.runInNewContext("const isNum = Number.isFinite;" + html.slice(html.indexOf("const fmt = "), html.indexOf(";", html.indexOf("const fmtPct = ")) + 1) + html.match(/^const dotNumbers = .*;/m)[0] + "({ fmt, fmtPct, dotNumbers })", {});
   return expect([f.fmt(1271.5, 2), f.fmtPct(-2.64), f.dotNumbers("VIX 14,8 am 3. Oktober, 2,6 % und 1, 2 oder 3")].join("|").replace(/[\u2019']/g, "'"), "1'271.50|−2.6 %|VIX 14.8 am 3. Oktober, 2.6 % und 1, 2 oder 3"); });
 test("30.12.2026: Start auf der Marktseite, ETF dahinter, Tabs für beide nur einmal", () => expect([/id="etfSheet"[^>]*hidden/.test(html), /id="front" hidden/.test(html), html.split('id="tabsCard"').length - 1, /MAIN_PAGES = \["markt", "etf", "raketen"\], HOME = MAIN_PAGES\[0\]/.test(html)].join(), "true,false,1,true"));
-test("30.12.2026: Alle Charts starten mit 6 Monaten, nichts wird gemerkt", () => expect([/phaseRange: "6M",/.test(html), /chartRange: "6M",/.test(html), /edit: null, range: 182,/.test(html), /etfUi\.range = ETF_RANGES\[1\]\[1\]/.test(html), /PHASE_RANGES = \[\["6M"/.test(html), /storage\.(phase|chart)Range/.test(html)].join(), "true,true,true,true,true,false"));
+test("30.12.2026: Alle Charts starten mit 6 Monaten, nichts wird gemerkt", () => expect([/phaseRange: "6M",/.test(html), /chartRange: "6M",/.test(html), /edit: null, range: 182,/.test(html), /etfUi\.range = ETF_RANGES\[1\]\[1\]/.test(html), /RANGE_START = "6M"/.test(html), /storage\.(phase|chart)Range/.test(html)].join(), "true,true,true,true,true,false"));
 test("07.12.2026: Ölpreis-Absturz ist rot", () => expect(row(C.buildModel(market({ quotes: { oil: { value: 30, avg1y: 60 } } })), "Öl").level, "red"));
 test("Angezeigte Zahl und Farbe passen (Put/Call 0,797 zeigt 0,80)", () => { const r = row(C.buildModel(market({ putCall: 0.797 })), "Put/Call"); return expect(`${r.value} ${r.level}`, "0.80 red"); });
 test("Angezeigte Zahl und Farbe passen (Angst & Gier 44.6 zeigt 45)", () => { const r = row(C.buildModel(market({ fearGreed: 44.6 })), "Angst"); return expect(`${r.value} ${r.level}`, "45 / 100 green"); });
@@ -469,6 +469,13 @@ test("Kursraketen: Trend-Sätze", () => { const days = Array.from({ length: 240 
     "up höchster Kurs seit|warn 3.0 % unter|warn unter 50-Tage-Schnitt seit|dn unter 200-Tage-Schnitt|up aber erst seit|Noch zu wenig Kurse"); });
 test("Kursraketen: heute und der angetippte Tag sind umrandet", () => ["data-today", "data-pick"].filter((k) => !new RegExp(`\\.rk__week i\\[${k}\\] \\{ outline`).test(html) || !read("js/raketen.js").includes(k)).join());
 test("Kursraketen: Ausfall stoppt ETF und Markt nicht", () => /try \{ raketenPage\(model\); \}\s*catch/.test(html) && /<script src="js\/raketen\.js[^>]*"><\/script>/.test(page) ? "" : "Absicherung fehlt");
+
+// 1 Monat (31.12.2026)
+test("31.12.2026: Alle Charts bieten 1 M an", () => expect([/PHASE_RANGES = \[\["1M", "1 M", 31\]/.test(html), /ETF_RANGES = \[\["1 M", 31\]/.test(html)].join(), "true,true"));
+
+// Kreuze (01.01.2027)
+test("Kreuze: nur im gezeigten Zeitraum, fehlende Daten stören nicht", () => { const f = vm.runInNewContext("const longDate = (d) => d;" + html.slice(html.indexOf("const CROSS = {"), html.indexOf("// x-Position für ein Datum auf")) + ";crossMarks", {});
+  const n = (l) => (f(l, "2026-01-01", () => [5, 5]).match(/data-kreuz="(gold|tod)"/g) || []).join(); return expect([n([["2025-07-01", "gold"], ["2026-12-29", "tod"]]), n(undefined)].join("|"), 'data-kreuz="tod"|'); });
 
 console.log(`\n${count - failed} von ${count} Tests bestanden`);
 process.exit(failed ? 1 : 0);

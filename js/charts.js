@@ -39,8 +39,9 @@ const arrowFor = (x) => x.level === "none" || !x.trend ? `<span class="arrow-gap
 
 const dot = (lvl, label = "") => `<span class="dot" data-level="${lvl}"${label ? ` title="${esc(label)}"` : ""}></span>`;
 
-// Marktphase (17.12.2026): Kopfzeile mit Phase und Dauer, Zeitleiste 6 M / 12 M / 3 J (Antippen wechselt), Symbol im aktuellen Block
-const PHASE_RANGES = [["6M", "6 M", 182], ["12M", "1 J", 365], ["3J", "3 J", 1095], ["10J", "10 J", 3653]];
+// Marktphase (17.12.2026): Kopfzeile mit Phase und Dauer, Zeitleiste 1 M / 6 M / 12 M / 3 J (Antippen wechselt), Symbol im aktuellen Block
+const RANGE_START = "6M";   // jeder Chart beginnt mit 6 Monaten
+const PHASE_RANGES = [["1M", "1 M", 31], ["6M", "6 M", 182], ["12M", "1 J", 365], ["3J", "3 J", 1095], ["10J", "10 J", 3653]];
 
 function screenHeight() {   // sichtbare Höhe bei eingeblendeter Adresszeile
   const probe = document.createElement("div");
@@ -99,7 +100,7 @@ const CHARTS = {
     const a = m.action || {};
     const crash = isNum(a.high) ? a.high * 0.8 : null;
     const low = Math.min(...(a.chart || []).map((r) => r[1]).filter(isNum));
-    return { title: "S&P 500 · 1 Jahr", rows: a.chart, avg: "200-Tage-Linie", digits: 0,
+    return { title: "S&P 500 · 1 Jahr", rows: a.chart, crosses: m.phase?.crosses, avg: "200-Tage-Linie", avg2: "50-Tage-Linie", digits: 0,
       lines: [[a.high, "var(--red)", "dotted", "Hoch"], [isNum(a.high) ? a.high * 0.95 : null, "var(--muted)", "dashed", "−5 %"]]
         .concat(isNum(crash) && low < a.high * 0.85 ? [[crash, "var(--red)", "dashed", "−20 %"]] : []),
       legend: [["Grenze Hoch −5 %", "var(--muted)", "dashed"]],
@@ -160,12 +161,28 @@ function dateX(rows, left, right) {
   return (i) => left + ((t[i] - t0) / dt) * (right - left);
 }
 // c = Eintrag aus CHARTS. rows: [Datum, Wert, Schnitt?]
+// 1 Monat (31.12.2026): rund 20 Handelstage, Beschriftung je Woche ("7.12."). Weniger als MIN_ROWS Werte: kein Chart, kein Knopf
+const MIN_ROWS = 10;
+const isMonth = (rows) => (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5 < 45;
+const weekNo = (iso) => Math.floor((Date.parse(iso) / 864e5 + 3) / 7);   // Woche beginnt am Montag
+const weekTicks = (rows) => rows.map((r, i) => [i, `${Number(r[0].slice(8))}.${Number(r[0].slice(5, 7))}.`]).filter(([i]) => i > 0 && weekNo(rows[i][0]) !== weekNo(rows[i - 1][0]));
+// Goldenes Kreuz und Todeskreuz (01.01.2027): runde Marke mit ✕ am Tag der Kreuzung, grün = golden, rot = Todeskreuz. list: [[Datum, "gold"|"tod"], ...]
+const CROSS = { gold: ["Goldenes Kreuz", "var(--green)"], tod: ["Todeskreuz", "var(--red)"] };
+const crossMarks = (list, from, place, r = 6) => (list || []).filter(([d, k]) => d >= from && CROSS[k]).map(([d, k]) => { const [x, y] = place(d), a = r * 0.42;
+  return `<g class="kreuz" data-kreuz="${k}"><title>${CROSS[k][0]} ${longDate(d)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${CROSS[k][1]}" stroke="var(--card)" stroke-width="1.4"/><path d="M${(x - a).toFixed(1)} ${(y - a).toFixed(1)}l${2 * a} ${2 * a}m0 ${-2 * a}l${-2 * a} ${2 * a}" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></g>`; }).join("");
+// 50- und 200-Tage-Linie (01.01.2027), rows: [Datum, Kurs, 200 Tage, 50 Tage]. Wo sie sich schneiden, sitzt das Kreuz
+const LINE50 = ["50-Tage-Linie", "var(--text)", "solid"], LINE200 = ["200-Tage-Linie", "var(--blue)", "dashed"];
+const avgLines = (rows, px, py, w = 1.5) => [[2, LINE200[1], ` stroke-dasharray="${STROKE.dashed}"`], [3, LINE50[1], ""]].map(([c, col, dash]) => { const a = rows.map((r, i) => isNum(r[c]) ? `${px(i).toFixed(1)},${py(r[c]).toFixed(1)}` : null).filter(Boolean);
+  return a.length > 1 ? `<polyline points="${a.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash}/>` : ""; }).join("");
+const avgAt = (rows, d) => rows.reduce((a, r) => r[0] <= d && isNum(r[2]) ? r[2] : a, null);   // 200-Tage-Linie am Tag d
+// x-Position für ein Datum auf einer Kurve, die nach dateX gezeichnet ist (dort kann der genaue Tag fehlen)
+const dayX = (rows, x, d) => { const a = Date.parse(rows[0][0]), b = Date.parse(rows.at(-1)[0]); return x(0) + (Math.min(Date.parse(d), b) - a) / (b - a || 1) * (x(rows.length - 1) - x(0)); };
 function chartSvg(c, grow = 0) {   // grow: zusätzliche Höhe, damit das Fenster ausgefüllt ist
   const rows = (c.rows || []).filter((r) => isNum(r[1]));
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  if (rows.length < MIN_ROWS) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   const W = 360, H = 200 + grow, PL = 4, PR = 48, PT = 14, PB = 22;      // Ränder: rechts Platz für die Beschriftung
   const lines = (c.lines || []).filter((l) => isNum(l[0]));
-  const vals = rows.flatMap((r) => [r[1], r[2]]).concat(lines.map((l) => l[0])).filter(isNum);
+  const vals = rows.flatMap((r) => r.slice(1, 4)).concat(lines.map((l) => l[0])).filter(isNum);
   const pad = (Math.max(...vals) - Math.min(...vals)) * 0.06;
   const [lo, hi] = c.range || [Math.min(...vals) - pad, Math.max(...vals) + pad];
   const x = dateX(rows, PL, W - PR);   // nach Datum: ältere Werte sind wöchentlich (22.12.2026)
@@ -182,15 +199,17 @@ function chartSvg(c, grow = 0) {   // grow: zusätzliche Höhe, damit das Fenste
   const days = (Date.parse(rows.at(-1)[0]) - Date.parse(rows[0][0])) / 864e5;
   const long = days > 500, decade = days > 2000;   // über 1,5 Jahre: nur Januar; über 5 Jahre: jedes zweite Jahr, nur Jahreszahl
   const MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
-  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)]
+  const tick = ([i, t]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${t}</text>`;
+  const ticks = isMonth(rows) ? weekTicks(rows).filter(([i]) => x(i) < W - PR - 14).map(tick).join("") : rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)]
       && (!decade || Number(d.slice(0, 4)) % 2 === 0) && x(i) < W - PR - 14)
-    .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H - PB}" stroke="var(--line-soft)"/>
-      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`}</text>`).join("");
+    .map(([i, d]) => tick([i, decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`])).join("");
   const last = rows.at(-1);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">
     ${zones}${ticks}${hlines}
     ${c.avg ? `<polyline points="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="${c.avgBold ? 2.4 : 1.4}" stroke-dasharray="${STROKE.dashed}"/>` : ""}
-    <polyline points="${path(1)}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true)}
+    ${c.avg2 ? `<polyline points="${path(3)}" fill="none" stroke="var(--text)" stroke-width="1.5" opacity=".75"/>` : ""}
+    <polyline points="${path(1)}" fill="none" stroke="${c.avg2 ? "var(--green)" : "var(--text)"}" stroke-width="1.6" stroke-linejoin="round"/>${crashMarks(c.phase, rows, x, y, W - PR, lines.map((l) => y(l[0])), [], true)}${crossMarks(c.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? rows[0][1])])}
     <circle cx="${x(rows.length - 1)}" cy="${y(last[1])}" r="4.5" fill="${COLOR[c.level] || COLOR.none}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 9}" y="${y(last[1]) + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(last[1], c.digits ?? 1)}</text>
   </svg>`;
@@ -305,12 +324,13 @@ function unpackRows(s) {
 function rangeRows(rows, kind, rangeKey, today) {
   const long = longCharts?.[LONG_KEY[kind]] || [], cur = rows || [];
   const all = cur.length ? long.filter((r) => r[0] < cur[0][0]).concat(cur) : long;
-  const span = (PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1])[2];
+  const span = (PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2])[2];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const out = all.filter((r) => r[0] >= from);
   return { rows: out, short: out.length && out[0][0] > addDays(from, 45) ? out[0][0].slice(0, 4) : null, loading: !longCharts && span > 365 };
 }
-const chartRangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
+// month: false bei Wochen- und Monatswerten, dort ergibt 1 M keinen Chart
+const chartRangeButtons = (month) => `<div class="pranges">${PHASE_RANGES.filter(([k]) => month || k !== "1M").map(([k, t]) =>
   `<button type="button" data-action="chart-range" data-range="${k}" aria-pressed="${k === ui.chartRange}">${t}</button>`).join("")}</div>`;
 // Fenster (29.12.2026): liegt überall genau über der Kachel (Element mit data-window), sonst so breit wie die Seite und hoch bis zum Bildschirmrand.
 // html(grow) liefert den Inhalt, der Chart darin wächst oder schrumpft, bis die Höhe stimmt. Passt es trotzdem nicht, scrollt das Fenster.
@@ -339,18 +359,19 @@ function openChart(model, kind) {
   const c = CHARTS[kind]?.(model.raw);
   if (!c) return;
   if (!longCharts) loadLongCharts()?.then(() => { if (!$("chartSheet").hidden && $("chartSheet").dataset.kind === kind) openChart(model, kind); });
+  const month = rangeRows(c.rows, kind, "1M", zurichToday()).rows.filter((r) => isNum(r[1])).length >= MIN_ROWS;
   const rr = rangeRows(c.rows, kind, ui.chartRange, zurichToday());
   c.rows = rr.rows;
   c.title = c.title.replace(/ · \d+ (Jahre|Jahr)/, "") + (rr.short ? ` · ab ${rr.short}` : "");
   $("chartSheet").dataset.kind = kind;
-  const legend = [["Verlauf", "var(--text)", "solid"]]
+  const legend = [["Verlauf", c.avg2 ? "var(--green)" : "var(--text)", "solid"]].concat(c.avg2 ? [[c.avg2, "var(--text)", "solid"]] : [])
     .concat(c.avg ? [[c.avg, "var(--blue)", "dashed"]] : [])
     .concat((c.lines || []).filter((l) => l[3] === "Hoch").map(() => ["Hoch", "var(--red)", "dotted"]))
     .concat(c.legend || []);
   showSheet((grow) => `<div class="sheet__box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
     <div class="sheet__head"><span>${esc(c.title)}</span><button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
-    ${chartRangeButtons()}
-    ${rr.loading && c.rows.length < 20 ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c, grow)}
+    ${chartRangeButtons(month)}
+    ${rr.loading && c.rows.length < MIN_ROWS ? `<p class="loading">Lade Verlauf…</p>` : chartSvg(c, grow)}
     <div class="legend">${legend.map(([t, col, s]) => `<span style="--c:${col};--s:${s}">${esc(t)}</span>`).join("")}</div>
     <p>${esc(c.text)}</p>
   </div>`);

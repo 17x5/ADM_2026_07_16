@@ -26,6 +26,15 @@ assert extra_signal(rows(*[75] * 5)) == "t254"
 assert extra_signal(rows(*[75] * 9)) == "t254"      # meldet sich nicht jeden Tag neu
 assert extra_signal(rows(75, 75, 75, 85, 75, 75)) is None   # unterbrochen
 
+# 01.01.2027: goldenes Kreuz und Todeskreuz, je genau ein Eintrag am Tag der Kreuzung
+_x = [(f"d{i:04d}", v) for i, v in enumerate([100.0 + i for i in range(260)] + [360.0 - 3 * i for i in range(90)] + [90.0 + 4 * i for i in range(120)])]
+_k = um.crosses(_x)
+assert [k for _, k in _k] == ["tod", "gold"], _k
+_i = int(_k[0][0][1:])
+_v = [v for _, v in _x]
+assert um.sma(_v[: _i + 1], 50) < um.sma(_v[: _i + 1], 200) and um.sma(_v[:_i], 50) >= um.sma(_v[:_i], 200)
+assert um.crosses(_x[:150]) == []          # zu kurzer Verlauf
+
 # 08.12.2026: Yahoo ohne Schlusskurs vom Montag, All-World zeigte −0,5 % statt +0,7 %
 def fake_yahoo(previous_close):
     days = [1796371200, 1796630400, 1796716800]   # Fr 04.12., Mo 07.12., Di 08.12.

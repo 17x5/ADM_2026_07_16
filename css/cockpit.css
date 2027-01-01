@@ -300,13 +300,13 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .sheet__box { position: fixed; box-sizing: border-box; background: var(--card); border: 1px solid var(--frame); border-radius: 16px;
   padding: 8px 14px 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overscroll-behavior: contain; }   /* liegt genau über der Kachel, Lage und Masse setzt showSheet (29.12.2026) */
 .sheet__box { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
-.sheet__head .pranges { gap: 4px; margin-right: 0; } .sheet__head .pranges button { min-width: 36px; padding: 2px 5px; } .sheet__head > span { white-space: nowrap; }
+.sheet__head .pranges { gap: 4px; margin-right: 0; } .sheet__head .pranges button { min-width: 32px; padding: 2px 4px; } .sheet__head > span { white-space: nowrap; }
 .sheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
 /* Schmales Handy: Titel und ✕ oben, Zeitraum-Knöpfe in eigener Zeile, damit nichts breiter als das Fenster ist (24.12.2026) */
-@media (max-width: 380px) {
+@media (max-width: 410px) {
   .sheet__head { flex-wrap: wrap; row-gap: 4px; }
   .sheet__head > span { flex: 1; min-width: 0; white-space: normal; }
-  .sheet__head .pranges { order: 3; flex: 0 0 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sheet__head .pranges { order: 3; flex: 0 0 100%; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
 .sheet__close { background: none; border: none; color: var(--muted); font-size: 22px; min-width: 44px; min-height: 44px; margin-right: -10px; }
 .sheet__box > * { flex-shrink: 0; }   /* sonst staucht die Maximalhöhe die Kurve (18.12.2026) */
@@ -460,3 +460,4 @@ body[data-alert] .tab[data-tab="action"] { animation: alertText 3s ease-in-out i
 .rk__list i { flex: none; width: 9px; height: 9px; border-radius: 999px; background: var(--neutral); } .rk__list i[data-dir="up"] { background: var(--green); } .rk__list i[data-dir="warn"] { background: var(--yellow); } .rk__list i[data-dir="back"] { background: var(--accent); } .rk__list i[data-dir="dn"] { background: var(--red); }
 .rk__now { height: 46px; margin-top: 6px; } .rk__now p, .rk__now a { display: block; margin: 0; font-size: 14px; line-height: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rk__now a { font-size: 13px; color: var(--accent); text-decoration: none; }
 .rk__list em[data-dir="up"], .rk__now [data-dir="up"] { color: var(--green-text); } .rk__now [data-dir="warn"] { color: var(--yellow); } .rk__list em[data-dir="dn"], .rk__now [data-dir="dn"] { color: var(--red-text); }
+.legend .legend__x::before { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--c); content: "✕"; color: #fff; font-size: 8px; font-weight: 700; line-height: 12px; text-align: center; }   /* Kreuze in der Legende (01.01.2027) */

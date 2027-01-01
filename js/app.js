@@ -57,7 +57,7 @@ function showPage(next, dir) {
 }
 const pushPage = (page) => { try { history.pushState({ page }, ""); } catch { /* Vorschau ohne Verlauf */ } };
 // Alle Charts starten beim Öffnen und beim Blättern mit 6 Monaten (30.12.2026)
-function resetRanges() { ui.phaseRange = ui.chartRange = PHASE_RANGES[0][0]; etfUi.range = ETF_RANGES[1][1]; }
+function resetRanges() { ui.phaseRange = ui.chartRange = RANGE_START; etfUi.range = ETF_RANGES[1][1]; }
 // Eine Ebene zurück: Smiley, ETF und Kursraketen → Markt
 function goBack() { showPage(HOME, leaveDir); leaveDir = "back"; }
 function leavePage(dir) {
@@ -442,7 +442,7 @@ function bindEvents() {
     if (nav) { if (model) swipePage(Number(nav.dataset.step), model); return; }
     if (ev.target.closest("[data-sheet-close]")) { leavePage("back"); return; }
     if (ev.target.closest("[data-action='refresh']")) { manualRefresh(); return; }
-    if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J
+    if (ev.target.closest("[data-action='phase-cycle']") && model) {   // Knopf im Kachelkopf: 6 M → 1 J → 3 J → 10 J → 1 M
       const keys = PHASE_RANGES.map((r) => r[0]);
       ui.phaseRange = keys[(keys.indexOf(ui.phaseRange) + 1) % keys.length];
       renderPhase(model);
@@ -462,7 +462,7 @@ function bindEvents() {
       return;
     }
     const chart = ev.target.closest("[data-action='chart']");
-    if (chart && model) { if (chart.dataset.chart !== "phase") ui.chartRange = PHASE_RANGES[0][0]; chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
+    if (chart && model) { if (chart.dataset.chart !== "phase") ui.chartRange = RANGE_START; chart.dataset.chart === "phase" ? openPhaseChart(model) : openChart(model, chart.dataset.chart); return; }
     if (ev.target.closest("[data-action='chart-close']") || ev.target.id === "chartSheet") { if (history.state?.zoom) history.back(); else closeChart(); return; }
     if (ev.target.closest("[data-action='ai-info']")) { renderAiErrorBox($("aiErrorBox").hidden); return; }
     if (ev.target.closest("[data-action='ai-info-close']")) { renderAiErrorBox(false); return; }

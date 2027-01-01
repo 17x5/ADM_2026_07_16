@@ -139,7 +139,7 @@ const PHASE_ICON = {   // schlicht und einfarbig, Farbe wie die Schrift im Balke
 const PHASE_SYMBOL_NAME = { sonne: "Sonne: ruhig, keine Warnsignale", wolke: "Wolke: getrübt", gewitter: "Gewitter: stürmisch" };
 // Zeitleiste als Strich (18.12.2026): Name über dem Strich, aktuelle Phase volle Farbe, vergangene blass, Wetter-Symbol rechts am Ende
 function phaseTimeline(mp, rangeKey, today) {
-  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2];
   const W = 388, x0 = 4, x1 = W - 4, xe = mp.symbol ? x1 - 30 : x1, ly = 24, lw = 8, t = (iso) => new Date(`${iso}T12:00:00Z`).getTime();
   const end = t(today), start = end - span * 864e5, X = (ms) => x0 + (Math.max(ms, start) - start) / (end - start) * (xe - x0);
   const segs = mp.history.map(([d, code], i) => ({ code, a: t(d), b: i + 1 < mp.history.length ? t(mp.history[i + 1][0]) : end }))
@@ -172,12 +172,12 @@ function phaseTimeline(mp, rangeKey, today) {
 
 // Kachel als kleine Kurskurve (18.12.2026): Kurve und Fläche in der Phasenfarbe, Wetter-Symbol rechts
 function phaseMiniSvg(mp, rangeKey, today, H = 92) {
-  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
-  if (rows.length < 20) return phaseTimeline(mp, rangeKey, today);
+  if (rows.length < MIN_ROWS) return phaseTimeline(mp, rangeKey, today);
   const W = 388, PL = 4, PR = mp.symbol ? 34 : 4, PT = 6, PB = 16, yb = H - PB;
-  const vals = rows.map((r) => r[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
+  const vals = rows.flatMap((r) => r.slice(1, 4)).filter(isNum), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.06;
   const x = dateX(rows, PL, W - PR), y = (v) => PT + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (yb - PT);
   const segs = [];
   rows.forEach((r, i) => {
@@ -192,11 +192,16 @@ function phaseMiniSvg(mp, rangeKey, today, H = 92) {
       + `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`;
   });
   const cur = MPHASE[segs.at(-1).code].color;
-  out.push(redMarks(segs, rows, x, y, 14, W - PR));
+  out.push(avgLines(rows, x, y), redMarks(segs, rows, x, y, 14, W - PR));
+  out.push(crossMarks(mp.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)], 6.5));
   out.push(`<circle cx="${x(rows.length - 1)}" cy="${y(rows.at(-1)[1])}" r="3.5" fill="${cur}" stroke="var(--card)" stroke-width="1.2"/>`);
   if (mp.symbol && PHASE_ICON[mp.symbol]) out.push(`<svg x="${W - 26}" y="${(yb - 24) / 2}" width="24" height="24" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>`);
   if (mp.symbol) out.push(["S&amp;P", "500"].map((t, i) => `<text class="idx" x="${W - 14}" y="${(yb + 24) / 2 + 14 + i * 13}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-2)">${t}</text>`).join(""));   // Indexname unter dem Wetter-Symbol
-  for (let i = 1; i < rows.length; i++) {          // Monate: 6 M jeden, 1 J jeden zweiten, 3 J nur Januar
+  const month = isMonth(rows);
+  if (month) weekTicks(rows).forEach(([i, t]) => { const xm = x(i);
+    out.push(`<line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${yb}" y2="${yb + 3}" stroke="#5A636E"/>`);
+    if (xm < W - PR - 40 && xm > PL + 8) out.push(`<text x="${xm.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="9.5" fill="#9AA3AE">${t}</text>`); });
+  for (let i = 1; i < rows.length && !month; i++) {          // Monate: 6 M jeden, 1 J jeden zweiten, 3 J nur Januar
     const d = rows[i][0], m = Number(d.slice(5, 7)) - 1;
     if (d.slice(5, 7) === rows[i - 1][0].slice(5, 7)) continue;
     const show = rangeKey === "6M" ? true : rangeKey === "3J" ? m === 0 : rangeKey === "10J" ? m === 0 && Number(d.slice(0, 4)) % 2 === 0 : m % 2 === 0, xm = x(i);
@@ -260,15 +265,15 @@ const rangeButtons = () => `<div class="pranges">${PHASE_RANGES.map(([k, t]) =>
   `<button type="button" data-action="phase-range" data-range="${k}" aria-pressed="${k === ui.phaseRange}">${t}</button>`).join("")}</div>`;
 
 function phaseChartSvg(mp, rangeKey, today, grow = 0) {
-  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[1];
+  const [, , span] = PHASE_RANGES.find((r) => r[0] === rangeKey) || PHASE_RANGES[2];
   const from = new Date(new Date(`${today}T12:00:00Z`).getTime() - span * 864e5).toISOString().slice(0, 10);
   const rows = (mp.chart || []).filter((r) => r[0] >= from && isNum(r[1]));
-  if (rows.length < 20) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
+  if (rows.length < MIN_ROWS) return `<p class="muted">Kein Verlauf verfügbar.</p>`;
   const W = 360, PL = 4, PR = 48, PB = 22;
   const vals = rows.map((r) => r[1]), lines = [[mp.peak, "Hoch", "dotted"], [mp.low, "Tief", "dashed"]].filter(([v]) => isNum(v));
   const lo0 = Math.min(...vals), hi0 = Math.max(...vals);
   const show = lines.filter(([v]) => v >= lo0 - (hi0 - lo0) * 0.25 && v <= hi0 + (hi0 - lo0) * 0.25);   // Tief nur, wenn es nicht zu weit weg liegt
-  const all = vals.concat(show.map((l) => l[0])), pad = (Math.max(...all) - Math.min(...all)) * 0.06;
+  const all = vals.concat(rows.flatMap((r) => r.slice(2, 4)).filter(isNum), show.map((l) => l[0])), pad = (Math.max(...all) - Math.min(...all)) * 0.06;
   const lo = Math.min(...all) - pad, hi = Math.max(...all) + pad;
   const peak = show.find((l) => l[1] === "Hoch")?.[0], tight = isNum(peak) && (peak - rows.at(-1)[1]) / (hi - lo) * (141 + grow) < 26;
   const PT = tight ? 32 : 12, H = 163 + PT + grow, yb = H - PB;   // Kurs nahe am Hoch: oben Platz für Hoch samt Wert
@@ -292,9 +297,10 @@ function phaseChartSvg(mp, rangeKey, today, grow = 0) {
     + (label === "Hoch" ? [["Hoch", hb - 11.5], [fmt(v, 0), hb]].map(([t, ty]) => `<text x="${W - PR + 26}" text-anchor="middle" y="${ty}" font-size="10.5" fill="var(--muted)">${t}</text>`).join("")
       : Math.abs(y(v) - lastY) < 12 ? "" : `<text x="${W - PR + 26}" text-anchor="middle" y="${y(v) + 4}" font-size="10.5" fill="var(--muted)">${label}</text>`)).join("");
   const long = span > 500, decade = span > 2000, MONTH = long ? { "01": "Jan" } : { "01": "Jan", "04": "Apr", "07": "Jul", "10": "Okt" };
-  const ticks = rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)] && (!decade || Number(d.slice(0, 4)) % 2 === 0))
-    .map(([i, d]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${yb}" stroke="var(--line-soft)"/>
-      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`}</text>`).join("");
+  const tick = ([i, t]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${yb}" stroke="var(--line-soft)"/>
+      <text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${x(i) < 24 ? "start" : "middle"}">${t}</text>`;
+  const ticks = isMonth(rows) ? weekTicks(rows).filter(([i]) => x(i) < W - PR - 14).map(tick).join("") : rows.map((r, i) => [i, r[0]]).filter(([i, d]) => i > 0 && d.slice(5, 7) !== rows[i - 1][0].slice(5, 7) && MONTH[d.slice(5, 7)] && (!decade || Number(d.slice(0, 4)) % 2 === 0))
+    .map(([i, d]) => tick([i, decade ? d.slice(0, 4) : `${MONTH[d.slice(5, 7)]} ${d.slice(2, 4)}`])).join("");
   const cur = MPHASE[segs.at(-1).code].color;
   // Beschriftungen rechts mittig auf das Wetter-Symbol ausgerichtet (Mitte W - PR + 26, 18.12.2026)
   // Wetter-Symbol im rechten Rand: freie Stelle möglichst nahe der Mitte, nie auf Hoch, Tief oder Kurswert (18.12.2026)
@@ -303,7 +309,7 @@ function phaseChartSvg(mp, rangeKey, today, grow = 0) {
   const gap = (c) => Math.min(...taken.map((t) => Math.abs(t - c)));
   const free = spots.filter((c) => gap(c) >= sz / 2 + 9).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid))[0];
   const icon = PHASE_ICON[mp.symbol] && isNum(free) ? `<svg class="wx" x="${W - PR + 12}" y="${free - sz / 2}" width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="${cur}" color="${cur}"><title>${PHASE_SYMBOL_NAME[mp.symbol]}</title>${PHASE_ICON[mp.symbol]}</svg>` : "";
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)), [], 1, true)}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="S&P 500 nach Marktphase">${ticks}${shapes}${avgLines(rows, x, y)}${hl}${icon}${redMarks(segs, rows, x, y, 16, W - PR, mp.chart, show.map(([v]) => y(v)), [], 1, true)}${crossMarks(mp.crosses, rows[0][0], (d) => [dayX(rows, x, d), y(avgAt(rows, d) ?? lo)])}
     <circle cx="${x(rows.length - 1)}" cy="${lastY}" r="4.5" fill="${cur}" stroke="var(--card)" stroke-width="1.5"/>
     <text x="${W - PR + 26}" text-anchor="middle" y="${lastY + 4}" font-size="11" font-weight="700" fill="var(--text)">${fmt(rows.at(-1)[1], 0)}</text></svg>`;
 }
@@ -336,7 +342,7 @@ function openPhaseChart(model) {
     <div class="sheet__head"><span>Marktphase S&P 500</span>${rangeButtons()}<button type="button" class="sheet__close" data-action="chart-close" aria-label="Schliessen">×</button></div>
     ${phaseChartSvg(mp, ui.phaseRange, today, grow)}
     <div class="legend">${["aufwaerts", "ruecksetzer", "abwaerts", "erholung"].map((k) => `<span style="--c:${MPHASE[k].color};--s:solid">${MPHASE[k].label}</span>`).join("")}
-</div>
+${[LINE50, LINE200].map(([t, col, st]) => `<span style="--c:${col};--s:${st}">${t}</span>`).join("")}${Object.values(CROSS).map(([t, col]) => `<span class="legend__x" style="--c:${col}">${t}</span>`).join("")}</div>
     <p><b style="color:${P.color}">${P.label}:</b> ${daysSince(mp.since, today)} Tage, seit ${longDate(mp.since)}${mp.confirmed !== mp.since ? ` (bestätigt ${longDate(mp.confirmed)})` : ""}${isNum(mp.fromPeakPct) ? ` · ${fmt(Math.abs(mp.fromPeakPct), 1)} % unter dem Hoch` : ""}${wetter ? ` · Wetter: ${wetter}${sig}` : ""}</p>
     ${phaseLevels(mp).length ? `<div class="block"><h3>Worauf achten</h3>${phaseLevels(mp).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
     <div class="block"><h3>Ausblick für die nächsten 3 Monate</h3>${oddsBar(mp.code)}</div>

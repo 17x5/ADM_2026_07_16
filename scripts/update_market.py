@@ -164,15 +164,28 @@ def sma(values: list[float], n: int) -> float:
     return sum(values[-n:]) / n
 
 
-def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2, n: int = CHART_DAYS) -> list[list]:
-    """Verlauf fürs Chart-Fenster im Cockpit: [Datum, Wert] oder [Datum, Wert, Schnitt], letzte n Tage."""
+def chart_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2, n: int = CHART_DAYS, second: int | None = None) -> list[list]:
+    """Verlauf fürs Chart-Fenster im Cockpit: [Datum, Wert] oder [Datum, Wert, Schnitt], letzte n Tage.
+    second = zweiter Schnitt als vierter Wert (50-Tage-Linie, 01.01.2027)."""
     vals = [v for _, v in rows]
     out = []
     for i in range(max(0, len(rows) - n), len(rows)):
         r = [rows[i][0], rnd(vals[i], digits)]
-        if avg_days:
-            r.append(rnd(sma(vals[: i + 1], avg_days), digits) if i + 1 >= avg_days else None)
+        for days in filter(None, (avg_days, second)):
+            r.append(rnd(sma(vals[max(0, i + 1 - days): i + 1], days), digits) if i + 1 >= days else None)
         out.append(r)
+    return out
+
+
+def crosses(rows: list[tuple[str, float]], n: int = 2530) -> list[list]:
+    """Goldenes Kreuz und Todeskreuz der letzten n Tage (01.01.2027): [Datum, "gold" oder "tod"].
+    gold = 50-Tage-Schnitt steigt über den 200-Tage-Schnitt, tod = er fällt darunter."""
+    vals, out, above = [v for _, v in rows], [], None
+    for i in range(TREND_DAYS, len(vals) + 1):
+        now = sma(vals[:i], SMA_DAYS) > sma(vals[:i], TREND_DAYS)
+        if above is not None and now != above and i > len(vals) - n:
+            out.append([rows[i - 1][0], "gold" if now else "tod"])
+        above = now
     return out
 
 
@@ -216,10 +229,10 @@ def pack(rows: list[list]) -> dict:
     return {"from": rows[0][0], "r": [[(date.fromisoformat(r[0]) - d0).days, *r[1:]] for r in rows]}
 
 
-def long_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2, both: bool = False) -> list[list]:
+def long_rows(rows: list[tuple[str, float]], avg_days: int | None = None, digits: int = 2, both: bool = False, second: int | None = None) -> list[list]:
     """Letzte 10 Jahre (Schnitt mit Vorlauf berechnet), verdichtet."""
     start = (date.fromisoformat(rows[-1][0]) - timedelta(days=round(LONG_YEARS * 365.25) + 7)).isoformat()
-    full = chart_rows(rows, avg_days, digits, len(rows))
+    full = chart_rows(rows, avg_days, digits, len(rows), second)
     return thin([r for r in full if r[0] >= start], both=both)
 
 
@@ -285,8 +298,8 @@ def load_charts(errors: list) -> dict:
         if rows:
             out[key] = pack(rows)
     # "10y" statt "max": bei "max" liefert Yahoo nur Monatswerte (22.12.2026)
-    add("sp500", lambda: long_rows(yahoo_closes(QUOTES["sp500"], "10y"), TREND_DAYS, 0, both=True))
-    add("world", lambda: long_rows(world_long(), TREND_DAYS, 3, both=True))
+    add("sp500", lambda: long_rows(yahoo_closes(QUOTES["sp500"], "10y"), TREND_DAYS, 0, both=True, second=SMA_DAYS))
+    add("world", lambda: long_rows(world_long(), TREND_DAYS, 3, both=True, second=SMA_DAYS))
     add("vix", lambda: long_rows(yahoo_closes("^VIX", "10y"), None, 2))
     def vix_curve():
         v3 = dict(yahoo_closes("^VIX3M", "10y"))
@@ -393,8 +406,9 @@ def load_etfs() -> dict:
             out[key]["drawdownPct"] = rnd((last / high - 1) * 100, 2)
             out[key]["chart"] = chart_rows(hist, TREND_DAYS)   # [Datum, Schluss, 200-Tage-Schnitt]
             long = [r for r in world_long() if r[0] < hist[0][0]] + hist   # Trend nur auf fertige Schlusskurse
-            out[key]["chart"] = chart_rows(long, TREND_DAYS)   # 200-Tage-Linie ab dem ersten Tag
+            out[key]["chart"] = chart_rows(long, TREND_DAYS, second=SMA_DAYS)   # 200-Tage-Linie ab dem ersten Tag
             ph = out[key]["phase"] = etf_phase([r for r in long if r[0] <= expected])
+            out[key]["crosses"] = crosses([r for r in long if r[0] <= expected])
             out[key]["moves"] = etf_moves(long, yahoo_closes("CHF=X", "5y"), ph["turn"], ph["code"] in ("aufwaerts", "erholung"))
         except Exception:
             pass
@@ -663,7 +677,7 @@ def load_action() -> dict:
     closed = rows if day != ny.date().isoformat() or ny.hour >= 17 else rows[:-1]   # nur fertige Schlusskurse zählen
     return {"phase": phase_of(price, high, avg), "date": day, "price": rnd(price), "high": rnd(high), "highDate": high_date,
             "drawdownPct": rnd((price / high - 1) * 100), "sma200": rnd(avg), "extra": extra_signal(closed),
-            "chart": chart_rows(rows, TREND_DAYS, 0)}   # [Datum, Schluss, 200-Tage-Schnitt]
+            "chart": chart_rows(rows, TREND_DAYS, 0, second=SMA_DAYS)}   # [Datum, Schluss, 200-Tage-Schnitt]
 
 
 # ── Marktphase (17.12.2026, ersetzt die Wellen-Anzeige) ───────
@@ -781,9 +795,9 @@ def load_phase(rates: dict | None, sentiment: dict | None) -> dict:
             last = c
     return {"code": code, "since": since, "date": day, "price": rnd(price), "peak": rnd(peak),
             "low": rnd(st["low"]), "fromPeakPct": rnd((price / peak - 1) * 100) if peak else None,
-            "symbol": symbol, "signals": signals, "history": hist, "thrust": thrust_signal(rows),
+            "symbol": symbol, "signals": signals, "history": hist, "thrust": thrust_signal(rows), "crosses": crosses(rows),
             "historyFrom": series[-PHASE_HISTORY_DAYS:][0][0],
-            "chart": thin([[d, round(c)] for d, c in rows[-PHASE_HISTORY_DAYS:]], both=True)}   # älter als 400 Tage: Hoch und Tief pro Woche   # Kurs für das Phasen-Fenster (bis 10 J), 22.12.2026
+            "chart": thin([[d, *(None if v is None else round(v) for v in x)] for d, *x in chart_rows(rows, TREND_DAYS, 0, PHASE_HISTORY_DAYS, SMA_DAYS)], both=True)}   # [Datum, Schluss, 200 Tage, 50 Tage]   # älter als 400 Tage: Hoch und Tief pro Woche   # Kurs für das Phasen-Fenster (bis 10 J), 22.12.2026
 
 
 def news_age(published: str, now: datetime) -> int:
