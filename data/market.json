@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T11:36+00:00",
+  "updated": "2027-01-02T12:06+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,7 +2147,7 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 47102.96,
+      "value": 47105.09,
       "prev": 47345.85,
       "changePct": -0.51,
       "date": "2027-01-02",
@@ -6266,9 +6266,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47102.96,
-      "sma20": 47305.06,
-      "diffPct": -0.43,
+      "price": 47105.09,
+      "sma20": 47305.17,
+      "diffPct": -0.42,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -8097,7 +8097,7 @@
         ],
         [
           "2027-01-02",
-          47103.0,
+          47105.0,
           47305.0
         ]
       ]
@@ -18864,17 +18864,17 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "02.01. 11:16",
+      "source": "Yahoo Finance",
+      "title": "META_TITLE_SECTORS",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDZi15OGs1LUJUaGNHQmdQOVlYazVMZ1lSbXduQTl5dFEyWVpYYk93dEROUEVGTXN5TkFMMlBEbGxkd1h0RFdJSUxPT3lDNG9yUkRmamhueUpzVzJJTEpQeWRKZw?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "02.01. 09:50",
       "source": "Yahoo! Finance Canada",
       "title": "Walmart Inc. (WMT) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83S3JsUExFNXA1dFFYS0VrWlFPZ0E1S19sNVhZR1dBSVhoRkd0NDVEaDJKUTdOc2FZSGxPX2ZuTTBxZ0NoMnJMY3RtVjh6U1Ri?oc=5"
-    },
-    {
-      "topic": "zinsen",
-      "published": "31.12. 12:52",
-      "source": "WSJ",
-      "title": "Week Ahead for FX, Bonds: U.S. Jobs Data in Focus in First Trading Week of 2027",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcExMcFNZVW0zb3dWTlZyMEY4NkpsaFRXUmFKWUJNcHRNVk8zWHU0clNDdmRtYkd3dHhWbV9zN3ltd2FOYTBVWUc4RW5ZX0tWMF9od1lSZ0w1MmxzaGVjTHBvXzh0Y2dtZTFfY1ZQQThFdHNyRXc1SkdmcGFmUVJKQS1CTGpHS3ZBSFA0WU1BLWZSeS1ZZ0M5d3NteTNTR2UtQ1dBUV9VekxUODlZaTYxYUVMWWJrOXhnSUZpVE1uZElyRmU0Ulg1Nw?oc=5"
     },
     {
       "topic": "kredit",
