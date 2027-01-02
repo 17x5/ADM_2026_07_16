@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T10:36+00:00",
+  "updated": "2027-01-02T11:06+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 47086.29,
+      "value": 47155.65,
       "prev": 47345.85,
-      "changePct": -0.55,
+      "changePct": -0.4,
       "date": "2027-01-02",
-      "pct7d": -4.49,
-      "pct30d": -10.76
+      "pct7d": -4.35,
+      "pct30d": -10.62
     },
     "goldOil": {
       "avg1y": 53.3
@@ -6266,9 +6266,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47086.29,
-      "sma20": 47304.23,
-      "diffPct": -0.46,
+      "price": 47155.65,
+      "sma20": 47307.7,
+      "diffPct": -0.32,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -8097,8 +8097,8 @@
         ],
         [
           "2027-01-02",
-          47086.0,
-          47304.0
+          47156.0,
+          47308.0
         ]
       ]
     }
@@ -18868,13 +18868,6 @@
       "source": "Yahoo! Finance Canada",
       "title": "Walmart Inc. (WMT) Stock Price, News, Quote & History",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83S3JsUExFNXA1dFFYS0VrWlFPZ0E1S19sNVhZR1dBSVhoRkd0NDVEaDJKUTdOc2FZSGxPX2ZuTTBxZ0NoMnJMY3RtVjh6U1Ri?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "01.01. 14:40",
-      "source": "Yahoo Finance",
-      "title": "The Stock Market Is Flashing a Rare Warning Heading Into 2027. Here's What History Says Could Happen Next.",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaXNYMlZrcndqUFJVLWdsM1RkNGJobWZkMVRBb182aDlGaTgyLTZ1SnNzT016OC1PQldCQTlzQkhIZGpGMHhPWWtCc1FJM1NmMzFTTzZZTDQ1a1JsNGg4dFlZcWpiSHVUQ3RYcGI2U3BqekNrejBTXzhiamQ1ZVV1ZGlYS0dTWGFuN2hDc2FfcnRyVlc1dTExZFpGM2xRTXFa?oc=5"
     },
     {
       "topic": "zinsen",
