@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T07:05+00:00",
+  "updated": "2027-01-02T07:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 46904.29,
+      "value": 46810.78,
       "prev": 47345.85,
-      "changePct": -0.93,
+      "changePct": -1.13,
       "date": "2027-01-02",
-      "pct7d": -4.85,
-      "pct30d": -11.1
+      "pct7d": -5.04,
+      "pct30d": -11.28
     },
     "goldOil": {
       "avg1y": 53.3
@@ -6266,9 +6266,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46904.29,
-      "sma20": 47295.13,
-      "diffPct": -0.83,
+      "price": 46784.87,
+      "sma20": 47289.16,
+      "diffPct": -1.07,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -8097,8 +8097,8 @@
         ],
         [
           "2027-01-02",
-          46904.0,
-          47295.0
+          46785.0,
+          47289.0
         ]
       ]
     }
@@ -18875,13 +18875,6 @@
       "source": "Yahoo Finance",
       "title": "The Stock Market Is Flashing a Rare Warning Heading Into 2027. Here's What History Says Could Happen Next.",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaXNYMlZrcndqUFJVLWdsM1RkNGJobWZkMVRBb182aDlGaTgyLTZ1SnNzT016OC1PQldCQTlzQkhIZGpGMHhPWWtCc1FJM1NmMzFTTzZZTDQ1a1JsNGg4dFlZcWpiSHVUQ3RYcGI2U3BqekNrejBTXzhiamQ1ZVV1ZGlYS0dTWGFuN2hDc2FfcnRyVlc1dTExZFpGM2xRTXFa?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "01.01. 13:16",
-      "source": "Yahoo Finance UK",
-      "title": "Micron Technology, Inc. (MU) stock price, news, quote and history",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VU1ZudlZhZ29kQUxYcFdCdU1LaEgza1V3eUh4aVFaU3l0cEpqd2I1eTNqN3lCVWlNTHZNM2JXRGVhWmpEVEdxTHRfU3ZZWlU?oc=5"
     },
     {
       "topic": "zinsen",
