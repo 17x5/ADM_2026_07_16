@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T13:05+00:00",
+  "updated": "2027-01-02T13:35+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 46954.77,
+      "value": 47037.72,
       "prev": 47345.85,
-      "changePct": -0.83,
+      "changePct": -0.65,
       "date": "2027-01-02",
-      "pct7d": -4.75,
-      "pct30d": -11.0
+      "pct7d": -4.58,
+      "pct30d": -10.84
     },
     "goldOil": {
       "avg1y": 53.3
@@ -6266,9 +6266,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 46954.77,
-      "sma20": 47297.66,
-      "diffPct": -0.72,
+      "price": 47040.29,
+      "sma20": 47301.93,
+      "diffPct": -0.55,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -8097,8 +8097,8 @@
         ],
         [
           "2027-01-02",
-          46955.0,
-          47298.0
+          47040.0,
+          47302.0
         ]
       ]
     }
@@ -18864,13 +18864,6 @@
   "news": [
     {
       "topic": "aktien",
-      "published": "02.01. 11:16",
-      "source": "Yahoo Finance",
-      "title": "META_TITLE_SECTORS",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDZi15OGs1LUJUaGNHQmdQOVlYazVMZ1lSbXduQTl5dFEyWVpYYk93dEROUEVGTXN5TkFMMlBEbGxkd1h0RFdJSUxPT3lDNG9yUkRmamhueUpzVzJJTEpQeWRKZw?oc=5"
-    },
-    {
-      "topic": "aktien",
       "published": "02.01. 09:50",
       "source": "Yahoo! Finance Canada",
       "title": "Walmart Inc. (WMT) Stock Price, News, Quote & History",
@@ -18882,13 +18875,6 @@
       "source": "Yahoo Finance",
       "title": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWW1VVXJMUGtIUWYwSlJ2MllrbGRKbWNhYTJCYXNJYlh0NDZxcURhUjd1OFRJc09TMW5ETEx2bFVTZWFSWkNxQl9lOU9TSGxuaFh5YkdZRFFvS2ZpVlp3M3lJQzN5X1lUWmlqbzhoQ0JkRm4xc2R5dWlsUFktemVXWWhmOGYtbWRxdjhYdXNHejFoMGUw?oc=5"
-    },
-    {
-      "topic": "aktien",
-      "published": "01.01. 14:25",
-      "source": "Yahoo Finance",
-      "title": "Lockheed Martin Stock: Should You Sell It Now?",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQkVydlNLSG93RjdPeVhEWmhSblBvWnBjWXlUOGdGWUpFa2Nva25oV0Y5ekY2SU1FUjMxSEUxcjI2RWVISlA3X0t0andXY0xLWVgwdGdJTWNDeWdFa21RRFZMbE5oYWhBSU11b0NxMVNndGlMNGV5aUtBZEhES2tYa25MYlJUeVdkaF9JUVA2bGdldFh2Y2hrYWYySQ?oc=5"
     },
     {
       "topic": "kredit",
