@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T02:03+00:00",
+  "updated": "2027-01-02T07:05+00:00",
   "sentiment": {
     "fearGreed": {
       "value": 40.7,
@@ -2147,12 +2147,12 @@
       "avg1y": 84.92
     },
     "bitcoin": {
-      "value": 47170.98,
-      "prev": 47337.44,
-      "changePct": -0.35,
+      "value": 46904.29,
+      "prev": 47345.85,
+      "changePct": -0.93,
       "date": "2027-01-02",
-      "pct7d": -4.31,
-      "pct30d": -10.59
+      "pct7d": -4.85,
+      "pct30d": -11.1
     },
     "goldOil": {
       "avg1y": 53.3
@@ -6266,9 +6266,9 @@
       "red": true
     },
     "bitcoin": {
-      "price": 47170.98,
-      "sma20": 47308.05,
-      "diffPct": -0.29,
+      "price": 46904.29,
+      "sma20": 47295.13,
+      "diffPct": -0.83,
       "below": true,
       "vixConfirm": false,
       "fearConfirm": true,
@@ -8092,13 +8092,13 @@
         ],
         [
           "2027-01-01",
-          47337.0,
+          47346.0,
           47329.0
         ],
         [
           "2027-01-02",
-          47171.0,
-          47308.0
+          46904.0,
+          47295.0
         ]
       ]
     }
@@ -18864,6 +18864,13 @@
   "news": [
     {
       "topic": "aktien",
+      "published": "01.01. 19:24",
+      "source": "Yahoo Finance",
+      "title": "Cisco best performing Dow 30 stock of 2026, while Nike is the worst",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRnB1Z3FPNjVvNkNrYVN0NFNEdU1WVHlPVVVnY2lfTEtYM3p2TEdEbTlyUnBaNzZXZWd5TEZyMlRraWVpaGxOWUF6Rl83dVB1eEUwM2s5M29KMnA5anNzcm1JUG1lUkxIekRtNEhIOXI5R25aZWV2RW1FVW9pQnY0aW41V2R0bjdScTItRDlsSUN6VFA3VDdxVg?oc=5"
+    },
+    {
+      "topic": "aktien",
       "published": "01.01. 14:40",
       "source": "Yahoo Finance",
       "title": "The Stock Market Is Flashing a Rare Warning Heading Into 2027. Here's What History Says Could Happen Next.",
@@ -18893,7 +18900,7 @@
     {
       "topic": "kredit",
       "published": "29.12. 14:45",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "title": "Credit Traders to Traverse a Minefield of Imperiled Debt in 2027",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb0JVVHhDdkdSZ1VNcGRTWWh2c2JlUWhTYWdONjZHRV9CaGc2N1pZcXZTWGtBREVmWFZyc1RKV0JzNE9fRHFuUGR4aXZERVh5VW1PcFhYSm5ScF90dGQ5d2VITll3dXl6VG9hOFZ1NHoxNFQtMzdGTVJUUWpvci1nemhzUURzUndTV0p5aEpwZFdFdTBqb0RacW1qLXhtNVZqQWMwazNzdDZKVUZBNXRlX3lvVHJPZw?oc=5"
     }
